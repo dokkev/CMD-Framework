@@ -783,7 +783,7 @@ def fig4():
         # the same under every task), under the E rows and aligned with them
         hd = d["tasks"]["pull"]["hands"]
         hdall = d["tasks"][key]["hands"]  # every hand's Delta_contact and Delta_skel
-        for j, (lab, k_) in enumerate((("$\\Delta^{\\mathrm{prox}}_\\mathrm{distal}$", "d_contact"), ("$\\Delta_\\mathrm{skel}$", "d_skel"))):
+        for j, (lab, k_) in enumerate((("$\\Delta^{\\mathrm{prox}}_\\mathrm{distal}$", "d_contact"), ("$\\Delta_\\mathrm{link}$", "d_skel"))):
             yy = (0.40 + B - D - 0.115 * (j + 2) - 0.03) / h
             tab["delta", k_] = {hh: hd[hh][k_] for hh in ("C", "S", "U")}
             # Spearman rho of E with this quantity over the correlation's hands (Skeleton and CoDe = MO-Pad outside it), both contact
@@ -802,13 +802,13 @@ def fig4():
     if FIG4_BIAS:
         handles = [plt.Line2D([], [], color=INK, lw=0.9, label="0: the interface's effect as O measures it"),
                    plt.Line2D([], [], color=BLUE, lw=1.1, label="CoDe"),
-                   plt.Line2D([], [], color=TEAL, lw=1.1, label="Skeleton"),
+                   plt.Line2D([], [], color=TEAL, lw=1.1, label="Link"),
                    plt.Line2D([], [], color=AMBER, lw=1.1, label="Coverage"),
                    plt.Rectangle((0, 0), 1, 1, fc="#999", alpha=0.3, label="quartiles over placements")]
     else:
       handles = [plt.Line2D([], [], color=INK, lw=0.9, label="0: as O (original)"),
                plt.Line2D([], [], color=BLUE, lw=1.1, label="CoDe"),
-               plt.Line2D([], [], color=TEAL, lw=1.1, label="Skeleton"),
+               plt.Line2D([], [], color=TEAL, lw=1.1, label="Link"),
                plt.Line2D([], [], color=AMBER, lw=1.1, label="Coverage"),
                plt.Line2D([], [], color="#777", lw=1.0, marker="o", ms=3.2, mfc="white", mew=0.7,
                           label="pad friction 1.3"),
@@ -827,7 +827,7 @@ def fig4():
              r"  \label{tab:tasks}", r"  \begin{tabular}{lccccc}", r"    \toprule",
              r"    & \multicolumn{3}{c}{$E$, point (hydro.)} & \multicolumn{2}{c}{$\rho$ with} \\",
              r"    \cmidrule(lr){2-4} \cmidrule(lr){5-6}",
-             r"    & \ourmethod{} & Skel. & Cov. & $\Dcon$ & $\Dskel$ \\", r"    \midrule"]
+             r"    & \ourmethod{} & Link & Cov. & $\Dcon$ & $\Dskel$ \\", r"    \midrule"]
     for key in ("pull", "acquire", "dial", "pivot"):
         t = tab[key]
         cells = [f"{pc(t[('point', hh)])} ({pc(t[('hydro', hh)])})" for hh in ("C", "S", "U")]
@@ -859,11 +859,11 @@ def fig_rl():
     hd7 = d["tasks"]["pull"]["hands"]
     HC = {"C": BLUE, "U": AMBER, "S": TEAL}
     gov = {"walk": ("$\\Delta^{\\mathrm{prox}}_\\mathrm{distal}$", {h: hd7[h]["d_contact"] for h in ("C", "S", "U")}),
-           "relay": ("$\\Delta_\\mathrm{skel}$", {h: hd7[h]["d_skel"] for h in ("C", "S", "U")}),
+           "relay": ("$\\Delta_\\mathrm{link}$", {h: hd7[h]["d_skel"] for h in ("C", "S", "U")}),
            "cube": ("palm shift", {"C": 1.0, "S": 4.0, "U": 4.0})}  # Delta d_p in mm (docs/experimental/pr_mr.md)
     cols = (("walk", "Finger walk\n(on the pads)"), ("relay", "Relay dial\n(fingertip end)"),
             ("cube", "Cube rotation\n(whole hand)"))
-    MAP = (("MRM", "C", "CoDe"), ("SK", "S", "Skel."), ("U", "U", "Cov."))  # CoDe = MO-Pad (2026-11-27)
+    MAP = (("MRM", "C", "CoDe"), ("SK", "S", "Link"), ("U", "U", "Cov."))  # CoDe = MO-Pad (2026-11-27)
     from fig_cad import usd_render
     from PIL import Image as _Image
     CADD = ROOT / "paper" / "figures" / "cad"
@@ -910,8 +910,11 @@ def fig_rl():
                 vals = {hh: rl[k]["ratio"][hh] for hh, _, _ in MAP}
             else:
                 vals = dk.get(k, {}).get(PRIM[k], {}).get("ratio", {})
+            NS = int(os.environ.get("FIG_RL_NSEEDS", "0"))  # 2 until every task has five seeds (user, 2026-11-28)
             for j, (hh, hk, nm) in enumerate(MAP):
                 v = vals.get(hh)
+                if v and NS:
+                    v = v[:NS]
                 if not v:
                     continue
                 ax.bar(j, float(np.mean(v)), width=0.6, color=HC[hk], alpha=0.9, lw=0, zorder=2)
@@ -1027,7 +1030,7 @@ def table():
              r"  \label{tab:robust}", r"  \resizebox{\columnwidth}{!}{%", f"  \\begin{{tabular}}{{l{'r' * n}}}", r"    \toprule",
              "    & " + " & ".join(head1) + r" \\", "    " + " ".join(rules),
              "    & " + " & ".join(name for name, _ in cols) + r" \\", r"    \midrule",
-             "    Skel. & " + " & ".join(cell(d, "S") for _, d in cols) + r" \\",
+             "    Link & " + " & ".join(cell(d, "S") for _, d in cols) + r" \\",
              "    Cov. & " + " & ".join(cell(d, "U") for _, d in cols) + r" \\",
              r"    \ourmethod{} & " + " & ".join(cell(d, "C") for _, d in cols) + r" \\",
              r"    \bottomrule", r"  \end{tabular}}", r"\end{table}", ""]
