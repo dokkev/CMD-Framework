@@ -583,3 +583,10 @@ generation) vs path generation in classical linkage synthesis; Table II rho read
 Revised: the Table II caption says each redesign is ranked by its mean rank under the two contact models (one value
 per redesign, no pooling). Plateau: further word edits move nothing; what remains is hardware, a deforming pad and
 more seeds (Stage 2 / Charter).
+
+s1v9 (title back to Skeleton; linkage-synthesis line; nine redesign conditions named): (V3, F2, Invite), (V3, F2,
+Invite), (V3, F3, Invite). Minor items common to all three: Eq. 2-4 assume a shared initial contact point while Eq. 6
+counts a moved one; Delta^base_distal is motivated only in Sec. IV-B2; Table II's rho caption is hard to parse.
+Revised (s1v10): Eq. 3 is stated for designs sharing the initial contact point and fingertip; Eq. 8 says the base
+term is for objects the palm holds; Table II caption names Spearman rho and the mean-rank construction. The
+"surfaces only 1 mm deeper" question (mount freedom) is left out of the body by the no-design-internals rule.

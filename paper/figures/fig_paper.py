@@ -823,7 +823,7 @@ def fig4():
     pc = lambda v: "--" if v is None else f"{v:.0f}"
     rh = lambda v: f"${v:.2f}$".replace("-", "-")
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{2.4pt}",
-             r"  \caption{Drake tasks: $E$ (\%) at $7$\,mm under point contact, hydroelastic in parentheses; $\rho$ over $18$ redesigns, each ranked by its mean rank under the two contact models}",
+             r"  \caption{Drake tasks: $E$ (\%) at $7$\,mm under point contact, hydroelastic in parentheses; $\rho$: Spearman correlation over $18$ redesigns, each redesign's $E$ ranked by its mean rank under the two contact models}",
              r"  \label{tab:tasks}", r"  \begin{tabular}{lccccc}", r"    \toprule",
              r"    & \multicolumn{3}{c}{$E$, point (hydro.)} & \multicolumn{2}{c}{$\rho$ with} \\",
              r"    \cmidrule(lr){2-4} \cmidrule(lr){5-6}",
