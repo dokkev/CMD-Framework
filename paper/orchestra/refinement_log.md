@@ -596,3 +596,10 @@ Invite). Same plateau. Minor: the intro's "it is wrong" was ambiguous, and "as f
 understated Table I (Skeleton 222% vs Coverage 124%). Revised (s1v11): "keeping the skeleton is wrong" and "as far as
 ... or farther". Still raised: the Delta_t definition reads "on the same mount" while CoDe's surfaces deepen 1 mm
 (kept per SSoT 4.2 and the no-design-internals rule); D_O counterfactual for thickness changes; post hoc policy rule.
+
+s1v11 (intro wording): (V3, F2, Invite), (V2, F3, Invite), (V3, F2, Invite). Plateau holds (V 2-3, F 2-3, all invite
+since s1v3). One new minor item: "below -100% when it reports the opposite sign" is right only for D_O > 0 (the
+pull-out example has D_O < 0). Revised: "beyond 100% in magnitude when it reports the opposite sign"; "positive when
+it overstates" dropped for the same reason. Also raised: after re-referencing Skeleton falls 222 -> 33%, so most of
+the headline gap is placement/preload (rebuttal: a learned policy cannot be re-referenced, and CoDe still errs least,
+8%). Review cycling paused here: further rounds return the same Stage 2 items.
