@@ -524,3 +524,12 @@ The H3 relabel was read as honest ("commendable", "properly deferred"). Remainin
 placement frame (state it frame-relative), the "natural answer" lacks a citation, no deforming pad, H2 thin,
 sim-to-real plan for H3, Table I signed median vs E, exact zeros, illustrative Fig. 1(d), pre-registration record.
 Revised (s1v5): the abstract separates the 27-redesign Isaac Lab result from the second simulator.
+
+TODO (user, 2026-11-28, after s1v4):
+- Deforming interface: try VBD / XPBD soft-pad simulation once the seed runs free the GPU (answers "no interface
+  deforms").
+- H2 is thin (one partial rho, one re-referencing run): a direct force-matched experiment (match O's contact force per
+  placement by setpoint or stiffness, test whether the residual still follows Delta^prox) for Stage 2 or the rebuttal.
+- Fig. 1(d): replace the illustrative cube curves with real Isaac Lab traces (eval_policy.py --trace on O, CoDe,
+  Skeleton) once the GPU is free (16 GB, 13.7 GB used by training now).
+Done: H1 stated frame-relative in abstract, intro and conclusion ("relative to what holds the object").
