@@ -555,3 +555,11 @@ real O-vs-O noise floor, sample size, falsification criterion); one adds that th
 correlation. r2 still reads "CoDe's surfaces sit 1 mm deeper" as "keep the pads where they were".
 Revised (s1v7): the conclusion's plan now swaps pad coatings of measured friction on every hand, against O's own
 repeatability as the noise floor, with placements and the predicted order fixed in advance.
+
+s1v7 (no H labels; the experiment checks contribution 3; no "pre-registered"): (V3, F2, Invite), (V3, F2, Invite),
+(V2, F3, Invite). Reviewers rebuild H1-H3 themselves from the text; one now scores the design analysis as its own
+hypothesis, "essentially supported". New: all hands are CFLs (servo-at-joint O untested); CoDe 47% in Drake crowned
+point is not discussed; the "42 -> 14%" re-referencing numbers did not match Table I's setp. column; "wrong thing to
+keep" read as contradicted by the fingertip dial.
+Revised (s1v8): re-referencing now quotes Table I (Skeleton 33%, Coverage 26%, CoDe 8%); the "124-173% for Coverage"
+mismatch removed; the abstract scopes the claim "for contact on the pads".
