@@ -1256,3 +1256,39 @@ Not reproduced: condim-4 torsional friction at point contact, MuJoCo's mass-depe
   - 2R-DD at 150°, 5 mm (0.77 against 1.16);
   - 150°, 7 mm is a near tie (2R-remote 1.93 against 1.98).
   - That freedom is a fixed axis moved palmar, which Eq. 9's "above the link line" excludes. If the paper keeps "above", the main run is its result.
+
+## Result: cube, training seeds 22–24 (2026-11-28)
+
+- **Training.** `scripts/rotate_cube/run_cube_seeds.sh`, all segments rc 0 (`logs/rotate_cube/omnireset_v2c_seeds_run/`). Releases: v2c seg2 `model_1497` of each seed. Wall time per seed (three segments): s22 3 h 35 min, s23 3 h 30 min, s24 4 h 05 min.
+- **Validity gate (≥ 460°): all three pass.** O's held-out rotation at μ 1.3 (eval seeds 94000 / 95000): s22 800 / 773°, s23 1005 / 950°, s24 1087 / 1030°.
+- **Evals.** Isaac Lab: `logs/pr_mr_transfer_s<seed>/cube/`, all rc 0. Drake: `policy_transfer.py run --task cube`, 32 episodes per hand, tags `pt1_point`, `pt1_hydro`.
+
+**Isaac Lab, rotation ratio to O (μ 1.3, mean of two eval seeds):**
+
+| hand | s20 | s21 | s22 | s23 | s24 | 5-seed mean |
+|---|---|---|---|---|---|---|
+| **CoDe (MO-Pad)** | 0.938 | 0.564 | 0.754 | 0.791 | 0.694 | **0.748** |
+| Skeleton | 0.645 | 0.198 | 0.594 | 0.628 | 0.307 | 0.474 |
+| Coverage | 0.703 | 0.211 | 0.579 | 0.681 | 0.417 | 0.518 |
+| R (reference) | 0.749 | 0.187 | 0.534 | 0.686 | 0.325 | 0.496 |
+
+**Drake, score ratio to O:**
+
+| contact | hand | s20 | s21 | s22 | s23 | s24 | 5-seed mean |
+|---|---|---|---|---|---|---|---|
+| **point (primary)** | O (deg) | 590 | 362 | 337 | 659 | 830 | |
+| | **CoDe** | 0.82 | 0.49 | 0.59 | 0.87 | 0.81 | **0.72** |
+| | Skeleton | 0.25 | 0.29 | 0.30 | 0.34 | 0.44 | 0.32 |
+| | Coverage | 0.34 | 0.32 | 0.26 | 0.22 | 0.43 | 0.31 |
+| | R | 0.24 | 0.21 | 0.26 | 0.29 | 0.29 | 0.26 |
+| hydro (secondary) | O (deg) | 312 | 199 | 173 | 219 | 118 | |
+| | CoDe | 1.20 | 0.74 | 1.14 | 1.38 | 1.02 | 1.10 |
+| | Skeleton | 0.48 | 0.37 | 0.88 | 1.20 | 0.55 | 0.70 |
+| | Coverage | 0.37 | 0.44 | 0.78 | 1.15 | 0.47 | 0.64 |
+| | R | 0.57 | 0.25 | 0.70 | 1.03 | 0.34 | 0.58 |
+
+- **Prediction 3 (cube: CoDe keeps the most) holds** on the 5-seed mean and in every seed, in both simulators.
+  - Isaac Lab: 0.748 against 0.474 (Skeleton) and 0.518 (Coverage). The smallest per-seed margin is s22: 0.754 against 0.594.
+  - Drake point: 0.72 against 0.32 / 0.31. Hydroelastic (secondary) gives the same order in every seed.
+- **Spread between policies.** Seed 21 remains the outlier: the 4 mm hands keep 0.19–0.21 under s21 and 0.31–0.75 under the others. CoDe keeps 0.56–0.94.
+- **Drake fidelity.** O keeps 43% / 67% / 78% of its Isaac score at point contact under s22 / s23 / s24 (64% / 46% under s20 / s21). Under hydro, s22 and s23 drop 16–41% of episodes, and several redesigns exceed O. The hydro ratios carry this noise.

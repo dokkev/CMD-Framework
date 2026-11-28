@@ -72,6 +72,9 @@ CKPT = {
     ("relay", 21): "code_finger_relay/2026-11-26_14-20-04_finger_relay_O_s21_relays21_seg2/model_398.pt",
     ("cube", 20): "code_rotate_cube_omnireset_v2/2026-11-25_07-41-53_rotate_cube_O_OmniResetV2_s20_v2c_seg2/model_1497.pt",
     ("cube", 21): "code_rotate_cube_omnireset_v2/2026-11-27_12-13-44_rotate_cube_O_OmniResetV2_s21_s21_v2c_seg2/model_1497.pt",
+    ("cube", 22): "code_rotate_cube_omnireset_v2/2026-11-28_02-08-51_rotate_cube_O_OmniResetV2_s22_s22_v2c_seg2/model_1497.pt",
+    ("cube", 23): "code_rotate_cube_omnireset_v2/2026-11-28_06-13-49_rotate_cube_O_OmniResetV2_s23_s23_v2c_seg2/model_1497.pt",
+    ("cube", 24): "code_rotate_cube_omnireset_v2/2026-11-28_10-39-43_rotate_cube_O_OmniResetV2_s24_s24_v2c_seg2/model_1497.pt",
 }
 CUBE_HANDS = ("O", "MRM", "SK", "U", "R")
 """Hands whose held-out cube grasps (``sim/isaaclab/logs/rotate_cube/heldout_transfer_v1/<hand>.pt``, the caches the
@@ -306,12 +309,19 @@ class Actor:
         return x[: len(x) // 2]  # the heteroscedastic head: (mean, log std); the mean
 
 
-def export() -> int:
-    """Run in the Isaac Lab environment (torch): each checkpoint's actor to ``logs/policy_transfer/actor_*.npz``."""
+def export(only: tuple | None = None, checkpoint: str | None = None) -> int:
+    """Run in the Isaac Lab environment (torch): each checkpoint's actor to ``logs/policy_transfer/actor_*.npz``.
+    ``only`` (task, seed): that actor alone, without the cube grasps; ``checkpoint`` (relative to
+    ``sim/isaaclab/logs/rsl_rl``) in place of its :data:`CKPT` entry."""
     import torch
 
     OUT.mkdir(parents=True, exist_ok=True)
-    for (task, seed), rel in CKPT.items():
+    ckpts = dict(CKPT)
+    if only and checkpoint:
+        ckpts[only] = checkpoint
+    for (task, seed), rel in ckpts.items():
+        if only and (task, seed) != only:
+            continue
         sd = torch.load(ISAAC / "logs" / "rsl_rl" / rel, map_location="cpu", weights_only=False)["actor_state_dict"]
         arrays = {"mean": sd["obs_normalizer._mean"].numpy()[0], "std": sd["obs_normalizer._std"].numpy()[0]}
         lin = sorted(int(k.split(".")[1]) for k in sd if k.startswith("mlp.") and k.endswith(".weight"))
@@ -319,6 +329,8 @@ def export() -> int:
             arrays[f"w{i}"], arrays[f"b{i}"] = sd[f"mlp.{k}.weight"].numpy(), sd[f"mlp.{k}.bias"].numpy()
         np.savez(OUT / f"actor_{task}_s{seed}.npz", **arrays)
         print(task, seed, "obs", arrays["mean"].shape, "out", arrays[f"b{len(lin) - 1}"].shape)
+    if only:
+        return 0
     # the cube task's held-out grasps and each hand's pinch-grasp rest pose (rotate_cube.grasp.pinch_grasp)
     from code_isaaclab.assets.description import Description
     from code_isaaclab.tasks.rotate_cube.grasp import HANDS as GRASP_HANDS, pinch_grasp
@@ -976,7 +988,9 @@ def cmd_check(a) -> int:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("export")
+    x = sub.add_parser("export")
+    x.add_argument("--only", nargs=2, metavar=("TASK", "SEED"), help="export this one actor (no cube grasps)")
+    x.add_argument("--checkpoint", help="with --only: the checkpoint, relative to sim/isaaclab/logs/rsl_rl")
     r = sub.add_parser("run")
     r.add_argument("--task", choices=tuple(TASK) + ("cube",), required=True)
     r.add_argument("--hands", nargs="+", default=["O", "MRM", "SK", "U"])
@@ -1000,7 +1014,7 @@ def main() -> int:
     CONTACT = getattr(a, "contact", CONTACT)
     MATCH = getattr(a, "match", MATCH)
     if a.cmd == "export":
-        return export()
+        return export((a.only[0], int(a.only[1])) if a.only else None, a.checkpoint)
     if a.cmd == "run":
         return cmd_run(a)
     if a.cmd == "summary":
