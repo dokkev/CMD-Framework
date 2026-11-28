@@ -911,8 +911,11 @@ def fig_rl():
             else:
                 vals = dk.get(k, {}).get(PRIM[k], {}).get("ratio", {})
             NS = int(os.environ.get("FIG_RL_NSEEDS", "0"))  # 2 until every task has five seeds (user, 2026-11-28)
+            NS = int(os.environ.get("FIG_RL_NSEEDS", "0"))  # 2 until every task has five seeds (user, 2026-11-28)
             for j, (hh, hk, nm) in enumerate(MAP):
                 v = vals.get(hh)
+                if v and NS:
+                    v = v[:NS]
                 if v and NS:
                     v = v[:NS]
                 if not v:
