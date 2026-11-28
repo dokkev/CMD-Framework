@@ -469,7 +469,7 @@ def main() -> int:
     lax.text(path[-1, 0] + 0.05, path[-1, 1], pz[-1] - 0.25, "CoDe", fontsize=6.0, color=BLUE_, ha="left", zorder=12, **BOLD)
     zc = 0.55 + 0.25 * (0.5 ** 2 + 0.4 ** 2) - 0.28 - 0.55 * np.exp(-((-0.95) ** 2 + 0.75 ** 2) / 0.10)
     lax.scatter([-0.50], [0.40], [zc + 0.02], color=TEAL_, s=12, zorder=11, depthshade=False)
-    lax.text(-0.50, 0.40, zc + 0.22, "Link", fontsize=5.6, color=TEAL_, ha="center", zorder=12, **BOLD)
+    lax.text(-0.50, 0.40, zc + 0.22, "Skeleton", fontsize=5.6, color=TEAL_, ha="center", zorder=12, **BOLD)
     lax.set_axis_off(); lax.view_init(elev=32, azim=-58); lax.set_box_aspect((1, 1, 0.55), zoom=1.45)
     fig.patches.append(FancyArrowPatch(inch(1.62, yc - 0.56), inch(1.78, yc - 0.56), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
@@ -480,7 +480,7 @@ def main() -> int:
     DEPTH = {"O": 3.0, "mrmid_free": 4.0, "conv_e25": 7.0}  # contact-surface depth below the link line (3 + Delta t)
     BONE = "#5b5b59"
     for j, (key, nm, col, verdict) in enumerate((("mrmid_free", "Contact-Centric\nDesign", BLUE_, "pad surface kept"),
-                                                  ("conv_e25", "Link-Centric\nDesign", TEAL_, "link kept,\npad surface drifts"))):
+                                                  ("conv_e25", "Skeleton-Centric\nDesign", TEAL_, "skeleton kept,\npad surface drifts"))):
         ax = fig.add_axes(((1.80 + j * 0.84) / W_, (yc - 1.00) / H_, 0.82 / W_, 0.94 / H_))
         # everything in the finger-base frame (the link line at y = 0): the distal link from the fingertip data, the
         # pad surfaces from the contact-point data moved down by each hand's contact-surface depth
@@ -529,7 +529,7 @@ def main() -> int:
         ax.text(50, -46, verdict, fontsize=5.2, color=col, ha="center", va="top", linespacing=1.1)
     fig.text(*inch(2.55, yc - 1.00), "dashed: the original hand", fontsize=5.0,
              color=INK2, ha="center", va="top")
-    fig.text(*inch(W_ / 2, yc - 1.12), "CoDe keeps the contact surfaces' motion and lets the links change",
+    fig.text(*inch(W_ / 2, yc - 1.12), "CoDe keeps the contact surfaces' motion and lets the skeleton change",
              fontsize=5.8, ha="center", va="top", color=BLUE_, **BOLD)
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
     # thicker interface; on CoDe it keeps working, so the interface can be evaluated through it. Finger walk, Isaac Lab,
@@ -561,7 +561,7 @@ def main() -> int:
     xu = 0.10 + 0.32 * (1 - np.exp(-tt / 0.35)) + wig(0.015, 17)
     tax.plot(tt, xo, color="#4D4D4D", lw=1.0, ls=(0, (3, 2)), label="O")
     tax.plot(tt, xc, color=BLUE_, lw=1.4, label="CoDe")
-    tax.plot(tt, xu, color=TEAL_, lw=1.4, label="Link")
+    tax.plot(tt, xu, color=TEAL_, lw=1.4, label="Skeleton")
     tax.set_xticks([]); tax.set_yticks([]); tax.set_xlim(0, 1); tax.set_ylim(0.05, 0.95)
     for sp in ("top", "right"):
         tax.spines[sp].set_visible(False)
@@ -569,8 +569,8 @@ def main() -> int:
     tax.set_xlabel("time", fontsize=5.6, labelpad=1); tax.set_ylabel("cube rotation", fontsize=5.6, labelpad=1)
     tax.text(0.90, xo[-1] + 0.02, "O", fontsize=6.0, color="#4D4D4D", ha="right", va="bottom", **BOLD)
     tax.text(0.62, xc[248] + 0.08, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
-    tax.text(0.98, xu[-1] - 0.06, "Link", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
-    fig.text(*inch(W_ / 2, 0.03), "On CoDe the policy keeps turning the cube; on Link it falls behind", fontsize=5.8,
+    tax.text(0.98, xu[-1] - 0.06, "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
+    fig.text(*inch(W_ / 2, 0.03), "On CoDe the policy keeps turning the cube; on Skeleton it falls behind", fontsize=5.8,
              ha="center", va="bottom", color=BLUE_, **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
     out = save_figure(fig, DEST / "fig_cad.pdf")
