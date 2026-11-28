@@ -1,0 +1,475 @@
+         Same Motion, Different Contact: Design of a
+               Contact-Centric Robot Hand
+                                     Author Names Omitted for Anonymous Review
+
+
+   Abstract—Many research hands for dexterous manipulation           (a) original design
+                                                                                                task policy πO                                                    crossed
+place a servo at every joint, which leaves little room for                                                                                                        four-bar
+                                                                                                                                                                   finger
+a contact interface between the joints. When a finger is
+redesigned for a thicker contact interface, the natural choice is                                                                                  ↓
+to keep its skeleton, the joint axes and the fingertip path. We                                                       (b) new contact interface
+show that this is the wrong thing to keep, and propose contact-
+centric design: move the servos off the joints and redesign
+                                                                                                                        tactile       compliant        traction       gel pad
+the finger so that its contact surfaces, not its skeleton, keep
+their motion. A finite-displacement pole analysis shows that         (c) re-design optimization
+a fixed axis cannot keep this motion and that a crossed four-
+                                                                     O + new interface
+bar linkage keeps most of it. In simulation, when a redesign                                                                      Contact-Centric
+                                                                                                                                     Design
+                                                                                                                                                            Skeleton-Centric
+                                                                                                                                                                Design
+reuses the original hand’s impedance setpoint, its departure                       Skeleton
+
+from the original hand’s response to a new interface grows
+with the change in contact-surface motion (ρ = 0.94 over 27
+redesigns, pre-registered), not with the change in skeleton,                                                                      pad surface kept           skeleton kept,
+in two simulators and two contact models. A redesign for                                      CoDe
+                                                                                                                                                            pad surface drifts
+                                                                                                                                       dashed: the original hand
+coverage alone even reverses an interface’s effect on pull-out               CoDe keeps the contact surfaces' motion and lets the skeleton change
+load. Policies learned on the original hand keep the most on         (d) policy transfer
+the redesign that keeps the motion their task uses.                                                                                                                    O
+                                                                     same task policy πO
+
+
+
+
+                                                                                                      cube rotation
+                                                                                                                                              CoDe
+                       I. Introduction
+                                                                                                                                                                   Skeleton
+   As robots are expected to manipulate everyday objects,
+                                                                                                                                            time
+the contact interfaces of their fingers shape both how
+                                                                             On CoDe the policy keeps turning the cube; on Skeleton it falls behind
+forces are transmitted and how contact is sensed: a
+compliant pad conforms and spreads the force, and a                 Fig. 1. Contact-centric design. (a) Original design: the CoDe Hand
+tactile skin reports the contact [9, 27, 15, 31]. Fingertip         (CAD), its crossed four-bar finger and a task policy πO learned
+modules swap readily, since the distal phalanx has a                on it. (b) A new contact interface. (c) Re-design optimization for
+                                                                    a thicker interface (landscape illustrative); right, at three flexions
+joint on one side only [19, 5], but many grasps rest                against O (dashed): contact-centric design keeps the distal pad
+on the phalanges and the joints between them [6, 11],               surface, skeleton-centric design keeps the distal link and lets the pad
+where adapting the hand to the interface changes its                surface drift. (d) Policy transfer (illustrative): the same task policy
+                                                                    πO , run unchanged, keeps turning a cube on CoDe but falls behind
+embodiment. This is more than an integration cost: it               on Skeleton (Fig. 5).
+decides whether a measured benefit of an interface belongs
+to the interface at all, and whether a command or policy
+learned on one hand still means the same on the next.               comparisons across redesigned fingers, and policies reused
+   The obstacle is the coupling between the interface’s             across them, rest on this answer, yet it has not been stated.
+geometry and the finger’s kinematics. Servos at the joints             Our insight is that a finger should preserve how its
+of accessible hand platforms [26, 1, 8] take the room               contact surfaces move, its contact kinematics [21], not how
+an interface needs, so each new interface needs custom              its skeleton moves (Fig. 1(c)). Manipulation commands
+integration [32, 4], and a fixed axis trades interface              are commonly joint targets executed through low-level
+thickness against coverage and range of motion. So a                impedance control [26, 24]; if the surfaces move differently,
+basic question stands unanswered: when the interface                the same command and gains press the object with
+changes, which kinematic property must stay unchanged?              different forces, and fine-tuning a learned policy for each
+The natural answer is to keep the skeleton, the joint axes          new hand is costly [23, 30]. Both the room between the
+and the fingertip path. When a command is reused, it                surfaces and their relative motion are set by where the
+is wrong: under the original hand’s command, a redesign             pole, the point about which the distal phalanx rotates
+that keeps the skeleton almost exactly departs from the             relative to the proximal one, lies relative to them, so a
+original hand’s response to a new interface as far as one           joint that places its pole by design, apart from the joint
+that ignores kinematics altogether (Sec. IV). Interface             hardware, can fit a new interface and keep that motion. We
+(a) Achievable poles
+                                                                                                      work adapts the other side: co-design reshapes the hand
+
+
+
+
+                   above the link line (mm)
+                                                                                                      for a task [29, 12], cross-embodiment learning adapts the
+                                               20
+                                                                                                      policy to a changed hand [13, 30], and a shared tool fixes
+                                                                                                      the interface across robots [25]. We treat the interface
+                                                0
+                                                                                                      as the variable and let the hardware absorb its change,
+                                                                                                      by keeping the contact kinematics [21] through which a
+                                              −20                                                     learned command acts.
+                                                    −20   0      20        40
+                                                     along the finger (mm)                                                    III. Design
+(b) CoDe kinematic model                                                                                A finger for exchangeable interfaces must make room for
+                                                                                                      thicker interfaces and keep how its contact surfaces move.
+                                                          A0                                          We show that the joint’s pole sets both, build a finger
+                                                                      B0                              that places it, and compare it with three other joints.
+
+                                                                                                      A. The pole sets both room and motion
+                      J                                   A                     B               C
+                                                     ¢t                pad          pivot clearance
+                                                                                                        At flexion q, the distal phalanx moves relative to
+                                                                                                      the proximal one as a rotation by q about the finite-
+Fig. 2. The pole decides the room for thick interfaces and their                                      displacement pole [7, 22]. A revolute joint’s pole is its
+relative motion. (a) Poles each joint can reach over its design space                                 axis; a linkage’s pole can lie outside the structure and
+for q ∈ [0, 120◦ ]: a revolute joint stays on the link line, the pole of
+a rolling contact joint (RCJ) with equal rollers of radius r lies at
+                                                                                                      move with q.
+most r tan(q/4) below their contact point, and the CFL reaches the                                      A pole near the contact surfaces saves room. Let t be
+contact faces of thick interfaces. (b) Kinematic model of the CFL                                     the depth of the contact surfaces below the link line (the
+finger: MCP axis J and frame Fbase , pivots A, A′ in the proximal
+phalanx (filled) and B, B ′ in the distal one (open), fingertip C;
+                                                                                                      interface’s mount depth plus its thickness). Two contact
+dashed: the proximal contact surface of a thicker interface, deeper                                   surfaces at depth t, with the pole at depth z(q) midway
+by ∆t.                                                                                                between their joint-side corners, need a gap
+                                                                                                                                                   q
+                                                                                                                   Gsym = max 2[t − z(q)]+ tan               (1)
+                                                                                                                          0<q≤qreq                 2
+call this Contact-centric Design (CoDe). The CoDe Hand
+(Fig. 1(a)) is a platform for studying interfaces this way:                                           to flex to qreq without colliding. An axis on the link line
+commercial smart servos keep it accessible and, moved off                                             (z = 0) pays 3.46 mm of gap, taken from coverage, for each
+the joints, make room; a crossed four-bar linkage (CFL) at                                            millimeter of depth at qreq = 120◦ ; a pole at the contact
+the proximal interphalangeal (PIP) joint places the pole;                                             surfaces pays none.
+and planar rigid links keep it easy to model and simulate.                                               Keeping the contact motion means keeping the pole. In
+Our contributions are:                                                                                a frame Fprox on the proximal contact surface, the point
+  • Contact-centric design, a design principle for fingers                                            c(q) of the distal contact surface below the fingertip moves
+     with exchangeable contact interfaces: keep how the                                               as c = p+Rq (c0 −p) about the pole p(q). For two designs
+     contact surfaces move, not the skeleton. A pole                                                  with the same initial contact point c0 ,
+     analysis shows why a fixed axis cannot.                                                                                              q
+                                                                                                                       ∥∆c(q)∥ = 2 sin ∥∆p(q)∥,                (2)
+  • The CoDe Hand, a servo-driven platform for studying                                                                                   2
+     contact interfaces: off-joint servos make room, and a                                            for every point of the distal surface at once, so one point
+     CFL at the PIP places the pole. As designed, it fits                                             measures the whole surface’s motion, and keeping it means
+     thicker interfaces than a servo-at-joint finger.                                                 keeping the pole. Let ∆prox  distal and ∆skel be the largest
+  • Simulation evidence and a path to hardware: the error
+                                                                                                      deviations of the distal contact point’s path seen from
+     a redesign adds to a measured interface effect tracks                                            Fprox and of the fingertip path in the finger-base frame
+     its contact-surface motion, not its skeleton, in two                                             Fbase over [0, qreq ]. Eq. (2) holds for the fingertip too,
+     simulators. Hardware tests are the next stage.                                                   with the pole seen from Fbase . When a redesign changes
+                                               II. Related Work                                       this depth by ∆t (on the same mount, the change in
+                                                                                                      interface thickness; Fig. 2(b)), Fprox moves by ∆t relative
+   Prior hands make room for interfaces or articulate                                                 to Fbase , so the pole’s shifts seen from the two frames
+compactly: tendon and linkage drives take the actuators                                               differ by exactly ∆t at every q: ∥∆p∥ + ∥∆pbase ∥ ≥ |∆t|.
+off the joints [8, 18], rolling-contact and crossed four-                                             Multiplying by 2 sin(q/2) and taking q = qreq gives
+bar joints give polycentric articulation [17, 28, 3, 2], and
+remote-center-of-motion fingers carry thick skin across                                                                                       qreq
+                                                                                                                     ∆prox
+                                                                                                                       distal + ∆skel ≥ 2 sin      |∆t|.       (3)
+their joints [14, 16]. They accommodate an interface but                                                                                       2
+do not ask what the finger’s motion must keep when it                                                 No redesign whose contact surfaces deepen keeps both
+changes. Where the hand and its use are coupled, past                                                 motions, so one must give. A fixed axis cannot keep the
+contact motion: its pin and lugs must sit above a full-                 RCJ with equal rollers [17], and the CFL [3]. Each archi-
+width interface’s mount, so its depth stays and, from the               tecture’s coverage optimum (Eq. (7)) is its own reference,
+same initial contact point,                                             for 3–9 mm interfaces and qreq ∈ {90◦ , 120◦ , 150◦ }; both
+                                  qreq                                  problems are solved by evolutionary search [10].
+                  ∆prox
+                   distal ≥ 2 sin      |∆t|.          (4)                  The CFL fits thicker interfaces than a servo-at-joint
+                                   2
+We therefore keep the contact-surface motion and let the                finger. It covers more in all 10 conditions where both are
+skeleton change.                                                        feasible, by 2.4–14.6 percentage points (Fig. 3(a)), because
+                                                                        its pole sits near the contact faces. Moving the servo alone
+B. A CFL finger and its two design problems                             (remote) does as well at 90◦ and up to 5 mm at 120◦ , where
+   The MCP joint is directly actuated; the PIP servo sits               an axis’s gap is still small, but not beyond.
+on the proximal phalanx and drives the crossed four-                       The CFL also keeps the most contact motion. It keeps
+bar, leaving the space beneath the PIP for interfaces                   its contact-surface motion best of the four joints in all
+(Fig. 2(b)). The crossed links A′ B (driven) and AB ′ set               nine conditions (Fig. 3(c)), because its pole can be placed
+the distal pose by loop closure [20]; each interface is an              by the deeper surfaces.
+exchangeable module of thickness hi . The finger is planar,                                    IV. Experiment
+its MCP held at zero, and every design keeps the same
+extended length Lf .                                                    A. Setup
+   Coverage counts where both contact surfaces can hold                    The experiment asks what happens to an interface
+an inscribed cylinder together, T1 ∩ T2 (Fig. 3(b)):                    study when the finger must be redesigned to carry the
+                                                                        new interface. The original hand O, any hand a study
+                                     2|T1 ∩ T2 |
+                    Cpad (M, q) =                ,                (5)   starts from, is here a crossed four-bar finger with 3 mm
+                                     Lf (M, q)
+                                                                        interfaces; we run its command unchanged on redesigns for
+and C̄pad averages it over Qeval = {90◦ , 12 (90◦ +qreq ), qreq }.      5, 7 and 9 mm, and measure the interface’s effect on each.
+Against a reference design M0 ,                                         Three redesigns frame the comparison: CoDe (Sec. III-B);
+                                                                        Coverage, the same mechanism optimized for coverage
+        ∆prox
+         distal = max ∥c(M, q) − c(M0 , q)∥,
+                    q≤qreq                                              alone (Eq. (7)); and Skeleton, which minimizes ∆skel
+         ∆skel = max ∥rC (M, q) − rC (M0 , q)∥,                         instead of ∆prox
+                                                                                      distal at similar coverage. Further redesigns,
+                                                                  (6)
+                    q≤qreq                                              held to a prescribed ∆prox
+                                                                                                 distal while ∆skel varies, pull the two
+        ∆base
+         distal =   max ∥cbase (M, q) − cbase (M0 , q)∥,                apart and form the correlation set; CoDe and Skeleton
+                    q≤qreq
+                                                                        are scored outside it. All are crossed four-bar fingers, at
+with c in Fprox , cbase the same contact point expressed                qreq = 120◦ .
+in Fbase , and the fingertip rC in Fbase ; all include q =                 The command is O’s impedance setpoint, a target
+0, so a moved initial contact point counts. Every design                flexion held at a joint stiffness. Each hand runs it on the
+is collision-free over [0, qreq ], keeps a usable transmission          same placements twice, with the original interface and
+angle and shares the actuator. Interface accommodation                  with a changed one (friction 1.3 → 2.0 unless stated),
+maximizes coverage for an interface thickness h,                        and the change in outcome, DH , is the interface’s effect
+           ⋆                                                            as hand H measures it. On O this is the interface’s own
+         C̄pad (K, h, qreq ) =        max           C̄pad (M ),   (7)
+                                 M ∈F (K,h,qreq )                       effect, because O’s kinematics do not change (O carries
+                                                                        the new interface’s contact stiffness on its own geometry).
+over the feasible designs F of architecture K, and redesign
+                                                                        How far a redesign departs from it is its effect error,
+for a new interface solves
+                    (                            )                                        DH − DO
+               min ′ ∆prox
+                        distal , ∆distal , −C̄pad ,
+                                  base
+                                                        (8)                        eH =           ,       E = median |eH |,         (9)
+               M ∈F                                                                        |DO |
+against M0 . ∆base
+               distal keeps the distal pad’s path seen from
+                                                                        over placements: 0 when the redesign measures the in-
+the hand as well (Sec. IV). Keeping both needs the pins                 terface’s own effect, positive when it overstates it, below
+out of the interface’s way, so F ′ (K, h, qreq ) also frees the         −100% when it reports the opposite sign. O against itself,
+pivots’ heights above the link line, for every architecture.            under a tiny command change, errs at most 6%.
+CoDe is the design on the Pareto front of Eq. (8) that                     We test three hypotheses; H1 and H2 were fixed with
+keeps both best at near-best coverage.                                  the hands, statistic and criterion before any redesign was
+                                                                        run. H1: the effect error grows with the change in contact-
+C. The CFL against three other joints                                   surface motion, not in the skeleton; it fails if the error
+   Four PIP articulations share one finger length and one               does not follow ∆prox
+                                                                                            distal with ∆skel held fixed, or follows
+actuator (Fig. 3(a)): a revolute joint with the servo at the            ∆skel . H2: this is not just a change of preload; it fails if
+joint (at-joint), the same joint belt-driven from a servo on            ∆prox
+                                                                          distal stops predicting the error once the contact force
+the proximal phalanx (remote, which separates the benefit               is matched. H3, which the simulated policies suggested: a
+of moving the actuator from that of the articulation), an               policy learned on O keeps its performance on the redesign
+(a) Coverage: optimized designs at qreq = 120 ± , 7 mm pads                                                                                  At-joint       Remote      RCJ           CFL (ours)
+
+       At-joint               Remote                       RCJ          CFL (ours)
+                                                                                                                         qreq = 90 ±                qreq = 120 ±             qreq = 150 ±
+
+
+
+
+                                                                                                 ¹ pad (%)
+                                                                                                                75
+
+                                                                                                                50
+
+
+
+
+                                                                                                 C
+                                                                                                                     3     5       7   9        3    5    7     9       3     5       7     9
+                                                                                                                                    pad thickness (mm); ×: no feasible design
+     ¹ pad = 68%
+     C                       ¹ pad = 70%
+                             C                    ¹ pad = 58%
+                                                  C                     ¹ pad = 73%
+                                                                        C
+
+
+(b) Coverage evaluation: inscribed cylinder at each q 2 Qeval                                          (c) Redesign, 3 ! 5, 7, 9 mm
+                                                                                                                         qreq = 90 ±                qreq = 120 ±             qreq = 150 ±
+            q = 90 ±                       q = 105 ±                        q = 120 ±
+                                                                                                                20
+
+
+
+
+                                                                                                 ¢distal (mm)
+                       X                               X                                X                                                                                             fixed axis
+                                                                                                                10
+
+
+
+
+                                                                                                prox
+                                                                                                                0
+                                                                                                                     5         7         9       5      7      9         5        7         9
+                                                                                                                                               redesigned for (mm)
+
+
+Fig. 3. Comparative design studies. (a) Coverage: the highest-coverage design of each joint for 7 mm interfaces at qreq = 120◦ , and the
+highest coverage for every interface thickness and required flexion. (b) How coverage is scored (Eq. (5)): the pads hold an inscribed cylinder
+over T = T1 ∩ T2 at each pose. (c) Each redesign’s ∆prox
+                                                      distal ; dashed: the fixed-axis bound of Eq. (4), which holds from the same initial contact
+point (an at-joint design below it starts from a different one); ×: infeasible.
+
+
+                                 TABLE I                                                                               TABLE II
+ Signed effect error (%) at 7 mm across simulators, contact models                          Drake tasks: E (%) at 7 mm under point contact, hydroelastic in
+    and commands: median of eH over placements. fric.: friction                              parentheses; ρ over 18 redesigns, both contact models ranked
+1.3 → 2.0; stiff.: contact stiffness; compl.: a thicker, softer interface;                                              together
+   conv.: a crowned interface; commands (friction change): joint
+ torque, close at touch, contact force, and a setpoint re-referenced
+                             to O’s contact                                                                                            E, point (hydro.)                ρ with
+                                                                                                                               CoDe          Skel.         Cov.      ∆prox
+                                                                                                                                                                      distal    ∆skel
+         MuJoCo-Warp pt.         Drake pt. Drake hyd.            Commands
+                                                                                                Hold                            8 (13) 86 (388) 72 (254)              0.93      −0.23
+       fric. stiff. compl. conv. fric. conv. fric. compl. torq. touch force setp.               Acquire                        10 (14) 107 (92) 74 (66)               0.91      0.07
+Skel. +183 +239        +202 +83 +82 +181 +388          +490 −32 −11 −10 +11                     Dial                           18 (6) 46 (15) 48 (12)                 0.53      −0.13
+Cov. +115 +173         +125 +117 +70 +70 +254          +347   0 −17 −4 +17                      Pivot                           7 (6) 27 (21) 20 (18)                 0.43      −0.16
+CoDe     0    0           0 +18 −8 −18 +12             +16 +8 −14     0 −8
+                                                                                                ∆prox
+                                                                                                 distal (mm)                       1.1        6.6           3.9
+                                                                                                ∆base
+                                                                                                 distal (mm)                       1.1        4.0           4.3
+                                                                                                ∆skel (mm)                         4.8        0.3           3.4
+that keeps the motion its task touches (the pads’ relative
+motion, the fingertip’s path, or the proximal pad’s place
+against the palm). Fixed now, it fails on hardware in                                   same, 39%. The coverage-only redesign reports a 48% rise:
+Stage 2 if the share kept does not follow that motion.                                  the redesign, not the interface, has decided the sign. How
+The test is not circular: Skeleton keeps O’s fingertip path                             far a redesign misleads is decided by how far its contact
+as closely as CoDe keeps O’s contact surfaces, so the data                              surfaces move differently (H1). In Isaac Lab the effect error
+decide which departure matters.                                                         grows with ∆prox
+                                                                                                       distal in all four tests (a friction change, a
+   The main task is grasp pull-out on the full hand in Isaac                            stiffness change, a reused torque and a placement grid; p <
+Lab (MuJoCo-Warp, point contact): three fingers close on                                0.001, Holm-corrected), still does with the skeleton held
+a cylinder and a load rises until the grasp fails, on the                               fixed (partial ρ 0.86–0.91), and over 27 pre-registered grid
+named hands and on a grid of placements. Drake repeats                                  redesigns ρ = 0.94; the skeleton, coverage and thickness
+it for one finger under point and hydroelastic contact and                              predict nothing. Keeping the skeleton therefore does not
+adds three tasks: drawing a cylinder into the grasp, turning                            help. Skeleton follows O’s fingertip within 0.3 mm, but its
+a sprung dial with the distal pad, and tipping a block by                               pads move 6.6 mm differently, and it misleads as much as
+dragging its top with the distal pad. Three PPO policies                                Coverage or more (E 222% vs. 124% at 7 mm), because
+trained on O, walking an object along the pads, turning                                 the command reaches the object only through the surfaces.
+a dial with a fingertip end and turning a cube with the                                 CoDe stays close to O’s own measurement, with E of 4 and
+whole hand, then run unchanged on the redesigns.                                        10% at 5 and 7 mm against 124–173% for Coverage, and
+                                                                                        loses ground only at 9 mm (38%). The same order appears
+B. Results                                                                              in four Drake tasks under two contact models (Fig. 4,
+  1) An interface’s measured effect can be an artifact of                               Table II), though ρ falls to 0.43–0.53 in the dial and pivot,
+the redesign: A thicker, compliant interface lowers the                                 where every redesign errs less, and under other interface
+pull-out load on O by 41%, and CoDe measures nearly the                                 changes (Table I). Torque or force commands shrink every
+                                                Power-grasp hold                                                            Grasp acquisition                                                        Pad-turned dial                                                   Box pivot
+
+
+
+
+                                                                       0: the interface's effect as O measures it                                   CoDe                            Skeleton            Coverage       quartiles over placements
+friction effect error (%)
+
+
+
+
+                                                                                   friction effect error (%)
+
+
+
+
+                                                                                                                                                               friction effect error (%)
+
+
+
+
+                                                                                                                                                                                                                                 friction effect error (%)
+                                 100                                                                                                                                                       100                                                                 0
+
+                                                                                                               100
+                                   0
+                                                                                                                                                                                            0                                                                −20
+
+                                −100                                                                            0
+                                           0              2          4                                                0          1              2          3                                     0         2           4                                           0   1      2       3   4
+                                               cylinder displacement (mm)                                                            time (s)                                                              time (s)                                                        time (s)
+
+
+  Fig. 4. The error a redesign adds to a measured interface effect follows how far it changes the contact surfaces’ motion. Top: the four Drake
+  tasks. Plots: the interface’s effect as each 7 mm redesign measures it (its change in outcome when the interface friction goes from 1.3 to
+  2.0) minus the effect O measures on the same placement, as a percentage of O’s final effect, along the task; lines: medians over placements,
+  bands: quartiles; 0: the redesign measures O’s effect. Errors and correlations are in Table II.
+
+
+                                                   Finger walk                    Relay dial                                           Cube rotation
+                                                                                                                                                                                    distal (partial ρ 0.68, against −0.05 for the
+                                                                                                                                                                      the hand, ∆base
+                                                  (on the pads)                (fingertip end)                                         (whole hand)
+
+                                                                                                                                                                      skeleton). In neither case is the skeleton what must be
+                                                                                                                                                                      kept, and only redesigns that keep both frames, as CoDe
+                                               Isaac Lab (trained)
+                                                                                                                                                                      does, stay within 10% under both. By Eq. (3) this needs
+share of O's performance kept
+
+
+
+
+                                 100%                                                                                                                                 contact surfaces that barely deepen. Because the CFL’s
+                                  50%                                                                                                                                 pole, not its pins, sets the contact motion, its pivots can
+                                       0
+                                                                                                                                                                      rise and the interface mount shallower: at 7 mm CoDe’s
+                                               Drake (run unchanged)                                                                                                  surfaces sit only 1 mm deeper than O’s. This is why CoDe’s
+                                 100%                                                                                                                                 objective has both terms: freeing the pivots without ∆base
+                                                                                                                                                                                                                               distal
+                                  50%                                                                                                                                 leaves E at 17% at 7 mm, and adding it brings E to 10%.
+                                       0                                                                                                                                 3) A policy keeps what its task touches: Learned
+                                               CoDe Skel.     Cov.           CoDe Skel.                              Cov.            CoDe Skel.     Cov.              policies raise the stakes, since they cannot be retuned for
+                                                                                                                                                                      a new hand (H3, Fig. 5). Walking an object along the pads
+  Fig. 5. What a policy learned on O keeps on a redesign depends
+  on where its task touches the finger. Each policy runs unchanged on                                                                                                 relies on the pads’ relative motion, which CoDe keeps and
+  the 7 mm redesigns in Isaac Lab, where it was trained, and in Drake;                                                                                                Skeleton loses. Turning a dial with the fingertip’s end relies
+  bars: share of O’s performance kept (object travel, dial turn, cube                                                                                                 on the tip’s path instead, so there Skeleton keeps the most
+  rotation), mean of two training seeds; Skeleton keeps 2% in the Isaac
+  Lab walk.                                                                                                                                                           and CoDe, which moved its tip 4.8 mm to keep the pads,
+                                                                                                                                                                      the least (the Drake block, by contrast, is tipped with the
+                                                                                                                                                                      distal pad). Turning a cube with the whole hand relies
+  redesign’s error, but most learned hand controllers send                                                                                                            on where the proximal pad sits against the palm, which
+  joint targets to an impedance loop that estimates torque                                                                                                            CoDe moves by 1 mm and the others by 4 mm; over 14
+  from motor current [26, 24, 8].                                                                                                                                     redesigns the share kept falls with this shift (ρ = −0.98).
+     A simpler cause comes to mind: a moved surface presses                                                                                                           Run unchanged in Drake, the same policies keep the most
+  harder or softer, a change of preload. It is not only that                                                                                                          on the same redesigns.
+  (H2). Under an equal reused torque the contact forces
+  stay close to O’s, yet ∆prox                                                                                                                                                                                         V. Conclusion
+                           distal still predicts the error with
+  the force difference held fixed (partial ρ = 0.80). Re-                                                                                                                When the interface changes and a command is reused,
+  referencing the setpoint so that the fingertip contact sits                                                                                                         a finger should keep how its contact surfaces move, not
+  where O’s does cuts the Drake error from 42 to 14%, but                                                                                                             its skeleton. Placing the pole by design makes room for
+  what remains still follows ∆prox
+                                 distal . And a learned policy,                                                                                                       thick interfaces and keeps that motion. Under a reused
+  which issues a new command at every step, cannot be                                                                                                                 command, the error follows the contact surfaces, and a
+  re-referenced at all.                                                                                                                                               learned policy keeps what its task touches. The evidence is
+     2) Which contact frame matters depends on what holds                                                                                                             simulated, and no interface deforms. The finger is planar,
+  the object: If the contact surfaces are what matter, the                                                                                                            the MCP fixed, only the PIP redesigned. The error grows
+  next question is seen from where, and the answer depends                                                                                                            at 9 mm (38%). Next, we will build CoDe, Skeleton and
+  on what holds the object. With each Drake object placed                                                                                                             Coverage fingers with real 3 and 7 mm pads, repeat on
+  relative to the proximal pad, the error follows the distal                                                                                                          hardware the pull-out, with a friction change on every
+  pad’s path seen from that pad, ∆prox    distal ; with the object                                                                                                    hand, and the policy transfers (H3), and test the ordering
+  fixed to the palm, it follows the same path seen from                                                                                                               under contact migration in a deforming-pad model.
+                        References                                 low-cost compact high-resolution tactile sensor with
+                                                                   application to in-hand manipulation. IEEE Robot.
+ [1] Michael Ahn et al. ROBEL: Robotics benchmarks                 Autom. Lett., 2020.
+     for learning with low-cost robots. In CoRL, 2019.        [20] J. Michael McCarthy and Gim Song Soh. Geometric
+ [2] Guochao Bai and Nicolas Rojas. Self-adaptive mono-            Design of Linkages. Springer, 2nd edition, 2011.
+     lithic anthropomorphic finger with teeth-guided com-     [21] David J. Montana. The kinematics of contact and
+     pliant cross-four-bar joints for underactuated hands.         grasp. Int. J. Robot. Res., 1988.
+     In IEEE-RAS Humanoids, 2018.                             [22] Richard M. Murray et al. A Mathematical Introduc-
+ [3] Guochao Bai et al. A two-fingered anthropomorphic             tion to Robotic Manipulation. CRC Press, 1994.
+     robotic hand with contact-aided cross four-bar mech-     [23] Austin Patel and Shuran Song. GET-Zero: Graph
+     anisms as finger joints. In Biomimetic and Biohybrid          embodiment transformer for zero-shot embodiment
+     Systems (Living Machines 2016), 2016.                         generalization.    arXiv preprint arXiv:2407.15002,
+ [4] Raunaq Bhirangi et al. All the feels: A dexterous             2024.
+     hand with large-area tactile sensing. arXiv preprint     [24] Haozhi Qi et al. In-hand object rotation via rapid
+     arXiv:2210.15658, 2022.                                       motor adaptation. In CoRL, 2022.
+ [5] Raunaq Bhirangi et al. AnySkin: Plug-and-play skin       [25] Mingyo Seo, H. Andy Park, Shenli Yuan, Yuke
+     sensing for robotic touch. arXiv:2409.08276, 2024.            Zhu, and Luis Sentis. LEGATO: Cross-embodiment
+ [6] Lionel Birglen and Clément M. Gosselin. Kineto-               imitation using a grasping tool. IEEE Robot. Autom.
+     static analysis of underactuated fingers. IEEE Trans.         Lett., 2025.
+     Robot. Autom., 2004.                                     [26] Kenneth Shaw et al. LEAP Hand: Low-cost, eﬀicient,
+ [7] Oene Bottema and Bernard Roth. Theoretical Kine-              and anthropomorphic hand for robot learning. In
+     matics. North-Holland, 1979.                                  Robotics: Science and Systems (RSS), 2023.
+ [8] Clemens C. Christoph et al. ORCA: An open-source,        [27] Karun B. Shimoga and Andrew A. Goldenberg. Soft
+     reliable, cost-effective, anthropomorphic robotic hand        robotic fingertips. Part I: A comparison of construc-
+     for uninterrupted dexterous task learning.          In        tion materials; Part II: Modeling and impedance
+     IEEE/RSJ IROS, 2025.                                          regulation. Int. J. Robot. Res., 1996.
+ [9] Mark R. Cutkosky et al. Skin materials for robotic       [28] Yasunori Toshimitsu et al. Getting the ball rolling:
+     fingers. In IEEE ICRA, 1987.                                  Learning a dexterous policy for a biomimetic tendon-
+[10] Kalyanmoy Deb et al. A fast and elitist multiobjective        driven hand with rolling contact joints. In IEEE-RAS
+     genetic algorithm: NSGA-II. IEEE Trans. Evol.                 Humanoids, 2023.
+     Comput., 2002.                                           [29] Jie Xu et al. An end-to-end differentiable framework
+[11] Aaron M. Dollar and Robert D. Howe. The highly                for contact-aware robot design. In Robotics: Science
+     adaptive SDM hand: Design and performance evalu-              and Systems (RSS), 2021.
+     ation. Int. J. Robot. Res., 2010.                        [30] Haoqi Yuan et al. Cross-embodiment dexterous
+[12] Kehlani Fay et al. House of Dextra: Cross-embodied            grasping with reinforcement learning. In ICLR, 2025.
+     co-design for dexterous hands. In ICLR, 2026.            [31] Wenzhen Yuan et al. GelSight: High-resolution robot
+[13] Agrim Gupta et al. MetaMorph: Learning universal              tactile sensors for estimating geometry and force.
+     controllers with transformers. In ICLR, 2022.                 Sensors, 2017.
+[14] Chincheng Hsu, Alexander Schmitz, Kosuke                 [32] Jialiang Zhao and Edward H. Adelson. GelSight
+     Kusayanagi, and Shigeki Sugano.          Robot finger         Svelte: A human finger-shaped single-camera tactile
+     with remote center of motion mechanism for                    robot finger with large sensing coverage and propri-
+     covering joints with thick skin. In IEEE/RSJ IROS,            oceptive sensing. In IEEE/RSJ IROS, 2023.
+     pages 3172–3178, 2019.
+[15] Imin Kao et al. Contact modeling and manipulation.
+     In Springer Handbook of Robotics. 2nd edition, 2016.
+[16] Gagan Khullar et al. A multi-fingered robot hand
+     with remote center of motion mechanisms for covering
+     joints with soft skin. In IEEE ROBIO, pages 564–570,
+     2021.
+[17] Sang-hun Kim et al. Force characteristics of rolling
+     contact joint for compact structure. In IEEE BioRob,
+     2016.
+[18] Uikyum Kim et al. Integrated linkage-driven dexter-
+     ous anthropomorphic robotic hand. Nature Commu-
+     nications, 2021.
+[19] Mike Lambeta et al. DIGIT: A novel design for a
+

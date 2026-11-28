@@ -516,3 +516,11 @@ Revised (s1v4, word level): contribution 2 says "As designed"; the hardware plan
 hand (so D_O stays defined on hardware).
 Experiments worth adding next (after the seed runs free the GPU): an a priori task-to-motion check for H3 over the
 full redesign set; a re-referenced/fine-tuned policy baseline.
+
+s1v4 (servo hands act through current-based impedance; O is any starting hand; H3 labelled as shaped by the
+simulated policies and fixed for Stage 2; fine-tuning cost in the intro; venue names abbreviated, template
+formatting kept): (V3, F3, Invite) x3; confidence 4. Best round so far: every reviewer Value 3 and Feasibility 3.
+The H3 relabel was read as honest ("commendable", "properly deferred"). Remaining: H1 near a consequence of the
+placement frame (state it frame-relative), the "natural answer" lacks a citation, no deforming pad, H2 thin,
+sim-to-real plan for H3, Table I signed median vs E, exact zeros, illustrative Fig. 1(d), pre-registration record.
+Revised (s1v5): the abstract separates the 27-redesign Isaac Lab result from the second simulator.
