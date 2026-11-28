@@ -563,3 +563,15 @@ point is not discussed; the "42 -> 14%" re-referencing numbers did not match Tab
 keep" read as contradicted by the fingertip dial.
 Revised (s1v8): re-referencing now quotes Table I (Skeleton 33%, Coverage 26%, CoDe 8%); the "124-173% for Coverage"
 mismatch removed; the abstract scopes the claim "for contact on the pads".
+
+Rebuttal notes (user, 2026-11-28):
+- Hardware count ("build 5-7 redesigns"): H1's correlation is shown over 27 simulated redesigns; the hardware test is a
+  falsification check of the ordering it predicts, which three fingers suffice to refute. (User: "네가 연구비 대줄거냐".)
+- Servo-at-joint O: a revolute redesign of a revolute O is covered by Eq. 4 and cannot keep the contact motion; from a
+  servo-at-joint O, CoDe places the CFL's pole where O's axis sat relative to the contact surfaces (Fig. 3(c)).
+- Recessed pin (Eq. 4's packaging assumption): recessing the pin into the interface needs a custom, split pad for every
+  interface, the custom integration this work removes (Sec. I); Eq. 4 assumes a full-width, exchangeable interface.
+- Skeleton baseline: every redesign is optimized over the same linkage parameters for its own objective; the
+  least-Delta_skel design errs 188% (Isaac friction pull-out).
+- Fine-tuning: 200 iterations (26M transitions) with hand-specific resets lifted 7 mm redesigns only from ~70% to ~80%
+  of O's cube rotation (docs/experimental/rl_transfer.md, result 6).
