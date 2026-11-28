@@ -590,3 +590,9 @@ counts a moved one; Delta^base_distal is motivated only in Sec. IV-B2; Table II'
 Revised (s1v10): Eq. 3 is stated for designs sharing the initial contact point and fingertip; Eq. 8 says the base
 term is for objects the palm holds; Table II caption names Spearman rho and the mean-rank construction. The
 "surfaces only 1 mm deeper" question (mount freedom) is left out of the body by the no-design-internals rule.
+
+s1v10 (Eq. 3 assumption, palm-frame motive, Table II rho caption): (V3, F2, Invite), (V3, F3, Invite), (V3, F2,
+Invite). Same plateau. Minor: the intro's "it is wrong" was ambiguous, and "as far as one that ignores kinematics"
+understated Table I (Skeleton 222% vs Coverage 124%). Revised (s1v11): "keeping the skeleton is wrong" and "as far as
+... or farther". Still raised: the Delta_t definition reads "on the same mount" while CoDe's surfaces deepen 1 mm
+(kept per SSoT 4.2 and the no-design-internals rule); D_O counterfactual for thickness changes; post hoc policy rule.
