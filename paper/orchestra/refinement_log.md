@@ -575,3 +575,11 @@ Rebuttal notes (user, 2026-11-28):
   least-Delta_skel design errs 188% (Isaac friction pull-out).
 - Fine-tuning: 200 iterations (26M transitions) with hand-specific resets lifted 7 mm redesigns only from ~70% to ~80%
   of O's cube rotation (docs/experimental/rl_transfer.md, result 6).
+
+s1v8 (Skeleton restored; title "Keep the Contact, Not the Link" pending a new one): (V3, F2, Invite) x3. Stable since
+s1v6. New: the title says "Link" while the text says "skeleton" (resolved when the title changes); the title reads as
+universal while the fingertip dial favours Skeleton; relate "keep the pad motion" to rigid-body guidance (motion
+generation) vs path generation in classical linkage synthesis; Table II rho read as pooled over 2 x 9 samples.
+Revised: the Table II caption says each redesign is ranked by its mean rank under the two contact models (one value
+per redesign, no pooling). Plateau: further word edits move nothing; what remains is hardware, a deforming pad and
+more seeds (Stage 2 / Charter).
