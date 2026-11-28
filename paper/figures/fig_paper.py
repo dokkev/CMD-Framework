@@ -1019,11 +1019,11 @@ def table():
     def cell(d, hh):
         if hh not in d:
             return "--"
-        v = 100 * d[hh]["bias_median"]
-        num = f"{v:+.0f}" if round(v) != 0 else "0"
+        v = 100 * d[hh]["E"]  # E = median |e_H|, as in the text and Table II (user, 2026-11-28: option A)
+        num = f"{v:.0f}"
         return f"$\\mathbf{{{num}}}$" if hh == "C" else f"${num}$"
     lines = [r"\begin{table}[t]", r"  \centering", r"  \scriptsize", r"  \setlength{\tabcolsep}{1.2pt}",
-             r"  \caption{Signed effect error (\%) at $7$\,mm across simulators, contact models and commands: median of $e_H$ over placements. fric.: friction $1.3\to2.0$; stiff.: contact stiffness; compl.: a thicker, softer interface; conv.: a crowned interface; commands (friction change): joint torque, close at touch, contact force, and a setpoint re-referenced to $O$'s contact}",
+             r"  \caption{Effect error $E$ (\%) at $7$\,mm across simulators, contact models and commands. fric.: friction $1.3\to2.0$; stiff.: contact stiffness; compl.: a thicker, softer interface; conv.: a crowned interface; commands (friction change): joint torque, close at touch, contact force, and a setpoint re-referenced to $O$'s contact}",
              r"  \label{tab:robust}", r"  \resizebox{\columnwidth}{!}{%", f"  \\begin{{tabular}}{{l{'r' * n}}}", r"    \toprule",
              "    & " + " & ".join(head1) + r" \\", "    " + " ".join(rules),
              "    & " + " & ".join(name for name, _ in cols) + r" \\", r"    \midrule",
