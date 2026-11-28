@@ -548,3 +548,10 @@ longer mentions pivots or pins. Eq. 8 is optimized over the feasible linkage par
 only that Eq. 3 needs surfaces that barely deepen and CoDe's sit 1 mm deeper. Rebuttal wording for the Skeleton
 question: every redesign is optimized over the same linkage parameters for its own objective; the least-Delta_skel
 design errs 188% (Isaac friction pull-out).
+
+s1v6 (no pivot detail): (V3, F2, Invite) x3. The Skeleton-baseline attack is gone. Feasibility fell back to 2 in all
+three, and all three name the same cause: the hardware plan is one sentence (how friction changes on real pads, the
+real O-vs-O noise floor, sample size, falsification criterion); one adds that three fingers test an ordering, not a
+correlation. r2 still reads "CoDe's surfaces sit 1 mm deeper" as "keep the pads where they were".
+Revised (s1v7): the conclusion's plan now swaps pad coatings of measured friction on every hand, against O's own
+repeatability as the noise floor, with placements and the predicted order fixed in advance.
