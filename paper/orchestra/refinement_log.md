@@ -533,3 +533,12 @@ TODO (user, 2026-11-28, after s1v4):
 - Fig. 1(d): replace the illustrative cube curves with real Isaac Lab traces (eval_policy.py --trace on O, CoDe,
   Skeleton) once the GPU is free (16 GB, 13.7 GB used by training now).
 Done: H1 stated frame-relative in abstract, intro and conclusion ("relative to what holds the object").
+
+s1v5 (frame-relative claim, retargeting and skin-redesign citations, Table I in E, H2 torque phrase): (V3, F3, Invite),
+(V3, F2, Invite), (V3, F3, Invite). New central attack (r1, r2): is Skeleton a weak baseline, i.e. did it get the
+same freedom (freed pivots, shallow mount) as CoDe? Not answered in the text (user, 2026-11-28: no design-method
+detail in the body, "it's like opening a can of worms").
+Rebuttal answer kept ready: the least-Delta_skel hand searched with the pivots free (free-pin, conv_e25f; Delta_skel
+0.23, Delta^prox 4.46 mm) errs E = 188% in the Isaac friction pull-out (56 pairs), against 222% for Skeleton and 10%
+for CoDe (table_signed.isaac_friction). Freeing the pivots moves the contact surfaces' place, not the skeleton, and
+the error stays.
