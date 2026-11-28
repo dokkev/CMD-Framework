@@ -603,3 +603,18 @@ pull-out example has D_O < 0). Revised: "beyond 100% in magnitude when it report
 it overstates" dropped for the same reason. Also raised: after re-referencing Skeleton falls 222 -> 33%, so most of
 the headline gap is placement/preload (rebuttal: a learned policy cannot be re-referenced, and CoDe still errs least,
 8%). Review cycling paused here: further rounds return the same Stage 2 items.
+
+Rebuttal numbers (2026-11-28, paper/orchestra/rho_ci_drake.py on report/study3/data/fig4_sync.json; Drake, 7 mm,
+correlation hands only, per contact model, Spearman with 95% bootstrap CI):
+| task | model | n | rho(Delta^prox_distal) [CI], p | rho(Delta_skel) [CI], p |
+| Hold | point | 16 | +0.67 [+0.25, +0.92], 0.004 | -0.37 [-0.72, +0.14], 0.16 |
+| Hold | hydro | 16 | +0.86 [+0.53, +0.98], <0.001 | +0.09 [-0.39, +0.55], 0.75 |
+| Acquire | point | 18 | +0.87 [+0.59, +0.98], <0.001 | +0.11 [-0.38, +0.57], 0.65 |
+| Acquire | hydro | 18 | +0.85 [+0.63, +0.94], <0.001 | -0.03 [-0.48, +0.49], 0.91 |
+| Dial | point | 18 | +0.69 [+0.29, +0.94], 0.002 | +0.11 [-0.34, +0.53], 0.66 |
+| Dial | hydro | 18 | +0.44 [-0.14, +0.95], 0.07 | -0.26 [-0.69, +0.26], 0.30 |
+| Pivot | point | 18 | +0.44 [-0.11, +0.93], 0.07 | -0.13 [-0.58, +0.33], 0.60 |
+| Pivot | hydro | 18 | +0.42 [-0.11, +0.91], 0.08 | -0.19 [-0.62, +0.26], 0.45 |
+Range restriction answered: across the set Delta_skel spans 0.38-12.7 mm, wider than Delta^prox_distal (0.35-5.4 mm),
+yet Delta_skel predicts nothing in any task or model. Dial/pivot rho is positive but not significant per model.
+Random-redesign check (unbiased sample, Drake 21/23) running: docs/experimental/random_redesign_check.md.
