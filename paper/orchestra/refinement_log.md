@@ -542,3 +542,9 @@ Rebuttal answer kept ready: the least-Delta_skel hand searched with the pivots f
 0.23, Delta^prox 4.46 mm) errs E = 188% in the Isaac friction pull-out (56 pairs), against 222% for Skeleton and 10%
 for CoDe (table_signed.isaac_friction). Freeing the pivots moves the contact surfaces' place, not the skeleton, and
 the error stays.
+
+s1v6 edit (user, 2026-11-28: "pivot 얘기를 굳이 해야해? 이 목적으로 최적화했다, linkage param 최적화"): the body no
+longer mentions pivots or pins. Eq. 8 is optimized over the feasible linkage parameters F'; the frame paragraph says
+only that Eq. 3 needs surfaces that barely deepen and CoDe's sit 1 mm deeper. Rebuttal wording for the Skeleton
+question: every redesign is optimized over the same linkage parameters for its own objective; the least-Delta_skel
+design errs 188% (Isaac friction pull-out).
