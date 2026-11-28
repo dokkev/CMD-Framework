@@ -799,6 +799,11 @@ def fig4():
             mrank = (rankdata([pt_all[hh]["E"] for hh in hs]) + rankdata([hy[hh]["E"] for hh in hs])) / 2
             rho = spearmanr(mrank, [hdall[hh][k_] for hh in hs]).correlation
             tab[key][("rho", k_)] = rho
+            # per contact model (user, 2026-11-28: no pooled ranks; point (hydro) like the E columns), * p < 0.05
+            for mdl, src in (("pt", pt_all), ("hy", hy)):
+                hm = [hh for hh in hdall if ok(src, hh)]
+                r_ = spearmanr([src[hh]["E"] for hh in hm], [hdall[hh][k_] for hh in hm])
+                tab[key][("rho_" + mdl, k_)] = (r_.correlation, r_.pvalue)
     if FIG4_BIAS:
         handles = [plt.Line2D([], [], color=INK, lw=0.9, label="0: the interface's effect as O measures it"),
                    plt.Line2D([], [], color=BLUE, lw=1.1, label="CoDe"),
@@ -822,17 +827,20 @@ def fig4():
     print("fig4", h)
     pc = lambda v: "--" if v is None else f"{v:.0f}"
     rh = lambda v: f"${v:.2f}$".replace("-", "-")
+    def rh2(t, k_):  # point (hydro), * for p < 0.05
+        f = lambda rp: "$" + f"{rp[0]:+.2f}".replace("+0.", ".").replace("-0.", "-.") + ("^*" if rp[1] < 0.05 else "") + "$"
+        return f"{f(t[('rho_pt', k_)])} ({f(t[('rho_hy', k_)])})"
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{2.4pt}",
-             r"  \caption{Drake tasks: $E$ (\%) at $7$\,mm under point contact, hydroelastic in parentheses; $\rho$: Spearman correlation over $18$ redesigns, each redesign's $E$ ranked by its mean rank under the two contact models}",
+             r"  \caption{Drake tasks: $E$ (\%) at $7$\,mm under point contact, hydroelastic in parentheses; $\rho$: Spearman correlation of $E$ with each change over the redesigns, $^*$: $p<0.05$}",
              r"  \label{tab:tasks}", r"  \begin{tabular}{lccccc}", r"    \toprule",
-             r"    & \multicolumn{3}{c}{$E$, point (hydro.)} & \multicolumn{2}{c}{$\rho$ with} \\",
+             r"    & \multicolumn{3}{c}{$E$, point (hydro.)} & \multicolumn{2}{c}{$\rho$, point (hydro.)} \\",
              r"    \cmidrule(lr){2-4} \cmidrule(lr){5-6}",
              r"    & \ourmethod{} & Skel. & Cov. & $\Dcon$ & $\Dskel$ \\", r"    \midrule"]
     for key in ("pull", "acquire", "dial", "pivot"):
         t = tab[key]
         cells = [f"{pc(t[('point', hh)])} ({pc(t[('hydro', hh)])})" for hh in ("C", "S", "U")]
         cells[0] = rf"\textbf{{{cells[0]}}}"
-        cells += [rh(t[("rho", "d_contact")]), rh(t[("rho", "d_skel")])]
+        cells += [rh2(t, "d_contact"), rh2(t, "d_skel")]
         short = {"pull": "Hold", "acquire": "Acquire", "dial": "Dial", "pivot": "Pivot"}[key]
         lines.append("    " + short + " & " + " & ".join(cells) + r" \\")
     lines.append(r"    \midrule")
