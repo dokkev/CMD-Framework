@@ -1292,3 +1292,12 @@ Not reproduced: condim-4 torsional friction at point contact, MuJoCo's mass-depe
   - Drake point: 0.72 against 0.32 / 0.31. Hydroelastic (secondary) gives the same order in every seed.
 - **Spread between policies.** Seed 21 remains the outlier: the 4 mm hands keep 0.19–0.21 under s21 and 0.31–0.75 under the others. CoDe keeps 0.56–0.94.
 - **Drake fidelity.** O keeps 43% / 67% / 78% of its Isaac score at point contact under s22 / s23 / s24 (64% / 46% under s20 / s21). Under hydro, s22 and s23 drop 16–41% of episodes, and several redesigns exceed O. The hydro ratios carry this noise.
+
+## Walk seed 24 failed the validity gate; replaced by seed 25 (2026-11-28, deviation from the pre-registration)
+
+- **Failure.** Walk s24 never learned: O's walked distance stayed between −10 and +3 mm over all five segments
+  (`logs/finger_walk/run/driver_seeds.log`: GATE_FAIL s24 O 3.0 mm; gate 260 mm). It is a failed training.
+- **Deviation.** The pre-registration said a failed seed "is not replaced". The user decided on 2026-11-28 to treat it
+  as void and train one more walk seed (25) with the same lineage and gates, queued after the relay seeds
+  (`run_seeds.sh walk 25`). s24 stays reported as a failed training; the walk mean uses the seeds that pass the gate.
+- Cube s20–24 all passed; relay s22–24 are training.
