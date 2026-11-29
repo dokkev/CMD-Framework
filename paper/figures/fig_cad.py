@@ -388,7 +388,7 @@ def main() -> int:
                                           ec=NB, lw=1.0 * sc, zorder=z + 1))
     # the task policy learned on the original hand, beside it (user, 2026-11-28: no virtual object, no overlap)
     nn_icon(1.24, top - 0.36, 0.75, z=9)
-    fig.text(*inch(1.34, top - 0.25), "task policy $\\pi_O$", fontsize=5.6, ha="center", va="bottom", color=INK)
+    fig.text(*inch(1.25, top - 0.25), "task policy $\\pi_O$", fontsize=5.6, ha="center", va="bottom", color=INK)
     rx = 1.55
     box(rx, top - 0.47, 1.86, 0.43, "#eaf1fa", "#b9cce4", r=0.05, lw=0.6)
     fin = crop_white(np.asarray(Image.open(CAD / "finger_side.png").convert("RGB"))[:, 705:])
