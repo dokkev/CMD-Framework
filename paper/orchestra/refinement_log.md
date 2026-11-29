@@ -641,3 +641,7 @@ s1v12 (threshold wording, AUC over random redesigns, Table II per-model rho, fiv
 Fig. 1(d) complaint is gone; one reviewer asked to reconcile "nearly as fast as on O" with Fig. 5 (fixed: "keeps most
 of O's cube rotation"), another asked for n behind Table II rho (added: 16-18 redesigns). Remaining asks are Stage 2
 items (hardware, deforming pad, servo-at-joint O, a-priori task-to-frame rule) and the built-hand photo.
+
+Loop closed (user, 2026-11-29): RSS Stage 1 review-and-revise loop ended after s1v12; Mingyo's comments hidden in the
+manuscript (\mingyo defined empty). Open before submission (12-04): built-hand photo in Fig. 1(a) (then drop "As
+designed," and "(CAD)"), the author list, and a font check of the Overleaf pdfLaTeX build.
