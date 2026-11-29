@@ -548,28 +548,28 @@ def main() -> int:
     wax.imshow(walk); wax.set_aspect("equal"); wax.axis("off")
     fig.patches.append(FancyArrowPatch(inch(nx0 + 0.33, ny0 + 0.26), inch(0.52, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
-    # illustrative trajectories (user, 2026-11-28: a schematic, not data): the object's position along the pads under
-    # the same policy; CoDe follows O's walk, Coverage leaves it
+    # measured trajectories (user, 2026-11-28: real cube data): mean cumulative cube rotation of the same seed-20
+    # policy run unchanged on O, CoDe and Skeleton (report/study4/data/fig1_cube_trace.json)
     fig.patches.append(FancyArrowPatch(inch(1.12, ny0 + 0.26), inch(1.30, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
     tax = fig.add_axes((1.42 / W_, (yd - 0.84) / H_, 1.90 / W_, 0.68 / H_))
-    tt = np.linspace(0, 1, 400)
-    # cube rotation over time: O turns it steadily, CoDe nearly as fast, Skeleton falls behind and stalls
-    wig = lambda a, f: a * np.sin(f * tt) * tt
-    xo = 0.10 + 0.80 * tt + wig(0.015, 23)
-    xc = 0.10 + 0.72 * tt + wig(0.02, 19)
-    xu = 0.10 + 0.32 * (1 - np.exp(-tt / 0.35)) + wig(0.015, 17)
+    tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace.json").read_text())
+    rot = {k: np.array(v) / 360.0 for k, v in tr["rotation_deg"].items()}  # turns
+    tt = np.arange(len(rot["O"])) * tr["dt_s"]
+    xo, xc, xu = rot["O"], rot["MRM"], rot["SK"]
     tax.plot(tt, xo, color="#4D4D4D", lw=1.0, ls=(0, (3, 2)), label="O")
     tax.plot(tt, xc, color=BLUE_, lw=1.4, label="CoDe")
     tax.plot(tt, xu, color=TEAL_, lw=1.4, label="Skeleton")
-    tax.set_xticks([]); tax.set_yticks([]); tax.set_xlim(0, 1); tax.set_ylim(0.05, 0.95)
+    tax.set_xlim(0, tt[-1]); tax.set_ylim(0, xo.max() * 1.12)
+    tax.set_xticks([0, 10, 20]); tax.set_yticks([0, 1, 2])
+    tax.tick_params(labelsize=5.2, length=1.5, pad=1)
     for sp in ("top", "right"):
         tax.spines[sp].set_visible(False)
     tax.spines["left"].set_linewidth(0.5); tax.spines["bottom"].set_linewidth(0.5)
-    tax.set_xlabel("time", fontsize=5.6, labelpad=1); tax.set_ylabel("cube rotation", fontsize=5.6, labelpad=1)
-    tax.text(0.90, xo[-1] + 0.02, "O", fontsize=6.0, color="#4D4D4D", ha="right", va="bottom", **BOLD)
-    tax.text(0.62, xc[248] + 0.08, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
-    tax.text(0.98, xu[-1] - 0.06, "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
+    tax.set_xticklabels(["0", "10", "20 s"]); tax.set_ylabel("cube turns", fontsize=5.6, labelpad=1)
+    tax.text(tt[-1] * 0.98, xo[-1] * 1.04, "O", fontsize=6.0, color="#4D4D4D", ha="right", va="bottom", **BOLD)
+    tax.text(tt[-1] * 0.60, xc[len(xc) * 6 // 10] * 1.12, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
+    tax.text(tt[-1] * 0.98, xu[-1] * 0.66, "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
     fig.text(*inch(W_ / 2, 0.03), "On CoDe the policy keeps turning the cube; on Skeleton it falls behind", fontsize=5.8,
              ha="center", va="bottom", color=BLUE_, **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
