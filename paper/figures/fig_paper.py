@@ -542,9 +542,9 @@ def fig3():
     s1 = rows(OUT / "study1_thickness_coverage" / "summary.csv")
     s2 = rows(ROOT / "report" / "study2" / "data" / "study2_redesign_eq9_summary.csv")  # Eq. 9 form (pivot heights above the link line), 2026-11-28
     traj = json.loads((ROOT / "design" / "output" / "paper" / "fig3_paths_q120_3to7.json").read_text())
-    h = 2.56
+    h = 2.34  # tighter (user, 2026-11-28: less white space between rows)
     fig = plt.figure(figsize=(W, h))
-    row_a, row_b = h - 0.20, h / 2 - 0.08
+    row_a, row_b = h - 0.15, h / 2 - 0.02
     # (a) left: optimized geometry, one scale
     label(fig, 0.02, h - 0.02, f"(a) Coverage: optimized designs at $q_{{req}}={q_req:.0f}^\\circ$, {h_rep:.0f} mm pads",
           h)
@@ -562,7 +562,7 @@ def fig3():
                  fontsize=6.2, color=ARCH[key][1], ha="center", va="top")
     # (a) right: coverage dots, every condition
     for j, q in enumerate((90.0, 120.0, 150.0)):
-        ax = fig.add_axes(((4.32 + j * 0.95) / W, (row_b + 0.55) / h, 0.82 / W, (row_a - row_b - 0.85) / h))
+        ax = fig.add_axes(((4.32 + j * 0.95) / W, (row_b + 0.50) / h, 0.82 / W, (row_a - row_b - 0.74) / h))
         for k, key in enumerate(ARCH):
             for hh in (3.0, 5.0, 7.0, 9.0):
                 r = [x for x in s1 if x["architecture"] == S1NAME[key] and float(x["required_flexion_deg"]) == q
