@@ -618,3 +618,8 @@ correlation hands only, per contact model, Spearman with 95% bootstrap CI):
 Range restriction answered: across the set Delta_skel spans 0.38-12.7 mm, wider than Delta^prox_distal (0.35-5.4 mm),
 yet Delta_skel predicts nothing in any task or model. Dial/pivot rho is positive but not significant per model.
 Random-redesign check (unbiased sample, Drake 21/23) running: docs/experimental/random_redesign_check.md.
+
+Decision pending rnd2 (user, 2026-11-28): rnd1 (22 random 7 mm redesigns, Delta^prox_distal 4.3-10.4 mm) shows no
+rank correlation of E with Delta^prox_distal. Wait for rnd2 (random sample restricted to Delta^prox_distal < 4 mm);
+the fallback is option B, a threshold wording ("only redesigns that keep Delta^prox_distal small reproduce O's
+effect"), which the user sees as no loss of novelty: "Manipulation 에 선형적인 관계가 있는게 더 이상하긴해".
