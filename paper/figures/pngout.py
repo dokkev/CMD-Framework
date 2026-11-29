@@ -94,7 +94,19 @@ def save_figure(fig, path, dpi: int = 400) -> Path:
                 raise ValueError(f"RGBA image in {path.stem}: flatten it onto its background (no SMask in the PDF)")
     fig.savefig(path.with_suffix(".pdf"), facecolor="white", transparent=False, bbox_inches="tight", pad_inches=0.01,
                 dpi=dpi)
+    outline_fonts(path.with_suffix(".pdf"))
     return save_rgb(fig, path.with_suffix(".png"), dpi=dpi)
+
+
+def outline_fonts(pdf: Path) -> None:
+    """Turn the figure's text into outlines (RSS accepts only Type 1 fonts; matplotlib embeds TrueType)."""
+    import shutil
+    import subprocess
+    if shutil.which("gs") is None:
+        return
+    tmp = pdf.with_suffix(".outlined.pdf")
+    subprocess.run(["gs", "-q", "-o", str(tmp), "-sDEVICE=pdfwrite", "-dNoOutputFonts", str(pdf)], check=True)
+    tmp.replace(pdf)
 
 
 def save_rgb(fig, path, trim: bool = True, **kwargs) -> Path:
