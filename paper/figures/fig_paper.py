@@ -831,7 +831,7 @@ def fig4():
         f = lambda rp: "$" + f"{rp[0]:+.2f}".replace("+0.", ".").replace("-0.", "-.") + ("^*" if rp[1] < 0.05 else "") + "$"
         return f"{f(t[('rho_pt', k_)])} ({f(t[('rho_hy', k_)])})"
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{2.4pt}",
-             r"  \caption{Drake tasks: $E$ (\%) at $7$\,mm under point contact, hydroelastic in parentheses; $\rho$: Spearman correlation of $E$ with each change over the redesigns, $^*$: $p<0.05$}",
+             r"  \caption{Drake tasks: $E$ (\%) at $7$\,mm under point contact, hydroelastic in parentheses; $\rho$: Spearman correlation of $E$ with each change over $16$--$18$ redesigns, $^*$: $p<0.05$}",
              r"  \label{tab:tasks}", r"  \begin{tabular}{lccccc}", r"    \toprule",
              r"    & \multicolumn{3}{c}{$E$, point (hydro.)} & \multicolumn{2}{c}{$\rho$, point (hydro.)} \\",
              r"    \cmidrule(lr){2-4} \cmidrule(lr){5-6}",

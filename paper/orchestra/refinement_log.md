@@ -635,3 +635,9 @@ Delta_skel as the foil. Then decide whether the body keeps rho, adds the separat
 added, Delta^prox_distal, not Delta_skel, separates those that reproduce O's effect (AUC 0.96 vs 0.49)" (hold,
 E < 15%, paper/orchestra/threshold_stats.py). To fit the page: the linkage-synthesis line in related work, the nine
 conditions' parenthetical, the remote sentence and the conclusion's plan sentence were shortened.
+
+s1v12 (threshold wording, AUC over random redesigns, Table II per-model rho, five seeds, measured Fig. 1(d), title
+"Keep in Touch"): (V3, F2, Invite), (V3, F2, Invite), (V2, F3, Invite). Same band as since s1v3. The illustrative
+Fig. 1(d) complaint is gone; one reviewer asked to reconcile "nearly as fast as on O" with Fig. 5 (fixed: "keeps most
+of O's cube rotation"), another asked for n behind Table II rho (added: 16-18 redesigns). Remaining asks are Stage 2
+items (hardware, deforming pad, servo-at-joint O, a-priori task-to-frame rule) and the built-hand photo.
