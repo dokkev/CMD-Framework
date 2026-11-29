@@ -1301,3 +1301,6 @@ Not reproduced: condim-4 torsional friction at point contact, MuJoCo's mass-depe
   as void and train one more walk seed (25) with the same lineage and gates, queued after the relay seeds
   (`run_seeds.sh walk 25`). s24 stays reported as a failed training; the walk mean uses the seeds that pass the gate.
 - Cube s20–24 all passed; relay s22–24 are training.
+- **Rule from now on (user, 2026-11-28):** a seed that fails the validity gate did not learn the policy, so it is
+  dropped (not a transfer result) and replaced by the next seed until each task has five valid seeds. Fig. 5's caption
+  says "five training seeds that learned the task on O".
