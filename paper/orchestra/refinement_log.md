@@ -630,3 +630,8 @@ Plan (user, 2026-11-28): when rnd2 finishes, pool the correlation set, rnd1 and 
 threshold statistics: a separation rule (Delta^prox_distal <= X mm -> E small; >= Y mm -> E large), AUC of
 Delta^prox_distal for "reproduces O's effect" (E below a fixed bound, e.g. 25%), and group medians; also AUC of
 Delta_skel as the foil. Then decide whether the body keeps rho, adds the separation statistic, or replaces rho.
+
+2026-11-29: Fig. 5 now averages five seeds per task (walk 20-23 and 25). Results add: "with 46 random redesigns
+added, Delta^prox_distal, not Delta_skel, separates those that reproduce O's effect (AUC 0.96 vs 0.49)" (hold,
+E < 15%, paper/orchestra/threshold_stats.py). To fit the page: the linkage-synthesis line in related work, the nine
+conditions' parenthetical, the remote sentence and the conclusion's plan sentence were shortened.
