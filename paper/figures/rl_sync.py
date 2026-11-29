@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "sim" / "isaaclab" / "logs"
 HANDS = ("R", "U", "SK", "MRM", "MS")
 EVAL_SEEDS = (94000, 95000)
-TRAIN_SEEDS = (20, 21, 22, 23, 24)
+TRAIN_SEEDS = (20, 21, 22, 23, 24, 25)  # 25 replaces walk s24, which failed the gate (2026-11-28)
 GATE = {"walk": 260.0, "relay": 140.0, "cube": 460.0}
 """The validity gate on O's own score: half of seed 20's (walk 519 mm, relay 280 deg, cube 919 deg)."""
 KEY = {"walk": "walked_mm_mean", "relay": "rotation_deg_mean", "cube": "signed_rotation_deg_mean"}

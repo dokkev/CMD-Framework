@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LOGS = ROOT / "sim" / "drake" / "logs" / "policy_transfer"
 OUT = ROOT / "report" / "study4" / "data" / "rl_drake_transfer.json"
 HANDS = ("MRM", "SK", "U")  # CoDe (MO-Pad), Skeleton, Coverage
-SEEDS = (20, 21, 22, 23, 24)
+SEEDS = (20, 21, 22, 23, 24, 25)
 ISAAC = ROOT / "report" / "study4" / "data" / "rl_transfer.json"
 TAG = {"walk": "wm1", "relay": "pt1", "cube": "pt1"}
 """Run tags: the walk runs with ``--match mujoco`` (Isaac Lab's domed pads, servo, friction pairs and damping; the
