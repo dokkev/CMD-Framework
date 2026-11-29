@@ -626,3 +626,7 @@ effect"), which the user sees as no loss of novelty: "Manipulation 에 선형적
 Applied B now (user, 2026-11-28): abstract, contribution 3, setup, results, Fig. 4 caption and conclusion say the error
 "stays small only where the contact surfaces keep their motion"; the rho = 0.94 is scoped to "27 redesigns spanning
 small and large changes". rnd2 still runs and will be reported either way.
+Plan (user, 2026-11-28): when rnd2 finishes, pool the correlation set, rnd1 and rnd2 (Drake 21/23, point) and compute
+threshold statistics: a separation rule (Delta^prox_distal <= X mm -> E small; >= Y mm -> E large), AUC of
+Delta^prox_distal for "reproduces O's effect" (E below a fixed bound, e.g. 25%), and group medians; also AUC of
+Delta_skel as the foil. Then decide whether the body keeps rho, adds the separation statistic, or replaces rho.
