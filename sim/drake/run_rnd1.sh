@@ -4,7 +4,8 @@
 # usage: nice -n 10 ./run_rnd1.sh [point|hydro23|hydro21|all]
 # (hydro21 is about 280 s per file here, ~7 h for the 22 hands on 8 workers; not run for the first report)
 cd "$(dirname "$0")"
-H=$(for i in $(seq -w 0 23); do f=../../design/output/sim/study3/hands/cfl_q120_h3to7_rnd1_$i.yaml; [ -f "$f" ] && printf "rnd1_%s " "$i"; done)  # hands the CoDe model could represent
+T=${TAG:-rnd1}  # TAG=rnd2 ./run_rnd1.sh point
+H=$(for i in $(seq -w 0 23); do f=../../design/output/sim/study3/hands/cfl_q120_h3to7_${T}_$i.yaml; [ -f "$f" ] && printf "${T}_%s " "$i"; done)  # hands the CoDe model could represent
 what=${1:-all}
 if [ "$what" = point ] || [ "$what" = all ]; then
   ./run_batch.sh point e21 $H

@@ -4,7 +4,9 @@
 acquire_pairs, = analyze.error / analyze_roll.error), and the pre-registered tests: Spearman rho of E with Delta_contact
 (one-sided permutation p) and Delta_skel (two-sided), rank partial correlations, 95% bootstrap CIs.
 
-    uv run python analyze_rnd1.py [--contact point hydro] [--out ../../report/experimental/random_redesign_rnd1.json]
+    uv run python analyze_rnd1.py [--tags rnd1] [--contact point hydro] [--out ...]
+    uv run python analyze_rnd1.py --tags rnd2 --out ../../report/experimental/random_redesign_rnd2.json
+    uv run python analyze_rnd1.py --tags rnd1 rnd2 --out ../../report/experimental/random_redesign_rnd1_rnd2.json
 """
 from __future__ import annotations
 
@@ -21,7 +23,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "paper" / "figures"))
 import fig4_sync as F  # noqa: E402
 
-DESIGNS = ROOT / "design" / "output" / "study" / "exploratory" / "e26_random_redesign" / "designs_rnd1.csv"
+DESIGNS = ROOT / "design" / "output" / "study" / "exploratory" / "e26_random_redesign"
 TASKS = {"pull": {"point": lambda h: F.pull_pairs(h, "point"), "hydro": lambda h: F.pull_pairs(h, "hydro")},
          "acquire": {"point": lambda h: F.acquire_pairs(h, "point", "e23"),
                      "hydro": lambda h: F.acquire_pairs(h, "hydro", "e23h")}}
@@ -110,9 +112,10 @@ def tests(e, dc, ds, seed=0):
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--contact", nargs="+", default=["point", "hydro"])
+    p.add_argument("--tags", nargs="+", default=["rnd1"], help="samples to test together (designs_<tag>.csv)")
     p.add_argument("--out", type=Path, default=ROOT / "report" / "experimental" / "random_redesign_rnd1.json")
     args = p.parse_args()
-    designs = list(csv.DictReader(DESIGNS.open()))
+    designs = [r for t in args.tags for r in csv.DictReader((DESIGNS / f"designs_{t}.csv").open())]
     dcs = {r["name"]: float(r["contact_change_mm"]) for r in designs}
     dss = {r["name"]: float(r["skeleton_change_mm"]) for r in designs}
     cps = {r["name"]: float(r["c_pad_mean"]) for r in designs}

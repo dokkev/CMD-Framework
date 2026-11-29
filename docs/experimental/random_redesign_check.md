@@ -183,3 +183,109 @@ fails. The sample does not point to Delta_skel as the positive driver instead. T
   number. A defensible paper statement would restrict the dose-response to small Delta_contact (the near-O redesigns)
   or test another descriptor. That needs a new pre-registered sample that also covers Delta_contact < 4 mm. Uniform
   sampling cannot provide one, because that region holds very little of the feasible volume.
+
+## 4. rnd2 pre-registration: low-range sample, Delta_contact < 4 mm (written 2026-11-28, before sampling and simulation)
+
+rnd1 found no draws below 4.3 mm (simulated), which is where R, CoDe and 15 of the 18 correlation-set hands sit.
+rnd2 asks whether E follows Delta_contact inside that range, again without constructing the sample.
+
+### Sampling
+
+- Same redesign problem, search coordinates, box, constraints and C_pad >= 0.60 floor as rnd1 (Section 1).
+- Accepted set additionally requires Delta_contact < 4 mm (Study 2's definition, as in `measure`). The slice
+  sampler enforces it as an acceptance constraint (`e26_random_redesign.py sample --tag rnd2 --dc_max 4`): a proposed
+  point counts as inside only if it is feasible, has C_pad >= 0.60 and has Delta_contact < 4 mm. This keeps the
+  stationary distribution uniform over the restricted set. Delta_contact is used only as a yes/no membership test,
+  never as a target or objective. Delta_skel is never computed during sampling.
+- n = 24 chains x 1500 steps, seed 1; each chain's last state is its draw.
+- Starts: the same sources as rnd1 (Study 1's 7 mm coverage fronts `cfl_q120_h7{,_cont}/run_*/pareto.csv` and
+  Study 2's 7 mm CFL front) filtered to the accepted set. Existing Study 3 hands are excluded (3 removed). That leaves
+  21 starts: 16 from Study 1 fronts, 5 from the Study 2 front. Their Delta_contact values are 0.84-1.88 mm (17) and
+  3.91 mm (4). 24 starts are drawn from the 21 at random with replacement, each chain with its own random stream.
+  A throwaway timing run (8 chains x 10 steps) was made and deleted before this was written.
+- Hand export, as rnd1: draws the CoDe hand model cannot represent are not simulated, and are listed.
+
+### Measurements and analysis
+
+Exactly as rnd1. Drake e21 and e23 under point contact with the same scripts and arguments. Hands are named
+`rnd2_<NN>`; logs use tags e21 / e23 so that O's logs are the pairing partner. Hydro e23 (`e23h`) if time allows,
+hydro e21 not run. E comes from `fig4_sync` pair functions. Tests: `analyze_rnd1.py` run on the rnd2 designs.
+
+### Predictions (point contact, each task)
+
+1. Spearman rho(E, Delta_contact) > 0, one-sided permutation p < 0.05.
+2. rho(E, Delta_skel) not significant (two-sided p >= 0.05).
+3. Partial rho(E, Delta_contact | Delta_skel) > 0.
+
+Refutation, as Section 1: if 1 fails, the dose-response is not supported inside the low range for that task. If 2
+fails and the partial with Delta_skel given Delta_contact has a CI excluding 0 while the partial with Delta_contact
+does not, the sample points to Delta_skel. If 3 fails, Delta_skel explains the Delta_contact association. The
+prediction holds only if 1-3 hold for both tasks.
+
+### Pre-registered pooled analysis: rnd1 + rnd2
+
+All simulated rnd1 and rnd2 hands together (point contact, each task) are tested with the same three predictions and
+the same refutation rules. Together the two samples span the feasible range without the constructed set. Note that
+the pooled sample is not uniform over the whole feasible set: the low range is oversampled relative to its volume.
+It is a stratified sample of two strata (Delta_contact < 4 mm and unrestricted).
+
+## 5. rnd2 results (2026-11-29)
+
+Run: sampler 24 x 1500 steps, 168,631 evaluations, 101 min. Chains moved 0.30-0.68 from their starts and 0.23-0.61
+over their second half, less than rnd1 because the restricted set is smaller. All 24 draws were representable by the
+CoDe hand model, so n = 24 with no exclusions. Drake e21/e23 point and e23 hydro: `TAG=rnd2 sim/drake/run_rnd1.sh
+point|hydro23`. Outputs: `design/output/study/exploratory/e26_random_redesign/*_rnd2.*`, hands
+`cfl_q120_h3to7_rnd2_<NN>.yaml`, logs `sim/drake/logs/*rnd2_*`, analysis
+`report/experimental/random_redesign_rnd2.json` and, pooled, `random_redesign_rnd1_rnd2.json`
+(`analyze_rnd1.py --tags rnd2` / `--tags rnd1 rnd2`).
+
+### Samples
+
+| | rnd2 (24) | rnd1 + rnd2 (46 simulated) |
+|---|---|---|
+| Delta_contact (mm) | 1.92-3.99 | 1.92-10.36 |
+| Delta_skel (mm) | 3.68-12.35 | 1.63-12.35 |
+| Spearman(Dc, Ds) | +0.06 | -0.49 |
+| C_pad | 0.604-0.685 | 0.600-0.685 |
+
+Inside the restricted set the draws again bunch toward its edge (20 of 24 above 3 mm), and Delta_skel is larger than
+in rnd1. In the pool, Dc and Ds are therefore anti-correlated (-0.49) because of the two strata. This is a design
+feature of the stratification, not a property of the feasible set.
+
+### Tests
+
+| sample, task, contact | n | rho(E,Dc) [CI] | p 1-s | rho(E,Ds) [CI] | p 2-s | partial Dc given Ds [CI] | partial Ds given Dc [CI] |
+|---|---|---|---|---|---|---|---|
+| rnd2, pull-out, point | 24 | +0.08 [-0.42,+0.51] | 0.36 | -0.43 [-0.73,-0.04] | 0.039 | +0.12 [-0.39,+0.54] | -0.44 [-0.73,-0.04] |
+| rnd2, acquisition, point | 24 | +0.10 [-0.38,+0.52] | 0.32 | -0.21 [-0.62,+0.21] | 0.33 | +0.11 [-0.36,+0.54] | -0.21 [-0.64,+0.23] |
+| rnd2, acquisition, hydro | 24 | +0.21 [-0.27,+0.59] | 0.16 | -0.17 [-0.58,+0.24] | 0.41 | +0.22 [-0.25,+0.62] | -0.19 [-0.63,+0.26] |
+| pooled, pull-out, point | 46 | +0.36 [+0.07,+0.61] | 0.007 | -0.61 [-0.74,-0.42] | <0.001 | +0.10 [-0.19,+0.41] | -0.53 [-0.69,-0.29] |
+| pooled, acquisition, point | 46 | +0.45 [+0.18,+0.67] | 0.001 | -0.57 [-0.74,-0.35] | <0.001 | +0.24 [-0.01,+0.52] | -0.45 [-0.67,-0.16] |
+| pooled, acquisition, hydro | 46 | +0.44 [+0.15,+0.66] | 0.002 | -0.51 [-0.70,-0.27] | <0.001 | +0.25 [-0.02,+0.51] | -0.38 [-0.62,-0.08] |
+
+E ranges for rnd2: pull 0.16-0.94 (13-52 pairs), acquisition point 0.10-1.21 (22-25 pairs), acquisition hydro
+0.09-1.69 (8-13 pairs). Sensitivity with >= 10 pairs: identical under point contact (one pull hand has 13 pairs).
+Under hydro, rnd2 n = 23 gives rho_c +0.21, rho_s -0.17. The pooled hydro n = 41 gives rho_c +0.37 (p 0.01) and
+rho_s -0.48 (p < 0.001), partials +0.20 / -0.37.
+
+### Verdict against the pre-registration
+
+**rnd2: the prediction did not hold.** Inside Delta_contact < 4 mm, E does not follow Delta_contact for either task:
+rho +0.08 and +0.10 (p 0.36, 0.32), and the partials are near zero. For pull-out, prediction 2 also fails: E
+correlates negatively with Delta_skel (-0.43, CI excluding 0).
+
+**Pooled rnd1 + rnd2: the prediction did not hold.** Prediction 1 holds (rho_c +0.36, p 0.007; +0.45, p 0.001).
+Prediction 2 fails for both tasks, and the Delta_skel association is stronger than the Delta_contact one: -0.61 and
+-0.57. Prediction 3 is positive only as a point estimate (+0.10, +0.24), with CIs including 0. The partial with
+Delta_skel given Delta_contact has CIs excluding 0 (-0.53, -0.45) while the partial with Delta_contact does not. By the
+pre-registered rule, the pooled sample points to Delta_skel rather than Delta_contact, with a negative sign: larger
+fingertip-path change, smaller E. Because the strata make Dc and Ds anti-correlated (-0.49), the pooled marginal
+rho_c is largely carried by Ds. Hydro acquisition gives the same pattern.
+
+### Reading (not pre-registered)
+
+Across both unbiased samples, Delta_contact as a single max-deviation number does not order E. That holds inside the
+low range (rnd2), inside the high range (rnd1), and once Delta_skel is controlled in the pool. The constructed set's
+strong rho (+0.67 / +0.87) does not replicate on random redesigns of the same problem. The negative Delta_skel
+association is consistent across rnd1, rnd2 and the pool, but it is not a claim the paper makes, and no mechanism for
+it has been tested here.

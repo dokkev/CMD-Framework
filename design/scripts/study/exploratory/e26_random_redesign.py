@@ -57,6 +57,22 @@ LO, HI = (np.asarray(v, dtype=float) for v in BASE.search_box(GOAL.config))
 FREE = HI > LO  # b_z and a_z are fixed at 0 in this problem (zero-width bounds): never moved
 WIDTH = np.where(FREE, HI - LO, 1.0)
 FLOOR = 0.60
+DC_MAX = None  # rnd2: accepted set also needs Delta_contact < DC_MAX mm (a membership test only, never a target)
+_REF = None
+
+
+def delta_contact_mm(x, evaluation) -> float:
+    """Delta_contact (mm): the contact path's largest distance from O's, as Study 2's row (ContactMechanism)."""
+    from core.optimization.analysis.contact_kinematics import INVALID, path_change, paths
+    global _REF
+    if _REF is None:
+        ref = paths(BASE, H0.x, H0.config)
+        _REF = (ref["contact"], float(BASE.report(BASE.evaluate(H0.x, H0.config))["finger_length_mm"]))
+    found = paths(BASE, x, GOAL.config, evaluation, len(_REF[0]))
+    if found is None:
+        return math.inf
+    change = path_change(found["contact"], _REF[0], _REF[1])
+    return math.inf if change >= INVALID else change * _REF[1]
 
 
 def accepted(u: np.ndarray) -> tuple[bool, tuple | None, float]:
@@ -77,7 +93,11 @@ def accepted(u: np.ndarray) -> tuple[bool, tuple | None, float]:
         return False, x, 0.0
     c = BASE.report(e).get("c_pad_mean")
     c = float(c) if c not in (None, "") and math.isfinite(float(c)) else 0.0
-    return c >= FLOOR, x, c
+    if c < FLOOR:
+        return False, x, c
+    if DC_MAX is not None and not delta_contact_mm(x, e) < DC_MAX:
+        return False, x, c
+    return True, x, c
 
 
 def chain(job) -> dict:
@@ -147,7 +167,8 @@ def sample(args) -> int:
         u = (np.asarray(BASE.from_design(x, GOAL.config), dtype=float) - LO) / WIDTH
         if accepted(u)[0]:
             starts.append((name, u))
-    print(f"{len(starts)} known feasible starts with C_pad >= {FLOOR:g}", flush=True)
+    print(f"{len(starts)} known feasible starts with C_pad >= {FLOOR:g}"
+          + ("" if DC_MAX is None else f" and Delta_contact < {DC_MAX:g} mm"), flush=True)
     pick = rng.choice(len(starts), size=args.chains, replace=len(starts) < args.chains)
     jobs = [(i, starts[k][1].tolist(), args.steps, int(args.seed * 1000 + i)) for i, k in enumerate(pick)]
     t0 = time.time()
@@ -157,7 +178,7 @@ def sample(args) -> int:
         r["start"] = starts[k][0]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"chains_{TAG}.json").write_text(json.dumps({
-        "tag": TAG, "floor": FLOOR, "steps": args.steps, "seed": args.seed, "box": [LO.tolist(), HI.tolist()],
+        "tag": TAG, "floor": FLOOR, "dc_max_mm": DC_MAX, "steps": args.steps, "seed": args.seed, "box": [LO.tolist(), HI.tolist()],
         "search_names": list(BASE.search_names(GOAL.config)), "chains": results}))
     evals = sum(r.get("evals", 0) for r in results)
     print(f"{len(results)} chains x {args.steps} steps, {evals} evaluations, {time.time() - t0:.0f} s", flush=True)
@@ -227,7 +248,11 @@ def main(argv=None) -> int:
     p.add_argument("--steps", type=int, default=400)
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--tag", default="rnd1")
+    p.add_argument("--dc_max", type=float, default=None, help="rnd2: accepted set also needs Delta_contact < this (mm)")
     args = p.parse_args(argv)
+    global TAG, DC_MAX
+    TAG, DC_MAX = args.tag, args.dc_max
     return {"sample": sample, "measure": measure, "hands": hands}[args.step](args)
 
 
