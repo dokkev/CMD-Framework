@@ -623,3 +623,6 @@ Decision pending rnd2 (user, 2026-11-28): rnd1 (22 random 7 mm redesigns, Delta^
 rank correlation of E with Delta^prox_distal. Wait for rnd2 (random sample restricted to Delta^prox_distal < 4 mm);
 the fallback is option B, a threshold wording ("only redesigns that keep Delta^prox_distal small reproduce O's
 effect"), which the user sees as no loss of novelty: "Manipulation 에 선형적인 관계가 있는게 더 이상하긴해".
+Applied B now (user, 2026-11-28): abstract, contribution 3, setup, results, Fig. 4 caption and conclusion say the error
+"stays small only where the contact surfaces keep their motion"; the rho = 0.94 is scoped to "27 redesigns spanning
+small and large changes". rnd2 still runs and will be reported either way.
