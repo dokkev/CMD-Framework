@@ -35,8 +35,11 @@ TASKS = ("pull", "disk", "coin", "pivot", "shape")
 K0, D0 = 5.0, 0.08
 
 
+TAG_PREFIX = "e37k"
+
+
 def tag(k):
-    return f"e37k{k:g}"
+    return f"{TAG_PREFIX}{k:g}"
 
 
 def set_k(k):
@@ -134,6 +137,8 @@ def write(k, task, hand, recs):
 
 
 def cmd_run(a) -> int:
+    global TAG_PREFIX
+    TAG_PREFIX = a.prefix
     t_all = time.time()
     for task in a.tasks:
         its = items(task)
@@ -301,6 +306,7 @@ def main() -> int:
     pr.add_argument("--hands", nargs="+", default=["O", "R", "U"])
     pr.add_argument("--only", type=int, default=None)
     pr.add_argument("--workers", type=int, default=6)
+    pr.add_argument("--prefix", default="e37k", help="tag prefix (a test run: another prefix)")
     pa = sub.add_parser("analyze")
     pa.add_argument("--k", type=float, nargs="+", required=True)
     pa.add_argument("--tasks", nargs="+", default=list(TASKS))

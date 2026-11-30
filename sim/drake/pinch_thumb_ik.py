@@ -9,7 +9,13 @@ thumb solved by least squares (position mm, normal deg, equal weight) from 24 st
 of the thumb's proximal and distal links (and the metacarpal) to the palm and the index, middle and ring links (the
 URDF's collision geometry, no filters), and the thumb's links (pad excepted) to the sphere.
 
-    uv run python pinch_thumb_ik.py [--draws logs/pinch_e33.json] [--out logs/pinch_thumb_ik.json]
+With --relax_thumb base (all) the thumb's RO and RAA (all four joints) may turn +-180 deg: the URDF's thumb limits are the export's placeholders
+(design/scripts/export/code_hand_sim.py LIMITS, "no hardware stops are modelled yet"; the CAD's own servo zeros, RO -90
+and RAA +90 deg, sit on those bounds), so the hand's collision geometry, not the placeholders, decides. The residual
+then also penalises collision (thumb links within 1 mm of the palm or a finger, thumb capsules within 0.5 mm of the
+sphere), and the index links' clearance to the middle finger and the palm is reported.
+
+    uv run python pinch_thumb_ik.py [--relax_thumb] [--draws logs/pinch_e33.json] [--out logs/pinch_thumb_ik.json]
 """
 from __future__ import annotations
 
@@ -55,6 +61,7 @@ class Hand:
         self.lo = np.array([j.position_lower_limits()[0] for j in self.joints])
         self.hi = np.array([j.position_upper_limits()[0] for j in self.joints])
         self.distal = self.plant.GetBodyByName("thumb_distal", self.model)
+        self.pad_face, self.pad_sign = PAD_FACE.copy(), 1.0
         self.proximal = self.plant.GetBodyByName("index_proximal", self.model)
         _, _, _, self.origin, _ = R.hand_frame("O", "index")  # the index planar frame's origin (mm, hand frame)
         self.set_joints(np.zeros(len(THUMB)))
@@ -92,38 +99,66 @@ class Hand:
         self.set_joints(x)
         Xp = self.plane().inverse()
         X = Xp.multiply(self.plant.EvalBodyPoseInWorld(self.pctx, self.distal))
-        return 1e3 * (X @ PAD_FACE), X.rotation().matrix()[:, 0]
+        return 1e3 * (X @ self.pad_face), self.pad_sign * X.rotation().matrix()[:, 0]
 
-    def solve(self, p_mm, n_dir, starts=24, seed=0):
+    def solve(self, p_mm, n_dir, starts=24, seed=0, sphere=None):
+        """Least squares on (position mm, normal deg) from `starts` random starts. With sphere = (centre in the planar
+        frame mm, r mm): among the local solutions within tolerance, the best collision-free one; if none, the three
+        best are refined with a collision penalty (thumb within 1 mm of the hand, its capsules within 0.5 mm of the
+        sphere, the index within 0 mm of the middle finger or the palm, 5 per mm)."""
         from scipy.optimize import least_squares
 
-        def res(x):
+        def base(x):
             p, nv = self.pad(x)
             ang = math.degrees(math.acos(float(np.clip(nv @ n_dir, -1, 1))))
             return np.concatenate([p - p_mm, [ang]])
 
+        def pen(x):
+            self.pad(x)
+            ch, cs, ci = self.clearance(*sphere)
+            return np.array([5.0 * max(0.0, 1.0 - ch), 5.0 * max(0.0, 0.5 - cs), 5.0 * max(0.0, -ci)])
+
         rng = np.random.default_rng(seed)
-        best = None
+        sols = []
         for k in range(starts):
             x0 = self.lo + rng.uniform(0.05, 0.95, len(THUMB)) * (self.hi - self.lo)
-            r = least_squares(res, x0, bounds=(self.lo, self.hi), xtol=1e-10, ftol=1e-10)
-            if best is None or r.cost < best.cost:
-                best = r
-        out = res(best.x)
-        return best.x, float(np.linalg.norm(out[:3])), float(out[3]), (out[:3]).tolist()
+            r = least_squares(base, x0, bounds=(self.lo, self.hi), xtol=1e-10, ftol=1e-10)
+            sols.append((r.cost, r.x))
+        sols.sort(key=lambda t: t[0])
+        best = sols[0][1]
+        if sphere is not None:
+            chosen = None
+            for _, x in sols:
+                o = base(x)
+                if np.linalg.norm(o[:3]) < POS_TOL_MM and o[3] < ANG_TOL_DEG and not pen(x).any():
+                    chosen = x
+                    break
+            if chosen is None:
+                full = lambda x: np.concatenate([base(x), pen(x)])
+                refined = [least_squares(full, x, bounds=(self.lo, self.hi), xtol=1e-8, ftol=1e-8, max_nfev=200)
+                           for _, x in sols[:3]]
+                chosen = min(refined, key=lambda r: r.cost).x
+            best = chosen
+        out = base(best)
+        return best, float(np.linalg.norm(out[:3])), float(out[3]), (out[:3]).tolist()
 
     def clearance(self, sphere_c_plane_mm, r_mm):
         """Smallest signed distances (mm): thumb links (metacarpal, proximal, distal) to the palm and the fingers;
         thumb links except the pad to the sphere."""
         qo = self.sg.get_query_output_port().Eval(self.sctx)
         sphere_c_mm = 1e3 * (self.plane() @ (1e-3 * np.asarray(sphere_c_plane_mm)))
-        hand = np.inf
+        hand = index = np.inf
         for pr in qo.ComputeSignedDistancePairwiseClosestPoints(0.05):
             a, b = self.body_of.get(pr.id_A), self.body_of.get(pr.id_B)
             if a is None or b is None:
                 continue
             ta, tb = a[0].startswith("thumb"), b[0].startswith("thumb")
             if ta == tb:
+                names = {a[0], b[0]}
+                if (any(n.startswith("index") for n in names) and any(n.startswith("middle") or n == "palm"
+                                                                     for n in names)
+                        and not names & {"index_mcp"} and names != {"index_proximal", "palm"}):
+                    index = min(index, 1e3 * pr.distance)
                 continue
             th, other = (a, b) if ta else (b, a)
             if th[0] == "thumb_cmc" or (th[0] == "thumb_metacarpal" and other[0] == "palm"):
@@ -147,7 +182,7 @@ class Hand:
             else:
                 d = np.linalg.norm(sphere_c_mm - p)
             sph = min(sph, d - rad - r_mm)
-        return float(hand), float(sph)
+        return float(hand), float(sph), float(index)
 
 
 def main() -> int:
@@ -156,10 +191,24 @@ def main() -> int:
     p.add_argument("--run", type=Path, default=HERE / "logs" / "pinch_O_e33.json")
     p.add_argument("--out", type=Path, default=HERE / "logs" / "pinch_thumb_ik.json")
     p.add_argument("--only", type=int, default=None)
+    p.add_argument("--cad_thumb", action="store_true",
+                   help="the prototype CAD's thumb: MCP and IP servos turned (flexion toward the link's -x, range "
+                        "-100..10 deg), the pad mirrored to -x (face x = -13 mm), RO and RAA +-180 deg")
+    p.add_argument("--relax_thumb", choices=("base", "all"), default=None,
+                   help="base: thumb_ro and thumb_raa +-180 deg (MCP and IP keep their -10..100 flexion); all: all four")
+    p.add_argument("--starts", type=int, default=24)
     a = p.parse_args()
     draws = json.loads(a.draws.read_text())["draws"][: a.only]
     run = {r["draw"]: r for r in json.loads(a.run.read_text())["draws"]}
     hand = Hand()
+    if a.relax_thumb:
+        k = 2 if a.relax_thumb == "base" else 4
+        hand.lo[:k], hand.hi[:k] = -math.pi, math.pi
+    if a.cad_thumb:
+        a.relax_thumb = "base"  # collision-aware selection
+        hand.lo[:2], hand.hi[:2] = -math.pi, math.pi
+        hand.lo[2:4], hand.hi[2:4] = math.radians(-100.0), math.radians(10.0)
+        hand.pad_face, hand.pad_sign = PAD_FACE * np.array([-1.0, 1.0, 1.0]), -1.0
     rows = []
     for g in draws:
         n2 = np.array(g["n"])
@@ -180,12 +229,14 @@ def main() -> int:
             else:
                 hand.lo[4:] = [j.position_lower_limits()[0] for j in hand.joints[4:]]
                 hand.hi[4:] = [j.position_upper_limits()[0] for j in hand.joints[4:]]
-            x, pos, ang, dp = hand.solve(tp, -n3)
+            x, pos, ang, dp = hand.solve(tp, -n3, starts=a.starts,
+                                         sphere=(c, g["r_mm"]) if a.relax_thumb else None)
             hand.pad(x)
-            clr_hand, clr_sph = hand.clearance(c, g["r_mm"])
-            ok = pos < POS_TOL_MM and ang < ANG_TOL_DEG and clr_hand > 0 and clr_sph > -0.5
+            clr_hand, clr_sph, clr_idx = hand.clearance(c, g["r_mm"])
+            ok = pos < POS_TOL_MM and ang < ANG_TOL_DEG and clr_hand > 0 and clr_sph > -0.5 and clr_idx > 0
             row[phase] = {"x": x.tolist(), "joints_deg": dict(zip(THUMB, np.degrees(x).round(3).tolist())), "pos_mm": pos, "ang_deg": ang,
-                          "dp_mm": dp, "clear_hand_mm": clr_hand, "clear_sphere_mm": clr_sph, "ok": bool(ok),
+                          "dp_mm": dp, "clear_hand_mm": clr_hand, "clear_sphere_mm": clr_sph,
+                          "clear_index_mm": clr_idx, "ok": bool(ok),
                           "target_mm": tp.tolist()}
         rows.append(row)
         s, e = row["start"], row["end"]
@@ -200,7 +251,11 @@ def main() -> int:
           f"{sum(r['start']['ok'] for r in rows)}, end {sum(r['end']['ok'] for r in rows)}, both {both} / {len(rows)}; "
           f"pos median {np.median(pos):.2f} mm (max {pos.max():.2f}), normal median {np.median(ang):.2f} deg "
           f"(max {ang.max():.2f})")
-    a.out.write_text(json.dumps({"tolerance": {"pos_mm": POS_TOL_MM, "ang_deg": ANG_TOL_DEG}, "rows": rows}, indent=1))
+    a.out.write_text(json.dumps({"tolerance": {"pos_mm": POS_TOL_MM, "ang_deg": ANG_TOL_DEG},
+                                 "thumb_limits": "CAD thumb: pad on -x, MCP/IP -100..10, RO/RAA +-180" if a.cad_thumb else
+                                 {None: "URDF placeholders", "base": "RO, RAA +-180; MCP, IP URDF",
+                                  "all": "all four +-180"}[a.relax_thumb],
+                                 "rows": rows}, indent=1))
     return 0
 
 

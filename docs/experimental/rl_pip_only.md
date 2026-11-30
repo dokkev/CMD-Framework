@@ -607,7 +607,7 @@ G = E(U) − E(R) (양수면 R이 유리)와 이전 비율 간격 (ratio_R − r
   - 다만 minDs 손은 proximal pad가 짧고 C̄_pad도 다르다 (등록 때 적은 혼재).
   - Drake agent가 따로 찾은 것이 있다. Drake는 maxDs 손 일부(d1p5_maxDs_s0, d3_maxDs_s0, h3to9_d3p5_maxDs_s0)를 distal mount를 proximal과 같게 잘못 놓고 시뮬레이션했다. Isaac exporter도 같은지 확인이 필요하다.
 - **허용 곡선:** Dc50은 1.72 mm (CI 1.10–2.01)다. Δ_contact가 약 1.7 mm를 넘으면 pooled 비율이 0.5 아래로 떨어진다.
-- **고정축 계열:** 비율이 FA3 0.56, FA5 0.29, FA7 0.21, FA9 0.08이다. 기구학이 O와 같은 FA3도 0.56이다. 이 계열은 pad 길이가 짧은 것이 섞여 있다(등록 때 적음).
+- **고정축 계열:** 비율이 FA3 0.56, FA5 0.29, FA7 0.21, FA9 0.08이다. FA3도 0.56이다. FA3은 O와 기구학이 같지 않다 (O 기준 Δ_contact = Δ_skel = 5.6 mm, "결과 9" 절 참고). 이 계열에는 pad 길이가 짧은 효과가 섞여 있다 (등록 때 적음).
 - **탐색 (PR/MR, 사후):** 이 과제의 시작 상태는 각 손의 face frame이다.
   - Δ_MCP (`docs/experimental/pr_mr.md`)와의 ρ는 비율 −0.70, E +0.05 (p 0.70), 떨어뜨림 +0.06이다.
   - E와 떨어뜨림은 Δ_contact만 따른다. 비율의 상관은 두께를 통한 것이다 (Δ_MCP ≈ 면 이동 Δt).
