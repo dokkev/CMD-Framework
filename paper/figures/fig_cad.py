@@ -528,9 +528,9 @@ def main() -> int:
                 for pt_ in (DB, DBp):
                     ax.plot(*pt_, marker="o", ms=1.8, mfc="white", mec=INK, mew=0.5, zorder=6)
             if key == "conv_e25":  # Skeleton is judged on O's distal link
-                ax.plot(*np.array([to[k_] - L2 * d_, to[k_]]).T, color=INK, lw=0.9, ls=(0, (2.0, 1.4)), zorder=5)
+                ax.plot(*np.array([to[k_] - L2 * d_, to[k_]]).T, color=INK, lw=0.5, ls=(0, (1.6, 1.8)), zorder=5)
             else:  # CoDe on O's distal pad surface
-                ax.plot(*np.array([co[k_] - LP * d_, co[k_]]).T, color=INK, lw=0.9, ls=(0, (2.0, 1.4)), zorder=5)
+                ax.plot(*np.array([co[k_] - LP * d_, co[k_]]).T, color=INK, lw=0.5, ls=(0, (1.6, 1.8)), zorder=5)
         ax.set_xlim(-4, 100); ax.set_ylim(-52, 36); ax.set_aspect("equal"); ax.axis("off")
         ax.text(50, 34, nm, fontsize=5.8, color=col, ha="center", va="top", linespacing=1.0, **BOLD)
         ax.text(50, -46, verdict, fontsize=5.2, color=col, ha="center", va="top", linespacing=1.1)

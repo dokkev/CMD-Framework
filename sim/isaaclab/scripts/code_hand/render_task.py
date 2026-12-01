@@ -131,7 +131,7 @@ def main(argv=None) -> int:
         colors[-1] = (0.20, 0.20, 0.22)
     if args.pad_rgb is not None:  # the new interface in its own colour (paper Fig. 1(d), 2026-12-01)
         for i, lab in enumerate(model.shape_label):
-            if lab.endswith("/visual_pad") and "thumb" not in lab:
+            if lab.endswith("/visual_pad"):
                 colors[i] = args.pad_rgb
     model.shape_color.assign(colors)
 
