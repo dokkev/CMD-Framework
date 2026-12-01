@@ -909,15 +909,17 @@ def cube_episode(args):
     obs = env.reset(rng)
     t0 = time.time()
     steps, ended = 0, False
+    trace = [0.0]  # the integrated world-z rotation [deg], every control step (held after a termination by the reader)
     for _ in range(C_STEPS):
         a = actor(obs) if actor else np.zeros(len(env.actuated))
         obs, done = env.step(a)
         steps += 1
+        trace.append(round(float(math.degrees(env.yaw)), 2))
         if done:
             ended = True
             break
     return {"episode": ep, "row": env.row, "score": float(math.degrees(env.yaw)), "goals": int(env.goals),
-            "terminated": ended, "steps": steps, "wall_s": round(time.time() - t0, 1)}
+            "terminated": ended, "steps": steps, "wall_s": round(time.time() - t0, 1), "yaw_deg_trace": trace}
 
 
 def episode(args):

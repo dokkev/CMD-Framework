@@ -559,7 +559,7 @@ def main() -> int:
     nn_icon(nx0 + 0.01, ny0 + 0.26, 1.30, z=2)
     fig.text(*inch(0.10, ny0 + 0.46), "same $\\pi_O$", fontsize=5.8, ha="left", va="bottom",
              color=INK)
-    walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_O.png")
+    walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_MRM.png")  # the redesign, its thicker interface recoloured
     wax = fig.add_axes((0.56 / W_, (yd - 0.86) / H_, 1.00 / W_, 0.78 / H_))
     wax.imshow(walk); wax.set_aspect("equal"); wax.axis("off")
     fig.patches.append(FancyArrowPatch(inch(nx0 + 0.40, ny0 + 0.26), inch(0.56, ny0 + 0.26), transform=fig.transFigure,
@@ -569,7 +569,7 @@ def main() -> int:
     fig.patches.append(FancyArrowPatch(inch(1.62, ny0 + 0.26), inch(1.84, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
     tax = fig.add_axes((2.28 / W_, (yd - 0.74) / H_, 1.02 / W_, 0.64 / H_))
-    tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace.json").read_text())
+    tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace_drake.json").read_text())
     rot = {k: np.deg2rad(np.array(v)) for k, v in tr["rotation_deg"].items()}  # radians
     tt = np.arange(len(rot["O"])) * tr["dt_s"]
     xo, xc, xu = rot["O"], rot["MRM"], rot["SK"]
@@ -577,7 +577,7 @@ def main() -> int:
     tax.plot(tt, xc, color=BLUE_, lw=1.4, label="CoDe")
     tax.plot(tt, xu, color=TEAL_, lw=1.4, label="Skeleton")
     tax.set_xlim(0, tt[-1]); tax.set_ylim(0, xo.max() * 1.12)
-    tax.set_xticks([0, 10, 20]); tax.set_yticks([0, 5, 10, 15])
+    tax.set_xticks([0, 10, 20]); tax.set_yticks([0, 5, 10])
     tax.tick_params(labelsize=5.2, length=1.5, pad=1)
     for sp in ("top", "right"):
         tax.spines[sp].set_visible(False)
@@ -585,7 +585,7 @@ def main() -> int:
     tax.set_xticklabels(["0", "10", "20 s"]); tax.set_ylabel("rotation (rad)", fontsize=5.6, labelpad=1)
     tax.text(tt[-1] * 0.98, xo[-1] * 1.04, "O", fontsize=6.0, color="#4D4D4D", ha="right", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.60, xc[len(xc) * 6 // 10] * 1.12, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
-    tax.text(tt[-1] * 0.98, xu[-1] * 0.55, "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
+    tax.text(tt[-1] * 0.98, xu[-1] + 0.06 * xo.max(), "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="bottom", **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
     out = save_figure(fig, DEST / "fig_cad.pdf")
     print(out, f"{W_} x {H_} in")

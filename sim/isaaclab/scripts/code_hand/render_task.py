@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-USD = {"O": "cfl_q120_h3to7_h0", "R": "cfl_q120_h3to7_hr", "U": "cfl_q120_h3to7_hu"}
+USD = {"O": "cfl_q120_h3to7_h0", "R": "cfl_q120_h3to7_hr", "U": "cfl_q120_h3to7_hu", "MRM": "cfl_q120_h3to7_mrmid_free"}
 PIP = {"walk": {"index": 62.0, "middle": 38.0, "ring": 12.0}, "relay": {"index": 30.0, "middle": 16.0, "ring": 0.0},
        "cube": {}}
 CUBE_TURN_DEG = 0.0
@@ -41,6 +41,8 @@ def main(argv=None) -> int:
     p.add_argument("--cam", type=float, nargs=3, default=None, help="camera offset from the object, face frame [m]")
     p.add_argument("--size", type=int, nargs=2, default=(1400, 1100))
     p.add_argument("--turn", type=float, default=None, help="cube: its turn about the pad normal [deg], mid-rotation")
+    p.add_argument("--pad_rgb", type=float, nargs=3, default=None, help="recolour the fingers' visual pads (0-1 RGB)")
+    p.add_argument("--out", type=Path, default=None, help="output PNG (default logs/visuals/task_<task>_<hand>.png)")
     args = p.parse_args(argv)
     pip = {**PIP[args.task], **json.loads(args.pip)}
     import pyglet
@@ -127,6 +129,10 @@ def main(argv=None) -> int:
     if args.task == "relay":
         colors[-2] = (0.55, 0.55, 0.58)
         colors[-1] = (0.20, 0.20, 0.22)
+    if args.pad_rgb is not None:  # the new interface in its own colour (paper Fig. 1(d), 2026-12-01)
+        for i, lab in enumerate(model.shape_label):
+            if lab.endswith("/visual_pad") and "thumb" not in lab:
+                colors[i] = args.pad_rgb
     model.shape_color.assign(colors)
 
     viewer = newton.viewer.ViewerGL(width=args.size[0], height=args.size[1], headless=True)
@@ -142,7 +148,7 @@ def main(argv=None) -> int:
         viewer.begin_frame(0.0)
         viewer.log_state(state)
         viewer.end_frame()
-    out = ROOT / "logs" / "visuals" / f"task_{args.task}_{args.hand}.png"
+    out = args.out or ROOT / "logs" / "visuals" / f"task_{args.task}_{args.hand}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(viewer.get_frame().numpy()).save(out)
     viewer.close()
