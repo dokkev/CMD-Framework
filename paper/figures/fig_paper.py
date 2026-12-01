@@ -1,6 +1,6 @@
 """Figs. 2-4 and Table I of the RSS 2027 extended abstract, from the evaluator and the raw study data (PNG only).
 
-    conda run -n cmd python paper/figures/fig_paper.py [fig2|fig3|fig4|table|all]
+    conda run -n cmd python paper/figures/fig_paper.py [fig2|fig3|fig4|fig5|protocols|table|all]
 
 Figure plan (user, 2026-11-24): physical meaning first; no trend lines, Pareto fronts or statistics in the figures.
   Fig. 2  kinematic principle (Study 0): (a) clearance set by the pole, (b) achievable poles, (c) motion seen from
@@ -717,7 +717,7 @@ def fig4():
              "effect bias (deg)"))
     HC = {"O": INK, "C": BLUE, "U": AMBER, "S": TEAL}
     RED = tuple(hh for hh in ("C", "U", "S") if f"{hh}_1.3" in next(iter(DV.values())))
-    RB = 0.0  # the learned policies are Fig. 5 (fig_rl), after the v35 review found Fig. 4 overloaded
+    RB = 0.0  # the learned policies are Fig. 5 (fig5), after the v35 review found Fig. 4 overloaded
     B = 0.24 + RB  # room for the two motion-change rows under each task's E rows, and the band below
     LG = 0.20  # the legend's row between the renders and the trajectories
     D = 0.12  # the bottom legend's room, now unused
@@ -856,7 +856,7 @@ def fig4():
 
 
 # ------------------------------------------------------------------------------------------- Fig. 5 learned policies
-def fig_rl():
+def fig5():
     """Fig. 5: policies learned on O run unchanged on the 7 mm redesigns; the share of O's performance each keeps,
     per training seed (solid 20, hatched 21), with each task's governing quantity under its bars. Data:
     report/study4/data/rl_transfer.json (rl_sync.py) and fig4_sync.json (Delta_contact, Delta_skel)."""
@@ -951,7 +951,7 @@ def fig_rl():
              ha="left", va="center")
     save_figure(fig, DEST / "fig5.pdf")
     plt.close(fig)
-    print("fig_rl", h)
+    print("fig5", h)
 
 
 # ------------------------------------------------------------------------------------------- command protocols
@@ -1051,6 +1051,6 @@ def table():
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in (("fig2", fig2), ("fig3", fig3), ("fig4", fig4), ("rl", fig_rl), ("protocols", fig_protocols), ("table", table)):
+    for name, fn in (("fig2", fig2), ("fig3", fig3), ("fig4", fig4), ("fig5", fig5), ("protocols", fig_protocols), ("table", table)):
         if which in (name, "all"):
             fn()
