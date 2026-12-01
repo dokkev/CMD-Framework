@@ -1,4 +1,5 @@
-"""Fig. 1 of the RSS 2027 extended abstract (PNG only, single column, print size). Every render is of the visual
+"""Fig. 1 of the RSS 2027 extended abstract (vector PDF and print-size PNG preview).
+Every render is of the visual
 USD used in Isaac Lab, drawn by Newton's GL viewer (sim/isaaclab/scripts/code_hand/render_visuals.py; never the Drake
 renders): the hand palm up (--view palm_up -> cad/hand_usd_palm_up.png) and the fingers of O, R and U from the side
 (logs/urdf/cfl_q120_h3to7_{h0,hr,hu}_thumbpad_vis_ball_colliders.usda, --view side --pip 0 60 120 ->
@@ -6,7 +7,7 @@ cad/usd_finger_<H>_q<q>.png). The dark viewer background is blended to white her
 
     conda run -n cmd python paper/figures/fig_cad.py [dest_dir]
 
-Single column (user, 2026-11-27): (a) the hand and (b) the interfaces it can carry on top; (c) the CoDe and Coverage
+Single column: (a) the hand; (b) the interfaces it can carry in a separate row below; (c) the CoDe and Coverage
 hands for a thicker interface running the reference hand's command (Isaac Lab compliant-pad pull-out and the Drake dial).
 """
 import sys
@@ -325,8 +326,8 @@ def main() -> int:
                          "font.weight": "light", "mathtext.fontset": "custom", "mathtext.rm": "Helvetica Light",
                          "mathtext.it": "Nimbus Sans:italic", "mathtext.bf": "Nimbus Sans:bold", "font.size": 7})
     BOLD = dict(fontweight="bold", family="Nimbus Sans")
-    # single column (user, 2026-11-27): (a) the hand and (b) the interfaces on top; (c) the two redesigns running the
-    # reference hand's command below; the redesign operator panel is dropped
+    # Single-column flow with (a)-(d) at the same panel level. The interface choices get their own row between (a) and
+    # (c), and the transfer plot is compact so the policy, hand and result share the visual emphasis.
     W_, H_ = 3.45, 3.60
     fig = plt.figure(figsize=(W_, H_))
     conc = json.load(open(ROOT / "report" / "study3" / "data" / "isaac_conclusion_study3.json"))["hands"]
@@ -365,13 +366,13 @@ def main() -> int:
         fig.text(*inch(x + 0.19, y), title, fontsize=7, va="top", ha="left", color=col)
 
     top = H_ - 0.03
-    # ---- top: the hand (a), its finger and the interfaces it can carry (b)
-    TB = H_ - 1.20  # the top band's bottom
+    # ---- (a): the original hand, its learned policy and the crossed four-bar finger
+    TB = top - 0.88  # the top (a) panel's bottom
     box(0.02, TB, W_ - 0.04, top - TB, "none", "0.55", r=0.08, lw=0.7, ls=(0, (3, 2)))
     plabel(0.07, top - 0.04, "a", "original design")
     hand = usd_render(CAD / "hand_usd_relaxed.png")
-    image(hand, 0.03, TB + 0.02, fit=(1.24, top - TB - 0.14))
-    # the policy learned on the original design (user, 2026-11-28): a small network badge, pi_O
+    image(hand, 0.03, TB + 0.02, fit=(1.04, top - TB - 0.15))
+    # the policy learned on the original design, drawn large enough to read at column width
     def nn_icon(x0, y0, sc, z=6):
         """A small policy network in the style the user gave (2026-11-28): 2-3-2 nodes, blue strokes, white fill."""
         NB = "#2f6db0"
@@ -386,31 +387,36 @@ def main() -> int:
             for (xx, yy) in layer:
                 fig.patches.append(Circle(inch(xx, yy), 0.026 * sc / W_, transform=fig.transFigure, fc="white",
                                           ec=NB, lw=1.0 * sc, zorder=z + 1))
-    # the task policy learned on the original hand, beside it (user, 2026-11-28: no virtual object, no overlap)
-    nn_icon(1.24, top - 0.36, 0.75, z=9)
-    fig.text(*inch(1.25, top - 0.25), "task policy $\\pi_O$", fontsize=5.6, ha="center", va="bottom", color=INK)
-    rx = 1.55
-    box(rx, top - 0.47, 1.86, 0.43, "#eaf1fa", "#b9cce4", r=0.05, lw=0.6)
+    # Compact mechanism inset and a recorded learned-policy rollout leading to pi_O.
+    rx = 1.08
+    box(rx, TB + 0.14, 0.70, 0.49, "#eaf1fa", "#b9cce4", r=0.04, lw=0.6)
     fin = crop_white(np.asarray(Image.open(CAD / "finger_side.png").convert("RGB"))[:, 705:])
-    image(white_to_alpha(fin, "#eaf1fa"), rx + 0.06, top - 0.43, fit=(1.05, 0.36))
-    fig.text(*inch(rx + 1.46, top - 0.26), "crossed\nfour-bar\nfinger", fontsize=5.8, ha="center", va="center",
-             color=INK2, linespacing=1.0)
-    fig.text(*inch(rx + 0.93, top - 0.54), "\u2193", fontsize=10, ha="center", va="center", color="#8a8a87", **BOLD)
-    box(rx, TB + 0.04, 1.86, top - 0.61 - TB - 0.04, "#f6f1e6", "#dccfb3", r=0.05, lw=0.6)
-    plabel(rx + 0.04, top - 0.64, "b", "new contact interface")
+    image(white_to_alpha(fin, "#eaf1fa"), rx + 0.03, TB + 0.17, fit=(0.64, 0.30))
+    fig.text(*inch(rx + 0.35, TB + 0.57), "crossed four-bar", fontsize=4.6,
+             ha="center", va="top", color=INK2)
+    rollout = np.asarray(Image.open(CAD / "rl_cube_training_rollout.png").convert("RGB"))
+    image(rollout, 1.84, TB + 0.14, w=0.98)
+    fig.text(*inch(2.33, top - 0.025), "RL rollout", fontsize=5.4, ha="center", va="top", color=INK)
+    arrow((2.83, TB + 0.42), (2.97, TB + 0.42), col="#8a8a87", lw=0.8)
+    nn_icon(3.03, TB + 0.42, 0.95, z=9)
+    fig.text(*inch(3.15, top - 0.12), "$\\pi_O$", fontsize=6.0, ha="center", va="top", color=INK)
+    # ---- (b): a separate row below (a), aligned with (c) and (d) in the reading order
+    b_y, b_h = TB - 0.46, 0.42
+    box(0.07, b_y, W_ - 0.14, b_h, "#f6f1e6", "#dccfb3", r=0.05, lw=0.6)
+    plabel(0.10, b_y + b_h - 0.04, "b", "new contact interface")
     names = (("nari", "tactile"), ("honeycomb", "compliant"), ("traction", "traction"), ("soft", "gel pad"))
     for k, (kk, nm) in enumerate(names):
-        cx, cy = rx + 0.08 + k * 0.45, TB + 0.16
-        ax = fig.add_axes((*inch(cx, cy), 0.34 / W_, 0.22 / H_))
+        cx, cy = 0.48 + k * 0.80, b_y + 0.10
+        ax = fig.add_axes((*inch(cx - 0.32, cy), 0.64 / W_, 0.18 / H_))
         fit_icon(ax, kk)
-        fig.text(*inch(cx + 0.17, cy - 0.01), nm, fontsize=5.2, ha="center", va="top", color=INK2)
+        fig.text(*inch(cx, cy - 0.01), nm, fontsize=5.2, ha="center", va="top", color=INK2)
     # ---- (c) the principle: a thicker pad, two ways to redesign; what each keeps of O's motion (simulated fingers,
     # 3 -> 7 mm): the contact surfaces' path c(q) in the proximal pad's frame (the contact Jacobian) or the skeleton's
     # (the fingertip on the link line). Data: design/output/paper/fig1_paths_ORU.json (fig1_paths.py)
     TEAL_ = "#3F9AA0"
     paths = json.load(open(ROOT / "design" / "output" / "paper" / "fig1_paths_ORU.json"))
     qd = np.linspace(0.0, 120.0, len(paths["O"]["contact"]))
-    yc = TB - 0.06
+    yc = TB - 0.52
     plabel(0.07, yc, "c", "re-design optimization")
     # illustrative (user, 2026-11-28: a schematic like a design-concept figure, not a plot): O's finger dashed, the
     # redesign solid, flexed to one pose, differences exaggerated. CoDe: thicker interfaces whose contact faces sit where
@@ -479,8 +485,8 @@ def main() -> int:
     # quantity is the distal pad's surface seen from the proximal pad, with O's dashed (user, 2026-11-28: no numbers)
     DEPTH = {"O": 3.0, "mrmid_free": 4.0, "conv_e25": 7.0}  # contact-surface depth below the link line (3 + Delta t)
     BONE = "#5b5b59"
-    for j, (key, nm, col, verdict) in enumerate((("mrmid_free", "Contact-Centric\nDesign", BLUE_, "pad surface kept"),
-                                                  ("conv_e25", "Skeleton-Centric\nDesign", TEAL_, "skeleton kept,\npad surface drifts"))):
+    for j, (key, nm, col, verdict) in enumerate((("mrmid_free", "CoDe", BLUE_, "pad surface kept"),
+                                                  ("conv_e25", "Skeleton", TEAL_, "pad surface drifts"))):
         ax = fig.add_axes(((1.80 + j * 0.84) / W_, (yc - 1.00) / H_, 0.82 / W_, 0.94 / H_))
         # everything in the finger-base frame (the link line at y = 0): the distal link from the fingertip data, the
         # pad surfaces from the contact-point data moved down by each hand's contact-surface depth
@@ -529,49 +535,45 @@ def main() -> int:
         ax.text(50, -46, verdict, fontsize=5.2, color=col, ha="center", va="top", linespacing=1.1)
     fig.text(*inch(2.55, yc - 1.00), "dashed: the original hand", fontsize=5.0,
              color=INK2, ha="center", va="top")
-    fig.text(*inch(W_ / 2, yc - 1.12), "CoDe keeps the contact surfaces' motion and lets the skeleton change",
-             fontsize=5.8, ha="center", va="top", color=BLUE_, **BOLD)
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
     # thicker interface; on CoDe it keeps working, so the interface can be evaluated through it. Finger walk, Isaac Lab,
     # 7 mm, the share of O's performance kept (report/study4/data/rl_transfer.json, mean of the training seeds).
-    yd = yc - 1.24
+    yd = yc - 1.10
     plabel(0.07, yd, "d", "policy transfer")
     rl = json.load(open(ROOT / "report" / "study4" / "data" / "rl_transfer.json"))["tasks"]["walk"]["ratio"]
     kept = {"O": 1.0, "MRM": float(np.mean(rl["MRM"])), "U": float(np.mean(rl["U"]))}
     # the policy: a small neural network, labelled pi_O, then the task it runs (the finger-walk render), then the hands
     nx0, ny0 = 0.12, yd - 0.76
-    nn_icon(nx0 + 0.02, ny0 + 0.26, 0.95, z=2)
-    fig.text(*inch(0.08, ny0 + 0.50), "same task policy $\\pi_O$", fontsize=5.8, ha="left", va="bottom",
+    nn_icon(nx0 + 0.01, ny0 + 0.26, 1.30, z=2)
+    fig.text(*inch(0.08, ny0 + 0.50), "same $\\pi_O$", fontsize=5.8, ha="left", va="bottom",
              color=INK)
     walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_O.png")
-    wax = fig.add_axes((0.50 / W_, (yd - 0.88) / H_, 0.62 / W_, 0.66 / H_))
+    wax = fig.add_axes((0.60 / W_, (yd - 0.88) / H_, 0.62 / W_, 0.66 / H_))
     wax.imshow(walk); wax.set_aspect("equal"); wax.axis("off")
-    fig.patches.append(FancyArrowPatch(inch(nx0 + 0.33, ny0 + 0.26), inch(0.52, ny0 + 0.26), transform=fig.transFigure,
+    fig.patches.append(FancyArrowPatch(inch(nx0 + 0.43, ny0 + 0.26), inch(0.59, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
     # measured trajectories (user, 2026-11-28: real cube data): mean cumulative cube rotation of the same seed-20
     # policy run unchanged on O, CoDe and Skeleton (report/study4/data/fig1_cube_trace.json)
-    fig.patches.append(FancyArrowPatch(inch(1.12, ny0 + 0.26), inch(1.30, ny0 + 0.26), transform=fig.transFigure,
+    fig.patches.append(FancyArrowPatch(inch(1.23, ny0 + 0.26), inch(1.85, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
-    tax = fig.add_axes((1.42 / W_, (yd - 0.84) / H_, 1.90 / W_, 0.68 / H_))
+    tax = fig.add_axes((2.00 / W_, (yd - 0.775) / H_, 1.25 / W_, 0.55 / H_))
     tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace.json").read_text())
-    rot = {k: np.array(v) / 360.0 for k, v in tr["rotation_deg"].items()}  # turns
+    rot = {k: np.deg2rad(np.array(v)) for k, v in tr["rotation_deg"].items()}  # radians
     tt = np.arange(len(rot["O"])) * tr["dt_s"]
     xo, xc, xu = rot["O"], rot["MRM"], rot["SK"]
     tax.plot(tt, xo, color="#4D4D4D", lw=1.0, ls=(0, (3, 2)), label="O")
     tax.plot(tt, xc, color=BLUE_, lw=1.4, label="CoDe")
     tax.plot(tt, xu, color=TEAL_, lw=1.4, label="Skeleton")
     tax.set_xlim(0, tt[-1]); tax.set_ylim(0, xo.max() * 1.12)
-    tax.set_xticks([0, 10, 20]); tax.set_yticks([0, 1, 2])
+    tax.set_xticks([0, 10, 20]); tax.set_yticks([0, 5, 10, 15])
     tax.tick_params(labelsize=5.2, length=1.5, pad=1)
     for sp in ("top", "right"):
         tax.spines[sp].set_visible(False)
     tax.spines["left"].set_linewidth(0.5); tax.spines["bottom"].set_linewidth(0.5)
-    tax.set_xticklabels(["0", "10", "20 s"]); tax.set_ylabel("cube turns", fontsize=5.6, labelpad=1)
+    tax.set_xticklabels(["0", "10", "20 s"]); tax.set_ylabel("rotation (rad)", fontsize=5.6, labelpad=1)
     tax.text(tt[-1] * 0.98, xo[-1] * 1.04, "O", fontsize=6.0, color="#4D4D4D", ha="right", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.60, xc[len(xc) * 6 // 10] * 1.12, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.98, xu[-1] * 0.66, "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
-    fig.text(*inch(W_ / 2, 0.03), "On CoDe the policy keeps turning the cube; on Skeleton it falls behind", fontsize=5.8,
-             ha="center", va="bottom", color=BLUE_, **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
     out = save_figure(fig, DEST / "fig_cad.pdf")
     print(out, f"{W_} x {H_} in")

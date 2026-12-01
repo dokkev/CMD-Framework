@@ -1,0 +1,5 @@
+{
+  "source_video": "sim/isaaclab/logs/rsl_rl/code_rotate_cube_omnireset_v2/2026-11-25_09-56-28_rotate_cube_O_OmniResetV2_s20_v2e_seg1/videos/play/clip_model_1996_0000.mp4",
+  "frame_index": 120,
+  "description": "Unmodified frame of a learned seed-20 policy rollout, not a recording of optimizer training."
+}
