@@ -557,7 +557,7 @@ def main() -> int:
     # the policy: a small neural network, labelled pi_O, then the task it runs (the finger-walk render), then the hands
     nx0, ny0 = 0.12, yd - 0.74
     nn_icon(nx0 + 0.01, ny0 + 0.26, 1.30, z=2)
-    fig.text(*inch(0.10, ny0 + 0.46), "same $\\pi_O$", fontsize=5.8, ha="left", va="bottom",
+    fig.text(*inch(0.30, ny0 + 0.44), "same learned\npolicy $\\pi_O$", fontsize=5.8, ha="center", va="bottom", linespacing=1.0,
              color=INK)
     walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_MRM.png")  # the redesign, its thicker interface recoloured
     wax = fig.add_axes((0.56 / W_, (yd - 0.86) / H_, 1.00 / W_, 0.78 / H_))
