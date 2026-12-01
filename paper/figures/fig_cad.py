@@ -387,7 +387,7 @@ def main() -> int:
             for (xx, yy) in layer:
                 fig.patches.append(Circle(inch(xx, yy), 0.026 * sc / W_, transform=fig.transFigure, fc="white",
                                           ec=NB, lw=1.0 * sc, zorder=z + 1))
-    # Compact mechanism inset and a recorded learned-policy rollout leading to pi_O.
+    # Compact mechanism inset and a recorded learned-policy rollout.
     rx = 0.94
     box(rx, TB + 0.14, 0.70, 0.49, "#eaf1fa", "#b9cce4", r=0.04, lw=0.6)
     fin = crop_white(np.asarray(Image.open(CAD / "finger_side.png").convert("RGB"))[:, 705:])
@@ -399,7 +399,6 @@ def main() -> int:
     fig.text(*inch(2.25, top - 0.025), "policy training", fontsize=5.4, ha="center", va="top", color=INK)
     arrow((2.83, TB + 0.42), (2.97, TB + 0.42), col="#8a8a87", lw=0.8)
     nn_icon(3.03, TB + 0.42, 0.95, z=9)
-    fig.text(*inch(3.15, top - 0.12), "$\\pi_O$", fontsize=6.0, ha="center", va="top", color=INK)
     # ---- (b): a separate row below (a), aligned with (c) and (d) in the reading order
     # (user, 2026-11-29): (b) as a 2 x 2 block beside the redesign landscape of (c); CoDe vs Skeleton on their own row
     b_y = TB - 0.04 - 0.78 - 0.60 - 0.06
