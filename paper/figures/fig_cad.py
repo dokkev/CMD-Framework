@@ -388,15 +388,15 @@ def main() -> int:
                 fig.patches.append(Circle(inch(xx, yy), 0.026 * sc / W_, transform=fig.transFigure, fc="white",
                                           ec=NB, lw=1.0 * sc, zorder=z + 1))
     # Compact mechanism inset and a recorded learned-policy rollout leading to pi_O.
-    rx = 1.08
+    rx = 0.94
     box(rx, TB + 0.14, 0.70, 0.49, "#eaf1fa", "#b9cce4", r=0.04, lw=0.6)
     fin = crop_white(np.asarray(Image.open(CAD / "finger_side.png").convert("RGB"))[:, 705:])
     image(white_to_alpha(fin, "#eaf1fa"), rx + 0.03, TB + 0.17, fit=(0.64, 0.30))
     fig.text(*inch(rx + 0.35, TB + 0.57), "crossed four-bar", fontsize=4.6,
              ha="center", va="top", color=INK2)
     rollout = np.asarray(Image.open(CAD / "rl_cube_training_rollout.png").convert("RGB"))
-    image(rollout, 1.84, TB + 0.14, w=0.98)
-    fig.text(*inch(2.33, top - 0.025), "policy training", fontsize=5.4, ha="center", va="top", color=INK)
+    image(rollout, 1.70, TB + 0.10, w=1.10)
+    fig.text(*inch(2.25, top - 0.025), "policy training", fontsize=5.4, ha="center", va="top", color=INK)
     arrow((2.83, TB + 0.42), (2.97, TB + 0.42), col="#8a8a87", lw=0.8)
     nn_icon(3.03, TB + 0.42, 0.95, z=9)
     fig.text(*inch(3.15, top - 0.12), "$\\pi_O$", fontsize=6.0, ha="center", va="top", color=INK)
@@ -408,8 +408,8 @@ def main() -> int:
     plabel(0.07, b_y + b_h - 0.04, "b", "new contact interface")
     names = (("nari", "tactile"), ("honeycomb", "compliant"), ("traction", "traction"), ("soft", "gel pad"))
     for k, (kk, nm) in enumerate(names):
-        cx, cy = 0.41 + (k % 2) * 0.70, b_y + 0.92 - (k // 2) * 0.62
-        ax = fig.add_axes((*inch(cx - 0.28, cy), 0.56 / W_, 0.32 / H_))
+        cx, cy = 0.41 + (k % 2) * 0.70, b_y + 0.90 - (k // 2) * 0.70
+        ax = fig.add_axes((*inch(cx - 0.33, cy), 0.66 / W_, 0.48 / H_))
         fit_icon(ax, kk)
         fig.text(*inch(cx, cy - 0.01), nm, fontsize=5.2, ha="center", va="top", color=INK2)
     # ---- (c) the principle: a thicker pad, two ways to redesign; what each keeps of O's motion (simulated fingers,
@@ -560,15 +560,15 @@ def main() -> int:
     fig.text(*inch(0.10, ny0 + 0.46), "same $\\pi_O$", fontsize=5.8, ha="left", va="bottom",
              color=INK)
     walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_O.png")
-    wax = fig.add_axes((0.60 / W_, (yd - 0.80) / H_, 0.62 / W_, 0.62 / H_))
+    wax = fig.add_axes((0.56 / W_, (yd - 0.86) / H_, 1.00 / W_, 0.78 / H_))
     wax.imshow(walk); wax.set_aspect("equal"); wax.axis("off")
-    fig.patches.append(FancyArrowPatch(inch(nx0 + 0.43, ny0 + 0.26), inch(0.59, ny0 + 0.26), transform=fig.transFigure,
+    fig.patches.append(FancyArrowPatch(inch(nx0 + 0.40, ny0 + 0.26), inch(0.56, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
     # measured trajectories (user, 2026-11-28: real cube data): mean cumulative cube rotation of the same seed-20
     # policy run unchanged on O, CoDe and Skeleton (report/study4/data/fig1_cube_trace.json)
-    fig.patches.append(FancyArrowPatch(inch(1.23, ny0 + 0.26), inch(1.85, ny0 + 0.26), transform=fig.transFigure,
+    fig.patches.append(FancyArrowPatch(inch(1.62, ny0 + 0.26), inch(1.84, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
-    tax = fig.add_axes((2.00 / W_, (yd - 0.70) / H_, 1.25 / W_, 0.50 / H_))
+    tax = fig.add_axes((2.28 / W_, (yd - 0.74) / H_, 1.02 / W_, 0.64 / H_))
     tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace.json").read_text())
     rot = {k: np.deg2rad(np.array(v)) for k, v in tr["rotation_deg"].items()}  # radians
     tt = np.arange(len(rot["O"])) * tr["dt_s"]
@@ -585,7 +585,7 @@ def main() -> int:
     tax.set_xticklabels(["0", "10", "20 s"]); tax.set_ylabel("rotation (rad)", fontsize=5.6, labelpad=1)
     tax.text(tt[-1] * 0.98, xo[-1] * 1.04, "O", fontsize=6.0, color="#4D4D4D", ha="right", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.60, xc[len(xc) * 6 // 10] * 1.12, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
-    tax.text(tt[-1] * 0.98, xu[-1] * 0.66, "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
+    tax.text(tt[-1] * 0.98, xu[-1] * 0.55, "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
     out = save_figure(fig, DEST / "fig_cad.pdf")
     print(out, f"{W_} x {H_} in")
