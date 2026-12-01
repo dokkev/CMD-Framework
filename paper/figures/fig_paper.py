@@ -456,7 +456,7 @@ def fig2():
     kax.text(LX + 7, -11.5, "pad", fontsize=5.8, va="center", color=INK2, zorder=36)
     kax.add_patch(_C((LX + 16.5, -11.5), 1.6, fc="#cfcfcd", ec="#6b6b69", lw=0.5, alpha=0.6, zorder=13))
     kax.text(LX + 19, -11.5, "pivot clearance", fontsize=5.8, va="center", color=INK2, zorder=36)
-    save_figure(fig, DEST / "fig_mechanisms.pdf")
+    save_figure(fig, DEST / "fig2.pdf")
     plt.close(fig)
     print("fig2", h)
 
@@ -662,7 +662,7 @@ def fig3():
                for k in ARCH]
     fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(1.0, 1.0), ncol=4, frameon=False, fontsize=6.0,
                handletextpad=0.2, columnspacing=0.8)
-    save_figure(fig, DEST / "fig_study12.pdf")
+    save_figure(fig, DEST / "fig3.pdf")
     plt.close(fig)
     print("fig3", h)
 
@@ -822,7 +822,7 @@ def fig4():
                plt.Rectangle((0, 0), 1, 1, fc="#999", alpha=0.3, label="quartiles over placements")]
     fig.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, (h - 0.64 - LG / 2) / h), ncol=7, frameon=False, fontsize=6.0,
                handletextpad=0.4, columnspacing=1.2, handlelength=1.8)
-    save_figure(fig, Path(os.environ["FIG4_OUT"]) if os.environ.get("FIG4_OUT") else DEST / "fig_study3.pdf")
+    save_figure(fig, Path(os.environ["FIG4_OUT"]) if os.environ.get("FIG4_OUT") else DEST / "fig4.pdf")
     plt.close(fig)
     print("fig4", h)
     pc = lambda v: "--" if v is None else f"{v:.0f}"
@@ -949,7 +949,7 @@ def fig_rl():
         # the governing quantities are in Table II and the text (user, 2026-11-28: none under the bars)
     fig.text(0.02 / W1, (B0 + B1 + BH) / 2 / h, "share of O's performance kept", rotation=90, fontsize=5.8,
              ha="left", va="center")
-    save_figure(fig, DEST / "fig_rl.pdf")
+    save_figure(fig, DEST / "fig5.pdf")
     plt.close(fig)
     print("fig_rl", h)
 

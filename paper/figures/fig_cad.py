@@ -586,7 +586,7 @@ def main() -> int:
     tax.text(tt[-1] * 0.55, xc[len(xc) * 6 // 10] * 1.30, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.98, xu[-1] + 0.06 * xo.max(), "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="bottom", **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
-    out = save_figure(fig, DEST / "fig_cad.pdf")
+    out = save_figure(fig, DEST / "fig1.pdf")
     print(out, f"{W_} x {H_} in")
     return 0
 
