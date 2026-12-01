@@ -396,7 +396,7 @@ def main() -> int:
              ha="center", va="top", color=INK2)
     rollout = np.asarray(Image.open(CAD / "rl_cube_training_rollout.png").convert("RGB"))
     image(rollout, 1.84, TB + 0.14, w=0.98)
-    fig.text(*inch(2.33, top - 0.025), "RL rollout", fontsize=5.4, ha="center", va="top", color=INK)
+    fig.text(*inch(2.33, top - 0.025), "policy training", fontsize=5.4, ha="center", va="top", color=INK)
     arrow((2.83, TB + 0.42), (2.97, TB + 0.42), col="#8a8a87", lw=0.8)
     nn_icon(3.03, TB + 0.42, 0.95, z=9)
     fig.text(*inch(3.15, top - 0.12), "$\\pi_O$", fontsize=6.0, ha="center", va="top", color=INK)
