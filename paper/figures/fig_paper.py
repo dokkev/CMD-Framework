@@ -831,7 +831,7 @@ def fig4():
         f = lambda rp: "$" + f"{rp[0]:+.2f}".replace("+0.", ".").replace("-0.", "-.") + ("^*" if rp[1] < 0.05 else "") + "$"
         return f"{f(t[('rho_pt', k_)])} ({f(t[('rho_hy', k_)])})"
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{2.4pt}",
-             r"  \caption{Drake tasks: $E$ (\%) at $7$\,mm under point contact, hydroelastic in parentheses; $\rho$: Spearman correlation of $E$ with each change over $16$--$18$ redesigns, $^*$: $p<0.05$}",
+             r"  \caption{Drake tasks: $E$ (\%) at $7$\,mm and its correlation with each change ($^*$: $p<0.05$)}",
              r"  \label{tab:tasks}", r"  \begin{tabular}{lccccc}", r"    \toprule",
              r"    & \multicolumn{3}{c}{$E$, point (hydro.)} & \multicolumn{2}{c}{$\rho$, point (hydro.)} \\",
              r"    \cmidrule(lr){2-4} \cmidrule(lr){5-6}",
@@ -1037,7 +1037,7 @@ def table():
         num = f"{v:.0f}"
         return f"$\\mathbf{{{num}}}$" if hh == "C" else f"${num}$"
     lines = [r"\begin{table}[t]", r"  \centering", r"  \scriptsize", r"  \setlength{\tabcolsep}{1.2pt}",
-             r"  \caption{Effect error $E$ (\%) at $7$\,mm across simulators, contact models and commands. fric.: friction $1.3\to2.0$; stiff.: contact stiffness; compl.: a thicker, softer interface; conv.: a crowned interface; commands (friction change): joint torque, close at touch, contact force, and a setpoint re-referenced to $O$'s contact}",
+             r"  \caption{Effect error $E$ (\%) at $7$\,mm across simulators, contact models and commands}",
              r"  \label{tab:robust}", r"  \resizebox{\columnwidth}{!}{%", f"  \\begin{{tabular}}{{l{'r' * n}}}", r"    \toprule",
              "    & " + " & ".join(head1) + r" \\", "    " + " ".join(rules),
              "    & " + " & ".join(name for name, _ in cols) + r" \\", r"    \midrule",
