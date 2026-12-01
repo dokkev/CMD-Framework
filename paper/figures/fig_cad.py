@@ -328,7 +328,7 @@ def main() -> int:
     BOLD = dict(fontweight="bold", family="Nimbus Sans")
     # Single-column flow with (a)-(d) at the same panel level. The interface choices get their own row between (a) and
     # (c), and the transfer plot is compact so the policy, hand and result share the visual emphasis.
-    W_, H_ = 3.45, 3.60
+    W_, H_ = 3.45, 3.44
     fig = plt.figure(figsize=(W_, H_))
     conc = json.load(open(ROOT / "report" / "study3" / "data" / "isaac_conclusion_study3.json"))["hands"]
     sync = json.load(open(ROOT / "report" / "study3" / "data" / "fig4_sync.json"))["tasks"]
@@ -367,7 +367,7 @@ def main() -> int:
 
     top = H_ - 0.03
     # ---- (a): the original hand, its learned policy and the crossed four-bar finger
-    TB = top - 0.88  # the top (a) panel's bottom
+    TB = top - 0.82  # the top (a) panel's bottom
     box(0.02, TB, W_ - 0.04, top - TB, "none", "0.55", r=0.08, lw=0.7, ls=(0, (3, 2)))
     plabel(0.07, top - 0.04, "a", "original design")
     hand = usd_render(CAD / "hand_usd_relaxed.png")
@@ -401,13 +401,14 @@ def main() -> int:
     nn_icon(3.03, TB + 0.42, 0.95, z=9)
     fig.text(*inch(3.15, top - 0.12), "$\\pi_O$", fontsize=6.0, ha="center", va="top", color=INK)
     # ---- (b): a separate row below (a), aligned with (c) and (d) in the reading order
-    b_y, b_h = TB - 0.46, 0.42
-    box(0.07, b_y, W_ - 0.14, b_h, "#f6f1e6", "#dccfb3", r=0.05, lw=0.6)
+    # (user, 2026-11-29): (b) as a 2 x 2 block beside the redesign landscape of (c); CoDe vs Skeleton on their own row
+    b_y, b_h = TB - 0.90, 0.86
+    box(0.07, b_y, 1.42, b_h, "#f6f1e6", "#dccfb3", r=0.05, lw=0.6)
     plabel(0.10, b_y + b_h - 0.04, "b", "new contact interface")
     names = (("nari", "tactile"), ("honeycomb", "compliant"), ("traction", "traction"), ("soft", "gel pad"))
     for k, (kk, nm) in enumerate(names):
-        cx, cy = 0.48 + k * 0.80, b_y + 0.10
-        ax = fig.add_axes((*inch(cx - 0.32, cy), 0.64 / W_, 0.18 / H_))
+        cx, cy = 0.44 + (k % 2) * 0.70, b_y + 0.43 - (k // 2) * 0.34
+        ax = fig.add_axes((*inch(cx - 0.30, cy), 0.60 / W_, 0.26 / H_))
         fit_icon(ax, kk)
         fig.text(*inch(cx, cy - 0.01), nm, fontsize=5.2, ha="center", va="top", color=INK2)
     # ---- (c) the principle: a thicker pad, two ways to redesign; what each keeps of O's motion (simulated fingers,
@@ -416,8 +417,8 @@ def main() -> int:
     TEAL_ = "#3F9AA0"
     paths = json.load(open(ROOT / "design" / "output" / "paper" / "fig1_paths_ORU.json"))
     qd = np.linspace(0.0, 120.0, len(paths["O"]["contact"]))
-    yc = TB - 0.52
-    plabel(0.07, yc, "c", "re-design optimization")
+    yc = TB - 0.06
+    plabel(1.58, yc, "c", "re-design optimization")
     # illustrative (user, 2026-11-28: a schematic like a design-concept figure, not a plot): O's finger dashed, the
     # redesign solid, flexed to one pose, differences exaggerated. CoDe: thicker interfaces whose contact faces sit where
     # O's do, the skeleton (links and fingertip) moved; Coverage: the contact faces themselves moved.
@@ -449,7 +450,7 @@ def main() -> int:
         ax.plot(*tip, marker="o", ms=2.2, color=col, zorder=5)
     from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
     from matplotlib.colors import LinearSegmentedColormap
-    lax = fig.add_axes((0.05 / W_, (yc - 1.10) / H_, 1.55 / W_, 1.04 / H_), projection="3d")
+    lax = fig.add_axes((1.60 / W_, (yc - 0.90) / H_, 1.80 / W_, 0.84 / H_), projection="3d")
     gx, gy = np.meshgrid(np.linspace(-1, 1, 60), np.linspace(-1, 1, 60))
     zz = (0.55 + 0.25 * (gx ** 2 + gy ** 2) - 0.55 * np.exp(-((gx - 0.45) ** 2 + (gy + 0.35) ** 2) / 0.10)
           - 0.28 * np.exp(-((gx + 0.50) ** 2 + (gy - 0.40) ** 2) / 0.12))
@@ -471,14 +472,13 @@ def main() -> int:
     lax.plot(path[:, 0], path[:, 1], pz, color="#fff3d6", lw=1.4, zorder=10)
     lax.scatter([path[0, 0]], [path[0, 1]], [pz[0]], color="#4D4D4D", s=8, zorder=11, depthshade=False)
     lax.scatter([path[-1, 0]], [path[-1, 1]], [pz[-1]], color=BLUE_, s=14, zorder=11, depthshade=False)
-    fig.text(*inch(0.10, yc - 0.20), "O + new interface", fontsize=5.0, color=INK, ha="left", va="top")
+    fig.text(*inch(1.62, yc - 0.22), "O + new interface", fontsize=5.0, color=INK, ha="left", va="top")
     lax.text(path[-1, 0] + 0.05, path[-1, 1], pz[-1] - 0.25, "CoDe", fontsize=6.0, color=BLUE_, ha="left", zorder=12, **BOLD)
     zc = 0.55 + 0.25 * (0.5 ** 2 + 0.4 ** 2) - 0.28 - 0.55 * np.exp(-((-0.95) ** 2 + 0.75 ** 2) / 0.10)
     lax.scatter([-0.50], [0.40], [zc + 0.02], color=TEAL_, s=12, zorder=11, depthshade=False)
     lax.text(-0.50, 0.40, zc + 0.22, "Skeleton", fontsize=5.6, color=TEAL_, ha="center", zorder=12, **BOLD)
     lax.set_axis_off(); lax.view_init(elev=32, azim=-58); lax.set_box_aspect((1, 1, 0.55), zoom=1.45)
-    fig.patches.append(FancyArrowPatch(inch(1.62, yc - 0.56), inch(1.78, yc - 0.56), transform=fig.transFigure,
-                                       arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
+    y3 = yc - 0.92  # the CoDe vs Skeleton row
     # the distal pad's contact-point path seen from the proximal pad, overlaid on O's (user, 2026-11-28: data, not a
     # schematic); design/output/paper/fig1_paths_ORU.json, 3 -> 7 mm, q = 0..120 deg
     # a finger at three flexions, from the data (fig1_paths_ORU.json): bones dark grey, interfaces filled; the tracked
@@ -487,7 +487,7 @@ def main() -> int:
     BONE = "#5b5b59"
     for j, (key, nm, col, verdict) in enumerate((("mrmid_free", "CoDe", BLUE_, "pad surface kept"),
                                                   ("conv_e25", "Skeleton", TEAL_, "pad surface drifts"))):
-        ax = fig.add_axes(((1.80 + j * 0.84) / W_, (yc - 1.00) / H_, 0.82 / W_, 0.94 / H_))
+        ax = fig.add_axes(((0.70 + j * 1.20) / W_, (y3 - 0.66) / H_, 0.78 / W_, 0.66 / H_))
         # everything in the finger-base frame (the link line at y = 0): the distal link from the fingertip data, the
         # pad surfaces from the contact-point data moved down by each hand's contact-surface depth
         def geo(k):
@@ -533,22 +533,22 @@ def main() -> int:
         ax.set_xlim(-4, 100); ax.set_ylim(-52, 36); ax.set_aspect("equal"); ax.axis("off")
         ax.text(50, 34, nm, fontsize=5.8, color=col, ha="center", va="top", linespacing=1.0, **BOLD)
         ax.text(50, -46, verdict, fontsize=5.2, color=col, ha="center", va="top", linespacing=1.1)
-    fig.text(*inch(2.55, yc - 1.00), "dashed: the original hand", fontsize=5.0,
+    fig.text(*inch(W_ / 2, y3 - 0.70), "dashed: the original hand", fontsize=5.0,
              color=INK2, ha="center", va="top")
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
     # thicker interface; on CoDe it keeps working, so the interface can be evaluated through it. Finger walk, Isaac Lab,
     # 7 mm, the share of O's performance kept (report/study4/data/rl_transfer.json, mean of the training seeds).
-    yd = yc - 1.10
+    yd = y3 - 0.76
     plabel(0.07, yd, "d", "policy transfer")
     rl = json.load(open(ROOT / "report" / "study4" / "data" / "rl_transfer.json"))["tasks"]["walk"]["ratio"]
     kept = {"O": 1.0, "MRM": float(np.mean(rl["MRM"])), "U": float(np.mean(rl["U"]))}
     # the policy: a small neural network, labelled pi_O, then the task it runs (the finger-walk render), then the hands
-    nx0, ny0 = 0.12, yd - 0.76
+    nx0, ny0 = 0.12, yd - 0.70
     nn_icon(nx0 + 0.01, ny0 + 0.26, 1.30, z=2)
     fig.text(*inch(0.08, ny0 + 0.50), "same $\\pi_O$", fontsize=5.8, ha="left", va="bottom",
              color=INK)
     walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_O.png")
-    wax = fig.add_axes((0.60 / W_, (yd - 0.88) / H_, 0.62 / W_, 0.66 / H_))
+    wax = fig.add_axes((0.60 / W_, (yd - 0.80) / H_, 0.62 / W_, 0.62 / H_))
     wax.imshow(walk); wax.set_aspect("equal"); wax.axis("off")
     fig.patches.append(FancyArrowPatch(inch(nx0 + 0.43, ny0 + 0.26), inch(0.59, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
@@ -556,7 +556,7 @@ def main() -> int:
     # policy run unchanged on O, CoDe and Skeleton (report/study4/data/fig1_cube_trace.json)
     fig.patches.append(FancyArrowPatch(inch(1.23, ny0 + 0.26), inch(1.85, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
-    tax = fig.add_axes((2.00 / W_, (yd - 0.775) / H_, 1.25 / W_, 0.55 / H_))
+    tax = fig.add_axes((2.00 / W_, (yd - 0.70) / H_, 1.25 / W_, 0.50 / H_))
     tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace.json").read_text())
     rot = {k: np.deg2rad(np.array(v)) for k, v in tr["rotation_deg"].items()}  # radians
     tt = np.arange(len(rot["O"])) * tr["dt_s"]
