@@ -473,7 +473,7 @@ def main() -> int:
     lax.plot(path[:, 0], path[:, 1], pz, color="#fff3d6", lw=1.4, zorder=10)
     lax.scatter([path[0, 0]], [path[0, 1]], [pz[0]], color="#4D4D4D", s=8, zorder=11, depthshade=False)
     lax.scatter([path[-1, 0]], [path[-1, 1]], [pz[-1]], color=BLUE_, s=14, zorder=11, depthshade=False)
-    fig.text(*inch(1.45, yc - 0.22), "O + new interface", fontsize=5.0, color=INK, ha="left", va="top")
+    fig.text(*inch(1.45, yc - 0.22), "O + new interface", fontsize=6.0, color=INK, ha="left", va="top")
     zc = 0.55 + 0.25 * (0.5 ** 2 + 0.4 ** 2) - 0.28 - 0.55 * np.exp(-((-0.95) ** 2 + 0.75 ** 2) / 0.10)
     lax.scatter([-0.50], [0.40], [zc + 0.02], color=TEAL_, s=12, zorder=11, depthshade=False)
     lax.set_axis_off(); lax.view_init(elev=32, azim=-58); lax.set_box_aspect((1, 1, 0.55), zoom=1.45)
@@ -532,8 +532,8 @@ def main() -> int:
             else:  # CoDe on O's distal pad surface
                 ax.plot(*np.array([co[k_] - LP * d_, co[k_]]).T, color=INK, lw=0.5, ls=(0, (1.6, 1.8)), zorder=5)
         ax.set_xlim(-4, 100); ax.set_ylim(-52, 36); ax.set_aspect("equal"); ax.axis("off")
-        ax.text(50, 34, nm, fontsize=5.8, color=col, ha="center", va="top", linespacing=1.0, **BOLD)
-        ax.text(50, -46, verdict, fontsize=5.2, color=col, ha="center", va="top", linespacing=1.1)
+        ax.text(50, 34, nm, fontsize=6.8, color=col, ha="center", va="top", linespacing=1.0, **BOLD)
+        ax.text(50, -46, verdict, fontsize=6.2, color=col, ha="center", va="top", linespacing=1.1)
     from mpl_toolkits.mplot3d import proj3d
     fig.canvas.draw()
 
@@ -545,8 +545,8 @@ def main() -> int:
         fig.patches.append(FancyArrowPatch(land_xy(*p3), (b.x0 + b.width / 2, b.y1), transform=fig.transFigure,
                                            arrowstyle="-|>", mutation_scale=6, lw=0.7, color=col, alpha=0.8,
                                            shrinkA=4, shrinkB=2, connectionstyle="arc3,rad=0.15", zorder=4))
-    fig.text(*inch(2.40, y3 - 0.64), "dashed: the original hand", fontsize=5.0,
-             color=INK2, ha="center", va="top")
+    fig.text(*inch(2.45, y3 - 0.03), "dashed:\nthe original\nhand", fontsize=5.4, color=INK2, ha="center", va="top",
+             linespacing=1.0)
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
     # thicker interface; on CoDe it keeps working, so the interface can be evaluated through it. Finger walk, Isaac Lab,
     # 7 mm, the share of O's performance kept (report/study4/data/rl_transfer.json, mean of the training seeds).
@@ -557,16 +557,16 @@ def main() -> int:
     # the policy: a small neural network, labelled pi_O, then the task it runs (the finger-walk render), then the hands
     nx0, ny0 = 0.12, yd - 0.74
     nn_icon(nx0 + 0.01, ny0 + 0.26, 1.30, z=2)
-    fig.text(*inch(0.30, ny0 + 0.44), "same learned\npolicy $\\pi_O$", fontsize=5.8, ha="center", va="bottom", linespacing=1.0,
+    fig.text(*inch(0.30, ny0 + 0.44), "same learned\npolicy", fontsize=5.8, ha="center", va="bottom", linespacing=1.0,
              color=INK)
     walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_MRM.png")  # the redesign, its thicker interface recoloured
-    wax = fig.add_axes((0.56 / W_, (yd - 0.86) / H_, 1.00 / W_, 0.78 / H_))
+    wax = fig.add_axes((0.62 / W_, (yd - 0.80) / H_, 0.78 / W_, 0.64 / H_))
     wax.imshow(walk); wax.set_aspect("equal"); wax.axis("off")
     fig.patches.append(FancyArrowPatch(inch(nx0 + 0.40, ny0 + 0.26), inch(0.56, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
     # measured trajectories (user, 2026-11-28: real cube data): mean cumulative cube rotation of the same seed-20
     # policy run unchanged on O, CoDe and Skeleton (report/study4/data/fig1_cube_trace.json)
-    fig.patches.append(FancyArrowPatch(inch(1.62, ny0 + 0.26), inch(1.84, ny0 + 0.26), transform=fig.transFigure,
+    fig.patches.append(FancyArrowPatch(inch(1.48, ny0 + 0.26), inch(1.84, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
     tax = fig.add_axes((2.28 / W_, (yd - 0.74) / H_, 1.02 / W_, 0.64 / H_))
     tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace_drake.json").read_text())
