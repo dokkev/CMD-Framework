@@ -404,12 +404,12 @@ def main() -> int:
     # (user, 2026-11-29): (b) as a 2 x 2 block beside the redesign landscape of (c); CoDe vs Skeleton on their own row
     b_y = TB - 0.04 - 0.92 - 0.66 - 0.06
     b_h = TB - 0.04 - b_y
-    box(0.02, b_y, 1.47, b_h, "#f6f1e6", "#dccfb3", r=0.05, lw=0.6)
+    box(0.02, b_y, 1.27, b_h, "#f6f1e6", "#dccfb3", r=0.05, lw=0.6)
     plabel(0.07, b_y + b_h - 0.04, "b", "new contact interface")
     names = (("nari", "tactile"), ("honeycomb", "compliant"), ("traction", "traction"), ("soft", "gel pad"))
     for k, (kk, nm) in enumerate(names):
-        cx, cy = 0.41 + (k % 2) * 0.70, b_y + 0.90 - (k // 2) * 0.70
-        ax = fig.add_axes((*inch(cx - 0.33, cy), 0.66 / W_, 0.48 / H_))
+        cx, cy = 0.36 + (k % 2) * 0.60, b_y + 0.92 - (k // 2) * 0.70
+        ax = fig.add_axes((*inch(cx - 0.26, cy), 0.52 / W_, 0.42 / H_))
         fit_icon(ax, kk)
         fig.text(*inch(cx, cy - 0.01), nm, fontsize=5.2, ha="center", va="top", color=INK2)
     # ---- (c) the principle: a thicker pad, two ways to redesign; what each keeps of O's motion (simulated fingers,
@@ -419,7 +419,7 @@ def main() -> int:
     paths = json.load(open(ROOT / "design" / "output" / "paper" / "fig1_paths_ORU.json"))
     qd = np.linspace(0.0, 120.0, len(paths["O"]["contact"]))
     yc = TB - 0.06
-    plabel(1.60, yc, "c", "re-design optimization")
+    plabel(1.40, yc, "c", "re-design optimization")
     # illustrative (user, 2026-11-28: a schematic like a design-concept figure, not a plot): O's finger dashed, the
     # redesign solid, flexed to one pose, differences exaggerated. CoDe: thicker interfaces whose contact faces sit where
     # O's do, the skeleton (links and fingertip) moved; Coverage: the contact faces themselves moved.
@@ -451,7 +451,7 @@ def main() -> int:
         ax.plot(*tip, marker="o", ms=2.2, color=col, zorder=5)
     from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
     from matplotlib.colors import LinearSegmentedColormap
-    lax = fig.add_axes((1.60 / W_, (yc - 0.90) / H_, 1.80 / W_, 0.84 / H_), projection="3d")
+    lax = fig.add_axes((1.48 / W_, (yc - 0.90) / H_, 1.92 / W_, 0.84 / H_), projection="3d")
     gx, gy = np.meshgrid(np.linspace(-1, 1, 60), np.linspace(-1, 1, 60))
     zz = (0.55 + 0.25 * (gx ** 2 + gy ** 2) - 0.55 * np.exp(-((gx - 0.45) ** 2 + (gy + 0.35) ** 2) / 0.10)
           - 0.28 * np.exp(-((gx + 0.50) ** 2 + (gy - 0.40) ** 2) / 0.12))
@@ -473,7 +473,7 @@ def main() -> int:
     lax.plot(path[:, 0], path[:, 1], pz, color="#fff3d6", lw=1.4, zorder=10)
     lax.scatter([path[0, 0]], [path[0, 1]], [pz[0]], color="#4D4D4D", s=8, zorder=11, depthshade=False)
     lax.scatter([path[-1, 0]], [path[-1, 1]], [pz[-1]], color=BLUE_, s=14, zorder=11, depthshade=False)
-    fig.text(*inch(1.65, yc - 0.22), "O + new interface", fontsize=5.0, color=INK, ha="left", va="top")
+    fig.text(*inch(1.45, yc - 0.22), "O + new interface", fontsize=5.0, color=INK, ha="left", va="top")
     zc = 0.55 + 0.25 * (0.5 ** 2 + 0.4 ** 2) - 0.28 - 0.55 * np.exp(-((-0.95) ** 2 + 0.75 ** 2) / 0.10)
     lax.scatter([-0.50], [0.40], [zc + 0.02], color=TEAL_, s=12, zorder=11, depthshade=False)
     lax.set_axis_off(); lax.view_init(elev=32, azim=-58); lax.set_box_aspect((1, 1, 0.55), zoom=1.45)
@@ -487,7 +487,7 @@ def main() -> int:
     panel_ax = {}
     for j, (key, nm, col, verdict) in enumerate((("conv_e25", "Skeleton", TEAL_, "pad surface drifts"),
                                                   ("mrmid_free", "CoDe", BLUE_, "pad surface kept"))):
-        ax = fig.add_axes(((1.62 + j * 0.92) / W_, (y3 - 0.66) / H_, 0.84 / W_, 0.66 / H_))
+        ax = fig.add_axes(((1.46 + j * 1.02) / W_, (y3 - 0.66) / H_, 0.92 / W_, 0.66 / H_))
         panel_ax[key] = ax
         # everything in the finger-base frame (the link line at y = 0): the distal link from the fingertip data, the
         # pad surfaces from the contact-point data moved down by each hand's contact-surface depth
@@ -545,7 +545,7 @@ def main() -> int:
         fig.patches.append(FancyArrowPatch(land_xy(*p3), (b.x0 + b.width / 2, b.y1), transform=fig.transFigure,
                                            arrowstyle="-|>", mutation_scale=6, lw=0.7, color=col, alpha=0.8,
                                            shrinkA=4, shrinkB=2, connectionstyle="arc3,rad=0.15", zorder=4))
-    fig.text(*inch(2.50, y3 - 0.70), "dashed: the original hand", fontsize=5.0,
+    fig.text(*inch(2.40, y3 - 0.70), "dashed: the original hand", fontsize=5.0,
              color=INK2, ha="center", va="top")
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
     # thicker interface; on CoDe it keeps working, so the interface can be evaluated through it. Finger walk, Isaac Lab,
@@ -584,7 +584,7 @@ def main() -> int:
     tax.spines["left"].set_linewidth(0.5); tax.spines["bottom"].set_linewidth(0.5)
     tax.set_xticklabels(["0", "10", "20 s"]); tax.set_ylabel("rotation (rad)", fontsize=5.6, labelpad=1)
     tax.text(tt[-1] * 0.98, xo[-1] * 1.04, "O", fontsize=6.0, color="#4D4D4D", ha="right", va="bottom", **BOLD)
-    tax.text(tt[-1] * 0.60, xc[len(xc) * 6 // 10] * 1.12, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
+    tax.text(tt[-1] * 0.55, xc[len(xc) * 6 // 10] * 1.30, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.98, xu[-1] + 0.06 * xo.max(), "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="bottom", **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
     out = save_figure(fig, DEST / "fig_cad.pdf")
