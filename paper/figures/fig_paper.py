@@ -465,8 +465,8 @@ def fig2():
     kax.plot(*fp, marker="o", ms=2.0, color=INK, zorder=36)
     kax.text(fp[0] + 1.2, fp[1] + 0.7, "$\\mathcal{F}_\\mathrm{prox}$", fontsize=8, ha="left", va="bottom",
              math_fontfamily="stix", zorder=36, path_effects=halo)
-    # t and G_sym (user, 2026-12-01): the contact surfaces' depth below the link line, beside the proximal pad, and the
-    # gap between the pads' joint-side corners (Eq. 2), in the Delta t mark's style
+    # t and G (user, 2026-12-01): the contact surfaces' depth below the link line, beside the proximal pad, and the
+    # gap between the pads' joint-side corners, which Eq. 2's G_sym bounds from below, in the Delta t mark's style
     dim = dict(arrowstyle="<|-|>", lw=0.6, color=INK, mutation_scale=5, shrinkA=0, shrinkB=0)
     p0 = [np.asarray(q_, float) for q_ in cad_pads[0]]
     d0_ = [np.asarray(q_, float) for q_ in cad_pads[1]]
@@ -476,7 +476,7 @@ def fig2():
              path_effects=halo)
     zg = 0.5 * (p0[1][1] + p0[2][1])
     kax.annotate("", xy=(d0_[0][0], zg), xytext=(p0[1][0], zg), arrowprops=dim, zorder=35)
-    kax.text(0.5 * (p0[1][0] + d0_[0][0]), zg + 0.8, "$G_\\mathrm{sym}$", fontsize=7, ha="center", va="bottom",
+    kax.text(0.5 * (p0[1][0] + d0_[0][0]), zg + 0.8, "$G$", fontsize=7, ha="center", va="bottom",
              color=INK, zorder=36, path_effects=halo)
     cpt = np.asarray(cad_pads[1][2], float)
     kax.plot(*cpt, marker="o", ms=3.0, color=INK, zorder=36)
@@ -579,7 +579,7 @@ def fig3():
     fig = plt.figure(figsize=(W, h))
     row_a, row_b = h - 0.15, h / 2 - 0.02
     # (a) left: optimized geometry, one scale
-    label(fig, 0.02, h - 0.02, f"(a) Coverage: optimized designs at $q_{{req}}={q_req:.0f}^\\circ$, {h_rep:.0f} mm pads",
+    label(fig, 0.02, h - 0.02, f"(a) Coverage: optimized designs at $q_{{\\mathrm{{req}}}}={q_req:.0f}^\\circ$, {h_rep:.0f} mm pads",
           h)
     gw = 0.93
     gh = gw * aspect
@@ -591,7 +591,7 @@ def fig3():
                  and float(r["required_flexion_deg"]) == q_req and float(r["thickness_mm"]) == h_rep)
         fig.text((0.04 + i * (gw + 0.02) + gw / 2) / W, (row_a - 0.06) / h, ARCH[key][0], fontsize=6.6,
                  color=ARCH[key][1], ha="center", va="top", fontweight="bold" if key == "cfl" else "normal", family="Nimbus Sans" if key == "cfl" else "Helvetica Light")
-        fig.text((0.04 + i * (gw + 0.02) + gw / 2) / W, (row_a - 0.14 - gh) / h, f"$\\bar C_{{pad}}$ = {100 * c:.0f}%",
+        fig.text((0.04 + i * (gw + 0.02) + gw / 2) / W, (row_a - 0.14 - gh) / h, f"$\\bar C_{{\\mathrm{{pad}}}}$ = {100 * c:.0f}%",
                  fontsize=6.2, color=ARCH[key][1], ha="center", va="top")
     # (a) right: coverage dots, every condition
     for j, q in enumerate((90.0, 120.0, 150.0)):
@@ -607,9 +607,9 @@ def fig3():
                 else:
                     ax.plot(x, 46, ls="none", marker="x", ms=2.8, color=ARCH[key][1], mew=0.7, clip_on=False)
         ax.set_xticks([3, 5, 7, 9]); ax.set_xlim(2, 10); ax.set_ylim(45, 88)
-        ax.set_title(f"$q_{{req}}={q:.0f}^\\circ$", fontsize=6.4, pad=1)
+        ax.set_title(f"$q_{{\\mathrm{{req}}}}={q:.0f}^\\circ$", fontsize=6.4, pad=1)
         if j == 0:
-            ax.set_ylabel("$\\bar C_{pad}$ (%)", labelpad=1)
+            ax.set_ylabel("$\\bar C_{\\mathrm{pad}}$ (%)", labelpad=1)
         else:
             ax.set_yticklabels([])
         if j == 1:
@@ -618,7 +618,7 @@ def fig3():
     # (b) left: how coverage is measured (problem formulation A.3): at each pose of Q_eval the pads' faces, extended,
     # cross at X; a cylinder inscribed in the V touches both faces at the same distance t from X; the pads hold it
     # together over T = T1 & T2 (dark), shown with the smallest and the largest such cylinder
-    label(fig, 0.02, row_b + 0.02, "(b) Coverage evaluation: inscribed cylinder at each $q\\in Q_{eval}$", h)
+    label(fig, 0.02, row_b + 0.02, "(b) Coverage evaluation: inscribed cylinder at each $q\\in Q_\\mathrm{eval}$", h)
     vq = views["cfl"]
     for i, qe in enumerate((90.0, 105.0, 120.0)):
         ax = fig.add_axes(((0.06 + i * 1.36) / W, 0.12 / h, 1.30 / W, (row_b - 0.38) / h))
@@ -648,8 +648,6 @@ def fig3():
             for tt in np.linspace(max(lo, 0.35 * hi), hi, 4):  # inscribed cylinders over T
                 ctr = X + bis * tt / np.cos(alpha)
                 ax.add_patch(Circle(ctr, tt * np.tan(alpha), fc="none", ec=GREEN, lw=0.6, zorder=22))
-            ax.plot(*X, marker="x", ms=4.0, mew=1.0, color=INK, zorder=26)
-            ax.text(X[0] + 2, X[1] + 2, "$X$", fontsize=6.2, zorder=27)
         ax.set_xlim(-42, 96); ax.set_ylim(-82, 20)
         ax.set_title(f"$q={qe:.0f}^\\circ$", fontsize=6.4, pad=1)
     label(fig, 4.05, row_b + 0.02, "(c) Redesign, $3\\to5,7,9$ mm", h)
@@ -680,7 +678,7 @@ def fig3():
                 else:
                     ax.plot(x, YHI - 0.6, ls="none", marker="x", ms=2.8, color=ARCH[key][1], mew=0.7, clip_on=False)
         ax.set_xticks([5, 7, 9]); ax.set_xlim(4, 10); ax.set_ylim(0, YHI)
-        ax.set_title(f"$q_{{req}}={q:.0f}^\\circ$", fontsize=6.4, pad=1)
+        ax.set_title(f"$q_{{\\mathrm{{req}}}}={q:.0f}^\\circ$", fontsize=6.4, pad=1)
         if j == 0:
             ax.set_ylabel("$\\Delta^{\\mathrm{prox}}_\\mathrm{distal}$ (mm)", labelpad=1)
         else:
@@ -838,7 +836,7 @@ def fig4():
                 r_ = spearmanr([src[hh]["E"] for hh in hm], [hdall[hh][k_] for hh in hm])
                 tab[key][("rho_" + mdl, k_)] = (r_.correlation, r_.pvalue)
     if FIG4_BIAS:
-        handles = [plt.Line2D([], [], color=INK, lw=0.9, label="0: the interface's effect as O measures it"),
+        handles = [plt.Line2D([], [], color=INK, lw=0.9, label="0: the interface's effect as $O$ measures it"),
                    plt.Line2D([], [], color=BLUE, lw=1.1, label="CoDe"),
                    plt.Line2D([], [], color=TEAL, lw=1.1, label="Skeleton"),
                    plt.Line2D([], [], color=AMBER, lw=1.1, label="Coverage"),
@@ -980,7 +978,7 @@ def fig5():
                 ax.text(-0.5, 1.2, "Isaac Lab (trained)" if src == "isaac" else "Drake (run unchanged)",
                         fontsize=5.6, ha="left", va="center", fontweight="bold")
         # the governing quantities are in Table II and the text (user, 2026-11-28: none under the bars)
-    fig.text(0.02 / W1, (B0 + B1 + BH) / 2 / h, "share of O's performance kept", rotation=90, fontsize=5.8,
+    fig.text(0.02 / W1, (B0 + B1 + BH) / 2 / h, "share of $O$'s performance kept", rotation=90, fontsize=5.8,
              ha="left", va="center")
     save_figure(fig, DEST / "fig5.pdf")
     plt.close(fig)

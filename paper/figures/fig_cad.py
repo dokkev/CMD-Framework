@@ -637,7 +637,7 @@ def main() -> int:
         tax.spines[sp].set_visible(False)
     tax.spines["left"].set_linewidth(0.5); tax.spines["bottom"].set_linewidth(0.5)
     tax.set_xticklabels(["0", "10", "20 s"]); tax.set_ylabel("rotation (rad)", fontsize=5.6, labelpad=1)
-    tax.text(tt[-1] * 0.98, xo[-1] * 1.04, "O", fontsize=6.0, color="#4D4D4D", ha="right", va="bottom", **BOLD)
+    tax.text(tt[-1] * 0.98, xo[-1] * 1.04, "$O$", fontsize=6.4, color="#4D4D4D", ha="right", va="bottom")  # italic as in the text
     tax.text(tt[-1] * 0.55, xc[len(xc) * 6 // 10] * 1.30, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.98, xu[-1] - 0.10 * xo.max(), "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
