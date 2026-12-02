@@ -332,8 +332,8 @@ def fig2():
     pax.set_xlabel("along the finger (mm)", labelpad=1); pax.set_ylabel("above the\nlink line (mm)", labelpad=1, linespacing=1.0)
     clean(pax)
     # (c) the CFL's kinematic model (the CoDe prototype at 120 deg): pivots, fingertip, frame
-    lab(0.02, hb + 0.02, "(c) Motion")
-    lab(2.16, head, "(b) Room")
+    lab(0.02, hb + 0.02, "(c) Contact motion")
+    lab(2.16, head, "(b) Interface clearance")
     from visualize.finger import view_of
     from visualize.finger.view import load_run
     from visualize.fronts import read_rows, with_role
