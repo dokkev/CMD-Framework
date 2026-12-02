@@ -1142,6 +1142,10 @@ def table():
     # "soft pad": a pad as soft as it is thick, against O carrying the same pad
     MU_ = r"$\mu$ $1.3\to2.0$"
     pr = t["protocols"]
+    # deformable (FEM) pads in the one-finger hold (user, 2026-12-02): LUMO silicone tets on every hand, dt 2 ms;
+    # report/study3/data/drake_fem_pad.json (sim/drake/two_pad_fem.py, docs/experimental/drake_fem_pad.md)
+    fj = json.load(open(S3 / "drake_fem_pad.json"))["hands"]
+    fem = {h: fj[n] for h, n in (("C", "mrmid_free"), ("S", "conv_e25"), ("U", "U"))}
     # (user, 2026-12-01) every simulator and contact model on the same friction change (the Drake rows are also Fig. 4's
     # hold), the other interface changes, and the other commands on the friction change (MuJoCo-Warp, but the
     # re-referenced setpoint, experiment 27, is Drake point; the reused setpoint is the first row of each simulator)
@@ -1150,7 +1154,8 @@ def table():
                                               (MU_ + ", soft pad", st["friction softer pad, Isaac point"]))),
               ("Drake", ((MU_ + ", point", st["friction, Drake point"]),
                          (MU_ + ", hydroelastic", st["friction, Drake hydro"]),
-                         (MU_ + ", soft pad, hydroel.", st["friction softer pad, Drake hydro"]))),
+                         (MU_ + ", soft pad, hydroel.", st["friction softer pad, Drake hydro"]),
+                         (MU_ + ", FEM pad", fem))),
               ("Other commands", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
                                   ("matched contact force (oracle)", pr["force"]))))  # MuJoCo-Warp; the retargeted
     # setpoint (Drake, experiment 27) is in the text (user, 2026-12-01)
