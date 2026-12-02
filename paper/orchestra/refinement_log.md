@@ -672,3 +672,12 @@ threshold statistics above stay as rebuttal notes only.
 "only where": Fig. 4 itself shows redesigns with a large contact change and a small error (pivot, 4.4 and 5.4 mm at
 2-3%; dial). The abstract (rewritten on Overleaf) already reads "strongly correlate ... but not with changes in
 skeletal motion".
+
+2026-12-01 (user): Table II now pairs each task's outcome deviation (median |Y_H - Y_O| / |Y_O| under the same command
+at friction 1.3, point contact, the pairs of E; paper/figures/outcome_dev.py -> report/study3/data/outcome_dev.json)
+with the effect error E, point (hydro); the three Delta rows moved to the top; the rho columns left the table (point
+rho is on Fig. 4; hydro rho, hold .86*, acquire .85*, dial .44, pivot .42, is no longer printed). Deviation, not
+error: O's outcome is not a truth, O's measured effect is. To fit the page the sentence on the Delta_skel range
+(0.4-12.7 mm against 0.4-5.4 mm) left the text; Fig. 4's x axes show both ranges. Over the correlation set the
+deviation follows Delta^prox_c (rho .72, .71, .58, .58) and not Delta_skel (-.38, -.16, -.15) except in the pivot
+(.53); not in the manuscript.

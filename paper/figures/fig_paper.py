@@ -918,25 +918,30 @@ def fig4():
     def rh2(t, k_):  # point (hydro), * for p < 0.05
         f = lambda rp: "$" + f"{rp[0]:+.2f}".replace("+0.", ".").replace("-0.", "-.") + ("^*" if rp[1] < 0.05 else "") + "$"
         return f"{f(t[('rho_pt', k_)])} ({f(t[('rho_hy', k_)])})"
-    lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{2.4pt}",
-             r"  \caption{Drake tasks: $E$ (\%) at $7$\,mm and its correlation with each change ($^*$: $p<0.05$)}",
-             r"  \label{tab:tasks}", r"  \begin{tabular}{lccccc}", r"    \toprule",
-             r"    & \multicolumn{3}{c}{$E$, point (hydro.)} & \multicolumn{2}{c}{$\rho$, point (hydro.)} \\",
-             r"    \cmidrule(lr){2-4} \cmidrule(lr){5-6}",
-             r"    & \ourmethod{} & Skel. & Cov. & $\Dcon$ & $\Dskel$ \\", r"    \midrule"]
-    for key in ("pull", "acquire", "dial", "pivot"):
-        t = tab[key]
-        cells = [f"{pc(t[('point', hh)])} ({pc(t[('hydro', hh)])})" for hh in ("C", "S", "U")]
-        cells[0] = rf"\textbf{{{cells[0]}}}"
-        cells += [rh2(t, "d_contact"), rh2(t, "d_skel")]
-        short = {"pull": "Hold", "acquire": "Acquire", "dial": "Dial", "pivot": "Pivot"}[key]
-        lines.append("    " + short + " & " + " & ".join(cells) + r" \\")
-    lines.append(r"    \midrule")
-    # Delta^base_distal of the three named hands (sim/drake/anchor_f1.py deltas: mrmid_free, conv_e25, U)
+    # Table II (user, 2026-12-01): per task, how far each redesign's outcome is from O's under the same command
+    # (outcome deviation, report/study3/data/outcome_dev.json, paper/figures/outcome_dev.py) beside the effect error
+    # E, point (hydro); the correlations are in Fig. 4 (point) and the text; each hand's changes on top
+    od = json.load(open(S3 / "outcome_dev.json"))["tasks"]
+    lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{2.6pt}",
+             r"  \caption{Drake tasks at $7$\,mm: outcome deviation and effect error $E$ (\%)}",
+             r"  \label{tab:tasks}", r"  \begin{tabular}{lcccccc}", r"    \toprule",
+             r"    & \multicolumn{3}{c}{Outcome deviation} & \multicolumn{3}{c}{$E$, point (hydro.)} \\",
+             r"    \cmidrule(lr){2-4} \cmidrule(lr){5-7}",
+             r"    & \ourmethod{} & Skel. & Cov. & \ourmethod{} & Skel. & Cov. \\", r"    \midrule"]
+    # Delta^base_c of the three named hands (sim/drake/anchor_f1.py deltas: mrmid_free, conv_e25, U)
     tab["delta", "d_mcp"] = {"C": 1.06, "S": 4.05, "U": 4.26}
     for lab, k_ in ((r"$\Dcon$ (mm)", "d_contact"), (r"$\Dmcp$ (mm)", "d_mcp"), (r"$\Dskel$ (mm)", "d_skel")):
         dd = tab["delta", k_]
-        lines.append(f"    {lab} & " + " & ".join(f"{dd[hh]:.1f}" for hh in ("C", "S", "U")) + r" & & \\")
+        lines.append(f"    {lab} & " + " & ".join(f"{dd[hh]:.1f}" for hh in ("C", "S", "U")) + r" & & & \\")
+    lines.append(r"    \midrule")
+    for key in ("pull", "acquire", "dial", "pivot"):
+        t = tab[key]
+        dev = [f"{100 * od[key][hh]['dev']:.0f}" for hh in ("C", "S", "U")]
+        dev[0] = rf"\textbf{{{dev[0]}}}"
+        cells = [f"{pc(t[('point', hh)])} ({pc(t[('hydro', hh)])})" for hh in ("C", "S", "U")]
+        cells[0] = rf"\textbf{{{cells[0]}}}"
+        short = {"pull": "Hold", "acquire": "Acquire", "dial": "Dial", "pivot": "Pivot"}[key]
+        lines.append("    " + short + " & " + " & ".join(dev + cells) + r" \\")
     lines += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}", ""]
     out = DEST.parent / "sections" / "table_tasks.tex"
     out.write_text("\n".join(lines))
