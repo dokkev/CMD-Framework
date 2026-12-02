@@ -107,6 +107,7 @@ model, the analysis and the design studies; Experiment holds simulation only.
 | compliant pad | a pad of low contact stiffness (user, 2026-11-27). Neither contact model simulates the pad deforming (point: penalty stiffness; hydroelastic: an elastic foundation on rigid geometry), so never "soft pad" or "deformable pad" for them; comparatives "more compliant". The Drake FEM pad (tetrahedral silicone, Table I) does deform: call it "FEM pad" (user, 2026-12-02) |
 | task names | power-grasp hold (its load test is the pull-out), grasp acquisition, pad-turned dial, box pivot; never "block" (2026-12-02). Text, Table I and Fig. 4 use the same names |
 | L_f vs ell(q) | L_f the extended finger length shared by all designs; ell(q) the length along the phalanges at q in Eq. 1 (2026-12-02) |
+| CoDe's pick | "the least max(Delta_prox, Delta_base) on the Eq. 8 front without losing coverage against Coverage" (user, 2026-12-02); no "coverage floor" and no C-bar values in Table I: at 7 mm CoDe 0.735, Skeleton 0.684, Coverage 0.711, and Coverage below CoDe would expose the search spaces' difference (pins free for CoDe only; free-pin coverage optimum 0.743) |
 | the hand's name | \ourmethod{} (small caps) everywhere, \ourhand{} = "\ourmethod{} Hand", incl. the abstract and headings (2026-12-02) |
 | convex pad | a pad whose face bulges 2 mm at its middle (the shape change; user, 2026-11-27); never "crowned" |
 
