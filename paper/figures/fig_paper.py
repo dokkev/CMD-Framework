@@ -845,13 +845,12 @@ def fig4():
         ytop = 1.12 * max(p_[3] for p_ in pts_)
         pw = (cw - 0.36 - 0.07) / 2
         # readable at first sight (user, 2026-12-01): the x axes named in words, each panel's Spearman rho above it
-        # (over the correlation set, as Table II: CoDe and Skeleton scored outside it), a band where a redesign
-        # reproduces O's effect (E <= 15%, the criterion of the threshold statistics), the y axis in words
+        # (over the correlation set, as Table II: CoDe and Skeleton scored outside it), the y axis in words; no
+        # E <= 15% band and no AUC (user, 2026-12-01: the bound was arbitrary, 3 of 64 redesigns under it)
         corr_ = [p_ for p_ in pts_ if p_[0] not in ("C", "S")]
         for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "contact change\n$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
                                                       (2, "skeleton change\n$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
             ra = fig.add_axes(((x0 + 0.30 + m_ * (pw + 0.07)) / W, (h - 1.47) / h, pw / W, 0.64 / h))
-            ra.axhspan(0, 15, color="#dfeedd", lw=0, zorder=0)
             for p_ in pts_:
                 if p_[0] not in HC:
                     ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=2.6, mfc="#a9a9a7", mec="white", mew=0.3, zorder=2)
@@ -908,8 +907,7 @@ def fig4():
                 tab[key][("rho_" + mdl, k_)] = (r_.correlation, r_.pvalue)
     mk = lambda c_, ms_, lab_: plt.Line2D([], [], ls="none", marker="o", ms=ms_, mfc=c_, mec="white", mew=0.4, label=lab_)
     handles = [mk(BLUE, 4.6, "CoDe (keeps the contact motion)"), mk(TEAL, 4.6, "Skeleton (keeps the skeleton)"),
-               mk(AMBER, 4.6, "Coverage (keeps neither)"), mk("#a9a9a7", 3.2, "other redesigns"),
-               plt.Rectangle((0, 0), 1, 1, fc="#dfeedd", ec="none", label="$E\\leq15\\%$: reproduces $O$'s effect")]
+               mk(AMBER, 4.6, "Coverage (keeps neither)"), mk("#a9a9a7", 3.2, "other redesigns")]
     fig.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, (h - 0.655) / h), ncol=7, frameon=False, fontsize=6.0,
                handletextpad=0.4, columnspacing=1.2, handlelength=1.8)
     save_figure(fig, Path(os.environ["FIG4_OUT"]) if os.environ.get("FIG4_OUT") else DEST / "fig4.pdf")

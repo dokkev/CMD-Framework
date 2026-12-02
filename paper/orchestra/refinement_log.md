@@ -645,3 +645,11 @@ items (hardware, deforming pad, servo-at-joint O, a-priori task-to-frame rule) a
 Loop closed (user, 2026-11-29): RSS Stage 1 review-and-revise loop ended after s1v12; Mingyo's comments hidden in the
 manuscript (\mingyo defined empty). Open before submission (12-04): built-hand photo in Fig. 1(a) (then drop "As
 designed," and "(CAD)"), the author list, and a font check of the Overleaf pdfLaTeX build.
+
+2026-12-01 (user): AUC dropped from the manuscript. The reported 0.96 vs 0.49 (hold, E < 15%) rested on 3 of 64
+redesigns under the bound, and the bound was not fixed in advance (the plan said "e.g. 25%"; at 20-40% the AUC of
+Delta^prox_c is 0.63-0.79 against 0.20-0.49 for Delta_skel, hold and acquire). The text now gives the pooled rank
+correlation over the correlation set plus the 46 random redesigns (hold, Drake point, n = 62): rho(E, Delta^prox_c)
+= +0.45 (p < 0.001), rho(E, Delta_skel) = -0.51; acquire +0.55 and -0.36. Fig. 4 carries no E <= 15% band. Rebuttal
+note: at every bound from 15 to 40% Delta^prox_c separates better than Delta_skel; binned medians of E over
+Delta^prox_c (hold): 14, 37, 46, 69%.
