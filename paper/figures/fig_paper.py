@@ -912,7 +912,7 @@ def fig4():
                 hm = [hh for hh in hdall if ok(src, hh)]
                 r_ = spearmanr([src[hh]["E"] for hh in hm], [hdall[hh][k_] for hh in hm])
                 tab[key][("rho_" + mdl, k_)] = (r_.correlation, r_.pvalue)
-    fig.text(0.035 / W, (h - 0.74 - PH / 2 - ROW2 / 2) / h, "error in measured friction effect, $E$ (%)", rotation=90,
+    fig.text(0.035 / W, (h - 0.74 - PH / 2 - ROW2 / 2) / h, "friction-effect distortion, $E$ (%)", rotation=90,
              fontsize=5.8, ha="center", va="center")
     mk = lambda c_, ms_, lab_: plt.Line2D([], [], ls="none", marker="o", ms=ms_, mfc=c_, mec="white", mew=0.4, label=lab_)
     handles = [mk(BLUE, 4.6, "CoDe (keeps the contact motion)"), mk(TEAL, 4.6, "Skeleton (keeps the skeleton)"),
@@ -1139,7 +1139,7 @@ def table():
         num = f"{v:.0f}"
         return f"$\\mathbf{{{num}}}$" if hh == "C" else f"${num}$"
     lines = [r"\begin{table}[t]", r"  \centering", r"  \scriptsize", r"  \setlength{\tabcolsep}{1.2pt}",
-             r"  \caption{Effect error $E$ (\%) at $7$\,mm across simulators, contact models and commands}",
+             r"  \caption{Effect distortion $E$ (\%) at $7$\,mm across simulators, contact models and commands}",
              r"  \label{tab:robust}", r"  \resizebox{\columnwidth}{!}{%", f"  \\begin{{tabular}}{{l{'r' * n}}}", r"    \toprule",
              "    & " + " & ".join(head1) + r" \\", "    " + " ".join(rules),
              "    & " + " & ".join(name for name, _ in cols) + r" \\", r"    \midrule",

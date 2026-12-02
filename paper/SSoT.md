@@ -224,10 +224,11 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
   never labels a measured quantity with the symbol of a bound. The pads' gap is G everywhere: Eq. 1 states the
   requirement as G >= max 2[t - z(q)]_+ tan(q/2), with no separate G_sym (user, 2026-12-01; the design SSoT keeps G_sym).
 
-- Two measures, two names (user, 2026-12-01): the effect error E (how wrongly a redesign measures the
-  interface's effect; Eq. 9) and the task deviation (how far a redesign's own outcome lies from O's under the same
-  command and the original interface, median |Y_H - Y_O| / |Y_O|). Never a bare "error" or "errs" where either
-  could be meant; not "dynamics error" (O's outcome is no truth, and only one outcome value is compared).
+- Two measures, two names (user, 2026-12-01): the effect distortion E (how wrongly a redesign measures the
+  interface's effect; Eq. 9; named "effect error" before 2026-12-01, renamed as not intuitive) and the task deviation
+  (how far a redesign's own outcome lies from O's under the same command and the original interface, median
+  |Y_H - Y_O| / |Y_O|). Never a bare "error" or "errs" where either could be meant; not "dynamics error" (O's
+  outcome is no truth, and only one outcome value is compared).
 
 - Tables carry no description (user, 2026-11-27): the caption is a title only, with no definitions, conditions,
   footnotes or notes, and the row and column labels read on their own. What a reader needs to read the table
