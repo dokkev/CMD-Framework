@@ -465,6 +465,19 @@ def fig2():
     kax.plot(*fp, marker="o", ms=2.0, color=INK, zorder=36)
     kax.text(fp[0] + 1.2, fp[1] + 0.7, "$\\mathcal{F}_\\mathrm{prox}$", fontsize=8, ha="left", va="bottom",
              math_fontfamily="stix", zorder=36, path_effects=halo)
+    # t and G_sym (user, 2026-12-01): the contact surfaces' depth below the link line, beside the proximal pad, and the
+    # gap between the pads' joint-side corners (Eq. 2), in the Delta t mark's style
+    dim = dict(arrowstyle="<|-|>", lw=0.6, color=INK, mutation_scale=5, shrinkA=0, shrinkB=0)
+    p0 = [np.asarray(q_, float) for q_ in cad_pads[0]]
+    d0_ = [np.asarray(q_, float) for q_ in cad_pads[1]]
+    xt = p0[0][0] - 2.0
+    kax.annotate("", xy=(xt, p0[3][1]), xytext=(xt, 0.0), arrowprops=dim, zorder=35)
+    kax.text(xt - 0.8, 0.5 * p0[3][1], "$t$", fontsize=7, ha="right", va="center", color=INK, zorder=36,
+             path_effects=halo)
+    zg = 0.5 * (p0[1][1] + p0[2][1])
+    kax.annotate("", xy=(d0_[0][0], zg), xytext=(p0[1][0], zg), arrowprops=dim, zorder=35)
+    kax.text(0.5 * (p0[1][0] + d0_[0][0]), zg + 0.8, "$G_\\mathrm{sym}$", fontsize=7, ha="center", va="bottom",
+             color=INK, zorder=36, path_effects=halo)
     cpt = np.asarray(cad_pads[1][2], float)
     kax.plot(*cpt, marker="o", ms=3.0, color=INK, zorder=36)
     kax.annotate("$\\mathbf{c}$", xy=tuple(cpt), xytext=(5, -5), textcoords="offset points", fontsize=7, ha="center",
