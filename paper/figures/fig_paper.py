@@ -952,9 +952,7 @@ def fig4():
                  "pivot": "Box pivot"}[key]
         lines.append("    " + short + " & " + " & ".join(dev) + r" \\")
     lines += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}", ""]
-    out = DEST.parent / "sections" / "table_tasks.tex"
-    out.write_text("\n".join(lines))
-    print(out)
+    # Tables I and II merged into table() (user, 2026-12-01): the lines above are no longer written
 
 
 # ------------------------------------------------------------------------------------------- Fig. 5 learned policies
@@ -1130,14 +1128,33 @@ def table():
         v = f"{100 * d[hh]['E']:.0f}"
         v = rf"\textbf{{{v}}}" if hh == "C" else v
         return v + (r"$^\dagger$" if d[hh].get("pairs", 99) < 10 else "")
+    # one table for the three 7 mm redesigns (user, 2026-12-01: Tables I and II merged): what each changes from O (mm),
+    # how it distorts the measured effect in the power-grasp hold (%), and how far its own outcome lies from O's in the
+    # setpoint tasks of Fig. 4 (%, point (hydroelastic); report/study3/data/outcome_dev.json)
+    fs4 = json.load(open(S3 / "fig4_sync.json"))["tasks"]["pull"]["hands"]
+    dmcp = {"C": 1.06, "S": 4.05, "U": 4.26}  # sim/drake/anchor_f1.py deltas (mrmid_free, conv_e25, U)
+    odj = json.load(open(S3 / "outcome_dev.json"))
+    od, odh = odj["tasks"], odj["hydro"]
+    HH = ("C", "S", "U")
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{5pt}",
-             r"  \caption{Effect distortion $E$ (\%) of the $7$\,mm redesigns in the power-grasp hold across simulators, interface changes and commands}",
+             r"  \caption{The $7$\,mm redesigns: change from $O$, effect distortion $E$ in the power-grasp hold, and task deviation}",
              r"  \label{tab:robust}", r"  \begin{tabular}{lccc}", r"    \toprule",
-             r"    & \ourmethod{} & Skel. & Cov. \\"]
+             r"    & \ourmethod{} & Skel. & Cov. \\", r"    \midrule",
+             r"    \multicolumn{4}{l}{\textbf{Change from $O$ (mm)}} \\"]
+    for lab, vals in ((r"$\Dcon$", {h: fs4[h]["d_contact"] for h in HH}), (r"$\Dmcp$", dmcp),
+                      (r"$\Dskel$", {h: fs4[h]["d_skel"] for h in HH})):
+        lines.append(f"    \\quad {lab} & " + " & ".join(f"{vals[h]:.1f}" for h in HH) + r" \\")
+    lines += [r"    \midrule", r"    \multicolumn{4}{l}{\textbf{Effect distortion $E$ (\%), power-grasp hold}} \\"]
     for g, rows_ in groups:
-        lines += [r"    \midrule", rf"    \multicolumn{{4}}{{l}}{{\emph{{{g}}}}} \\"]
+        lines.append(rf"    \multicolumn{{4}}{{l}}{{\emph{{{g}}}}} \\")
         for name, d in rows_:
-            lines.append(f"    \\quad {name} & " + " & ".join(cell(d, hh) for hh in ("C", "S", "U")) + r" \\")
+            lines.append(f"    \\quad {name} & " + " & ".join(cell(d, hh) for hh in HH) + r" \\")
+    lines += [r"    \midrule", r"    \multicolumn{4}{l}{\textbf{Task deviation (\%), point (hydroelastic)}} \\"]
+    for key, nm in (("pull", "Power-grasp hold"), ("acquire", "Grasp acquisition"), ("dial", "Pad-turned dial"),
+                    ("pivot", "Box pivot")):
+        dev = [f"{100 * od[key][h]['dev']:.0f} ({100 * odh[key][h]['dev']:.0f})" for h in HH]
+        dev[0] = rf"\textbf{{{dev[0]}}}"
+        lines.append(f"    \\quad {nm} & " + " & ".join(dev) + r" \\")
     lines += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}", ""]
     (MS / "sections" / "table_robust.tex").write_text("\n".join(lines))
     print("\n".join(lines))
