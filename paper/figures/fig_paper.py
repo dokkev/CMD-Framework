@@ -831,25 +831,37 @@ def fig4():
         # the friction effect each hand measures (same hand, 2.0 minus 1.3); O's is the effect of friction alone, the
         # gap to it (shaded) is what the changed finger adds; end labels: share of O's effect
         # the trajectories as deviation from O: R and U minus O on each placement, at each friction (0: O's own)
-        ra = fig.add_axes(((x0 + 0.30) / W, (h - 1.36 - LG) / h, (cw - 0.36) / W, 0.68 / h))
-        ra.axhline(0, color=INK, lw=0.6, zorder=2)
-        step = max(len(x) // 6, 1)
-        if FIG4_BIAS:  # one curve per hand: its friction effect minus O's, as a share of O's final effect (user, 2026-11-28)
-            for hh in RED:
-                bd = dv[f"{hh}_bias"]
-                ra.fill_between(x, bd["q25"], bd["q75"], color=HC[hh], alpha=0.12, lw=0, zorder=1)
-                ra.plot(x, bd["median"], color=HC[hh], lw=1.0, zorder=3)
-            yl = "friction effect error (%)"
-        else:
-            for hi, hh in enumerate(RED):
-                for mi, (mu, mk_) in enumerate((("1.3", "o"), ("2", "D"))):
-                    bd = dv[f"{hh}_{mu}"]
-                    ra.fill_between(x, bd["q25"], bd["q75"], color=HC[hh], alpha=0.08, lw=0, zorder=1)
-                    ra.plot(x, bd["median"], color=HC[hh], lw=0.6, zorder=3, marker=mk_, ms=2.4 if mk_ == "o" else 2.1,
-                            mfc="white", mew=0.5, markevery=((2 * hi + mi) * step // 6, step))
-        ra.set_ylabel(yl, labelpad=1, fontsize=5.6)
-        ra.set_xlabel(xl, labelpad=1, fontsize=6.3)
-        clean(ra)
+        # (user, 2026-12-01) the principle, not three curves: every 7 mm redesign's error E (point contact) against
+        # its contact-surface change and against its skeleton change, side by side on one E axis; the correlation
+        # set in grey, the three named redesigns in colour. No fit lines (paper SSoT 6.1); rho is in Table II.
+        hands_ = d["tasks"][key]["hands"]
+        src_ = hands_
+        if key in ("dial", "pivot"):  # the randomized tasks: point contact on the 32 draws the hydro rerun used
+            f32 = {"dial": "drake_e29z_point_first32.json", "pivot": "drake_e35_point_first32.json"}[key]
+            src_ = {r["hand"]: r for r in json.load(open(S3 / f32))["rows"]}
+            src_ = {**src_, **d.get("first32", {}).get(key, {})}  # the named hands on the same 32 draws (Table II's E)
+        pts_ = [(hh, hands_[hh]["d_contact"], hands_[hh]["d_skel"], 100 * src_[hh]["E"]) for hh in hands_
+                if src_.get(hh) and src_[hh].get("E") is not None]
+        ytop = 1.12 * max(p_[3] for p_ in pts_)
+        pw = (cw - 0.36 - 0.07) / 2
+        for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
+                                                      (2, "$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
+            ra = fig.add_axes(((x0 + 0.30 + m_ * (pw + 0.07)) / W, (h - 1.36 - LG) / h, pw / W, 0.68 / h))
+            for p_ in pts_:
+                if p_[0] not in HC:
+                    ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=2.6, mfc="#b9b9b7", mec="white", mew=0.3, zorder=2)
+            for hh in ("U", "S", "C"):
+                p_ = next((q_ for q_ in pts_ if q_[0] == hh), None)
+                if p_:
+                    ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=4.2, mfc=HC[hh], mec="white", mew=0.5, zorder=4)
+            ra.set_xlim(-0.04 * xmax, xmax); ra.set_ylim(0, ytop); ra.set_xticks(xt)
+            ra.set_xlabel(xlab, labelpad=1, fontsize=6.3)
+            if m_ == 0:
+                if i == 0:
+                    ra.set_ylabel("effect error $E$ (%)", labelpad=1, fontsize=6.0)
+            else:
+                ra.set_yticklabels([])
+            clean(ra)
         # the task's error E (median |bias| over placements) in both contact models; "n/a": no valid pair
         pt = d["tasks"][key]["hands"]
         if key in ("dial", "pivot"):  # the randomized tasks: point on the 32 draws the hydro rerun used
@@ -886,22 +898,9 @@ def fig4():
                 hm = [hh for hh in hdall if ok(src, hh)]
                 r_ = spearmanr([src[hh]["E"] for hh in hm], [hdall[hh][k_] for hh in hm])
                 tab[key][("rho_" + mdl, k_)] = (r_.correlation, r_.pvalue)
-    if FIG4_BIAS:
-        handles = [plt.Line2D([], [], color=INK, lw=0.9, label="0: the interface's effect as $O$ measures it"),
-                   plt.Line2D([], [], color=BLUE, lw=1.1, label="CoDe"),
-                   plt.Line2D([], [], color=TEAL, lw=1.1, label="Skeleton"),
-                   plt.Line2D([], [], color=AMBER, lw=1.1, label="Coverage"),
-                   plt.Rectangle((0, 0), 1, 1, fc="#999", alpha=0.3, label="quartiles over placements")]
-    else:
-      handles = [plt.Line2D([], [], color=INK, lw=0.9, label="0: as O (original)"),
-               plt.Line2D([], [], color=BLUE, lw=1.1, label="CoDe"),
-               plt.Line2D([], [], color=TEAL, lw=1.1, label="Skeleton"),
-               plt.Line2D([], [], color=AMBER, lw=1.1, label="Coverage"),
-               plt.Line2D([], [], color="#777", lw=1.0, marker="o", ms=3.2, mfc="white", mew=0.7,
-                          label="pad friction 1.3"),
-               plt.Line2D([], [], color="#777", lw=1.0, marker="D", ms=2.9, mfc="white", mew=0.7,
-                          label="pad friction 2.0"),
-               plt.Rectangle((0, 0), 1, 1, fc="#999", alpha=0.3, label="quartiles over placements")]
+    mk = lambda c_, ms_, lab_: plt.Line2D([], [], ls="none", marker="o", ms=ms_, mfc=c_, mec="white", mew=0.4, label=lab_)
+    handles = [mk(BLUE, 4.6, "CoDe"), mk(TEAL, 4.6, "Skeleton"), mk(AMBER, 4.6, "Coverage"),
+               mk("#b9b9b7", 3.2, "other redesigns (prescribed $\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$, varied $\\Delta_\\mathrm{skel}$)")]
     fig.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, (h - 0.64 - LG / 2) / h), ncol=7, frameon=False, fontsize=6.0,
                handletextpad=0.4, columnspacing=1.2, handlelength=1.8)
     save_figure(fig, Path(os.environ["FIG4_OUT"]) if os.environ.get("FIG4_OUT") else DEST / "fig4.pdf")
