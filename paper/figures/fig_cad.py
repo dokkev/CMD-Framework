@@ -370,8 +370,14 @@ def main() -> int:
     TB = top - 0.76  # the top (a) panel's bottom
     box(0.02, TB, W_ - 0.04, top - TB, "none", "0.55", r=0.08, lw=0.7, ls=(0, (3, 2)))
     plabel(0.07, top - 0.04, "a", "original design")
-    hand = usd_render(CAD / "hand_usd_relaxed.png")
-    image(hand, 0.03, TB + 0.01, fit=(1.04, top - TB - 0.12))
+    # the built prototype (user, 2026-12-02): photo, background removed (rembg BiRefNet), transparent PNG
+    # flattened onto the panel's white: save_figure rejects RGBA (no SMask in the PDF)
+    _ph = Image.open(CAD / "hand_photo.png").convert("RGBA")
+    _wb = Image.new("RGBA", _ph.size, (255, 255, 255, 255)); _wb.alpha_composite(_ph)
+    hand = np.asarray(_wb.convert("RGB"))
+    hh_ = top - TB - 0.19  # clear of the (a) title; the inset box starts at x = 0.90
+    ww_ = min(0.84, hh_ * hand.shape[1] / hand.shape[0])
+    image(hand, 0.04 + (0.84 - ww_) / 2, TB + 0.03, fit=(ww_, hh_))
     # the policy learned on the original design, drawn large enough to read at column width
     def nn_icon(x0, y0, sc, z=6):
         """A small policy network in the style the user gave (2026-11-28): 2-3-2 nodes, blue strokes, white fill."""
