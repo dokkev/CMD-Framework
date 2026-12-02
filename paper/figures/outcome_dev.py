@@ -1,6 +1,6 @@
 """Table II's outcome deviation: how far a redesign's task outcome is from O's under the same command and the original
 interface (friction 1.3), median over placements of |Y_H - Y_O| / |Y_O|, for the three named 7 mm redesigns in the
-four Drake tasks, point contact. Same pairs and gates as the effect error E (fig4_sync.py's pair functions, repeated
+four Drake tasks, point and hydroelastic contact. Same pairs and gates as the effect error E (fig4_sync.py's pair functions, repeated
 here with the outcomes kept); dial and pivot on the first 32 randomized draws, as Table II's E. The effect error
 recomputed from these pairs is asserted against report/study3/data/fig4_sync.json. Writes
 report/study3/data/outcome_dev.json.
@@ -24,11 +24,11 @@ MU = (1.3, 2.0)
 NAME = {"U": "U", "S": "conv_e25", "C": "mrmid_free"}
 
 
-def pull(hand):
+def pull(hand, contact="point"):
     """Pull-out load (e21): fig4_sync.pull_pairs."""
     out = {}
     for r in A.RADII:
-        by = {(h, m): {A.key(e): e for e in A.load_drake(h, m, "point", "e21", r)} for h in ("O", hand) for m in MU}
+        by = {(h, m): {A.key(e): e for e in A.load_drake(h, m, contact, "e21", r)} for h in ("O", hand) for m in MU}
         for k in by[("O", MU[0])]:
             es = [by[hm].get(k) for hm in by]
             if any(e is None or not e["gate0"]["pass"] or e["limit"]["f_limit_n"] is None for e in es):
@@ -41,14 +41,14 @@ def pull(hand):
     return out
 
 
-def acquire(hand):
+def acquire(hand, contact="point"):
     """Drawn-in distance (e23): fig4_sync.acquire_pairs."""
     AR.TASK = "pullin"
     _, _, variants, rk, metric, min_effect, _ = AR.TASKS["pullin"]
     out = {}
     for s in variants:
         for r in AR.RADII:
-            runs = {(h, m): AR.load(h, m, "point", "e23", s, r) for h in ("O", hand) for m in MU}
+            runs = {(h, m): AR.load(h, m, contact, "e23" if contact == "point" else "e23h", s, r) for h in ("O", hand) for m in MU}
             for k in runs[("O", MU[0])]:
                 es = {hm: runs[hm].get(k) for hm in runs}
                 if any(e is None or not e["gate0"]["pass"] or e.get(rk) is None for e in es.values()):
@@ -65,12 +65,13 @@ def acquire(hand):
     return out
 
 
-def dial(hand):
+def dial(hand, contact="point"):
     """Disk rotation (e29z, randomized draws): fig4_sync.dial_pairs(random=True); first 32 draws."""
     AR.TASK, AR.RANDOM = "tipdial_z", True
     out = {}
-    o = {m: AR.tip_load("O", m, "point", "e29z", "any") for m in MU}
-    hh = {m: AR.tip_load(hand, m, "point", "e29z", "any") for m in MU}
+    tag = "e29z" if contact == "point" else "e29zh"
+    o = {m: AR.tip_load("O", m, contact, tag, "any") for m in MU}
+    hh = {m: AR.tip_load(hand, m, contact, tag, "any") for m in MU}
     for k in o[MU[0]]:
         os_ = [o[m][k] for m in MU]
         if not all(d["touched"] for d in os_):
@@ -92,10 +93,11 @@ def dial(hand):
     return out
 
 
-def pivot(hand):
+def pivot(hand, contact="point"):
     """Block tilt (e35): fig4_sync.pivot_pairs; first 32 draws."""
-    keep, _ = BP.o_keep("e35")
-    h = BP._load(hand, "e35")
+    tag = "e35" if contact == "point" else "e35h"
+    keep, _ = BP.o_keep(tag)
+    h = BP._load(hand, tag)
     out = {}
     for k, o in keep.items():
         runs = [h[k][f"{m:g}"] for m in BP.MU]
@@ -113,23 +115,28 @@ def main():
     ref = json.load(open(S3 / "fig4_sync.json"))
     out = {"note": __doc__.splitlines()[0], "definition": "median over pairs of |Y_H - Y_O| / |Y_O| at friction 1.3",
            "tasks": {}}
-    for task, fn in (("pull", pull), ("acquire", acquire), ("dial", dial), ("pivot", pivot)):
-        out["tasks"][task] = {}
-        for hh, name in NAME.items():
-            pr = fn(name)
-            yo = np.array([v[0] for v in pr.values()])
-            yh = np.array([v[1] for v in pr.values()])
-            ratio = np.array([v[2] for v in pr.values()])
-            e = float(np.median(np.abs(ratio - 1)))
-            want = (ref["first32"][task][hh]["E"] if task in ("dial", "pivot") else ref["tasks"][task]["hands"][hh]["E"])
-            assert abs(e - want) < 1e-9, (task, hh, e, want)  # the same pairs as the effect error
-            ok = np.abs(yo) > 1e-9
-            dev = (yh[ok] - yo[ok]) / np.abs(yo[ok])
-            out["tasks"][task][hh] = {"dev": float(np.median(np.abs(dev))), "dev_signed": float(np.median(dev)),
-                                      "E": e, "pairs": int(len(ratio)), "pairs_dev": int(ok.sum()),
-                                      "O_outcome_median": float(np.median(yo))}
-            print(f"{task:8s} {hh}  deviation {100 * out['tasks'][task][hh]['dev']:6.1f}%  (signed "
-                  f"{100 * out['tasks'][task][hh]['dev_signed']:+6.1f}%)  E {100 * e:5.1f}%  pairs {len(ratio)}")
+    for contact in ("point", "hydro"):
+        blk = out["tasks"] if contact == "point" else out.setdefault("hydro", {})
+        for task, fn in (("pull", pull), ("acquire", acquire), ("dial", dial), ("pivot", pivot)):
+            blk[task] = {}
+            for hh, name in NAME.items():
+                pr = fn(name, contact)
+                yo = np.array([v[0] for v in pr.values()])
+                yh = np.array([v[1] for v in pr.values()])
+                ratio = np.array([v[2] for v in pr.values()])
+                e = float(np.median(np.abs(ratio - 1)))
+                if contact == "hydro":
+                    want = ref["hydro"][task][hh]["E"]
+                else:
+                    want = (ref["first32"][task][hh]["E"] if task in ("dial", "pivot") else ref["tasks"][task]["hands"][hh]["E"])
+                assert abs(e - want) < 1e-9, (contact, task, hh, e, want)  # the same pairs as the effect error
+                ok = np.abs(yo) > 1e-9
+                dev = (yh[ok] - yo[ok]) / np.abs(yo[ok])
+                blk[task][hh] = {"dev": float(np.median(np.abs(dev))), "dev_signed": float(np.median(dev)),
+                                 "E": e, "pairs": int(len(ratio)), "pairs_dev": int(ok.sum()),
+                                 "O_outcome_median": float(np.median(yo))}
+                print(f"{contact:5s} {task:8s} {hh}  deviation {100 * blk[task][hh]['dev']:6.1f}%  (signed "
+                      f"{100 * blk[task][hh]['dev_signed']:+6.1f}%)  E {100 * e:5.1f}%  pairs {len(ratio)}")
     (S3 / "outcome_dev.json").write_text(json.dumps(out, indent=1))
     print(S3 / "outcome_dev.json")
 
