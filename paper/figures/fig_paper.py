@@ -989,10 +989,14 @@ def fig5():
     # unchanged in Drake (sim-to-sim; each task's pre-registered contact model: relay hydroelastic, cube point). Bars:
     # the mean over the policies trained on O for the task (user, 2026-11-28: deployment view, no seeds shown).
     PRIM = {"relay": "hydro", "cube": "point", "walk": "hydro"}  # the pre-registered primaries
-    W1, h = 3.45, 2.12
+    # (user, 2026-12-01) Drake under both contact models, one row each; the walk under point contact fails on O itself
+    # (docs/experimental/pr_mr.md, sim-to-sim gate), so that panel is marked instead of drawn
+    # (user, 2026-12-01) Drake under both contact models in one row: each hand's hydroelastic bar (solid) and point bar
+    # (light) side by side; the walk under point contact is marked instead (O's own walk is unreliable there)
+    W1, h = 3.45, 2.16
     fig = plt.figure(figsize=(W1, h))
     aw, ih = 0.78, 0.42
-    BH, B0, B1 = 0.50, 0.22, 0.84  # bar-panel height; bottoms of the Drake and the Isaac Lab rows
+    BH, B0, B1 = 0.50, 0.22, 0.86  # bar-panel height; bottoms of the Drake and the Isaac Lab rows
     for i, (k, title) in enumerate(cols):
         x0 = 0.46 + i * (aw + 0.28)
         iax = fig.add_axes(((x0 - 0.06) / W1, (B1 + BH + 0.06) / h, (aw + 0.12) / W1, ih / h))
@@ -1017,7 +1021,8 @@ def fig5():
             if src == "isaac":
                 vals = {hh: rl[k]["ratio"][hh] for hh, _, _ in MAP}
             else:
-                vals = dk.get(k, {}).get(PRIM[k], {}).get("ratio", {})
+                vals = dk.get(k, {}).get("hydro", {}).get("ratio", {})
+                vpt = {} if k == "walk" else dk.get(k, {}).get("point", {}).get("ratio", {})
             NS = int(os.environ.get("FIG_RL_NSEEDS", "0"))  # 2 until every task has five seeds (user, 2026-11-28)
             NS = int(os.environ.get("FIG_RL_NSEEDS", "0"))  # 2 until every task has five seeds (user, 2026-11-28)
             for j, (hh, hk, nm) in enumerate(MAP):
@@ -1028,10 +1033,12 @@ def fig5():
                     v = v[:NS]
                 if not v:
                     continue
-                ax.bar(j, float(np.mean(v)), width=0.6, color=HC[hk], alpha=0.9, lw=0, zorder=2)
-            if not vals:
-                ax.text(1.0, 0.55, "fails on O\nin Drake", fontsize=5.4, ha="center", va="center", color=INK2,
-                        linespacing=1.0)
+                if src == "isaac":
+                    ax.bar(j, float(np.mean(v)), width=0.6, color=HC[hk], alpha=0.9, lw=0, zorder=2)
+                else:  # hydroelastic solid, point light, side by side
+                    ax.bar(j - 0.16, float(np.mean(v)), width=0.32, color=HC[hk], alpha=0.9, lw=0, zorder=2)
+                    if vpt.get(hh):
+                        ax.bar(j + 0.16, float(np.mean(vpt[hh])), width=0.32, color=HC[hk], alpha=0.35, lw=0, zorder=2)
             ax.axhline(1.0, color=INK, lw=0.6, ls=(0, (2, 2)), zorder=1)
             ax.set_ylim(0, 1.25); ax.set_yticks([0, 0.5, 1.0])
             ax.set_yticklabels(["0", "50%", "100%"] if i == 0 else [], fontsize=5.6)
@@ -1044,7 +1051,8 @@ def fig5():
                 ax.set_xticklabels([])
             clean(ax)
             if i == 0:
-                ax.text(-0.5, 1.2, "Isaac Lab (trained)" if src == "isaac" else "Drake (run unchanged)",
+                ax.text(-0.5, 1.2, {"isaac": "Isaac Lab (trained)",
+                                    "drake": "Drake (run unchanged)"}[src],
                         fontsize=5.6, ha="left", va="center", fontweight="bold")
         # the governing quantities are in Table II and the text (user, 2026-11-28: none under the bars)
     fig.text(0.02 / W1, (B0 + B1 + BH) / 2 / h, "share of $O$'s performance kept", rotation=90, fontsize=5.8,
