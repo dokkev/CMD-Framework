@@ -414,8 +414,8 @@ def main() -> int:
     PURPLE = "#8a3ffc"
     kx = fig.add_axes(((rx + 0.02) / W_, (TB + 0.06) / H_, 0.82 / W_, 0.45 / H_))
     kx.set_aspect("equal"); kx.axis("off")
-    J = np.array([30.0, 0.0])
-    # readability (user, 2026-12-01): each pose in its own grey, solid (no transparency), labelled by its flexion;
+    J = np.array([14.0, 0.0])  # the proximal phalanx drawn long (user, 2026-12-01)
+    # readability (user, 2026-12-01): each pose in its own grey, solid (no transparency), no angle labels;
     # the proximal phalanx (ground) behind them, its pivots on top
     kx.add_patch(_Poly([J, PA, PAp], fc="#d9d9d7", ec="#2f2f2e", lw=0.9, zorder=1))
     POSES = (0, 90, 180)
@@ -428,9 +428,6 @@ def main() -> int:
             kx.plot(*np.array([p1, p2]).T, color=col_, lw=0.7, zorder=2 + k_ / 100)
         for pt_ in (B_, Bp_):
             kx.plot(*pt_, marker="o", ms=1.6, mfc="white", mec=col_, mew=0.5, zorder=6)
-        off_, ha_, va_ = {0: ((0.0, -2.5), "center", "top"), 90: ((3.0, 0.0), "left", "center"),
-                          180: ((0.0, -2.5), "center", "top")}[k_]
-        kx.text(*(C_ + np.array(off_)), f"{k_}°", fontsize=4.4, color=col_, ha=ha_, va=va_, zorder=8)
     kx.plot(*icr.T, color=PURPLE, lw=1.0, solid_capstyle="round", zorder=5)
     for pt_ in (PA, PAp):
         kx.plot(*pt_, marker="o", ms=2.0, color=INK, zorder=7)
