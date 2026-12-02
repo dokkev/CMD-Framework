@@ -218,7 +218,7 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
   item (e.g. both arrows of Fig. 1(c) land on their panel titles from above). Measure the PNG to check.
 
 - Symbols as in the text (user, 2026-12-01): a figure writes every symbol exactly as the manuscript's macros do:
-  points italic capitals (J, A, B, C), vectors bold (c, p), frames calligraphic (F_base, F_prox), scalars italic
+  points italic capitals (J, A, B, the fingertip S; not C, beside c(q)), vectors bold (c, p), frames calligraphic (F_base, F_prox), scalars italic
   with descriptive subscripts upright (q_req, C_pad, Q_eval, G_sym, Delta^prox_c), and the original hand $O$
   italic in labels, legends and axis titles too. A figure shows no symbol the text and caption do not define, and
   never labels a measured quantity with the symbol of a bound (the pads' gap G, not G_sym).

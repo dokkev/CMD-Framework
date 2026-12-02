@@ -441,8 +441,8 @@ def fig2():
         kax.plot(*pt, marker="o", ms=3.0, mfc="white", mec=INK, mew=0.7, zorder=30)
     for pt in (O, C):
         kax.plot(*pt, marker="o", ms=2.0, color=INK, zorder=30)
-    pts = {"A": A, "A'": Ap, "B": B, "B'": Bp, "C": C, "J": O}  # J: the MCP axis (O names the original hand)
-    offs = {"A": (-11, 7), "A'": (-16, 9), "B": (-13, 1), "B'": (9, 11), "C": (6, -5), "J": (-6, -8)}  # clear of the
+    pts = {"A": A, "A'": Ap, "B": B, "B'": Bp, "S": C, "J": O}  # S: the fingertip (user, 2026-12-01: not C, beside c(q))  # J: the MCP axis (O names the original hand)
+    offs = {"A": (-11, 7), "A'": (-16, 9), "B": (-13, 1), "B'": (9, 11), "S": (6, -5), "J": (-6, -8)}  # clear of the
     # pivot clearance circles (user, 2026-12-01)
     for nm_, at in pts.items():
         kax.annotate(f"${nm_}$", xy=at, xytext=offs[nm_], textcoords="offset points", fontsize=7, ha="center",
