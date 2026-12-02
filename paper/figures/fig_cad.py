@@ -423,12 +423,13 @@ def main() -> int:
         kx.plot(*np.array([B_, C_]).T, color="#6b6b69", lw=1.2, alpha=a_, solid_capstyle="round", zorder=3)
         for p1, p2 in ((PAp, B_), (PA, Bp_)):
             kx.plot(*np.array([p1, p2]).T, color=INK, lw=0.6, alpha=a_, zorder=4)
-        kx.plot(*icr[k_], marker="o", ms=2.4, color=PURPLE, alpha=a_, zorder=6)
-    kx.plot(*icr.T, color=PURPLE, lw=1.3, solid_capstyle="round", zorder=5)
+        kx.plot(*icr[k_], marker="o", ms=1.8, color=PURPLE, alpha=a_, zorder=6)
+    kx.plot(*icr.T, color=PURPLE, lw=0.9, solid_capstyle="round", zorder=5)
     for pt_ in (PA, PAp):
         kx.plot(*pt_, marker="o", ms=1.8, color=INK, zorder=7)
-    # zoomed on the joint so the ICR's travel reads; the distal links run out of the frame
-    kx.set_xlim(30.0, 90.0); kx.set_ylim(-18.0, 18.0)
+    # the whole linkage in both poses (user, 2026-12-01)
+    allp = np.vstack([[J, PA, PAp], sw.b[list(POSES)], sw.bp[list(POSES)], sw.tip[list(POSES)], icr])
+    kx.set_xlim(allp[:, 0].min() - 1.5, allp[:, 0].max() + 1.5); kx.set_ylim(allp[:, 1].min() - 1.5, allp[:, 1].max() + 1.5)
     fig.text(*inch(rx + 0.35, TB + 0.57), "polycentric joint", fontsize=4.6,
              ha="center", va="top", color=INK2)
     rollout = np.asarray(Image.open(CAD / "rl_cube_training_rollout.png").convert("RGB"))
