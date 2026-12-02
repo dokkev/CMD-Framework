@@ -728,3 +728,22 @@ task's resolution (acquisition 0.3 mm, dials and pivot 0.3 deg, pull-out D_O != 
 pull-out pairs with |D_O| < 0.1 N changes no E (they already fail the hands' gates). Sec. III-A states rigid
 interfaces, the same flexion, F_prox as a translated F_base, and that Eqs. 2-5 assume a shared initial contact point
 while Eq. 6 scores designs that move it.
+
+s1v13 (2026-12-02; new introduction, Design restructured into requirements / pole / CoDe finger / comparison,
+Experiment in Q1-Q3 with one results paragraph per question; Mingyo's comments hidden): (V3, F2, Invite),
+(V2, F3, Invite), (V3, F2, Invite); confidence 4. Same band as s1v12.
+Common: (all three) Eq. 5 read as violated by CoDe (1.1 + 4.8 < 2 sin 60 x 4 mm), because the text gave Delta t as
+"the change in interface thickness" and the sentence on CoDe's 1 mm depth change had just been cut; (all three) O's
+reference effect (new interface's friction/stiffness on O's geometry) buried in a parenthesis; (2-3) "softer" for a
+contact-stiffness change on rigid pads; abstract "policies successfully transfer" overstates Fig. 5; L_f(q) undefined;
+CoDe's selection "near-best coverage" is not a rule; Table I and Fig. 5 both say task deviation without a definition
+for Table I. Also: preload carries most of the gap (oracle 2/10/7, r1); no hardware; rigid pads only; placement
+relative to the proximal pad privileges Delta_prox; shim/fixed-envelope alternative (r2); dial/pivot rho n.s.
+Revised (word level, no net growth): Delta t "(a raised mount makes it smaller than the change in thickness)" and
+CoDe's 1 mm restored in the frame paragraph; Eq. 3 lead-in reordered; L_f(q) defined; CoDe = least
+max(Delta_prox, Delta_base) above a coverage floor; O's reference stated in the sentence; abstract "lower contact
+stiffness" and "deviate least on the redesign that preserves the contact surfaces their tasks use"; Table I caption
+defines task deviation.
+Not taken (rule: no defensive growth): preload decomposition with CIs, shim alternative, symmetric correlation set,
+free-object task, redesign-set size table, CoDe naming split, hardware and deformable pads (Stage 2; the Newton
+compliant-pad run is in progress), Fig. 1(d) inset (caption is conceptual by decision).
