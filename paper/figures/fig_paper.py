@@ -969,8 +969,9 @@ def fig5():
     gov = {"walk": ("$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$", {h: hd7[h]["d_contact"] for h in ("C", "S", "U")}),
            "relay": ("$\\Delta_\\mathrm{skel}$", {h: hd7[h]["d_skel"] for h in ("C", "S", "U")}),
            "cube": ("palm shift", {"C": 1.0, "S": 4.0, "U": 4.0})}  # Delta d_p in mm (docs/experimental/pr_mr.md)
-    cols = (("walk", "Finger walk\n(on the pads)"), ("relay", "Relay dial\n(fingertip end)"),
-            ("cube", "Cube rotation\n(whole hand)"))
+    # (user, 2026-12-02) the task's name only; where it touches is in the text
+    cols = (("walk", "Cylinder rolling"), ("relay", "Fingertip dial"), ("cube", "Cube rotation"))  # names a reader
+    # can picture (user, 2026-12-02); the code keeps walk / relay
     MAP = (("MRM", "C", "CoDe"), ("SK", "S", "Skel."), ("U", "U", "Cov."))  # CoDe = MO-Pad (2026-11-27)
     from fig_cad import usd_render
     from PIL import Image as _Image
@@ -992,7 +993,7 @@ def fig5():
     # (user, 2026-12-01) Drake under both contact models, one row each; the walk under point contact fails on O itself
     # (docs/experimental/pr_mr.md, sim-to-sim gate), so that panel is marked instead of drawn
     # (user, 2026-12-01) Drake under both contact models in one row: each hand's hydroelastic bar (solid) and point bar
-    # (light) side by side; the walk under point contact is marked instead (O's own walk is unreliable there)
+    # (light) side by side (2026-12-02: point runs of the walk and relay with prism colliders, rl_drake_sync TAG_POINT)
     W1, h = 3.45, 2.16
     fig = plt.figure(figsize=(W1, h))
     aw, ih = 0.78, 0.42
@@ -1007,7 +1008,17 @@ def fig5():
         ys_, xs_ = np.nonzero(m_)
         ox0, ox1, oy0, oy1 = np.percentile(xs_, 2), np.percentile(xs_, 98), np.percentile(ys_, 2), np.percentile(ys_, 98)
         ocx, ocy, ow = (ox0 + ox1) / 2, (oy0 + oy1) / 2, ox1 - ox0
-        mot = dict(arrowstyle="-|>", mutation_scale=6, lw=1.0, color="#c0392b", shrinkA=0, shrinkB=0, zorder=5)
+        # thin dashed motion arrows on every task (user, 2026-12-02)
+        mot = dict(arrowstyle="-|>", mutation_scale=5, lw=0.6, ls=(0, (2.2, 1.6)), color="#c0392b", shrinkA=0,
+                   shrinkB=0, zorder=5)
+        if k == "walk":  # the cylinder rolls along the pads (palm to the left, tips to the right), to and fro, above it
+            y_ = oy0 - 0.10 * ow
+            iax.add_patch(FancyArrowPatch((ox0 - 0.05 * ow, y_ + 0.06 * ow), (ox1 + 0.20 * ow, y_ + 0.20 * ow),
+                                          **{**mot, "arrowstyle": "<|-|>"}))
+        if k == "relay":  # the dial turns about its shaft: an arc over the far half of its top face
+            iax.add_patch(FancyArrowPatch((ocx + 0.32 * ow, ocy - 0.02 * ow), (ocx - 0.32 * ow, ocy - 0.02 * ow),
+                                          connectionstyle="arc3,rad=0.35", **mot))  # counterclockwise from above: the
+            # fingertip pulls toward the MCP at +x, +y of the shaft; the camera sits at +x, +y, so the far side moves left
         if k == "cube":  # the task's positive turn: about world +z (up, palm-up hand), counterclockwise from above;
             # the camera looks along the face +y with +x (toward the tips) to the right, so the far side moves left
             # and the near side right
@@ -1022,7 +1033,7 @@ def fig5():
                 vals = {hh: rl[k]["ratio"][hh] for hh, _, _ in MAP}
             else:
                 vals = dk.get(k, {}).get("hydro", {}).get("ratio", {})
-                vpt = {} if k == "walk" else dk.get(k, {}).get("point", {}).get("ratio", {})
+                vpt = dk.get(k, {}).get("point", {}).get("ratio", {})  # walk and relay point: the prism runs
             NS = int(os.environ.get("FIG_RL_NSEEDS", "0"))  # 2 until every task has five seeds (user, 2026-11-28)
             NS = int(os.environ.get("FIG_RL_NSEEDS", "0"))  # 2 until every task has five seeds (user, 2026-11-28)
             for j, (hh, hk, nm) in enumerate(MAP):
@@ -1033,13 +1044,15 @@ def fig5():
                     v = v[:NS]
                 if not v:
                     continue
+                # task deviation (user, 2026-12-02: as Table I, lower is better): |score_H / score_O - 1| per training
+                # seed, mean over the seeds
+                dev = lambda r: float(np.mean(np.abs(np.asarray(r, float) - 1.0)))
                 if src == "isaac":
-                    ax.bar(j, float(np.mean(v)), width=0.6, color=HC[hk], alpha=0.9, lw=0, zorder=2)
+                    ax.bar(j, dev(v), width=0.6, color=HC[hk], alpha=0.9, lw=0, zorder=2)
                 else:  # hydroelastic solid, point light, side by side
-                    ax.bar(j - 0.16, float(np.mean(v)), width=0.32, color=HC[hk], alpha=0.9, lw=0, zorder=2)
+                    ax.bar(j - 0.16, dev(v), width=0.32, color=HC[hk], alpha=0.9, lw=0, zorder=2)
                     if vpt.get(hh):
-                        ax.bar(j + 0.16, float(np.mean(vpt[hh])), width=0.32, color=HC[hk], alpha=0.35, lw=0, zorder=2)
-            ax.axhline(1.0, color=INK, lw=0.6, ls=(0, (2, 2)), zorder=1)
+                        ax.bar(j + 0.16, dev(vpt[hh]), width=0.32, color=HC[hk], alpha=0.35, lw=0, zorder=2)
             ax.set_ylim(0, 1.25); ax.set_yticks([0, 0.5, 1.0])
             ax.set_yticklabels(["0", "50%", "100%"] if i == 0 else [], fontsize=5.6)
             ax.set_xticks(range(3)); ax.set_xlim(-0.6, 2.6)
@@ -1055,7 +1068,7 @@ def fig5():
                                     "drake": "Drake (run unchanged)"}[src],
                         fontsize=5.6, ha="left", va="center", fontweight="bold")
         # the governing quantities are in Table II and the text (user, 2026-11-28: none under the bars)
-    fig.text(0.02 / W1, (B0 + B1 + BH) / 2 / h, "share of $O$'s performance kept", rotation=90, fontsize=5.8,
+    fig.text(0.02 / W1, (B0 + B1 + BH) / 2 / h, "task deviation from $O$", rotation=90, fontsize=5.8,
              ha="left", va="center")
     save_figure(fig, DEST / "fig5.pdf")
     plt.close(fig)

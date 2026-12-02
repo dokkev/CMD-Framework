@@ -28,7 +28,7 @@ PIP = {"walk": {"index": 62.0, "middle": 38.0, "ring": 12.0}, "relay": {"index":
        "cube": {}}
 CUBE_TURN_DEG = 0.0
 """cube: the start grasp (a turned 40 mm cube would cut into the distal pads' wall; the figure draws the turn)."""
-CAM = {"walk": (0.10, -0.12, 0.12), "relay": (0.14, 0.13, 0.012), "cube": (0.08, -0.29, 0.15)}
+CAM = {"walk": (0.10, -0.12, 0.12), "relay": (0.12, 0.14, 0.035), "cube": (0.08, -0.29, 0.15)}  # relay: lower and from the tips (2026-12-02)
 """Camera offset from the object, in the proximal pad-face frame (x toward the tips, z out of the pads) [m]."""
 OBJECT_RGB = (0.86, 0.55, 0.30)
 

@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import time
 from pathlib import Path
@@ -347,6 +348,37 @@ def export(only: tuple | None = None, checkpoint: str | None = None) -> int:
 
 
 # ------------------------------------------------------------------------------------------------------- the plant
+PRISM_SIDES = 128
+"""Point contact only: the walk's cylinder collides as a convex prism with this many sides (same radius, length and
+pose); the relay's disk stays a Cylinder (see its registration). Drake 1.58's point-contact penetration query returns contact normals about 58 deg off when a
+smooth ``Cylinder`` (or ``Sphere``) meets the edge of a ``Box``/``Convex`` pad, which shot the walk's cylinder back toward
+the palm at the proximal pad's end (2026-12-02; the signed-distance query on the same pairs is correct, and a prism's
+normals are). 128 sides: the facet sagitta stays under 15 um for these radii; 32 sides acted as rolling resistance.
+Hydroelastic contact keeps the analytic shapes."""
+
+
+def _round_shape(radius: float, length: float, contact: str):
+    """A ``Cylinder`` (axis local z), or under point contact its :data:`PRISM_SIDES`-sided convex prism."""
+    from pydrake.geometry import Convex, Cylinder
+
+    if contact != "point":
+        return Cylinder(radius, length)
+    path = OUT.parent / "meshes" / f"prism{PRISM_SIDES}_r{radius * 1e3:.3f}_l{length * 1e3:.3f}.obj"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        a = np.linspace(0.0, 2.0 * np.pi, PRISM_SIDES, endpoint=False)
+        ring = np.c_[radius * np.cos(a), radius * np.sin(a)]
+        v = [(x, y, z) for z in (-length / 2, length / 2) for x, y in ring]
+        n = PRISM_SIDES
+        f = [tuple(range(n, 0, -1)), tuple(range(n + 1, 2 * n + 1))]  # bottom (-z, clockwise from above), top
+        f += [(i + 1, (i + 1) % n + 1, (i + 1) % n + n + 1, i + n + 1) for i in range(n)]
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")  # the pool's workers may build it at once: write, then rename
+        tmp.write_text("".join(f"v {x:.9f} {y:.9f} {z:.9f}\n" for x, y, z in v)
+                       + "".join("f " + " ".join(map(str, q)) + "\n" for q in f))
+        os.replace(tmp, path)
+    return Convex(str(path))
+
+
 def _relax(props) -> None:
     """``--match mujoco``: MuJoCo's damping-to-stiffness ratio (:data:`RELAX_S`); otherwise Drake's default."""
     if MATCH == "mujoco":
@@ -414,7 +446,7 @@ def build(hand: str, task: str, contact: str = "hydro"):
         AddContactMaterial(point_stiffness=K_CONTACT, friction=CoulombFriction(obj_mu, obj_mu), properties=pr)
         _relax(pr)
         plant.RegisterCollisionGeometry(body, RigidTransform(RotationMatrix.MakeXRotation(math.pi / 2)),
-                                        Cylinder(W_RADIUS, W_LENGTH), "cylinder", pr)
+                                        _round_shape(W_RADIUS, W_LENGTH, contact), "cylinder", pr)
         objects["object"] = body
     else:
         o, r = face_frame(desc, 0.0)
@@ -431,7 +463,9 @@ def build(hand: str, task: str, contact: str = "hydro"):
         if contact == "hydro":
             AddRigidHydroelasticProperties(resolution_hint=0.002, properties=pr)
         AddContactMaterial(point_stiffness=K_CONTACT, friction=CoulombFriction(obj_mu, obj_mu), properties=pr)
-        plant.RegisterCollisionGeometry(disk, RigidTransform([0, 0, R_THICK / 2]), Cylinder(R_RADIUS, R_THICK), "disk", pr)
+        plant.RegisterCollisionGeometry(disk, RigidTransform([0, 0, R_THICK / 2]), Cylinder(R_RADIUS, R_THICK), "disk", pr)  # the analytic disk:
+        # the fingertip presses its flat face, not the round rim, and a prism disk under point contact cut O's own score
+        # (2026-12-02, tag pt2_point: O 36-148 deg against pt1's 71-187)
         objects.update(object=disk, slide=slide, spin=spin)
     # contact materials of the hand colliders (pads: the *_c3 boxes of the proximal and distal bodies, the thumb pad)
     inspector = sg.model_inspector()

@@ -1304,3 +1304,11 @@ Not reproduced: condim-4 torsional friction at point contact, MuJoCo's mass-depe
 - **Rule from now on (user, 2026-11-28):** a seed that fails the validity gate did not learn the policy, so it is
   dropped (not a transfer result) and replaced by the next seed until each task has five valid seeds. Fig. 5's caption
   says "five training seeds that learned the task on O".
+
+## Bug: Drake point contact, cylinder at a pad edge (2026-12-02)
+
+- **Finding.** Drake 1.58's point-contact penetration query returns contact normals about 58° off when a smooth `Cylinder` (or `Sphere`) meets the edge of a `Box` or `Convex` pad; the signed-distance query on the same pairs is right. In the RL walk the cylinder crosses the proximal pad's end (the 45 mm target sits at the pad's end at 44 mm), the two edge contacts push it with 15–19 N at ~10 µm depth, and the 30 g cylinder is shot back to the palm: the −60 mm floor of the wm1 point walk. Traced by a subagent (scripts in the session scratchpad; static normal checks and a per-plant-step trace of O, seed 20, episode 17).
+- **Fix.** `sim/drake/policy_transfer.py`: under point contact the walk's cylinder collides as a 128-sided convex prism (`PRISM_SIDES`, `_round_shape`). Hydroelastic is unchanged. 32 sides acted as rolling resistance; 256 matched 128.
+- **Walk, point (tag `wm2_point`, O MRM SK U R, seeds 20–23, 25).** O 354 / 378 / 481 / 396 / 421 mm (wm1: 66–209). Ratios: MRM 0.37 / 0.34 / 0.23 / 0.47 / 0.46, SK ≤ 0.03, U ≤ 0.07; drops 6–25% (MRM), 31–44% (SK, U), possibly the missing condim-4 torsional friction (not established).
+- **Relay, not affected.** The fingertips press the disk's flat face, not its rim. A prism disk (tag `pt2_point`) cut O's own score (36–148° against pt1's 71–187°), so the relay keeps the analytic disk and its pt1 point runs; pt2_point is kept as a log only.
+- **Still to check.** `two_pad_drake.py` (pull-out, acquisition, dials of Fig. 4 and Table I) registers a `Cylinder` roller against `Box` pads under point contact: the same pairing. Whether its contacts reach the pad edges, and whether E changes with a prism roller, is not yet tested.

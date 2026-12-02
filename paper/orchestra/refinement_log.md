@@ -707,3 +707,11 @@ Fig. 4's hold on purpose: the one condition every simulator shares. To fit five 
 the commands instead of giving numbers, the preload opener is one question, the Drake-block aside in the policy
 paragraph is gone, and the conclusion's hardware plan is shorter (no "predicted order fixed in advance", no contact
 migration; Mingyo asked for broader impact there anyway).
+
+2026-12-02 (user): Fig. 5 shows task deviation (|score_H/score_O - 1|, mean over five seeds; lower is better, as
+Table I), Drake with hydroelastic (solid) and point (light) bars side by side, task names Cylinder rolling, Fingertip
+dial, Cube rotation, thin dashed motion arrows, a new dial render. A Drake point-contact bug (cylinder at a pad edge,
+docs/experimental/pr_mr.md) had broken the point walk; with the prism collider the walk runs (wm2_point) and every
+task's least-deviating redesign is the same under both contact models. Text: "Run unchanged in Drake, the same
+redesigns deviate least under both contact models." Fig. 4 / Table I's Drake point runs use the same Cylinder-Box
+pairing and are not yet rechecked.
