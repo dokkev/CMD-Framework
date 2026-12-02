@@ -219,9 +219,10 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
 
 - Symbols as in the text (user, 2026-12-01): a figure writes every symbol exactly as the manuscript's macros do:
   points italic capitals (J, A, B), vectors bold (c, p; the two tracked points are the contact point c(q) and the fingertip s(q)), frames calligraphic (F_base, F_prox), scalars italic
-  with descriptive subscripts upright (q_req, C_pad, Q_eval, G_sym, Delta^prox_c), and the original hand $O$
+  with descriptive subscripts upright (q_req, C_pad, Q_eval, Delta^prox_c), and the original hand $O$
   italic in labels, legends and axis titles too. A figure shows no symbol the text and caption do not define, and
-  never labels a measured quantity with the symbol of a bound (the pads' gap G, not G_sym).
+  never labels a measured quantity with the symbol of a bound. The pads' gap is G everywhere: Eq. 1 states the
+  requirement as G >= max 2[t - z(q)]_+ tan(q/2), with no separate G_sym (user, 2026-12-01; the design SSoT keeps G_sym).
 
 - Tables carry no description (user, 2026-11-27): the caption is a title only, with no definitions, conditions,
   footnotes or notes, and the row and column labels read on their own. What a reader needs to read the table

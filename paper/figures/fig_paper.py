@@ -469,7 +469,7 @@ def fig2():
     kax.text(fp[0] + 1.2, fp[1] + 0.7, "$\\mathcal{F}_\\mathrm{prox}$", fontsize=8, ha="left", va="bottom",
              math_fontfamily="stix", zorder=36, path_effects=halo)
     # t and G (user, 2026-12-01): the contact surfaces' depth below the link line, beside the proximal pad, and the
-    # gap between the pads' joint-side corners, which Eq. 2's G_sym bounds from below, in the Delta t mark's style
+    # gap G between the pads' joint-side corners (Eq. 1: G >= max 2[t - z]_+ tan(q/2)), in the Delta t mark's style
     dim = dict(arrowstyle="<|-|>", lw=0.6, color=INK, mutation_scale=5, shrinkA=0, shrinkB=0)
     p0 = [np.asarray(q_, float) for q_ in cad_pads[0]]
     d0_ = [np.asarray(q_, float) for q_ in cad_pads[1]]
