@@ -936,20 +936,21 @@ def fig4():
     od, odh = odj["tasks"], odj["hydro"]  # point, hydroelastic (user, 2026-12-01: both in the table)
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{5pt}",
              r"  \caption{Change from $O$ (mm) and task deviation from $O$ (\%) of the $7$\,mm redesigns, point (hydroelastic)}",
-             r"  \label{tab:tasks}", r"  \begin{tabular}{lccc}", r"    \toprule",
-             r"    & \ourmethod{} & Skel. & Cov. \\", r"    \midrule"]
+             r"  \label{tab:tasks}", r"  \begin{tabular}{llccc}", r"    \toprule",
+             r"    & & \ourmethod{} & Skel. & Cov. \\", r"    \midrule"]
     # Delta^base_c of the three named hands (sim/drake/anchor_f1.py deltas: mrmid_free, conv_e25, U)
     tab["delta", "d_mcp"] = {"C": 1.06, "S": 4.05, "U": 4.26}
-    for lab, k_ in ((r"$\Dcon$", "d_contact"), (r"$\Dmcp$", "d_mcp"), (r"$\Dskel$", "d_skel")):
+    for lab, k_ in ((r"$\Dcon$ (mm)", "d_contact"), (r"$\Dmcp$ (mm)", "d_mcp"), (r"$\Dskel$ (mm)", "d_skel")):
         dd = tab["delta", k_]
-        lines.append(f"    {lab} & " + " & ".join(f"{dd[hh]:.1f}" for hh in ("C", "S", "U")) + r" \\")
+        lines.append(f"    \\multicolumn{{2}}{{l}}{{{lab}}} & " + " & ".join(f"{dd[hh]:.1f}" for hh in ("C", "S", "U")) + r" \\")
     lines.append(r"    \midrule")
+    lines.append(r"    Task & Outcome & & & \\")
     for key in ("pull", "acquire", "dial", "pivot"):
         dev = [f"{100 * od[key][hh]['dev']:.0f} ({100 * odh[key][hh]['dev']:.0f})" for hh in ("C", "S", "U")]
         dev[0] = rf"\textbf{{{dev[0]}}}"
-        # the outcome compared with O's, named in the row (user, 2026-12-01)
-        short = {"pull": "Hold: pull-out load", "acquire": "Acquire: distance drawn in", "dial": "Dial: rotation",
-                 "pivot": "Pivot: block tilt"}[key]
+        # the task named as in Fig. 4, the outcome compared with O's in its own column (user, 2026-12-01)
+        short = {"pull": "Power-grasp hold & load", "acquire": "Grasp acquisition & drawn in",
+                 "dial": "Pad-turned dial & rotation", "pivot": "Box pivot & tilt"}[key]
         lines.append("    " + short + " & " + " & ".join(dev) + r" \\")
     lines += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}", ""]
     out = DEST.parent / "sections" / "table_tasks.tex"
