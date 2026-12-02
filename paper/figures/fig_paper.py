@@ -458,7 +458,7 @@ def fig2():
     kax.text(ox + 1.5, oz + 9, "$\\mathcal{F}_\\mathrm{base}$", fontsize=8, ha="left", math_fontfamily="stix", zorder=36,
              path_effects=halo)
     # F_prox (user, 2026-12-01): the frame on the proximal contact surface (the pad's face), axes as F_base's, in
-    # which the distal contact point c, the distal face below the fingertip, is tracked (Eq. 8)
+    # which the distal contact point c(q), the distal face below the fingertip, is tracked (Eq. 8); drawn at q = 0, so c_0
     fp = np.asarray(cad_pads[0][3], float) + 0.55 * (np.asarray(cad_pads[0][2], float) - np.asarray(cad_pads[0][3], float))
     kax.annotate("", xy=(fp[0], fp[1] + 9), xytext=tuple(fp), arrowprops=arrow, zorder=35)
     kax.annotate("", xy=(fp[0] + 9, fp[1]), xytext=tuple(fp), arrowprops=arrow, zorder=35)
@@ -480,7 +480,7 @@ def fig2():
              color=INK, zorder=36, path_effects=halo)
     cpt = np.asarray(cad_pads[1][2], float)
     kax.plot(*cpt, marker="o", ms=3.0, color=INK, zorder=36)
-    kax.annotate("$\\mathbf{c}$", xy=tuple(cpt), xytext=(5, -5), textcoords="offset points", fontsize=7, ha="center",
+    kax.annotate("$\\mathbf{c}_0$", xy=tuple(cpt), xytext=(5, -5), textcoords="offset points", fontsize=7, ha="center",
                  va="center", color=INK, zorder=36, path_effects=halo)
     # legend for what is drawn on the CAD: pads and pivot clearance
     LX = 58.0  # the legend sits under the distal pad, clear of the Delta t mark under the proximal one
