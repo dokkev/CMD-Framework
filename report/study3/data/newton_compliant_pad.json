@@ -1,5 +1,5 @@
 {
- "note": "Newton deformable pads (sim/isaaclab/scripts/study3_measurement/newton_compliant_pad.py), 2026-12-02. No configuration passed Gate 0, so no pair exists and E is undefined on both solvers; no Table I row. Gate pass rates below are over every run made (all feasibility runs; O only).",
+ "note": "Newton deformable pads (sim/isaaclab/scripts/study3_measurement/newton_compliant_pad.py), 2026-12-02. No configuration passed Gate 0, so no pair exists and E is undefined on both solvers; no Table I row. Gate pass rates below are over every run made (all feasibility runs; O only). Afternoon follow-up: ADMM attachment probe on a fixed cylinder did not settle in 8 configurations; XPBD has no alternative tetrahedral energy.",
  "solvers": {
   "vbd": {
    "hands": {
@@ -49,7 +49,7 @@
      "pass": true
     }
    ],
-   "verdict": "not valid for Table I: material check passes, but no grasp survives release (Gate 0 0/168)",
+   "verdict": "not valid for Table I: material and contact pass, but no way to attach the pad to the articulated finger holds under load (explicit coupling diverges, ADMM attachment drifts or diverges), and the kinematic-finger substitute does not keep the friction wedge grasp through release (Gate 0 0/168)",
    "runs": [
     {
      "log": "nc_vbd_O_mu1.3_r15_smoke_20261202-030937_745430.json",
@@ -591,7 +591,118 @@
       "run_pad": 4
      }
     }
-   ]
+   ],
+   "admm_fixed_cylinder_probe": {
+    "criterion": "distal pad normal force within 2 % over 0.5 s while pressing a fixed cylinder (O, mu 1.3, q0 100, -z)",
+    "passed": false,
+    "probes": [
+     {
+      "name": "probe1",
+      "attach_ke_n_m": 10000.0,
+      "admm_iterations": 5,
+      "admm_rho": 50,
+      "admm_baumgarte": 0.01,
+      "substeps": 10,
+      "attachment_gap": "1.8-6.7 mm",
+      "distal_force": "1-28 N oscillating",
+      "q_measured_deg_cmd_105": 104.98,
+      "status": "no plateau",
+      "trace": "sim/isaaclab/logs/study3/newton_compliant/admm_probes/probe1.txt"
+     },
+     {
+      "name": "k6",
+      "attach_ke_n_m": 1000000.0,
+      "admm_iterations": 5,
+      "admm_rho": 50,
+      "admm_baumgarte": 0.01,
+      "substeps": 10,
+      "attachment_gap": "1.7-4.6 mm",
+      "distal_force": "1-16 N oscillating",
+      "q_measured_deg_cmd_105": 104.98,
+      "status": "no plateau",
+      "trace": "sim/isaaclab/logs/study3/newton_compliant/admm_probes/pr_k6.txt"
+     },
+     {
+      "name": "k6i20",
+      "attach_ke_n_m": 1000000.0,
+      "admm_iterations": 20,
+      "admm_rho": 500,
+      "admm_baumgarte": 0.01,
+      "substeps": 10,
+      "attachment_gap": "3.5-9.7 mm after contact",
+      "distal_force": "13-39 N",
+      "q_measured_deg_cmd_105": 104.5,
+      "status": "no plateau",
+      "trace": "sim/isaaclab/logs/study3/newton_compliant/admm_probes/pr_k6i20.txt"
+     },
+     {
+      "name": "k5i20",
+      "attach_ke_n_m": 100000.0,
+      "admm_iterations": 20,
+      "admm_rho": 500,
+      "admm_baumgarte": 0.01,
+      "substeps": 10,
+      "attachment_gap": "3.0-4.4 mm",
+      "distal_force": "18-28 N",
+      "q_measured_deg_cmd_105": 104.5,
+      "status": "no plateau",
+      "trace": "sim/isaaclab/logs/study3/newton_compliant/admm_probes/pr_k5i20.txt"
+     },
+     {
+      "name": "b05",
+      "attach_ke_n_m": 100000.0,
+      "admm_iterations": 20,
+      "admm_rho": 500,
+      "admm_baumgarte": 0.05,
+      "substeps": 10,
+      "attachment_gap": "4.4-11.6 mm",
+      "distal_force": "16->90 N rising",
+      "q_measured_deg_cmd_105": 106.8,
+      "status": "no plateau",
+      "trace": "sim/isaaclab/logs/study3/newton_compliant/admm_probes/pr_b05.txt"
+     },
+     {
+      "name": "b1s30",
+      "attach_ke_n_m": 100000.0,
+      "admm_iterations": 20,
+      "admm_rho": 500,
+      "admm_baumgarte": 0.1,
+      "substeps": 30,
+      "attachment_gap": "7.6 mm before contact",
+      "distal_force": null,
+      "q_measured_deg_cmd_105": null,
+      "status": "attachment open before contact",
+      "trace": "sim/isaaclab/logs/study3/newton_compliant/admm_probes/pr_b1s30.txt"
+     },
+     {
+      "name": "b3",
+      "attach_ke_n_m": 1000000.0,
+      "admm_iterations": 20,
+      "admm_rho": 500,
+      "admm_baumgarte": 0.3,
+      "substeps": 10,
+      "attachment_gap": "55 mm then NaN",
+      "distal_force": null,
+      "q_measured_deg_cmd_105": null,
+      "status": "diverged",
+      "trace": "sim/isaaclab/logs/study3/newton_compliant/admm_probes/pr_b3.txt"
+     },
+     {
+      "name": "b8",
+      "attach_ke_n_m": 1000000.0,
+      "admm_iterations": 10,
+      "admm_rho": 500,
+      "admm_baumgarte": 0.8,
+      "substeps": 10,
+      "attachment_gap": "NaN",
+      "distal_force": null,
+      "q_measured_deg_cmd_105": null,
+      "status": "diverged",
+      "trace": "sim/isaaclab/logs/study3/newton_compliant/admm_probes/pr_b8.txt"
+     }
+    ],
+    "cause": "Newton's SolverCoupledADMM body-particle attachment does not hold the pad on the phalanx under contact load: mounting particles drift 3-12 mm (velocity-level constraint with Baumgarte correction), the pad force never plateaus, the finger does not yield (force not transmitted); larger Baumgarte diverges"
+   }
   },
   "xpbd": {
    "hands": {
@@ -682,7 +793,8 @@
       "run_pad": 1
      }
     }
-   ]
+   ],
+   "alternative_energy": "none selectable in Newton 1.6.1: SolverXPBD calls only solve_tetrahedra (C = tr(F^T F) - 3, zero small-strain shear stiffness); solve_tetrahedra2 exists in kernels.py but is never called; add_soft_mesh/add_soft_grid expose only k_mu, k_lambda, k_damp"
   }
  }
 }

@@ -364,18 +364,14 @@ def build_template(desc: dict, usd: Path, rho: float, args):
     # the cylinder: planar D6 joint (x, z slides, spin about y) at the proximal face above the MCP axis
     p0 = wp.vec3(MCP_X_M, -0.025, face_z(desc))
     cfg = ModelBuilder.ShapeConfig(mu=1.0, ke=args.rigid_ke, kd=args.rigid_kd, density=MASS_KG / (math.pi * rho * rho * LENGTH_M))
-    cyl = tb.add_link(xform=wp.transform(p0, wp.quat_identity()), label="cylinder")
+    # a free body (VBD particle contacts do not act on a D6-jointed link); static while held, see run()
+    cfg = ModelBuilder.ShapeConfig(mu=1.0, ke=args.soft_ke, kd=args.soft_kd,
+                                   density=MASS_KG / (math.pi * rho * rho * LENGTH_M))
+    cyl = tb.add_body(xform=wp.transform(p0, wp.quat_identity()), label="cylinder")
     tb.add_shape_cylinder(cyl, xform=wp.transform(wp.vec3(0.0), wp.quat_from_axis_angle(wp.vec3(1.0, 0.0, 0.0), -math.pi / 2)),
                           radius=rho, half_height=LENGTH_M / 2, cfg=cfg, label="cylinder_shape")
-    D = ModelBuilder.JointDofConfig
-    pos = JointTargetMode.POSITION
-    j = tb.add_joint_d6(-1, cyl, parent_xform=wp.transform(p0, wp.quat_identity()),
-                        child_xform=wp.transform_identity(),
-                        linear_axes=[D(axis=(1.0, 0.0, 0.0), target_ke=1e5, target_kd=1e3, actuator_mode=pos),
-                                     D(axis=(0.0, 0.0, 1.0), target_ke=1e5, target_kd=1e3, actuator_mode=pos)],
-                        angular_axes=[D(axis=(0.0, 1.0, 0.0), target_ke=10.0 / SHARE, target_kd=0.1 / SHARE,
-                                        actuator_mode=pos)], label="cylinder_planar")
-    tb.add_articulation([j], label="cylinder")
+    for s_ in range(tb.shape_count - 1):  # only the soft pads touch the cylinder
+        tb.shape_flags[s_] = int(tb.shape_flags[s_]) & ~int(ShapeFlags.COLLIDE_SHAPES)
 
     pads = {}
     for side in SIDES:
@@ -409,7 +405,7 @@ def build(desc: dict, usd: Path, envs: list, rho: float, args):
     joint_names = [lab.split("/")[-1] for lab in tb.joint_label]
     ib = {n: body_names.index(n) for n in (f"{FINGER}_proximal", f"{FINGER}_distal", f"{FINGER}_servo_link", "cylinder")}
     loops = [k for k in range(nj) if tb.joint_articulation[k] < 0]
-    j_cyl = joint_names.index("cylinder_planar")
+    j_cyl = next(k for k in range(nj) if tb.joint_child[k] == ib["cylinder"])
     j_pip = joint_names.index(f"{FINGER}_pip_servo")
     dof_pip = tb.joint_qd_start[j_pip]
     q_cyl = tb.joint_q_start[j_cyl]
@@ -442,14 +438,17 @@ def build(desc: dict, usd: Path, envs: list, rho: float, args):
     # per-world placement: cylinder joint coordinates and the PIP command
     jq = model.joint_q.numpy()
     for w, (g, _) in enumerate(envs):
-        jq[w * tb.joint_coord_count + q_cyl: w * tb.joint_coord_count + q_cyl + 3] = (g["x_c_mm"] * 1e-3, -rho, 0.0)
+        jq[w * tb.joint_coord_count + q_cyl: w * tb.joint_coord_count + q_cyl + 7] = (
+            MCP_X_M + g["x_c_mm"] * 1e-3, -0.025, face_z(desc) - rho, 0.0, 0.0, 0.0, 1.0)
     model.joint_q.assign(jq)
     newton.eval_fk(model, model.joint_q, model.joint_qd, model)
     # drive targets are per coordinate (joint_target_q_start), gains per DoF (joint_qd_start)
     tqs = model.joint_target_q_start.numpy()
     ntq = model.joint_target_q.shape[0] // n
     tq_pip, tq_cyl = int(tqs[j_pip]), int(tqs[j_cyl])
-    assert int(tqs[nj + j_pip]) == ntq + tq_pip and int(tqs[nj + j_cyl]) == ntq + tq_cyl if n > 1 else True
+    assert int(tqs[nj + j_pip]) == ntq + tq_pip if n > 1 else True
+    bq_ = model.body_q.numpy()
+    hold_pose = wp.array(bq_[np.arange(n) * nb + ib["cylinder"]].astype(np.float32), dtype=wp.transform, device=model.device)
 
     a_idx = np.array([w * npart + i for w in range(n) for i, _, _, _ in att], np.int32)
     a_body = np.array([w * nb + b for w in range(n) for _, b, _, _ in att], np.int32)
@@ -469,7 +468,7 @@ def build(desc: dict, usd: Path, envs: list, rho: float, args):
     dev = model.device
     info = {
         "nb": nb, "npart": npart, "ntet": ntet, "nj": nj, "n": n, "ib": ib, "loops": loops, "dof_pip": dof_pip,
-        "dof_cyl": dof_cyl, "ndof": tb.joint_dof_count, "j_cyl": j_cyl, "tq_pip": tq_pip, "tq_cyl": tq_cyl, "ntq": ntq, "pads": {s: {"dims": pads[s]["dims"]} for s in SIDES},
+        "dof_cyl": dof_cyl, "ndof": tb.joint_dof_count, "j_cyl": j_cyl, "hold_pose": hold_pose, "tq_pip": tq_pip, "tq_cyl": tq_cyl, "ntq": ntq, "pads": {s: {"dims": pads[s]["dims"]} for s in SIDES},
         "a_idx": wp.array(a_idx, dtype=int, device=dev), "a_body": wp.array(a_body, dtype=int, device=dev),
         "a_local": wp.array(a_local, dtype=wp.vec3, device=dev),
         "kin_body": wp.array(kin_body, dtype=int, device=dev), "kin_pad": wp.array(kin_pad, dtype=int, device=dev),
@@ -709,7 +708,7 @@ def run(args) -> int:
     pip_tq = None if kf else np.arange(n) * info["ntq"] + info["tq_pip"]
     cyl_tq = None if kf else (np.arange(n) * info["ntq"] + info["tq_cyl"])[:, None] + np.arange(3)
     held = [True]
-    cyl_ids = np.arange(n) * nb + info["ib"]["cylinder"] if kf else None
+    cyl_ids = np.arange(n) * nb + info["ib"]["cylinder"]
     inv_m0 = model.body_inv_mass.numpy().copy()
     inv_i0 = model.body_inv_inertia.numpy().copy()
 
@@ -732,8 +731,7 @@ def run(args) -> int:
         if hasattr(solver, "notify_model_changed"):
             solver.notify_model_changed(newton.ModelFlags.BODY_INERTIAL_PROPERTIES)
 
-    if kf:
-        set_cyl_static(True)
+    set_cyl_static(True)
     ke = model.joint_target_ke.numpy()
     kd = model.joint_target_kd.numpy()
     target = control.joint_target_q
@@ -756,12 +754,12 @@ def run(args) -> int:
         if kf:  # LUMO fixed boundary: phalanx poses and bonded layer on both state buffers
             wp.launch(K["pose"], dim=2 * n, inputs=[fin_idx, fin_pose, s0.body_q, s0.body_qd, s1.body_q, s1.body_qd],
                       device=dev)
-            if held[0]:  # the cylinder is a static body (inverse mass 0) at its placement until release
-                wp.launch(K["pose"], dim=n, inputs=[info["cyl"], info["hold_pose"], s0.body_q, s0.body_qd, s1.body_q,
-                                                    s1.body_qd], device=dev)
             for st_ in (s0, s1):
                 wp.launch(K["attach"], dim=len(info["a_idx"]), inputs=[info["a_idx"], info["a_body"], info["a_local"],
                                                                        st_.body_q, st_.particle_q, st_.particle_qd], device=dev)
+        if held[0]:  # the cylinder is a static body (inverse mass 0) at its placement until release
+            wp.launch(K["pose"], dim=n, inputs=[info["cyl"], info["hold_pose"], s0.body_q, s0.body_qd, s1.body_q,
+                                                s1.body_qd], device=dev)
         if kin:
             wp.launch(K["attach"], dim=len(info["a_idx"]), inputs=[info["a_idx"], info["a_body"], info["a_local"],
                                                                    s0.body_q, s0.particle_q, s0.particle_qd], device=dev)
@@ -776,7 +774,7 @@ def run(args) -> int:
         if args.react_filter < 1.0:  # exponential average of the phalanx wrenches over substeps
             wp.launch(K["blend"], dim=model.body_count, inputs=[s0.body_f, body_f_avg, args.react_filter], device=dev)
         wp.launch(K["load"], dim=n, inputs=[info["cyl"], load_vec, s0.body_f], device=dev)
-        if kf and not held[0]:
+        if not held[0]:
             wp.launch(K["damp"], dim=n, inputs=[info["cyl"], s0.body_qd, 0.5 / SHARE, 1e-4 / SHARE, s0.body_f], device=dev)
         pipeline.collide(s0, contacts)
         solver.step(s0, s1, control, contacts, dt)
@@ -951,7 +949,7 @@ def run(args) -> int:
         return m
 
     def set_cyl_drive(scale: float):
-        if kf:  # release over the same 30 steps: the cylinder's inverse mass and inertia ramp from 1e-4 of theirs to
+        if True:  # release over the same 30 steps: the cylinder's inverse mass and inertia ramp from 1e-4 of theirs to
             # theirs (geometrically) and its velocity is zeroed each step, so it settles into the pads' equilibrium
             # quasi-statically (the D6 drive ramp is not available, see build_kinematic)
             set_cyl_static(False, scale=float(10.0 ** (-4.0 * scale)))
@@ -963,7 +961,7 @@ def run(args) -> int:
         model.joint_target_ke.assign(ke)
         model.joint_target_kd.assign(kd)
 
-    if not kf:
+    if False:
         tq[cyl_tq[:, 0]] = np.array([g["x_c_mm"] * 1e-3 for g, _ in envs])
         tq[cyl_tq[:, 1]] = -rho
         tq[cyl_tq[:, 2]] = 0.0
@@ -979,12 +977,26 @@ def run(args) -> int:
                   f"c ({1e3 * (m['c'][e, 0] - MCP_X_M):6.2f},{1e3 * (m['c'][e, 2] - fz):6.2f}) slip {1e3 * m['slip'][e].max():6.2f} "
                   f"pen {m['pen_mm'][e]:.3f} J {m['min_j'][e]:.3f} loop {worst['loop_mm'][e]:.4f} "
                   f"bal {np.linalg.norm(m['f_cyl'][e].sum(0)):.3f} fcyl {np.round(m['f_cyl'][e].sum(0), 2)} "
-                  f"v {np.round(1e3 * m['v'][e], 2)}", flush=True)
+                  f"v {np.round(1e3 * m['v'][e], 2)} gap {attach_gap_mm():.4f} mcp {math.degrees(mcp_angle()):.2f}", flush=True)
+
+    a_np = (info["a_idx"].numpy(), info["a_body"].numpy(), info["a_local"].numpy())
+
+    def attach_gap_mm():  # world 0: mounting particle vs its body point (ADMM attachment compliance)
+        sel = a_np[0] < info["npart"]
+        bq_ = s0.body_q.numpy()[a_np[1][sel]]
+        pts = bq_[:, :3] + np.einsum("nij,nj->ni", quat_to_matrix(bq_[:, 3:]), a_np[2][sel])
+        return 1e3 * float(np.linalg.norm(s0.particle_q.numpy()[a_np[0][sel]] - pts, axis=1).max())
+
+    def mcp_angle():
+        bq_ = s0.body_q.numpy()
+        if kf:
+            return float(fing["m_ang"][0])
+        return float(rot_y(np.eye(3)[None], quat_to_matrix(bq_[idx[f"{FINGER}_proximal"][:1], 3:]))[0])
 
     for i in range(40):
         m = control_step(q_cmd * (i + 1) / 40)
         verbose("close", m, i)
-    for i in range(30):
+    for i in range(args.hold_steps):
         m = control_step(q_cmd)
         verbose("hold", m, i)
     for i in range(30):
@@ -993,10 +1005,10 @@ def run(args) -> int:
         verbose("release", m, i)
     speed = np.zeros(n)
     spin = np.zeros(n)
-    for k in range(90):
+    for k in range(args.settle_steps):
         m = control_step(q_cmd)
         verbose("settle", m, k)
-        if k >= 80:
+        if k >= args.settle_steps - 10:
             speed = np.maximum(speed, 1e3 * np.linalg.norm(m["v"][:, [0, 2]], axis=1))
             spin = np.maximum(spin, np.abs(m["w"][:, 1]))
     st = m
@@ -1318,6 +1330,8 @@ def main(argv=None) -> int:
     p.add_argument("--full_surface", type=int, default=0,
                    help="VBD: full-surface rigid-soft contact (LUMO's setting; tunnels intermittently here, vertex contacts "
                         "reproduce a pressed load within 3 %%, scratch test)")
+    p.add_argument("--hold_steps", type=int, default=30)
+    p.add_argument("--settle_steps", type=int, default=90)
     p.add_argument("--finger_command", choices=("impedance", "position"), default="impedance",
                    help="kinematic finger: quasi-static impedance (flexion K 5 N m/rad, MCP the servo's kp, relaxed each "
                         "control step against the pads' forces) or position hold")
