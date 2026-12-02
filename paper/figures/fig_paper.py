@@ -614,7 +614,7 @@ def fig3():
                  and float(r["required_flexion_deg"]) == q_req and float(r["thickness_mm"]) == h_rep)
         fig.text((cx0 + gw / 2) / W, ctop / h, ARCH[key][0], fontsize=6.6,
                  color=ARCH[key][1], ha="center", va="top", fontweight="bold" if key == "cfl" else "normal", family="Nimbus Sans" if key == "cfl" else "Helvetica Light")
-        fig.text((cx0 + gw / 2) / W, (ctop - 0.11 - gh) / h, f"$\\bar C_{{\\mathrm{{pad}}}}$ = {100 * c:.0f}%",
+        fig.text((cx0 + gw / 2) / W, (ctop - 0.11 - gh) / h, f"$\\bar C$ = {100 * c:.0f}%",
                  fontsize=6.2, color=ARCH[key][1], ha="center", va="top")
     # (c): coverage dots, every condition, top right
     BX = 0.04 + 2 * gw + 0.06 + 0.10  # (b) beside (a)
@@ -657,7 +657,7 @@ def fig3():
         ax.set_xticks([3, 5, 7, 9]); ax.set_xlim(2, 10); ax.set_ylim(45, 88)
         ax.set_title(f"$q_{{\\mathrm{{req}}}}={q:.0f}^\\circ$", fontsize=6.4, pad=1)
         if j == 0:
-            ax.set_ylabel("$\\bar C_{\\mathrm{pad}}$ (%)", labelpad=1)
+            ax.set_ylabel("$\\bar C$ (%)", labelpad=1)
         else:
             ax.set_yticklabels([])
         # no x label: (c) and (d) share the thickness axis, labelled once under (d) (user, 2026-12-01)
@@ -730,7 +730,7 @@ def fig3():
         ax.set_xticks([5, 7, 9]); ax.set_xlim(4, 10); ax.set_ylim(0, YHI)
         # no column titles: (d) shares (c)'s q_req columns (user, 2026-12-01)
         if j == 0:
-            ax.set_ylabel("$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", labelpad=1)
+            ax.set_ylabel("$\\Delta_\\mathrm{prox}$ (mm)", labelpad=1)
         else:
             ax.set_yticklabels([])
         if j == 1:
@@ -852,7 +852,7 @@ def fig4():
             ytop = 1.12 * max(p_[3] for p_ in pts_)
             corr_ = [p_ for p_ in pts_ if p_[0] not in ("C", "S")]
             mkr, msc = ("o", 1.0) if row_ == 0 else ("D", 0.82)  # hydroelastic as diamonds (user, 2026-12-01)
-            for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
+            for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "$\\Delta_\\mathrm{prox}$ (mm)", 7.4, (0, 3, 6)),
                                                           (2, "$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
                 ra = fig.add_axes(((x0 + 0.30 + m_ * (pw + 0.07)) / W, (h - 0.74 - PH - row_ * ROW2) / h, pw / W, PH / h))
                 for p_ in pts_:
@@ -891,7 +891,7 @@ def fig4():
         # the same under every task), under the E rows and aligned with them
         hd = d["tasks"]["pull"]["hands"]
         hdall = d["tasks"][key]["hands"]  # every hand's Delta_contact and Delta_skel
-        for j, (lab, k_) in enumerate((("$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$", "d_contact"), ("$\\Delta_\\mathrm{skel}$", "d_skel"))):
+        for j, (lab, k_) in enumerate((("$\\Delta_\\mathrm{prox}$", "d_contact"), ("$\\Delta_\\mathrm{skel}$", "d_skel"))):
             yy = (0.40 + B - D - 0.115 * (j + 2) - 0.03) / h
             tab["delta", k_] = {hh: hd[hh][k_] for hh in ("C", "S", "U")}
             # Spearman rho of E with this quantity over the correlation's hands (Skeleton and CoDe = MO-Pad outside it), both contact
@@ -966,7 +966,7 @@ def fig5():
     d = json.load(open(S3 / "fig4_sync.json"))
     hd7 = d["tasks"]["pull"]["hands"]
     HC = {"C": BLUE, "U": AMBER, "S": TEAL}
-    gov = {"walk": ("$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$", {h: hd7[h]["d_contact"] for h in ("C", "S", "U")}),
+    gov = {"walk": ("$\\Delta_\\mathrm{prox}$", {h: hd7[h]["d_contact"] for h in ("C", "S", "U")}),
            "relay": ("$\\Delta_\\mathrm{skel}$", {h: hd7[h]["d_skel"] for h in ("C", "S", "U")}),
            "cube": ("palm shift", {"C": 1.0, "S": 4.0, "U": 4.0})}  # Delta d_p in mm (docs/experimental/pr_mr.md)
     # (user, 2026-12-02) the task's name only; where it touches is in the text
