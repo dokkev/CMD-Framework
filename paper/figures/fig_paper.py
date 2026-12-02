@@ -286,7 +286,7 @@ def fig2():
     """Single column, two panels stacked: (a) the poles each joint can reach, (b) the CoDe kinematic model over the
     CAD side view (paper/figures/cad/finger_side.png, registered on pivots A and B)."""
     WC = 3.45
-    ha, hb = 1.38, 1.02  # a little smaller overall (user, 2026-11-27)
+    ha, hb = 1.24, 1.26  # (a) and (b) as wide as the column, (user, 2026-12-01)
     h = ha + hb + 0.10
     fig = plt.figure(figsize=(WC, h))
     head = h - 0.02
@@ -326,8 +326,8 @@ def fig2():
              path_effects=halo, zorder=6)
     pax.text(27, -3.0, "RCJ", fontsize=6.4, linespacing=1.0, ha="center", color=TEAL, fontweight="bold", family="Nimbus Sans", va="top",
              path_effects=halo, zorder=6)
-    pax.set_xlim(-32, 55); pax.set_ylim(-27, 30); pax.set_aspect("equal")
-    pax.set_xlabel("along the finger (mm)", labelpad=1); pax.set_ylabel("above the link line (mm)", labelpad=1)
+    pax.set_xlim(-32, 55); pax.set_ylim(-27, 30)  # filling the column width (user, 2026-12-01), so not to scale
+    pax.set_xlabel("along the finger (mm)", labelpad=1); pax.set_ylabel("above the\nlink line (mm)", labelpad=1, linespacing=1.0)
     clean(pax)
     # (c) the CFL's kinematic model (the CoDe prototype at 120 deg): pivots, fingertip, frame
     lab(0.02, hb + 0.06, "(b) CoDe kinematic model")
@@ -340,7 +340,7 @@ def fig2():
     v = view_of(run.mechanism.name, run.config, list(run.mechanism.read_design(row)))
     qk = 0.0  # the extended pose only
     kax = fig.add_axes((0.02 / WC, 0.02 / h, (WC - 0.04) / WC, (hb - 0.10) / h))
-    kax.set_xlim(-16, 103); kax.set_ylim(-13.5, 26); kax.set_aspect("equal"); kax.axis("off")
+    kax.set_xlim(4.0, 103); kax.set_ylim(-14.0, 20.0); kax.set_aspect("equal"); kax.axis("off")  # MCP servo cropped (user, 2026-12-01)
     # the CAD side view underneath, semi-transparent, registered on the pivots A and B (pixel centres read from
     # finger_side.png: A (1448, 480), B (1975, 492)); similarity transform, the image rotated about A
     from PIL import Image as _Im
@@ -390,6 +390,13 @@ def fig2():
     O, C = px(852.0, 480.0), px(2388.0, 491.0)
     cad_pads = [[px(1060.0, 534.0), px(1580.0, 534.0), px(1580.0, 632.0), px(1060.0, 632.0)],
                 [px(1772.0, 528.0), px(2388.0, 528.0), px(2388.0, 618.0), px(1772.0, 618.0)]]
+    # (user, 2026-12-01) each pad sits just below the clearance of the pivot above it (A over the proximal pad, B over
+    # the distal one), 0.8 mm apart, so the pad never touches a pivot's clearance
+    for k_, (nm_, pv) in enumerate((("a", A), ("b", B))):
+        r_pv = run.config.packaging.pivot_radius_mm(nm_)
+        top = max(q_[1] for q_ in cad_pads[k_])
+        dz = max(0.0, top - (pv[1] - r_pv - 0.8))
+        cad_pads[k_] = [np.asarray(q_, float) - np.array([0.0, dz]) for q_ in cad_pads[k_]]
     d0 = v.distal_pad(0.0); dq = v.distal_pad(qk)
     ang = np.arctan2(*(dq[1] - dq[0])[::-1]) - np.arctan2(*(d0[1] - d0[0])[::-1])
     # proximal phalanx (ground link): O-A-A', dark grey
@@ -447,7 +454,7 @@ def fig2():
     kax.annotate("", xy=(ox + 15, oz - 0.01), xytext=(ox, oz), arrowprops=dict(arrow, color="#2b2b2b"), zorder=35)
     kax.text(ox + 16.0, oz + 1.0, "$x$", fontsize=6.5, va="bottom", zorder=36, path_effects=halo)
     kax.text(ox - 1.5, oz + 15.5, "$z$", fontsize=6.5, ha="right", zorder=36, path_effects=halo)
-    kax.text(ox - 3, oz + 8, "$\\mathcal{F}_\\mathrm{base}$", fontsize=8, ha="right", math_fontfamily="stix", zorder=36,
+    kax.text(ox + 1.5, oz + 9, "$\\mathcal{F}_\\mathrm{base}$", fontsize=8, ha="left", math_fontfamily="stix", zorder=36,
              path_effects=halo)
     # legend for what is drawn on the CAD: pads and pivot clearance
     LX = 58.0  # the legend sits under the distal pad, clear of the Delta t mark under the proximal one
