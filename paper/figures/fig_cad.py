@@ -375,7 +375,7 @@ def main() -> int:
     _ph = Image.open(CAD / "hand_photo.png").convert("RGBA")
     # brighter (user, 2026-12-02): a gamma lift on the colour channels so the dark servos read at column width
     _r, _g, _b, _al = _ph.split()
-    _lut = [round(255 * (i / 255) ** 0.65) for i in range(256)]
+    _lut = [round(255 * (i / 255) ** 0.8) for i in range(256)]  # 2nd photo (16:47), already well lit
     _ph = Image.merge("RGBA", (_r.point(_lut), _g.point(_lut), _b.point(_lut), _al))
     _wb = Image.new("RGBA", _ph.size, (255, 255, 255, 255)); _wb.alpha_composite(_ph)
     hand = np.asarray(_wb.convert("RGB"))
