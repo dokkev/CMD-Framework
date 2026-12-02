@@ -388,8 +388,8 @@ def main() -> int:
                 fig.patches.append(Circle(inch(xx, yy), 0.026 * sc / W_, transform=fig.transFigure, fc="white",
                                           ec=NB, lw=1.0 * sc, zorder=z + 1))
     # Compact mechanism inset and a recorded learned-policy rollout.
-    rx = 0.94
-    box(rx, TB + 0.10, 0.70, 0.49, "#eaf1fa", "#b9cce4", r=0.04, lw=0.6)
+    rx = 0.90
+    box(rx, TB + 0.05, 0.86, 0.56, "#eaf1fa", "#b9cce4", r=0.04, lw=0.6)
     # (user, 2026-12-01): O's PIP as a polycentric joint, a kinematic diagram of its crossed four-bar (the prototype's
     # balanced design, as in Fig. 2(b)) at 0, 90 and 180 deg, with the path of the instantaneous centre of rotation (ICR,
     # where the crossed links A-B' and A'-B meet) over the flexion
@@ -412,29 +412,36 @@ def main() -> int:
         return p1 + t * d1
     icr = np.array([meet(PA, sw.bp[k], PAp, sw.b[k]) for k in range(len(qf))])
     PURPLE = "#8a3ffc"
-    kx = fig.add_axes(((rx + 0.02) / W_, (TB + 0.12) / H_, 0.66 / W_, 0.38 / H_))
+    kx = fig.add_axes(((rx + 0.02) / W_, (TB + 0.06) / H_, 0.82 / W_, 0.45 / H_))
     kx.set_aspect("equal"); kx.axis("off")
     J = np.array([30.0, 0.0])
-    kx.add_patch(_Poly([J, PA, PAp], fc="#d6d6d4", ec="#4a4a48", lw=0.8, zorder=3))
+    # readability (user, 2026-12-01): each pose in its own grey, solid (no transparency), labelled by its flexion;
+    # the proximal phalanx (ground) behind them, its pivots on top
+    kx.add_patch(_Poly([J, PA, PAp], fc="#d9d9d7", ec="#2f2f2e", lw=0.9, zorder=1))
     POSES = (0, 90, 180)
-    for k_, a_ in zip(POSES, (0.30, 0.60, 1.0)):  # extended (light) to fully flexed (dark)
+    SHADE = ("#b5b5b3", "#7d7d7b", "#3f3f3e")
+    for k_, col_ in zip(POSES, SHADE):  # extended (light) to fully flexed (dark)
         B_, Bp_, C_ = sw.b[k_], sw.bp[k_], sw.tip[k_]
-        kx.add_patch(_Poly([B_, Bp_, C_], fc="#e4e4e2", ec="none", alpha=0.8 * a_, zorder=2))
-        kx.plot(*np.array([B_, C_]).T, color="#6b6b69", lw=1.2, alpha=a_, solid_capstyle="round", zorder=3)
+        kx.plot(*np.array([B_, Bp_, C_, B_]).T, color=col_, lw=0.5, zorder=2 + k_ / 100)
+        kx.plot(*np.array([B_, C_]).T, color=col_, lw=1.3, solid_capstyle="round", zorder=2 + k_ / 100)
         for p1, p2 in ((PAp, B_), (PA, Bp_)):
-            kx.plot(*np.array([p1, p2]).T, color=INK, lw=0.6, alpha=a_, zorder=4)
-        kx.plot(*icr[k_], marker="o", ms=1.8, color=PURPLE, alpha=a_, zorder=6)
-    kx.plot(*icr.T, color=PURPLE, lw=0.9, solid_capstyle="round", zorder=5)
+            kx.plot(*np.array([p1, p2]).T, color=col_, lw=0.7, zorder=2 + k_ / 100)
+        for pt_ in (B_, Bp_):
+            kx.plot(*pt_, marker="o", ms=1.6, mfc="white", mec=col_, mew=0.5, zorder=6)
+        off_, ha_, va_ = {0: ((0.0, -2.5), "center", "top"), 90: ((3.0, 0.0), "left", "center"),
+                          180: ((0.0, -2.5), "center", "top")}[k_]
+        kx.text(*(C_ + np.array(off_)), f"{k_}°", fontsize=4.4, color=col_, ha=ha_, va=va_, zorder=8)
+    kx.plot(*icr.T, color=PURPLE, lw=1.0, solid_capstyle="round", zorder=5)
     for pt_ in (PA, PAp):
-        kx.plot(*pt_, marker="o", ms=1.8, color=INK, zorder=7)
+        kx.plot(*pt_, marker="o", ms=2.0, color=INK, zorder=7)
     # the whole linkage in both poses (user, 2026-12-01)
     allp = np.vstack([[J, PA, PAp], sw.b[list(POSES)], sw.bp[list(POSES)], sw.tip[list(POSES)], icr])
-    kx.set_xlim(allp[:, 0].min() - 1.5, allp[:, 0].max() + 1.5); kx.set_ylim(allp[:, 1].min() - 1.5, allp[:, 1].max() + 1.5)
-    fig.text(*inch(rx + 0.35, TB + 0.57), "polycentric joint", fontsize=4.6,
+    kx.set_xlim(allp[:, 0].min() - 1.5, allp[:, 0].max() + 1.5); kx.set_ylim(allp[:, 1].min() - 2.0, allp[:, 1].max() + 1.5)
+    fig.text(*inch(rx + 0.43, TB + 0.59), "polycentric joint", fontsize=4.6,
              ha="center", va="top", color=INK2)
     rollout = np.asarray(Image.open(CAD / "rl_cube_training_rollout.png").convert("RGB"))
-    image(rollout, 1.72, TB + 0.06, w=1.06)
-    fig.text(*inch(2.25, top - 0.025), "policy training", fontsize=5.4, ha="center", va="top", color=INK)
+    image(rollout, 1.82, TB + 0.08, w=0.97)
+    fig.text(*inch(2.305, top - 0.025), "policy training", fontsize=5.4, ha="center", va="top", color=INK)
     arrow((2.83, TB + 0.38), (2.97, TB + 0.38), col="#8a8a87", lw=0.8)
     nn_icon(3.03, TB + 0.38, 0.95, z=9)
     fig.text(*inch(3.03 + 0.13 * 0.95, TB + 0.56), "learned\npolicy", fontsize=5.4, ha="center", va="bottom",
