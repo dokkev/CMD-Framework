@@ -1122,7 +1122,7 @@ def table():
                          (MU_ + ", soft pad, hydroel.", st["friction softer pad, Drake hydro"]))),
               (r"Other commands (MuJoCo-Warp unless noted)", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
                                                        ("contact force", pr["force"]),
-                                                       ("re-referenced setpoint, Drake", pr["contact setpoint"]))))
+                                                       ("retargeted setpoint, Drake", pr["contact setpoint"]))))
 
     def cell(d, hh):
         if hh not in d:
