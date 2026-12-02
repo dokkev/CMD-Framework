@@ -442,7 +442,8 @@ def fig2():
     for pt in (O, C):
         kax.plot(*pt, marker="o", ms=2.0, color=INK, zorder=30)
     pts = {"A": A, "A'": Ap, "B": B, "B'": Bp, "C": C, "J": O}  # J: the MCP axis (O names the original hand)
-    offs = {"A": (-6, 5), "A'": (-6, 6), "B": (-8, 1), "B'": (7, 6), "C": (6, -5), "J": (-6, -8)}
+    offs = {"A": (-11, 7), "A'": (-16, 9), "B": (-13, 1), "B'": (9, 11), "C": (6, -5), "J": (-6, -8)}  # clear of the
+    # pivot clearance circles (user, 2026-12-01)
     for nm_, at in pts.items():
         kax.annotate(f"${nm_}$", xy=at, xytext=offs[nm_], textcoords="offset points", fontsize=7, ha="center",
                      va="center", color=INK, zorder=31)
@@ -456,6 +457,18 @@ def fig2():
     kax.text(ox - 1.5, oz + 15.5, "$z$", fontsize=6.5, ha="right", zorder=36, path_effects=halo)
     kax.text(ox + 1.5, oz + 9, "$\\mathcal{F}_\\mathrm{base}$", fontsize=8, ha="left", math_fontfamily="stix", zorder=36,
              path_effects=halo)
+    # F_prox (user, 2026-12-01): the frame on the proximal contact surface (the pad's face), axes as F_base's, in
+    # which the distal contact point c, the distal face below the fingertip, is tracked (Eq. 8)
+    fp = np.asarray(cad_pads[0][3], float) + 0.55 * (np.asarray(cad_pads[0][2], float) - np.asarray(cad_pads[0][3], float))
+    kax.annotate("", xy=(fp[0], fp[1] + 9), xytext=tuple(fp), arrowprops=arrow, zorder=35)
+    kax.annotate("", xy=(fp[0] + 9, fp[1]), xytext=tuple(fp), arrowprops=arrow, zorder=35)
+    kax.plot(*fp, marker="o", ms=2.0, color=INK, zorder=36)
+    kax.text(fp[0] + 1.2, fp[1] + 0.7, "$\\mathcal{F}_\\mathrm{prox}$", fontsize=8, ha="left", va="bottom",
+             math_fontfamily="stix", zorder=36, path_effects=halo)
+    cpt = np.asarray(cad_pads[1][2], float)
+    kax.plot(*cpt, marker="o", ms=3.0, color=INK, zorder=36)
+    kax.annotate("$\\mathbf{c}$", xy=tuple(cpt), xytext=(5, -5), textcoords="offset points", fontsize=7, ha="center",
+                 va="center", color=INK, zorder=36, path_effects=halo)
     # legend for what is drawn on the CAD: pads and pivot clearance
     LX = 58.0  # the legend sits under the distal pad, clear of the Delta t mark under the proximal one
     kax.add_patch(Polygon([(LX, -12.5), (LX + 6, -12.5), (LX + 6, -10.5), (LX, -10.5)], fc="#9cc0ea", ec=BLUE, lw=0.6,
