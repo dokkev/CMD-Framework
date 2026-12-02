@@ -934,7 +934,7 @@ def fig4():
     # error E, point and hydroelastic, and its correlations are Fig. 4's two rows.
     od = json.load(open(S3 / "outcome_dev.json"))["tasks"]
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{5pt}",
-             r"  \caption{The $7$\,mm redesigns: change from $O$ (mm) and outcome deviation in the manipulation tasks of Fig.~\ref{fig:study3} (\%)}",
+             r"  \caption{The $7$\,mm redesigns: change from $O$ (mm) and outcome deviation in the setpoint tasks of Fig.~\ref{fig:study3} (\%)}",
              r"  \label{tab:tasks}", r"  \begin{tabular}{lccc}", r"    \toprule",
              r"    & \ourmethod{} & Skel. & Cov. \\", r"    \midrule"]
     # Delta^base_c of the three named hands (sim/drake/anchor_f1.py deltas: mrmid_free, conv_e25, U)
