@@ -286,7 +286,7 @@ def fig2():
     """Single column, two panels stacked: (a) the poles each joint can reach, (b) the CoDe kinematic model over the
     CAD side view (paper/figures/cad/finger_side.png, registered on pivots A and B)."""
     WC = 3.45
-    ha, hb = 1.24, 1.26  # (a) and (b) as wide as the column, (user, 2026-12-01)
+    ha, hb = 1.24, 1.40  # (a) and (b) as wide as the column, (user, 2026-12-01)
     h = ha + hb + 0.10
     fig = plt.figure(figsize=(WC, h))
     head = h - 0.02
@@ -340,7 +340,7 @@ def fig2():
     v = view_of(run.mechanism.name, run.config, list(run.mechanism.read_design(row)))
     qk = 0.0  # the extended pose only
     kax = fig.add_axes((0.02 / WC, 0.02 / h, (WC - 0.04) / WC, (hb - 0.10) / h))
-    kax.set_xlim(4.0, 103); kax.set_ylim(-14.0, 20.0); kax.set_aspect("equal"); kax.axis("off")  # MCP servo cropped (user, 2026-12-01)
+    kax.set_xlim(4.0, 103); kax.set_ylim(-19.0, 20.0); kax.set_aspect("equal"); kax.axis("off")  # MCP servo cropped (user, 2026-12-01)
     # the CAD side view underneath, semi-transparent, registered on the pivots A and B (pixel centres read from
     # finger_side.png: A (1448, 480), B (1975, 492)); similarity transform, the image rotated about A
     from PIL import Image as _Im
@@ -483,15 +483,32 @@ def fig2():
              color=INK, zorder=36, path_effects=halo)
     cpt = np.asarray(cad_pads[1][2], float)
     kax.plot(*cpt, marker="o", ms=3.0, color=INK, zorder=36)
-    kax.annotate("$\\mathbf{c}(q)$", xy=tuple(cpt), xytext=(-3, -7), textcoords="offset points", fontsize=7, ha="center",
+    kax.annotate("$\\mathbf{c}(q)$", xy=tuple(cpt), xytext=(-13, -5), textcoords="offset points", fontsize=7, ha="center",
                  va="center", color=INK, zorder=36, path_effects=halo)
+    # the two tracked points' paths over the first degrees of flexion (user, 2026-12-01): dotted, no mechanism overlay;
+    # the distal phalanx's rigid motion from its pivots B, B' in the model, applied to the drawn points
+    QT = 12.0
+    qs_ = np.linspace(0.0, QT, 25)
+    swq = four.sweep(qs_)
+    b0, bp0 = swq.b[0], swq.bp[0]
+    ang0 = np.arctan2(*(bp0 - b0)[::-1])
+    for pt0 in (np.asarray(C, float), cpt):
+        path_ = []
+        for k_ in range(len(qs_)):
+            th_ = np.arctan2(*(swq.bp[k_] - swq.b[k_])[::-1]) - ang0
+            Rq = np.array([[np.cos(th_), -np.sin(th_)], [np.sin(th_), np.cos(th_)]])
+            path_.append(swq.b[k_] + Rq @ (pt0 - b0))
+        path_ = np.array(path_)
+        kax.plot(*path_[:-2].T, color=INK2, lw=1.0, ls=(0, (0.1, 1.8)), dash_capstyle="round", zorder=34)
+        kax.annotate("", xy=tuple(path_[-1]), xytext=tuple(path_[-3]), zorder=34,
+                     arrowprops=dict(arrowstyle="-|>", lw=0.6, color=INK2, mutation_scale=5, shrinkA=0, shrinkB=0))
     # legend for what is drawn on the CAD: pads and pivot clearance
-    LX = 52.0  # the legend sits under the distal pad, clear of the Delta t mark and of c(q)
-    kax.add_patch(Polygon([(LX, -12.5), (LX + 6, -12.5), (LX + 6, -10.5), (LX, -10.5)], fc="#9cc0ea", ec=BLUE, lw=0.6,
+    LX, LY = 57.0, 16.5  # the legend in the empty top right, above the distal phalanx (user, 2026-12-01)
+    kax.add_patch(Polygon([(LX, LY - 1), (LX + 6, LY - 1), (LX + 6, LY + 1), (LX, LY + 1)], fc="#9cc0ea", ec=BLUE, lw=0.6,
                           zorder=8))
-    kax.text(LX + 7, -11.5, "pad", fontsize=5.8, va="center", color=INK2, zorder=36)
-    kax.add_patch(_C((LX + 16.5, -11.5), 1.6, fc="#cfcfcd", ec="#6b6b69", lw=0.5, alpha=0.6, zorder=13))
-    kax.text(LX + 19, -11.5, "pivot clearance", fontsize=5.8, va="center", color=INK2, zorder=36)
+    kax.text(LX + 7, LY, "pad", fontsize=5.8, va="center", color=INK2, zorder=36)
+    kax.add_patch(_C((LX + 16.5, LY), 1.6, fc="#cfcfcd", ec="#6b6b69", lw=0.5, alpha=0.6, zorder=13))
+    kax.text(LX + 19, LY, "pivot clearance", fontsize=5.8, va="center", color=INK2, zorder=36)
     save_figure(fig, DEST / "fig2.pdf")
     plt.close(fig)
     print("fig2", h)
