@@ -390,9 +390,47 @@ def main() -> int:
     # Compact mechanism inset and a recorded learned-policy rollout.
     rx = 0.94
     box(rx, TB + 0.10, 0.70, 0.49, "#eaf1fa", "#b9cce4", r=0.04, lw=0.6)
-    fin = crop_white(np.asarray(Image.open(CAD / "finger_side.png").convert("RGB"))[:, 705:])
-    image(white_to_alpha(fin, "#eaf1fa"), rx + 0.03, TB + 0.13, fit=(0.64, 0.30))
-    fig.text(*inch(rx + 0.35, TB + 0.53), "crossed four-bar", fontsize=4.6,
+    # (user, 2026-12-01): O's PIP as a polycentric joint, a kinematic diagram of its crossed four-bar (the prototype's
+    # balanced design, as in Fig. 2(b)) extended and at 60 deg, with the path of the instantaneous centre of rotation (ICR,
+    # where the crossed links A-B' and A'-B meet) over the flexion
+    from matplotlib.patches import Polygon as _Poly
+    sys.path.insert(0, str(ROOT / "design"))
+    from visualize.finger import view_of
+    from visualize.finger.view import load_run
+    from visualize.fronts import read_rows, with_role
+    proto = ROOT / "report" / "study0" / "data" / "prototype_seeds.csv"
+    prow = with_role(read_rows(proto), "balanced")
+    prun = load_run(proto.parent / ("prototype_" + prow["run"].split("/")[-1]))
+    four = view_of(prun.mechanism.name, prun.config, list(prun.mechanism.read_design(prow))).joint
+    PA, PAp = four.finger.joint.a.array, four.finger.joint.ap.array
+    qf = np.linspace(0.0, 120.0, 121)
+    sw = four.sweep(qf)
+
+    def meet(p1, p2, p3, p4):
+        d1, d2 = p2 - p1, p4 - p3
+        t = ((p3 - p1)[0] * d2[1] - (p3 - p1)[1] * d2[0]) / (d1[0] * d2[1] - d1[1] * d2[0])
+        return p1 + t * d1
+    icr = np.array([meet(PA, sw.bp[k], PAp, sw.b[k]) for k in range(len(qf))])
+    PURPLE = "#8a3ffc"
+    kx = fig.add_axes(((rx + 0.02) / W_, (TB + 0.12) / H_, 0.66 / W_, 0.38 / H_))
+    kx.set_aspect("equal"); kx.axis("off")
+    J = np.array([30.0, 0.0])
+    kx.add_patch(_Poly([J, PA, PAp], fc="#d6d6d4", ec="#4a4a48", lw=0.8, zorder=3))
+    POSES = (0, 60)
+    for k_, a_ in zip(POSES, (0.35, 1.0)):  # extended (light) and flexed (dark)
+        B_, Bp_, C_ = sw.b[k_], sw.bp[k_], sw.tip[k_]
+        kx.add_patch(_Poly([B_, Bp_, C_], fc="#e4e4e2", ec="none", alpha=0.8 * a_, zorder=2))
+        kx.plot(*np.array([B_, C_]).T, color="#6b6b69", lw=1.2, alpha=a_, solid_capstyle="round", zorder=3)
+        for p1, p2 in ((PAp, B_), (PA, Bp_)):
+            kx.plot(*np.array([p1, p2]).T, color=INK, lw=0.6, alpha=a_, zorder=4)
+        kx.plot(*icr[k_], marker="o", ms=2.4, color=PURPLE, alpha=a_, zorder=6)
+    kx.plot(*icr.T, color=PURPLE, lw=1.3, solid_capstyle="round", zorder=5)
+    for pt_ in (PA, PAp):
+        kx.plot(*pt_, marker="o", ms=1.8, color=INK, zorder=7)
+    kx.text(*(icr[0] + np.array([3.5, -1.0])), "ICR", fontsize=4.8, color=PURPLE, ha="left", va="top", zorder=8, **BOLD)
+    # zoomed on the joint so the ICR's travel reads; the distal links run out of the frame
+    kx.set_xlim(30.0, 90.0); kx.set_ylim(-18.0, 18.0)
+    fig.text(*inch(rx + 0.35, TB + 0.57), "polycentric joint", fontsize=4.6,
              ha="center", va="top", color=INK2)
     rollout = np.asarray(Image.open(CAD / "rl_cube_training_rollout.png").convert("RGB"))
     image(rollout, 1.72, TB + 0.06, w=1.06)
