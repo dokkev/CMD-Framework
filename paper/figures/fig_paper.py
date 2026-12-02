@@ -1121,7 +1121,7 @@ def table():
                          (MU_ + ", hydroelastic", st["friction, Drake hydro"]),
                          (MU_ + ", soft pad, hydroel.", st["friction softer pad, Drake hydro"]))),
               (r"Other commands (MuJoCo-Warp unless noted)", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
-                                                       ("contact force", pr["force"]),
+                                                       ("matched contact force (oracle)", pr["force"]),
                                                        ("retargeted setpoint, Drake", pr["contact setpoint"]))))
 
     def cell(d, hh):
