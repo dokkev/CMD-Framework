@@ -483,8 +483,8 @@ def main() -> int:
     DEPTH = {"O": 3.0, "mrmid_free": 4.0, "conv_e25": 7.0}  # contact-surface depth below the link line (3 + Delta t)
     BONE = "#5b5b59"
     panel_ax = {}
-    for j, (key, nm, col, verdict) in enumerate((("conv_e25", "Skeleton", TEAL_, "pad surface drifts"),
-                                                  ("mrmid_free", "CoDe", BLUE_, "pad surface kept"))):
+    for j, (key, nm, col, verdict) in enumerate((("conv_e25", "Skeleton", TEAL_, "contact surface drifts"),
+                                                  ("mrmid_free", "CoDe", BLUE_, "contact surface kept"))):
         ax = fig.add_axes(((1.46 + j * 1.02) / W_, (y3 - 0.60) / H_, 0.92 / W_, 0.60 / H_))
         panel_ax[key] = ax
         # everything in the finger-base frame (the link line at y = 0): the distal link from the fingertip data, the
