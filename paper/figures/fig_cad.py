@@ -328,7 +328,7 @@ def main() -> int:
     BOLD = dict(fontweight="bold", family="Nimbus Sans")
     # Single-column flow with (a)-(d) at the same panel level. The interface choices get their own row between (a) and
     # (c), and the transfer plot is compact so the policy, hand and result share the visual emphasis.
-    W_, H_ = 3.45, 3.13
+    W_, H_ = 3.45, 3.27  # (a) taller for the prototype photo (user, 2026-12-02)
     fig = plt.figure(figsize=(W_, H_))
     conc = json.load(open(ROOT / "report" / "study3" / "data" / "isaac_conclusion_study3.json"))["hands"]
     sync = json.load(open(ROOT / "report" / "study3" / "data" / "fig4_sync.json"))["tasks"]
@@ -367,7 +367,7 @@ def main() -> int:
 
     top = H_ - 0.03
     # ---- (a): the original hand, its learned policy and the crossed four-bar finger
-    TB = top - 0.76  # the top (a) panel's bottom
+    TB = top - 0.90  # the top (a) panel's bottom
     box(0.02, TB, W_ - 0.04, top - TB, "none", "0.55", r=0.08, lw=0.7, ls=(0, (3, 2)))
     plabel(0.07, top - 0.04, "a", "original design")
     # the built prototype (user, 2026-12-02): photo, background removed (rembg BiRefNet), transparent PNG
@@ -448,7 +448,7 @@ def main() -> int:
              ha="center", va="top", color=INK2)
     rollout = np.asarray(Image.open(CAD / "rl_cube_training_rollout.png").convert("RGB"))
     image(rollout, 1.82, TB + 0.08, w=0.97)
-    fig.text(*inch(2.305, top - 0.025), "policy training", fontsize=5.4, ha="center", va="top", color=INK)
+    fig.text(*inch(2.305, TB + 0.66), "policy training", fontsize=5.4, ha="center", va="bottom", color=INK)  # just above the rollout
     arrow((2.83, TB + 0.38), (2.97, TB + 0.38), col="#8a8a87", lw=0.8)
     nn_icon(3.03, TB + 0.38, 0.95, z=9)
     fig.text(*inch(3.03 + 0.13 * 0.95, TB + 0.56), "learned\npolicy", fontsize=5.4, ha="center", va="bottom",
