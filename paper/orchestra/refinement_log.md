@@ -661,3 +661,8 @@ max 19% within 1.5 mm; cut at 2.0 / 2.5 mm: 19% vs 55%; acquire 16% vs 60%). Foi
 69% vs 42% (keeping the skeleton does not lower the error). Caveats: 4 hands under 1.5 mm (no random redesign is
 below 1.9 mm); about 11% of the redesigns beyond 1.5 mm still err under 20%. Fig. 4 keeps the per-panel rank
 correlation as a secondary cue.
+
+2026-12-01 last (user): no cut of ours in the text either (1.5 mm is as arbitrary as E < 15%). The sentence states
+what was observed: "46 random redesigns, none within 1.9 mm of O's contact motion, err 52% in the median and none
+below 16%" (hold, Drake point: Delta^prox_c 1.92-10.4 mm, E 16-163%, IQR 29-72%; CoDe at 1.1 mm errs 8%). The
+threshold statistics above stay as rebuttal notes only.
