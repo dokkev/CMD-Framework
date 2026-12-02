@@ -598,8 +598,24 @@ def fig3():
                  fontsize=6.2, color=ARCH[key][1], ha="center", va="top")
     # (c): coverage dots, every condition, top right
     BX = 0.04 + 2 * gw + 0.06 + 0.10  # (b) beside (a)
-    bcell = (h - 0.17) / 3
-    bw = (bcell - 0.13) * 122.0 / 100.0
+    # (b)'s panels share one scale, each as tall as what it draws, filling the column from its title down to the
+    # figure's bottom like (a) and (d) (user, 2026-12-01)
+    vq = views["cfl"]
+    QB, BXL, BTOP = (90.0, 105.0, 120.0), (-42.0, 64.0), 18.0
+    bymin = []
+    for qe in QB:
+        lows = [min(vq.proximal_pad()[:, 1].min(), vq.distal_pad(qe)[:, 1].min())]
+        got = common_interval(vq.proximal_pad()[[0, 1]], vq.distal_pad(qe)[[1, 0]])
+        if got:
+            X, rays, lo, hi = got
+            alpha = 0.5 * np.arccos(np.clip(rays[0] @ rays[1], -1, 1))
+            bis = (rays[0] + rays[1]) / np.linalg.norm(rays[0] + rays[1])
+            for tt in np.linspace(max(lo, 0.35 * hi), hi, 4):
+                lows.append((X + bis * tt / np.cos(alpha))[1] - tt * np.tan(alpha))
+        bymin.append(min(lows) - 1.5)
+    BT = 0.11  # a panel's title row
+    bscale = (h - 0.17 - 0.04 - 3 * BT) / sum(BTOP - y for y in bymin)  # in per mm
+    bw = bscale * (BXL[1] - BXL[0])
     RX = BX + bw + 0.10  # the right block
     PX0 = RX + 0.34
     PW = (W - 0.06 - PX0 - 2 * 0.08) / 3
@@ -629,9 +645,12 @@ def fig3():
     # cross at X; a cylinder inscribed in the V touches both faces at the same distance t from X; the pads hold it
     # together over T = T1 & T2 (dark), shown with the smallest and the largest such cylinder
     label(fig, BX, h - 0.02, "(b) Scoring", h)
-    vq = views["cfl"]
-    for i, qe in enumerate((90.0, 105.0, 120.0)):
-        ax = fig.add_axes((BX / W, (h - 0.17 - (i + 1) * bcell + 0.02) / h, bw / W, (bcell - 0.13) / h))
+    ytop = h - 0.17
+    for i, qe in enumerate(QB):
+        bh = bscale * (BTOP - bymin[i])
+        ytop -= BT
+        ax = fig.add_axes((BX / W, (ytop - bh) / h, bw / W, bh / h))
+        ytop -= bh
         ax.set_aspect("equal"); ax.axis("off")
         n0p, n0l, n0c = len(ax.patches), len(ax.lines), len(ax.collections)
         vq.draw(ax, qe, hit=set(), style="sketch")
@@ -658,7 +677,7 @@ def fig3():
             for tt in np.linspace(max(lo, 0.35 * hi), hi, 4):  # inscribed cylinders over T
                 ctr = X + bis * tt / np.cos(alpha)
                 ax.add_patch(Circle(ctr, tt * np.tan(alpha), fc="none", ec=GREEN, lw=0.6, zorder=22))
-        ax.set_xlim(-42, 80); ax.set_ylim(-82, 18)
+        ax.set_xlim(*BXL); ax.set_ylim(bymin[i], BTOP)
         ax.set_title(f"$q={qe:.0f}^\\circ$", fontsize=6.4, pad=1)
     label(fig, RX, h - 0.92, "(d) Redesign, $3\\to5,7,9$ mm", h)
     # (c) right: each redesign's Delta_d^p in mm against the fixed-axis bound 2 sin(q/2)|Delta t| (dashed), every
