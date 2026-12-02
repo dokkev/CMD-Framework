@@ -428,9 +428,9 @@ def main() -> int:
             kx.plot(*np.array([p1, p2]).T, color=col_, lw=0.7, zorder=2 + k_ / 100)
         for pt_ in (B_, Bp_):
             kx.plot(*pt_, marker="o", ms=1.6, mfc="white", mec=col_, mew=0.5, zorder=6)
-    kx.plot(*icr.T, color=PURPLE, lw=1.0, solid_capstyle="round", zorder=5)
+    kx.plot(*icr.T, color=PURPLE, lw=0.6, ls=(0, (1.6, 1.2)), zorder=5)
     for pt_ in (PA, PAp):
-        kx.plot(*pt_, marker="o", ms=1.3, color=INK, zorder=7)
+        kx.plot(*pt_, marker="o", ms=1.5, mew=0, color=INK, zorder=7)
     # the whole linkage in both poses (user, 2026-12-01)
     allp = np.vstack([[J, PA, PAp], sw.b[list(POSES)], sw.bp[list(POSES)], sw.tip[list(POSES)], icr])
     kx.set_xlim(allp[:, 0].min() - 1.5, allp[:, 0].max() + 1.5); kx.set_ylim(allp[:, 1].min() - 2.0, allp[:, 1].max() + 1.5)
