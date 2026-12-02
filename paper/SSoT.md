@@ -45,7 +45,7 @@ The story is north-star's "How the paper tells it". The manuscript places it as 
 | Abstract | In one sentence; C1; C2.1–C2.3; the reversed conclusion as the one number |
 | Introduction ¶1 | the motivating question (which interfaces suit a set of tasks); evaluating interfaces is confounded: fitting an interface to the hand constrains it (P1), redesigning the hand changes how commands and policies act (P2) |
 | Introduction ¶2 | control-side adaptation adds variables; the design-side choice: contact motion and skeleton motion cannot both be kept when the interface depth changes; practice keeps the skeleton; which motion to keep? |
-| Introduction ¶3 | why contact motion (a hand acts through its contact surfaces; reused commands: keeping the skeleton distorts as much as ignoring kinematics, or more); CoDe; the pole sets interface clearance and contact motion; the CoDe Hand. Servo room goes to Design III-B, not here (user, 2026-12-02) |
+| Introduction ¶3 | the answer as a viewpoint, not proven here: keeping the skeleton does not necessarily keep a command's physical meaning (the evidence is contribution 3; no mechanism sentence, no premature result) (user, 2026-12-02); CoDe; the pole sets interface clearance and contact motion; the CoDe Hand. Servo room goes to Design III-B, not here (user, 2026-12-02) |
 | Introduction ¶4 | the three contributions as a list (design method, the hand as designed, simulation evidence scoped to reused joint setpoints) |
 | III Design: Model, Pole, Optimization | the pole answers both problems; the two optimization problems |
 | III Design: Coverage across joints | evidence for C1 |
