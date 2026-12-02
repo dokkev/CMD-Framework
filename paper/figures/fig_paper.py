@@ -1096,57 +1096,37 @@ def fig_protocols():
 
 # ----------------------------------------------------------------------------------------------------------- Table I
 def table():
-    """Table I (Study 3B and the command protocols): the signed bias in the measured pad effect of CoDe and
-    Coverage (pull-out, 7 mm), median over placements and load directions of (D(H) - D(O)) / D(O), + overstating
-    O's effect, in two sections: the pad change (friction, stiffness and the soft thick pad in Isaac Lab, point
-    contact; the soft thick pad with hydroelastic contact and the pad shape in Drake, each shape placed by O's own
-    contact, experiment 34; all at the reused setpoint) and the reused command (friction change). The Drake point and
-    hydroelastic friction rows repeat Fig. 4's hold column and are left out. Data: report/study3/data/table_signed.json
+    """Table I, a simulator check (user, 2026-12-01): the effect distortion E of the three 7 mm redesigns in the
+    power-grasp hold under interface changes other than Fig. 4's friction, in Isaac Lab (MuJoCo-Warp, point contact)
+    and Drake. The Drake friction rows are Fig. 4's hold panels and the command protocols are in the text, so neither is
+    here. A dagger marks a cell over fewer than 10 placements. Data: report/study3/data/table_signed.json
     (paper/figures/table_signed.py; median |bias| reproduces each setting's E)."""
     t = json.load(open(S3 / "table_signed.json"))
-    st, pr = t["settings"], t["protocols"]
-    # one wide table: every simulator, contact model, pad change and command side by side (user, 2026-11-27: the
-    # table says how many simulations agree); rows Coverage and CoDe (bold, at the bottom); title-only caption
-    # one column, abbreviated headers, numbers without % (user, 2026-11-28: more compact)
-    groups = (("MuJoCo-Warp pt.", (("fric.", st["friction, Isaac point"]),
-                                   ("stiff.", st["stiffness, Isaac point"]),
-                                   ("compl.", st["friction softer pad, Isaac point"]),
-                                   ("conv.", st["crowned, Isaac point"]))),
-              ("Drake pt.", (("fric.", st["friction, Drake point"]),
-                             ("conv.", st["crowned, Drake point"]))),
-              ("Drake hyd.", (("fric.", st["friction, Drake hydro"]),
-                              ("compl.", st["friction softer pad, Drake hydro"]))),
-              ("Commands", (("torq.", pr["torque"]),
-                            ("touch", pr["touch"]),
-                            ("force", pr["force"]),
-                            ("setp.", pr["contact setpoint"]))))
-    cols = [c for _, cs in groups for c in cs]
-    n = len(cols)
-    head1, rules, pos = [], [], 2
-    for g, cs in groups:
-        head1.append(f"\\multicolumn{{{len(cs)}}}{{c}}{{{g}}}")
-        rules.append(f"\\cmidrule(lr){{{pos}-{pos + len(cs) - 1}}}")
-        pos += len(cs)
-
-    def stack(name):  # two-word headers on two lines
-        w = name.split(" ", 1)
-        return name if len(w) == 1 else f"\\begin{{tabular}}[b]{{@{{}}c@{{}}}}{w[0]}\\\\{w[1]}\\end{{tabular}}"
+    st = t["settings"]
+    # (group, row label, setting); "friction softer pad": the friction change measured on a soft, thick pad, each hand
+    # against O carrying the same pad
+    # no crowned rows (user, 2026-12-01): a crowned surface moves the contact itself, what the design keeps; O's own
+    # shape effect changes sign across placements (Drake e34), and the Isaac run kept O's flat placements (exp. 8)
+    groups = (("MuJoCo-Warp, point contact", (("friction", st["friction, Isaac point"]),
+                                              ("contact stiffness", st["stiffness, Isaac point"]),
+                                              ("friction on a soft pad", st["friction softer pad, Isaac point"]))),
+              ("Drake, hydroelastic contact", (("friction on a soft pad", st["friction softer pad, Drake hydro"]),)))
 
     def cell(d, hh):
         if hh not in d:
             return "--"
-        v = 100 * d[hh]["E"]  # E = median |e_H|, as in the text and Table II (user, 2026-11-28: option A)
-        num = f"{v:.0f}"
-        return f"$\\mathbf{{{num}}}$" if hh == "C" else f"${num}$"
-    lines = [r"\begin{table}[t]", r"  \centering", r"  \scriptsize", r"  \setlength{\tabcolsep}{1.2pt}",
-             r"  \caption{Effect distortion $E$ (\%) at $7$\,mm across simulators, contact models and commands}",
-             r"  \label{tab:robust}", r"  \resizebox{\columnwidth}{!}{%", f"  \\begin{{tabular}}{{l{'r' * n}}}", r"    \toprule",
-             "    & " + " & ".join(head1) + r" \\", "    " + " ".join(rules),
-             "    & " + " & ".join(name for name, _ in cols) + r" \\", r"    \midrule",
-             "    Skel. & " + " & ".join(cell(d, "S") for _, d in cols) + r" \\",
-             "    Cov. & " + " & ".join(cell(d, "U") for _, d in cols) + r" \\",
-             r"    \ourmethod{} & " + " & ".join(cell(d, "C") for _, d in cols) + r" \\",
-             r"    \bottomrule", r"  \end{tabular}}", r"\end{table}", ""]
+        v = f"{100 * d[hh]['E']:.0f}"
+        v = rf"\textbf{{{v}}}" if hh == "C" else v
+        return v + (r"$^\dagger$" if d[hh].get("pairs", 99) < 10 else "")
+    lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{5pt}",
+             r"  \caption{Effect distortion $E$ (\%) of the $7$\,mm redesigns in the power-grasp hold under other interface changes and simulators}",
+             r"  \label{tab:robust}", r"  \begin{tabular}{lccc}", r"    \toprule",
+             r"    & \ourmethod{} & Skel. & Cov. \\"]
+    for g, rows_ in groups:
+        lines += [r"    \midrule", rf"    \multicolumn{{4}}{{l}}{{\emph{{{g}}}}} \\"]
+        for name, d in rows_:
+            lines.append(f"    \\quad {name} & " + " & ".join(cell(d, hh) for hh in ("C", "S", "U")) + r" \\")
+    lines += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}", ""]
     (MS / "sections" / "table_robust.tex").write_text("\n".join(lines))
     print("\n".join(lines))
 

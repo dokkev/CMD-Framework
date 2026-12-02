@@ -688,3 +688,13 @@ three redesigns' changes (mm) and their outcome deviation per task (point contac
 unchanged (E across interface changes, solvers, commands). To fit 5 pages: Fig. 4 caption shortened (no "Top: the
 four Drake tasks", no left/right), "though rho falls to 0.42-0.69 in the dial and pivot, where every redesign errs
 less" became "more weakly in the dial and pivot", renders and panels smaller.
+
+2026-12-01 (user): Table I is the simulator check, laid out by rows (CoDe, Skel., Cov.): Isaac Lab (MuJoCo-Warp,
+point) friction 10/222/124, contact stiffness 8/239/173, friction on a soft pad 10/208/129; Drake hydroelastic,
+friction on a soft pad 17/490+/347 (+: Skeleton over 3 placements). Out: the Drake friction columns (Fig. 4's hold),
+the command columns (now text only: torque, touch and force shrink every E, CoDe's least; re-referenced setpoint
+33/26/8%), and both crowned rows. Crowned dropped because a crowned surface moves the contact itself, which is what
+the design keeps; O's own shape effect changes sign across placements (Drake e34, -11.6 to +33.4 N), CoDe errs 47%,
+and the Isaac crowned run (exp. 8) kept O's flat placements and was already out of Table I for that reason. The
+"compl." label was wrong: that setting is the friction change on a soft, thick pad against O with the same pad.
+Task deviation is now defined in the Results sentence that reports it, not in the Setup.
