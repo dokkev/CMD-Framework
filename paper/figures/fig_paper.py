@@ -1107,10 +1107,13 @@ def table():
     # against O carrying the same pad
     # no crowned rows (user, 2026-12-01): a crowned surface moves the contact itself, what the design keeps; O's own
     # shape effect changes sign across placements (Drake e34), and the Isaac run kept O's flat placements (exp. 8)
-    groups = (("MuJoCo-Warp, point contact", (("friction", st["friction, Isaac point"]),
-                                              ("contact stiffness", st["stiffness, Isaac point"]),
-                                              ("friction on a soft pad", st["friction softer pad, Isaac point"]))),
-              ("Drake, hydroelastic contact", (("friction on a soft pad", st["friction softer pad, Drake hydro"]),)))
+    # each row by the change it makes (user, 2026-12-01): friction mu and contact stiffness k, the same friction range
+    # throughout; "soft pad": a pad as soft as it is thick, against O carrying the same pad
+    MU_ = r"$\mu$ $1.3\to2.0$"
+    groups = (("MuJoCo-Warp, point contact", ((MU_, st["friction, Isaac point"]),
+                                              (r"$k$ $2.5\to1$\,kN/m", st["stiffness, Isaac point"]),
+                                              (MU_ + ", soft pad", st["friction softer pad, Isaac point"]))),
+              ("Drake, hydroelastic contact", ((MU_ + ", soft pad", st["friction softer pad, Drake hydro"]),)))
 
     def cell(d, hh):
         if hh not in d:
