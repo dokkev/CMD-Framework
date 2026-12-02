@@ -430,7 +430,7 @@ def main() -> int:
             kx.plot(*pt_, marker="o", ms=1.6, mfc="white", mec=col_, mew=0.5, zorder=6)
     kx.plot(*icr.T, color=PURPLE, lw=1.0, solid_capstyle="round", zorder=5)
     for pt_ in (PA, PAp):
-        kx.plot(*pt_, marker="o", ms=2.0, color=INK, zorder=7)
+        kx.plot(*pt_, marker="o", ms=1.3, color=INK, zorder=7)
     # the whole linkage in both poses (user, 2026-12-01)
     allp = np.vstack([[J, PA, PAp], sw.b[list(POSES)], sw.bp[list(POSES)], sw.tip[list(POSES)], icr])
     kx.set_xlim(allp[:, 0].min() - 1.5, allp[:, 0].max() + 1.5); kx.set_ylim(allp[:, 1].min() - 2.0, allp[:, 1].max() + 1.5)
