@@ -328,7 +328,7 @@ def main() -> int:
     BOLD = dict(fontweight="bold", family="Nimbus Sans")
     # Single-column flow with (a)-(d) at the same panel level. The interface choices get their own row between (a) and
     # (c), and the transfer plot is compact so the policy, hand and result share the visual emphasis.
-    W_, H_ = 3.45, 3.29
+    W_, H_ = 3.45, 3.13
     fig = plt.figure(figsize=(W_, H_))
     conc = json.load(open(ROOT / "report" / "study3" / "data" / "isaac_conclusion_study3.json"))["hands"]
     sync = json.load(open(ROOT / "report" / "study3" / "data" / "fig4_sync.json"))["tasks"]
@@ -367,11 +367,11 @@ def main() -> int:
 
     top = H_ - 0.03
     # ---- (a): the original hand, its learned policy and the crossed four-bar finger
-    TB = top - 0.82  # the top (a) panel's bottom
+    TB = top - 0.76  # the top (a) panel's bottom
     box(0.02, TB, W_ - 0.04, top - TB, "none", "0.55", r=0.08, lw=0.7, ls=(0, (3, 2)))
     plabel(0.07, top - 0.04, "a", "original design")
     hand = usd_render(CAD / "hand_usd_relaxed.png")
-    image(hand, 0.03, TB + 0.02, fit=(1.04, top - TB - 0.15))
+    image(hand, 0.03, TB + 0.01, fit=(1.04, top - TB - 0.12))
     # the policy learned on the original design, drawn large enough to read at column width
     def nn_icon(x0, y0, sc, z=6):
         """A small policy network in the style the user gave (2026-11-28): 2-3-2 nodes, blue strokes, white fill."""
@@ -389,25 +389,25 @@ def main() -> int:
                                           ec=NB, lw=1.0 * sc, zorder=z + 1))
     # Compact mechanism inset and a recorded learned-policy rollout.
     rx = 0.94
-    box(rx, TB + 0.14, 0.70, 0.49, "#eaf1fa", "#b9cce4", r=0.04, lw=0.6)
+    box(rx, TB + 0.10, 0.70, 0.49, "#eaf1fa", "#b9cce4", r=0.04, lw=0.6)
     fin = crop_white(np.asarray(Image.open(CAD / "finger_side.png").convert("RGB"))[:, 705:])
-    image(white_to_alpha(fin, "#eaf1fa"), rx + 0.03, TB + 0.17, fit=(0.64, 0.30))
-    fig.text(*inch(rx + 0.35, TB + 0.57), "crossed four-bar", fontsize=4.6,
+    image(white_to_alpha(fin, "#eaf1fa"), rx + 0.03, TB + 0.13, fit=(0.64, 0.30))
+    fig.text(*inch(rx + 0.35, TB + 0.53), "crossed four-bar", fontsize=4.6,
              ha="center", va="top", color=INK2)
     rollout = np.asarray(Image.open(CAD / "rl_cube_training_rollout.png").convert("RGB"))
-    image(rollout, 1.70, TB + 0.10, w=1.10)
+    image(rollout, 1.72, TB + 0.06, w=1.06)
     fig.text(*inch(2.25, top - 0.025), "policy training", fontsize=5.4, ha="center", va="top", color=INK)
-    arrow((2.83, TB + 0.42), (2.97, TB + 0.42), col="#8a8a87", lw=0.8)
-    nn_icon(3.03, TB + 0.42, 0.95, z=9)
+    arrow((2.83, TB + 0.38), (2.97, TB + 0.38), col="#8a8a87", lw=0.8)
+    nn_icon(3.03, TB + 0.38, 0.95, z=9)
     # ---- (b): a separate row below (a), aligned with (c) and (d) in the reading order
     # (user, 2026-11-29): (b) as a 2 x 2 block beside the redesign landscape of (c); CoDe vs Skeleton on their own row
-    b_y = TB - 0.04 - 0.78 - 0.60 - 0.06
+    b_y = TB - 1.42
     b_h = TB - 0.04 - b_y
     box(0.02, b_y, 1.27, b_h, "#f6f1e6", "#dccfb3", r=0.05, lw=0.6)
     plabel(0.07, b_y + b_h - 0.04, "b", "new contact interface")
     names = (("nari", "tactile"), ("honeycomb", "compliant"), ("traction", "traction"), ("soft", "gel pad"))
     for k, (kk, nm) in enumerate(names):
-        cx, cy = 0.36 + (k % 2) * 0.60, b_y + 0.80 - (k // 2) * 0.62
+        cx, cy = 0.36 + (k % 2) * 0.60, b_y + 0.76 - (k // 2) * 0.58
         ax = fig.add_axes((*inch(cx - 0.26, cy), 0.52 / W_, 0.38 / H_))
         fit_icon(ax, kk)
         fig.text(*inch(cx, cy - 0.01), nm, fontsize=5.2, ha="center", va="top", color=INK2)
@@ -476,7 +476,7 @@ def main() -> int:
     zc = 0.55 + 0.25 * (0.5 ** 2 + 0.4 ** 2) - 0.28 - 0.55 * np.exp(-((-0.95) ** 2 + 0.75 ** 2) / 0.10)
     lax.scatter([-0.50], [0.40], [zc + 0.02], color=TEAL_, s=12, zorder=11, depthshade=False)
     lax.set_axis_off(); lax.view_init(elev=32, azim=-58); lax.set_box_aspect((1, 1, 0.55), zoom=1.45)
-    y3 = yc - 0.80  # the CoDe vs Skeleton row
+    y3 = yc - 0.75  # the CoDe vs Skeleton row
     # the distal pad's contact-point path seen from the proximal pad, overlaid on O's (user, 2026-11-28: data, not a
     # schematic); design/output/paper/fig1_paths_ORU.json, 3 -> 7 mm, q = 0..120 deg
     # a finger at three flexions, from the data (fig1_paths_ORU.json): bones dark grey, interfaces filled; the tracked
@@ -541,7 +541,7 @@ def main() -> int:
         return fig.transFigure.inverted().transform(lax.transData.transform((X, Y)))
     for key, col, p3 in (("mrmid_free", BLUE_, (path[-1, 0], path[-1, 1], pz[-1])), ("conv_e25", TEAL_, (-0.50, 0.40, zc + 0.02))):
         b = panel_ax[key].get_position()
-        fig.patches.append(FancyArrowPatch(land_xy(*p3), (b.x0 + b.width / 2, b.y1), transform=fig.transFigure,
+        fig.patches.append(FancyArrowPatch(land_xy(*p3), (b.x0 + b.width / 2, b.y1 + 0.03 / H_), transform=fig.transFigure,
                                            arrowstyle="-|>", mutation_scale=6, lw=0.7, color=col, alpha=0.8,
                                            shrinkA=4, shrinkB=2, connectionstyle="arc3,rad=0.15", zorder=4))
     fig.text(*inch(2.45, y3 - 0.03), "dashed:\nthe original\nhand", fontsize=5.4, color=INK2, ha="center", va="top",
@@ -549,7 +549,7 @@ def main() -> int:
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
     # thicker interface; on CoDe it keeps working, so the interface can be evaluated through it. Finger walk, Isaac Lab,
     # 7 mm, the share of O's performance kept (report/study4/data/rl_transfer.json, mean of the training seeds).
-    yd = y3 - 0.72
+    yd = y3 - 0.67
     plabel(0.07, yd, "d", "policy transfer")
     rl = json.load(open(ROOT / "report" / "study4" / "data" / "rl_transfer.json"))["tasks"]["walk"]["ratio"]
     kept = {"O": 1.0, "MRM": float(np.mean(rl["MRM"])), "U": float(np.mean(rl["U"]))}
@@ -565,9 +565,9 @@ def main() -> int:
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
     # measured trajectories (user, 2026-11-28: real cube data): mean cumulative cube rotation of the same seed-20
     # policy run unchanged on O, CoDe and Skeleton (report/study4/data/fig1_cube_trace.json)
-    fig.patches.append(FancyArrowPatch(inch(1.48, ny0 + 0.26), inch(1.84, ny0 + 0.26), transform=fig.transFigure,
+    fig.patches.append(FancyArrowPatch(inch(1.46, ny0 + 0.26), inch(1.74, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
-    tax = fig.add_axes((2.28 / W_, (yd - 0.74) / H_, 1.02 / W_, 0.64 / H_))
+    tax = fig.add_axes((2.08 / W_, (yd - 0.74) / H_, 1.22 / W_, 0.64 / H_))
     tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace_drake.json").read_text())
     rot = {k: np.deg2rad(np.array(v)) for k, v in tr["rotation_deg"].items()}  # radians
     tt = np.arange(len(rot["O"])) * tr["dt_s"]
