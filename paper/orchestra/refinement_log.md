@@ -653,3 +653,11 @@ correlation over the correlation set plus the 46 random redesigns (hold, Drake p
 = +0.45 (p < 0.001), rho(E, Delta_skel) = -0.51; acquire +0.55 and -0.36. Fig. 4 carries no E <= 15% band. Rebuttal
 note: at every bound from 15 to 40% Delta^prox_c separates better than Delta_skel; binned medians of E over
 Delta^prox_c (hold): 14, 37, 46, 69%.
+
+2026-12-01 later (user): the random-redesign sentence is a threshold statement, not a correlation (as decided
+2026-11-28: no linear morphology-task relation is expected). Text: "the four redesigns within 1.5 mm of O's contact
+motion err 14% in the median and the other 60, 52%" (hold, Drake point, correlation set + named hands + 46 random;
+max 19% within 1.5 mm; cut at 2.0 / 2.5 mm: 19% vs 55%; acquire 16% vs 60%). Foil: split by Delta_skel < 4 mm gives
+69% vs 42% (keeping the skeleton does not lower the error). Caveats: 4 hands under 1.5 mm (no random redesign is
+below 1.9 mm); about 11% of the redesigns beyond 1.5 mm still err under 20%. Fig. 4 keeps the per-panel rank
+correlation as a secondary cue.
