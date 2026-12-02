@@ -666,3 +666,9 @@ correlation as a secondary cue.
 what was observed: "46 random redesigns, none within 1.9 mm of O's contact motion, err 52% in the median and none
 below 16%" (hold, Drake point: Delta^prox_c 1.92-10.4 mm, E 16-163%, IQR 29-72%; CoDe at 1.1 mm errs 8%). The
 threshold statistics above stay as rebuttal notes only.
+
+2026-12-01 (user): the claim drops "only". Contribution 3, the Fig. 4 caption and the Conclusion now say the error
+"stays small where the contact surfaces keep their motion" (sufficiency, with the skeleton as the contrast), not
+"only where": Fig. 4 itself shows redesigns with a large contact change and a small error (pivot, 4.4 and 5.4 mm at
+2-3%; dial). The abstract (rewritten on Overleaf) already reads "strongly correlate ... but not with changes in
+skeletal motion".
