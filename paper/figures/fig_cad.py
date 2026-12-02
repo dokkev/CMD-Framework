@@ -450,7 +450,7 @@ def main() -> int:
         ax.plot(*tip, marker="o", ms=2.2, color=col, zorder=5)
     from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
     from matplotlib.colors import LinearSegmentedColormap
-    lax = fig.add_axes((1.48 / W_, (yc - 0.80) / H_, 1.92 / W_, 0.76 / H_), projection="3d")
+    lax = fig.add_axes((1.48 / W_, (yc - 0.72) / H_, 1.92 / W_, 0.68 / H_), projection="3d")
     gx, gy = np.meshgrid(np.linspace(-1, 1, 60), np.linspace(-1, 1, 60))
     zz = (0.55 + 0.25 * (gx ** 2 + gy ** 2) - 0.55 * np.exp(-((gx - 0.45) ** 2 + (gy + 0.35) ** 2) / 0.10)
           - 0.28 * np.exp(-((gx + 0.50) ** 2 + (gy - 0.40) ** 2) / 0.12))
@@ -474,7 +474,7 @@ def main() -> int:
     lax.scatter([path[-1, 0]], [path[-1, 1]], [pz[-1]], color=BLUE_, s=14, zorder=11, depthshade=False)
     zc = 0.55 + 0.25 * (0.5 ** 2 + 0.4 ** 2) - 0.28 - 0.55 * np.exp(-((-0.95) ** 2 + 0.75 ** 2) / 0.10)
     lax.scatter([-0.50], [0.40], [zc + 0.02], color=TEAL_, s=12, zorder=11, depthshade=False)
-    lax.set_axis_off(); lax.view_init(elev=32, azim=-58); lax.set_box_aspect((1, 1, 0.55), zoom=1.45)
+    lax.set_axis_off(); lax.view_init(elev=32, azim=-58); lax.set_box_aspect((1, 1, 0.55), zoom=1.32)
     y3 = yc - 0.75  # the CoDe vs Skeleton row
     # the distal pad's contact-point path seen from the proximal pad, overlaid on O's (user, 2026-11-28: data, not a
     # schematic); design/output/paper/fig1_paths_ORU.json, 3 -> 7 mm, q = 0..120 deg
@@ -538,11 +538,14 @@ def main() -> int:
     def land_xy(x, y, z):
         X, Y, _ = proj3d.proj_transform(x, y, z, lax.get_proj())
         return fig.transFigure.inverted().transform(lax.transData.transform((X, Y)))
-    for key, col, p3 in (("mrmid_free", BLUE_, (path[-1, 0], path[-1, 1], pz[-1])), ("conv_e25", TEAL_, (-0.50, 0.40, zc + 0.02))):
+    # both arrows land on their panel's title from above (user, 2026-12-01): CoDe's minimum sits level with its title,
+    # so its arrow leaves sideways and turns down onto the title like Skeleton's
+    for key, col, p3, cs in (("mrmid_free", BLUE_, (path[-1, 0], path[-1, 1], pz[-1]), "angle3,angleA=-25,angleB=90"),
+                              ("conv_e25", TEAL_, (-0.50, 0.40, zc + 0.02), "arc3,rad=0.15")):
         b = panel_ax[key].get_position()
         fig.patches.append(FancyArrowPatch(land_xy(*p3), (b.x0 + b.width / 2, b.y1 + 0.03 / H_), transform=fig.transFigure,
                                            arrowstyle="-|>", mutation_scale=6, lw=0.7, color=col, alpha=0.8,
-                                           shrinkA=4, shrinkB=2, connectionstyle="arc3,rad=0.15", zorder=4))
+                                           shrinkA=4, shrinkB=2, connectionstyle=cs, zorder=4))
     # (user, 2026-12-01): the new interface of (b) enters the redesign at O's design, the start of the descent
     sx, sy = land_xy(path[0, 0], path[0, 1], pz[0])
     fig.patches.append(FancyArrowPatch((1.30 / W_, sy), (sx, sy), transform=fig.transFigure, arrowstyle="-|>",

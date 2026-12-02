@@ -207,6 +207,11 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
   grey must still separate series. The rules above win where they differ: print size with 6–7 pt labels
   (not its 16–24 pt canvases), PNG only (not its PDF export), Helvetica Light.
 
+- No empty space (user, 2026-12-01): a figure uses its whole canvas. Gaps between panels, labels and
+  images are the smallest that keeps them apart; where a panel leaves room, enlarge its content or text or
+  cut the figure height rather than leave an empty area, and put labels and arrows into space that would
+  otherwise stay empty. Look at the PNG for empty bands and corners before committing.
+
 - Tables carry no description (user, 2026-11-27): the caption is a title only, with no definitions, conditions,
   footnotes or notes, and the row and column labels read on their own. What a reader needs to read the table
   (the measure, its sign, the task, the reference, how a row's condition differs) goes in the text that cites it.
