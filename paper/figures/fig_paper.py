@@ -1112,17 +1112,17 @@ def table():
     MU_ = r"$\mu$ $1.3\to2.0$"
     pr = t["protocols"]
     # (user, 2026-12-01) every simulator and contact model on the same friction change (the Drake rows are also Fig. 4's
-    # hold), the other interface changes, and the other commands (MuJoCo-Warp, the friction change; the reused setpoint
-    # is the first row)
+    # hold), the other interface changes, and the other commands on the friction change (MuJoCo-Warp, but the
+    # re-referenced setpoint, experiment 27, is Drake point; the reused setpoint is the first row of each simulator)
     groups = (("MuJoCo-Warp, point contact", ((MU_, st["friction, Isaac point"]),
                                               (r"$k$ $2.5\to1$\,kN/m", st["stiffness, Isaac point"]),
                                               (MU_ + ", soft pad", st["friction softer pad, Isaac point"]))),
               ("Drake", ((MU_ + ", point", st["friction, Drake point"]),
                          (MU_ + ", hydroelastic", st["friction, Drake hydro"]),
                          (MU_ + ", soft pad, hydroel.", st["friction softer pad, Drake hydro"]))),
-              (r"Other commands (MuJoCo-Warp, $\mu$)", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
+              (r"Other commands (MuJoCo-Warp unless noted)", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
                                                        ("contact force", pr["force"]),
-                                                       ("re-referenced setpoint", pr["contact setpoint"]))))
+                                                       ("re-referenced setpoint, Drake", pr["contact setpoint"]))))
 
     def cell(d, hh):
         if hh not in d:
