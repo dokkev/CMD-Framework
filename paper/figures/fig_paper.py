@@ -391,11 +391,11 @@ def fig2():
     cad_pads = [[px(1060.0, 534.0), px(1580.0, 534.0), px(1580.0, 632.0), px(1060.0, 632.0)],
                 [px(1772.0, 528.0), px(2388.0, 528.0), px(2388.0, 618.0), px(1772.0, 618.0)]]
     # (user, 2026-12-01) each pad sits just below the clearance of the pivot above it (A over the proximal pad, B over
-    # the distal one), 0.8 mm apart, so the pad never touches a pivot's clearance
+    # the distal one), its top tangent to that clearance circle
     for k_, (nm_, pv) in enumerate((("a", A), ("b", B))):
         r_pv = run.config.packaging.pivot_radius_mm(nm_)
         top = max(q_[1] for q_ in cad_pads[k_])
-        dz = max(0.0, top - (pv[1] - r_pv - 0.8))
+        dz = top - (pv[1] - r_pv)
         cad_pads[k_] = [np.asarray(q_, float) - np.array([0.0, dz]) for q_ in cad_pads[k_]]
     d0 = v.distal_pad(0.0); dq = v.distal_pad(qk)
     ang = np.arctan2(*(dq[1] - dq[0])[::-1]) - np.arctan2(*(d0[1] - d0[0])[::-1])
@@ -442,7 +442,7 @@ def fig2():
     for pt in (O, C):
         kax.plot(*pt, marker="o", ms=2.0, color=INK, zorder=30)
     pts = {"A": A, "A'": Ap, "B": B, "B'": Bp, "C": C, "J": O}  # J: the MCP axis (O names the original hand)
-    offs = {"A": (-4, -7), "A'": (-6, 6), "B": (5, -7), "B'": (7, 6), "C": (6, -5), "J": (-6, -8)}
+    offs = {"A": (-6, 5), "A'": (-6, 6), "B": (-8, 1), "B'": (7, 6), "C": (6, -5), "J": (-6, -8)}
     for nm_, at in pts.items():
         kax.annotate(f"${nm_}$", xy=at, xytext=offs[nm_], textcoords="offset points", fontsize=7, ha="center",
                      va="center", color=INK, zorder=31)
