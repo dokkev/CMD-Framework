@@ -391,7 +391,7 @@ def main() -> int:
     rx = 0.94
     box(rx, TB + 0.10, 0.70, 0.49, "#eaf1fa", "#b9cce4", r=0.04, lw=0.6)
     # (user, 2026-12-01): O's PIP as a polycentric joint, a kinematic diagram of its crossed four-bar (the prototype's
-    # balanced design, as in Fig. 2(b)) extended and at 60 deg, with the path of the instantaneous centre of rotation (ICR,
+    # balanced design, as in Fig. 2(b)) at 0, 90 and 180 deg, with the path of the instantaneous centre of rotation (ICR,
     # where the crossed links A-B' and A'-B meet) over the flexion
     from matplotlib.patches import Polygon as _Poly
     sys.path.insert(0, str(ROOT / "design"))
@@ -403,7 +403,7 @@ def main() -> int:
     prun = load_run(proto.parent / ("prototype_" + prow["run"].split("/")[-1]))
     four = view_of(prun.mechanism.name, prun.config, list(prun.mechanism.read_design(prow))).joint
     PA, PAp = four.finger.joint.a.array, four.finger.joint.ap.array
-    qf = np.linspace(0.0, 120.0, 121)
+    qf = np.linspace(0.0, 180.0, 181)  # the whole flexion the linkage reaches (user, 2026-12-01)
     sw = four.sweep(qf)
 
     def meet(p1, p2, p3, p4):
@@ -416,8 +416,8 @@ def main() -> int:
     kx.set_aspect("equal"); kx.axis("off")
     J = np.array([30.0, 0.0])
     kx.add_patch(_Poly([J, PA, PAp], fc="#d6d6d4", ec="#4a4a48", lw=0.8, zorder=3))
-    POSES = (0, 60)
-    for k_, a_ in zip(POSES, (0.35, 1.0)):  # extended (light) and flexed (dark)
+    POSES = (0, 90, 180)
+    for k_, a_ in zip(POSES, (0.30, 0.60, 1.0)):  # extended (light) to fully flexed (dark)
         B_, Bp_, C_ = sw.b[k_], sw.bp[k_], sw.tip[k_]
         kx.add_patch(_Poly([B_, Bp_, C_], fc="#e4e4e2", ec="none", alpha=0.8 * a_, zorder=2))
         kx.plot(*np.array([B_, C_]).T, color="#6b6b69", lw=1.2, alpha=a_, solid_capstyle="round", zorder=3)
