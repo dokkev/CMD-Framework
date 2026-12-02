@@ -47,7 +47,7 @@ The story is north-star's "How the paper tells it". The manuscript places it as 
 | Introduction ¶2 | control-side adaptation adds variables; the design-side choice: contact motion and skeleton motion cannot both be kept when the interface depth changes; practice keeps the skeleton; which motion to keep? |
 | Introduction ¶3 | the answer as a viewpoint, not proven here: keeping the skeleton does not necessarily keep a command's physical meaning (the evidence is contribution 3; no mechanism sentence, no premature result) (user, 2026-12-02); CoDe; the pole sets interface clearance and contact motion; the CoDe Hand. Servo room goes to Design III-B, not here (user, 2026-12-02) |
 | Introduction ¶4 | the three contributions as a list (design method, the hand as designed, simulation evidence scoped to reused joint setpoints) |
-| III Design: Model, Pole, Optimization | the pole answers both problems; the two optimization problems |
+| III Contact-Centric Design: A Two requirements, B The pole sets both, C The CoDe finger, D The CFL against three other joints | requirements first (definitions before use), then the analysis, the realization and the comparison (user, 2026-12-02); plain style, one point per sentence |
 | III Design: Coverage across joints | evidence for C1 |
 | III Design: Redesign for thicker pads | C2.1, C2.2 (what keeping the contact kinematics costs) |
 | IV Experiment (simulation) | C2.3 (what keeping it buys) |
