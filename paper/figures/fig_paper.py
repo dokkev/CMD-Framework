@@ -286,8 +286,9 @@ def fig2():
     """Single column, two panels stacked: (a) the poles each joint can reach, (b) the CoDe kinematic model over the
     CAD side view (paper/figures/cad/finger_side.png, registered on pivots A and B)."""
     WC = 3.45
-    ha, hb = 1.24, 1.40  # (a) and (b) as wide as the column, (user, 2026-12-01)
-    h = ha + hb + 0.10
+    # (user, 2026-12-02) room and motion apart: (a) the poles and (b) room on the top row, (c) motion below
+    ha, hb = 1.16, 1.22
+    h = ha + hb + 0.06
     fig = plt.figure(figsize=(WC, h))
     head = h - 0.02
 
@@ -296,7 +297,8 @@ def fig2():
     # (b) where each joint can put the pole (Study 0): the poles reachable over each design space
     from fig_mechanisms import cached_outlines, roller_pole
     lab(0.02, head, "(a) Achievable poles")
-    pax = fig.add_axes((0.40 / WC, (hb + 0.10 + 0.30) / h, (WC - 0.46) / WC, (ha - 0.50) / h))
+    AW = 1.62  # (a)'s plot width
+    pax = fig.add_axes((0.40 / WC, (hb + 0.06 + 0.30) / h, AW / WC, (ha - 0.46) / h))
     # CFL: poles reachable at some q in [10, 120] deg, by two-position synthesis with closure checked
     # (fig2_pole_manifold.py, no sampling); RCJ: P(q) = r - i r tan(q/4) family over the same q and radii
     man = np.load(ROOT / "design" / "output" / "paper" / "fig2_pole_manifold.npz")
@@ -320,17 +322,18 @@ def fig2():
     halo = [pe.withStroke(linewidth=2.2, foreground="white")]
     pax.text(-31, 1.2, "Revolute", fontsize=6.2, color=GREY, va="bottom", ha="left", path_effects=halo,
              zorder=6, fontweight="bold", family="Nimbus Sans")
-    pax.text(-31, -13.2, "contact faces,\n3–9 mm interfaces", fontsize=5.6, color=INK2, va="top", linespacing=1.0,
-             path_effects=halo, zorder=6)
+    pax.text(-31, -13.2, "contact faces", fontsize=5.6, color=INK2, va="top", path_effects=halo, zorder=6)
     pax.text(-14, 18, "CFL (ours)", fontsize=6.4, color=BLUE, fontweight="bold", family="Nimbus Sans", va="top",
              path_effects=halo, zorder=6)
     pax.text(27, -3.0, "RCJ", fontsize=6.4, linespacing=1.0, ha="center", color=TEAL, fontweight="bold", family="Nimbus Sans", va="top",
              path_effects=halo, zorder=6)
-    pax.set_xlim(-32, 55); pax.set_ylim(-27, 30)  # filling the column width (user, 2026-12-01), so not to scale
+    pax.set_xlim(-32, 55); pax.set_ylim(-27, 30)  # not to scale
+    pax.set_xticks([-20, 0, 20, 40])
     pax.set_xlabel("along the finger (mm)", labelpad=1); pax.set_ylabel("above the\nlink line (mm)", labelpad=1, linespacing=1.0)
     clean(pax)
     # (c) the CFL's kinematic model (the CoDe prototype at 120 deg): pivots, fingertip, frame
-    lab(0.02, hb + 0.06, "(b) CoDe kinematic model")
+    lab(0.02, hb + 0.02, "(c) Motion")
+    lab(2.16, head, "(b) Room")
     from visualize.finger import view_of
     from visualize.finger.view import load_run
     from visualize.fronts import read_rows, with_role
@@ -339,8 +342,11 @@ def fig2():
     run = load_run(proto.parent / ("prototype_" + row["run"].split("/")[-1]))
     v = view_of(run.mechanism.name, run.config, list(run.mechanism.read_design(row)))
     qk = 0.0  # the extended pose only
-    kax = fig.add_axes((0.02 / WC, 0.02 / h, (WC - 0.04) / WC, (hb - 0.10) / h))
-    kax.set_xlim(4.0, 103); kax.set_ylim(-19.0, 20.0); kax.set_aspect("equal"); kax.axis("off")  # MCP servo cropped (user, 2026-12-01)
+    kax = fig.add_axes((0.02 / WC, 0.01 / h, (WC - 0.04) / WC, (hb - 0.13) / h))
+    kax.set_xlim(4.0, 103); kax.set_ylim(-20.5, 17.5); kax.set_aspect("equal"); kax.axis("off")  # MCP servo cropped (user, 2026-12-01)
+    # (b) room: the joint close up, on the same CAD and model
+    rax = fig.add_axes((2.12 / WC, (hb + 0.04) / h, (WC - 2.13) / WC, (ha - 0.17) / h))
+    rax.set_xlim(18.5, 73.0); rax.set_ylim(-18.0, 16.5); rax.set_aspect("equal"); rax.axis("off")
     # the CAD side view underneath, semi-transparent, registered on the pivots A and B (pixel centres read from
     # finger_side.png: A (1448, 480), B (1975, 492)); similarity transform, the image rotated about A
     from PIL import Image as _Im
@@ -356,8 +362,9 @@ def fig2():
     a = np.where(white, 0.0, 0.22)[..., None]  # more transparent, so the model and the pads read on top
     arr = a * arr[..., :3] + (1.0 - a)  # on white, so the PDF gets no soft mask
     Wp, Hp = cad.size
-    kax.imshow(arr, extent=(Am[0] - uA / s_px, Am[0] + (Wp - uA) / s_px, Am[1] - (Hp - vA) / s_px, Am[1] + vA / s_px),
-               zorder=1, interpolation="bilinear")
+    for ax_ in (kax, rax):
+        ax_.imshow(arr, extent=(Am[0] - uA / s_px, Am[0] + (Wp - uA) / s_px, Am[1] - (Hp - vA) / s_px, Am[1] + vA / s_px),
+                   zorder=1, interpolation="bilinear")
     # bodies only (servos, palm) from the sketch; the links are drawn here in grey shades
     n0p, n0l, n0c = len(kax.patches), len(kax.lines), len(kax.collections)
     v.draw(kax, qk, hit=set(), style="sketch")
@@ -399,48 +406,51 @@ def fig2():
         cad_pads[k_] = [np.asarray(q_, float) - np.array([0.0, dz]) for q_ in cad_pads[k_]]
     d0 = v.distal_pad(0.0); dq = v.distal_pad(qk)
     ang = np.arctan2(*(dq[1] - dq[0])[::-1]) - np.arctan2(*(d0[1] - d0[0])[::-1])
-    # proximal phalanx (ground link): O-A-A', dark grey
-    kax.plot(*np.array([O, A]).T, color="#4a4a48", lw=2.0, solid_capstyle="round", zorder=10)
-    kax.plot(*np.array([A, Ap]).T, color="#4a4a48", lw=2.0, solid_capstyle="round", zorder=10)
-    kax.plot(*np.array([O, Ap]).T, color="#4a4a48", lw=2.0, solid_capstyle="round", zorder=10)
-    kax.add_patch(Polygon([O, A, Ap], fc="#dcdcda", ec="none", alpha=0.55, zorder=9))  # the proximal phalanx, one rigid body
-    # distal phalanx: B-B'-C, mid grey
-    kax.plot(*np.array([B, C]).T, color="#9a9a98", lw=2.0, solid_capstyle="round", zorder=10)
-    kax.plot(*np.array([B, Bp]).T, color="#9a9a98", lw=2.0, solid_capstyle="round", zorder=10)
-    kax.plot(*np.array([Bp, C]).T, color="#9a9a98", lw=2.0, solid_capstyle="round", zorder=10)
-    kax.add_patch(Polygon([B, Bp, C], fc="#ededeb", ec="none", alpha=0.55, zorder=9))  # the distal phalanx, one rigid body
-    # the crossed links A'-B and A-B', black
-    for p1, p2 in ((Ap, B), (A, Bp)):
-        kax.plot(*np.array([p1, p2]).T, color=INK, lw=1.1, solid_capstyle="round", zorder=12)
-    # the pads (mounted at the shallowest depth the structure allows), blue as in every figure
-    for poly in cad_pads:
-        kax.add_patch(Polygon(np.asarray(poly), fc="#9cc0ea", ec=BLUE, lw=0.6, alpha=0.85, zorder=8))
+    # the skeleton, pads and pins on both (b) and (c); room's marks on (b) only, motion's on (c) only (user, 2026-12-02)
+    for ax_ in (kax, rax):
+        # proximal phalanx (ground link): O-A-A', dark grey
+        ax_.plot(*np.array([O, A]).T, color="#4a4a48", lw=2.0, solid_capstyle="round", zorder=10)
+        ax_.plot(*np.array([A, Ap]).T, color="#4a4a48", lw=2.0, solid_capstyle="round", zorder=10)
+        ax_.plot(*np.array([O, Ap]).T, color="#4a4a48", lw=2.0, solid_capstyle="round", zorder=10)
+        ax_.add_patch(Polygon([O, A, Ap], fc="#dcdcda", ec="none", alpha=0.55, zorder=9))  # the proximal phalanx, one rigid body
+        # distal phalanx: B-B'-C, mid grey
+        ax_.plot(*np.array([B, C]).T, color="#9a9a98", lw=2.0, solid_capstyle="round", zorder=10)
+        ax_.plot(*np.array([B, Bp]).T, color="#9a9a98", lw=2.0, solid_capstyle="round", zorder=10)
+        ax_.plot(*np.array([Bp, C]).T, color="#9a9a98", lw=2.0, solid_capstyle="round", zorder=10)
+        ax_.add_patch(Polygon([B, Bp, C], fc="#ededeb", ec="none", alpha=0.55, zorder=9))  # the distal phalanx, one rigid body
+        # the crossed links A'-B and A-B', black
+        for p1, p2 in ((Ap, B), (A, Bp)):
+            ax_.plot(*np.array([p1, p2]).T, color=INK, lw=1.1, solid_capstyle="round", zorder=12)
+        # the pads (mounted at the shallowest depth the structure allows), blue as in every figure
+        for poly in cad_pads:
+            ax_.add_patch(Polygon(np.asarray(poly), fc="#9cc0ea", ec=BLUE, lw=0.6, alpha=0.85, zorder=8))
+        # pivot packaging: the clearance each pin and its lugs need (filled), and the pivots: fixed filled, moving open
+        for pt in (A, Ap):
+            ax_.plot(*pt, marker="o", ms=3.0, color=INK, zorder=30)
+        for pt in (B, Bp):
+            ax_.plot(*pt, marker="o", ms=3.0, mfc="white", mec=INK, mew=0.7, zorder=30)
+        for pt in (O, C):
+            ax_.plot(*pt, marker="o", ms=2.0, color=INK, zorder=30)
     # Delta t (user, 2026-11-28): a thicker pad deepens the contact surface; dashed: the proximal face of a pad
     # 4 mm thicker on the same mount, and the depth change between the two faces
     pl = [np.asarray(q_, float) for q_ in cad_pads[0]]
     nrm = (pl[3] - pl[0]) / np.linalg.norm(pl[3] - pl[0])
     DT = 4.0
     f0, f1 = pl[3], pl[2]
-    kax.plot(*np.array([f0 + DT * nrm, f1 + DT * nrm]).T, color=BLUE, lw=0.8, ls=(0, (2.5, 1.5)), zorder=8)
-    am = f0 + 0.18 * (f1 - f0)
-    kax.annotate("", xy=am + DT * nrm, xytext=am, zorder=35,
+    rax.plot(*np.array([f0 + DT * nrm, f1 + DT * nrm]).T, color=BLUE, lw=0.8, ls=(0, (2.5, 1.5)), zorder=8)
+    am = f0 + 0.55 * (f1 - f0)
+    rax.annotate("", xy=am + DT * nrm, xytext=am, zorder=35,
                  arrowprops=dict(arrowstyle="<|-|>", lw=0.6, color=INK, mutation_scale=5, shrinkA=0, shrinkB=0))
-    kax.text(*(am + 0.5 * DT * nrm + np.array([1.2, 0.0])), "$\\Delta t$", fontsize=7, va="center", ha="left",
+    rax.text(*(am + 0.5 * DT * nrm + np.array([1.2, 0.0])), "$\\Delta t$", fontsize=7, va="center", ha="left",
              color=INK, zorder=36)
-    # pivot packaging: the clearance each pin and its lugs need (filled), and the pivots: fixed filled, moving open
     pk = run.config.packaging
     for nm_, pt in (("a", A), ("ap", Ap), ("b", B), ("bp", Bp)):
         try:
             r_ = pk.pivot_radius_mm(nm_)
         except Exception:
             r_ = pk.pivot_clearance_diameter_mm / 2.0
-        kax.add_patch(_C(pt, r_, fc="#cfcfcd", ec="#6b6b69", lw=0.5, alpha=0.6, zorder=13))
-    for pt in (A, Ap):
-        kax.plot(*pt, marker="o", ms=3.0, color=INK, zorder=30)
-    for pt in (B, Bp):
-        kax.plot(*pt, marker="o", ms=3.0, mfc="white", mec=INK, mew=0.7, zorder=30)
-    for pt in (O, C):
-        kax.plot(*pt, marker="o", ms=2.0, color=INK, zorder=30)
+        rax.add_patch(_C(pt, r_, fc="#cfcfcd", ec="#6b6b69", lw=0.5, alpha=0.6, zorder=13))
+
     pts = {"A": A, "A'": Ap, "B": B, "B'": Bp, "J": O}  # J: the MCP axis (O names the original hand); the fingertip
     # is labelled s(q) below, bold like c(q): the two tracked points (user, 2026-12-01)
     offs = {"A": (-11, 7), "A'": (-16, 9), "B": (-13, 1), "B'": (9, 11), "S": (6, -5), "J": (-6, -8)}  # clear of the
@@ -474,12 +484,12 @@ def fig2():
     p0 = [np.asarray(q_, float) for q_ in cad_pads[0]]
     d0_ = [np.asarray(q_, float) for q_ in cad_pads[1]]
     xt = p0[0][0] - 2.0
-    kax.annotate("", xy=(xt, p0[3][1]), xytext=(xt, 0.0), arrowprops=dim, zorder=35)
-    kax.text(xt - 0.8, 0.5 * p0[3][1], "$t$", fontsize=7, ha="right", va="center", color=INK, zorder=36,
+    rax.annotate("", xy=(xt, p0[3][1]), xytext=(xt, 0.0), arrowprops=dim, zorder=35)
+    rax.text(xt - 0.8, 0.5 * p0[3][1], "$t$", fontsize=7, ha="right", va="center", color=INK, zorder=36,
              path_effects=halo)
     zg = 0.5 * (p0[1][1] + p0[2][1])
-    kax.annotate("", xy=(d0_[0][0], zg), xytext=(p0[1][0], zg), arrowprops=dim, zorder=35)
-    kax.text(0.5 * (p0[1][0] + d0_[0][0]), zg + 0.8, "$G$", fontsize=7, ha="center", va="bottom",
+    rax.annotate("", xy=(d0_[0][0], zg), xytext=(p0[1][0], zg), arrowprops=dim, zorder=35)
+    rax.text(0.5 * (p0[1][0] + d0_[0][0]), zg + 0.8, "$G$", fontsize=7, ha="center", va="bottom",
              color=INK, zorder=36, path_effects=halo)
     cpt = np.asarray(cad_pads[1][2], float)
     kax.plot(*cpt, marker="o", ms=3.0, color=INK, zorder=36)
@@ -503,12 +513,12 @@ def fig2():
         kax.annotate("", xy=tuple(path_[-1]), xytext=tuple(path_[-3]), zorder=34,
                      arrowprops=dict(arrowstyle="-|>", lw=0.6, color=INK2, mutation_scale=5, shrinkA=0, shrinkB=0))
     # legend for what is drawn on the CAD: pads and pivot clearance
-    LX, LY = 57.0, 16.5  # the legend in the empty top right, above the distal phalanx (user, 2026-12-01)
-    kax.add_patch(Polygon([(LX, LY - 1), (LX + 6, LY - 1), (LX + 6, LY + 1), (LX, LY + 1)], fc="#9cc0ea", ec=BLUE, lw=0.6,
+    LX, LY = 22.0, -16.3  # the legend in the empty top right, above the distal phalanx (user, 2026-12-01)
+    rax.add_patch(Polygon([(LX, LY - 1), (LX + 6, LY - 1), (LX + 6, LY + 1), (LX, LY + 1)], fc="#9cc0ea", ec=BLUE, lw=0.6,
                           zorder=8))
-    kax.text(LX + 7, LY, "pad", fontsize=5.8, va="center", color=INK2, zorder=36)
-    kax.add_patch(_C((LX + 16.5, LY), 1.6, fc="#cfcfcd", ec="#6b6b69", lw=0.5, alpha=0.6, zorder=13))
-    kax.text(LX + 19, LY, "pivot clearance", fontsize=5.8, va="center", color=INK2, zorder=36)
+    rax.text(LX + 7, LY, "pad", fontsize=5.8, va="center", color=INK2, zorder=36)
+    rax.add_patch(_C((LX + 16.5, LY), 1.6, fc="#cfcfcd", ec="#6b6b69", lw=0.5, alpha=0.6, zorder=13))
+    rax.text(LX + 19, LY, "pivot clearance", fontsize=5.8, va="center", color=INK2, zorder=36)
     save_figure(fig, DEST / "fig2.pdf")
     plt.close(fig)
     print("fig2", h)

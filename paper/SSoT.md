@@ -244,11 +244,11 @@ evaluator and the raw CSV/JSON (`paper/figures/fig_paper.py`), never from hand-d
 | Figure | Role | Content |
 |---|---|---|
 | Fig. 1 | overview | the hand manipulating (USD), the CFL finger (CAD) with room for interfaces, contact- vs skeleton-centred redesign, interfaces incl. NARI-Touch |
-| Fig. 2 | kinematic principle (double column, 45–50 mm) | (a) clearance set by the pole, (b) achievable poles (CFL, RCJ, fixed axis), (c) motion seen from the skeleton frame and the contact frame; no mechanism detail |
+| Fig. 2 | the pole and the two requirements (single column) | (a) achievable poles (CFL, RCJ, revolute); (b) Room: the joint close up with pads, pivot clearance, t, G, Delta t; (c) Motion: the finger with F_base, F_prox, s(q), c(q) and their dotted paths. Room and motion are drawn apart (user, 2026-12-02); no new notation, no implementation-specific dimensions (e.g. interface thicknesses) |
 | Fig. 3 | design validation (double column, about 50 mm) | layout (user, 2026-12-01): (a) the optimized geometry of each joint at 120°, 7 mm, 2 x 2 (evaluator: pads light, cylinder-holding surface dark, mechanism grey, extended + flexed); (b) the coverage scoring 3 x 1 beside it; on the right (c) the coverage dots of every condition above (d) the Δ_contact dots of every redesign with the fixed-axis bound dashed, each 1 x 3 in the same q_req columns |
 | Fig. 4 | scientific validation (double column) | see the Fig. 4 rule above: four setpoint tasks (power-grasp hold, grasp acquisition, pad-turned dial, box pivot), E against Delta^prox_c and Delta_skel, point and hydroelastic rows |
 | Fig. 5 | learned policies (single column) | see the Fig. 5 rule above: task deviation of CoDe, Skeleton and Coverage (and O across simulators) on cylinder rolling, fingertip dial and cube rotation |
-| Fig. 2(b) bounds | every joint's achievable-pole region uses the same size rule as the CFL's design space (pivots on the link line within the finger; RCJ 2r <= 90 mm); no extra cap on any joint |
+| Fig. 2(a) bounds | every joint's achievable-pole region uses the same size rule as the CFL's design space (pivots on the link line within the finger; RCJ 2r <= 90 mm); no extra cap on any joint |
 | Table I | the redesigns, simulators and commands | see the Table I rule above (Tables I and II merged, 2026-12-01) |
 
 ## 7. Numbers and their sources

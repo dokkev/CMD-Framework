@@ -41,7 +41,7 @@ Two contributions, one per problem. Each is a claim to be tested, with a stated 
 ## How the paper tells it
 
 1. **Introduction:** the context, P1, P2, the question (what to keep first when the morphology must change), C1 and C2, without mathematics.
-2. **Design:** one quantity, the point the distal phalanx turns about, answers both problems: where it lies sets the room for the pads (C1), and whether it keeps its place relative to the contact face sets the contact kinematics (C2); because the pins need not sit at that point, they can move out of the pad's way and keep the proximal contact surface in place.
+2. **Design:** first the principle, keep the contact motion when the interface changes, and the two requirements it sets on a finger: room (C1) and motion (C2); then one quantity, the point the distal phalanx turns about, answers both problems: where it lies sets the room for the pads (C1), and whether it keeps its place relative to the contact face sets the contact kinematics (C2); because the pins need not sit at that point, they can move out of the pad's way and keep the proximal contact surface in place.
 3. **Evidence for C1**, then **evidence for C2**: what keeping the contact kinematics costs, then what it buys (the interface can be studied independently, and a policy carries over to the redesigned hand).
 4. **Conclusion:** the hardware stage, and big-picture limitations with future work.
 
