@@ -715,3 +715,8 @@ docs/experimental/pr_mr.md) had broken the point walk; with the prism collider t
 task's least-deviating redesign is the same under both contact models. Text: "Run unchanged in Drake, the same
 redesigns deviate least under both contact models." Fig. 4 / Table I's Drake point runs use the same Cylinder-Box
 pairing and are not yet rechecked.
+
+2026-12-02: Fig. 4 / Table I Drake point runs rechecked against the point-contact bug (docs/experimental/pr_mr.md):
+unchanged conclusion (CoDe least in every task with a prism roller too); the manuscript keeps the cylinder runs.
+Rebuttal note: hold 9/83/69, acquisition 10/107/73, dial 23/43/47, retargeted 8/28/28 with the prism. Fig. 5's
+Drake row is labelled "Drake (sim-to-sim transfer)".

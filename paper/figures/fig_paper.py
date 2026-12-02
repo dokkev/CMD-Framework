@@ -1077,7 +1077,7 @@ def fig5():
             clean(ax)
             if i == 0:
                 ax.text(-0.5, 1.2, {"isaac": "MJWarp (trained)",
-                                    "drake": "Drake (run unchanged)"}[src],
+                                    "drake": "Drake (sim-to-sim transfer)"}[src],
                         fontsize=5.6, ha="left", va="center", fontweight="bold", zorder=6,
                         bbox=dict(fc="white", ec="none", pad=0.6))
         # the governing quantities are in Table II and the text (user, 2026-11-28: none under the bars)
