@@ -575,27 +575,37 @@ def fig3():
     s1 = rows(OUT / "study1_thickness_coverage" / "summary.csv")
     s2 = rows(ROOT / "report" / "study2" / "data" / "study2_redesign_eq9_summary.csv")  # Eq. 9 form (pivot heights above the link line), 2026-11-28
     traj = json.loads((ROOT / "design" / "output" / "paper" / "fig3_paths_q120_3to7.json").read_text())
-    h = 2.34  # tighter (user, 2026-11-28: less white space between rows)
+    # layout (user, 2026-12-01): (a) the optimized designs 2 x 2, (b) the coverage evaluation 3 x 1 beside it, and on
+    # the right (c) the coverage of every condition above (d) the redesigns, each 1 x 3 with the same q_req columns
+    h = 2.0
+    cell = (h - 0.17) / 2  # name, drawing, coverage value
+    gh = cell - 0.27  # room between a cell's coverage value and the next cell's name
+    gw = gh / aspect
+    row1 = h
     fig = plt.figure(figsize=(W, h))
-    row_a, row_b = h - 0.15, h / 2 - 0.02
-    # (a) left: optimized geometry, one scale
-    label(fig, 0.02, h - 0.02, f"(a) Coverage: optimized designs at $q_{{\\mathrm{{req}}}}={q_req:.0f}^\\circ$, {h_rep:.0f} mm pads",
-          h)
-    gw = 0.93
-    gh = gw * aspect
+    # (a): optimized geometry, one scale, 2 x 2
+    label(fig, 0.02, h - 0.02, f"(a) Optimized, {h_rep:.0f} mm, $q_{{\\mathrm{{req}}}}={q_req:.0f}^\\circ$", h)
     for i, key in enumerate(ARCH):
-        ax = fig.add_axes(((0.04 + i * (gw + 0.02)) / W, (row_a - 0.12 - gh) / h, gw / W, gh / h))
+        cx0, ctop = 0.04 + (i % 2) * (gw + 0.06), h - 0.17 - (i // 2) * cell
+        ax = fig.add_axes((cx0 / W, (ctop - 0.10 - gh) / h, gw / W, gh / h))
         ax.set_xlim(*xlim); ax.set_ylim(*ylim); ax.set_aspect("equal"); ax.axis("off")
         draw_geometry(ax, views[key], ARCH[key][1], q_req)
         c = next(float(r["c_pad_mean"]) for r in s1 if r["architecture"] == S1NAME[key]
                  and float(r["required_flexion_deg"]) == q_req and float(r["thickness_mm"]) == h_rep)
-        fig.text((0.04 + i * (gw + 0.02) + gw / 2) / W, (row_a - 0.06) / h, ARCH[key][0], fontsize=6.6,
+        fig.text((cx0 + gw / 2) / W, ctop / h, ARCH[key][0], fontsize=6.6,
                  color=ARCH[key][1], ha="center", va="top", fontweight="bold" if key == "cfl" else "normal", family="Nimbus Sans" if key == "cfl" else "Helvetica Light")
-        fig.text((0.04 + i * (gw + 0.02) + gw / 2) / W, (row_a - 0.14 - gh) / h, f"$\\bar C_{{\\mathrm{{pad}}}}$ = {100 * c:.0f}%",
+        fig.text((cx0 + gw / 2) / W, (ctop - 0.11 - gh) / h, f"$\\bar C_{{\\mathrm{{pad}}}}$ = {100 * c:.0f}%",
                  fontsize=6.2, color=ARCH[key][1], ha="center", va="top")
-    # (a) right: coverage dots, every condition
+    # (c): coverage dots, every condition, top right
+    BX = 0.04 + 2 * gw + 0.06 + 0.10  # (b) beside (a)
+    bcell = (h - 0.17) / 3
+    bw = (bcell - 0.13) * 122.0 / 100.0
+    RX = BX + bw + 0.10  # the right block
+    PX0 = RX + 0.34
+    PW = (W - 0.06 - PX0 - 2 * 0.08) / 3
+    label(fig, RX, h - 0.02, "(c) Coverage", h)
     for j, q in enumerate((90.0, 120.0, 150.0)):
-        ax = fig.add_axes(((4.32 + j * 0.95) / W, (row_b + 0.50) / h, 0.82 / W, (row_a - row_b - 0.74) / h))
+        ax = fig.add_axes(((PX0 + j * (PW + 0.08)) / W, (h - 0.70) / h, PW / W, 0.42 / h))
         for k, key in enumerate(ARCH):
             for hh in (3.0, 5.0, 7.0, 9.0):
                 r = [x for x in s1 if x["architecture"] == S1NAME[key] and float(x["required_flexion_deg"]) == q
@@ -618,10 +628,10 @@ def fig3():
     # (b) left: how coverage is measured (problem formulation A.3): at each pose of Q_eval the pads' faces, extended,
     # cross at X; a cylinder inscribed in the V touches both faces at the same distance t from X; the pads hold it
     # together over T = T1 & T2 (dark), shown with the smallest and the largest such cylinder
-    label(fig, 0.02, row_b + 0.02, "(b) Coverage evaluation: inscribed cylinder at each $q\\in Q_\\mathrm{eval}$", h)
+    label(fig, BX, h - 0.02, "(b) Scoring", h)
     vq = views["cfl"]
     for i, qe in enumerate((90.0, 105.0, 120.0)):
-        ax = fig.add_axes(((0.06 + i * 1.36) / W, 0.12 / h, 1.30 / W, (row_b - 0.38) / h))
+        ax = fig.add_axes((BX / W, (h - 0.17 - (i + 1) * bcell + 0.02) / h, bw / W, (bcell - 0.13) / h))
         ax.set_aspect("equal"); ax.axis("off")
         n0p, n0l, n0c = len(ax.patches), len(ax.lines), len(ax.collections)
         vq.draw(ax, qe, hit=set(), style="sketch")
@@ -648,9 +658,9 @@ def fig3():
             for tt in np.linspace(max(lo, 0.35 * hi), hi, 4):  # inscribed cylinders over T
                 ctr = X + bis * tt / np.cos(alpha)
                 ax.add_patch(Circle(ctr, tt * np.tan(alpha), fc="none", ec=GREEN, lw=0.6, zorder=22))
-        ax.set_xlim(-42, 96); ax.set_ylim(-82, 20)
+        ax.set_xlim(-42, 80); ax.set_ylim(-82, 18)
         ax.set_title(f"$q={qe:.0f}^\\circ$", fontsize=6.4, pad=1)
-    label(fig, 4.05, row_b + 0.02, "(c) Redesign, $3\\to5,7,9$ mm", h)
+    label(fig, RX, h - 0.92, "(d) Redesign, $3\\to5,7,9$ mm", h)
     # (c) right: each redesign's Delta_d^p in mm against the fixed-axis bound 2 sin(q/2)|Delta t| (dashed), every
     # condition (user, 2026-11-28: mm, not a normalized share); x: no feasible redesign
     YHI = 0.0
@@ -664,7 +674,7 @@ def fig3():
     YHI = 2 * np.ceil(YHI / 2 + 0.5)
     print("fig3c top", YHI)
     for j, q in enumerate((90.0, 120.0, 150.0)):
-        ax = fig.add_axes(((4.32 + j * 0.95) / W, 0.30 / h, 0.82 / W, (row_b - 0.48) / h))
+        ax = fig.add_axes(((PX0 + j * (PW + 0.08)) / W, 0.30 / h, PW / W, (h - 1.08 - 0.30) / h))
         hs_ = np.array([4.4, 5.0, 7.0, 9.0, 9.6])
         ax.plot(hs_, 2 * np.sin(np.radians(q) / 2) * (hs_ - 3.0), color=INK, lw=0.8, ls=(0, (1.5, 1.2)), zorder=1)
         for k, key in enumerate(ARCH):
@@ -678,7 +688,7 @@ def fig3():
                 else:
                     ax.plot(x, YHI - 0.6, ls="none", marker="x", ms=2.8, color=ARCH[key][1], mew=0.7, clip_on=False)
         ax.set_xticks([5, 7, 9]); ax.set_xlim(4, 10); ax.set_ylim(0, YHI)
-        ax.set_title(f"$q_{{\\mathrm{{req}}}}={q:.0f}^\\circ$", fontsize=6.4, pad=1)
+        # no column titles: (d) shares (c)'s q_req columns (user, 2026-12-01)
         if j == 0:
             ax.set_ylabel("$\\Delta^{\\mathrm{prox}}_\\mathrm{distal}$ (mm)", labelpad=1)
         else:
@@ -691,7 +701,7 @@ def fig3():
         clean(ax)
     handles = [plt.Line2D([], [], ls="none", marker=ARCH[k][2], ms=3.4, color=ARCH[k][1], label=ARCH[k][0])
                for k in ARCH]
-    fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(1.0, 1.0), ncol=4, frameon=False, fontsize=6.0,
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=((RX + 0.95) / W, (h + 0.005) / h), ncol=4, frameon=False, fontsize=6.0,
                handletextpad=0.2, columnspacing=0.8)
     save_figure(fig, DEST / "fig3.pdf")
     plt.close(fig)
