@@ -930,12 +930,12 @@ def fig4():
         f = lambda rp: "$" + f"{rp[0]:+.2f}".replace("+0.", ".").replace("-0.", "-.") + ("^*" if rp[1] < 0.05 else "") + "$"
         return f"{f(t[('rho_pt', k_)])} ({f(t[('rho_hy', k_)])})"
     # Table II (user, 2026-12-01): each hand's changes, then per task how far its outcome is from O's under the same
-    # command (outcome deviation, report/study3/data/outcome_dev.json, paper/figures/outcome_dev.py). The effect
+    # command (task deviation, report/study3/data/outcome_dev.json, paper/figures/outcome_dev.py). The effect
     # error E, point and hydroelastic, and its correlations are Fig. 4's two rows.
     odj = json.load(open(S3 / "outcome_dev.json"))
     od, odh = odj["tasks"], odj["hydro"]  # point, hydroelastic (user, 2026-12-01: both in the table)
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{5pt}",
-             r"  \caption{The $7$\,mm redesigns: change from $O$ (mm) and outcome deviation in the setpoint tasks of Fig.~\ref{fig:study3} (\%), point (hydroelastic)}",
+             r"  \caption{Change from $O$ (mm) and task deviation from $O$ (\%) of the $7$\,mm redesigns, point (hydroelastic)}",
              r"  \label{tab:tasks}", r"  \begin{tabular}{lccc}", r"    \toprule",
              r"    & \ourmethod{} & Skel. & Cov. \\", r"    \midrule"]
     # Delta^base_c of the three named hands (sim/drake/anchor_f1.py deltas: mrmid_free, conv_e25, U)
