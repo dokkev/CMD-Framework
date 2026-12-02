@@ -472,7 +472,6 @@ def main() -> int:
     lax.plot(path[:, 0], path[:, 1], pz, color="#fff3d6", lw=1.4, zorder=10)
     lax.scatter([path[0, 0]], [path[0, 1]], [pz[0]], color="#4D4D4D", s=8, zorder=11, depthshade=False)
     lax.scatter([path[-1, 0]], [path[-1, 1]], [pz[-1]], color=BLUE_, s=14, zorder=11, depthshade=False)
-    fig.text(*inch(1.45, yc - 0.22), "O + new interface", fontsize=6.0, color=INK, ha="left", va="top")
     zc = 0.55 + 0.25 * (0.5 ** 2 + 0.4 ** 2) - 0.28 - 0.55 * np.exp(-((-0.95) ** 2 + 0.75 ** 2) / 0.10)
     lax.scatter([-0.50], [0.40], [zc + 0.02], color=TEAL_, s=12, zorder=11, depthshade=False)
     lax.set_axis_off(); lax.view_init(elev=32, azim=-58); lax.set_box_aspect((1, 1, 0.55), zoom=1.45)
@@ -544,6 +543,12 @@ def main() -> int:
         fig.patches.append(FancyArrowPatch(land_xy(*p3), (b.x0 + b.width / 2, b.y1 + 0.03 / H_), transform=fig.transFigure,
                                            arrowstyle="-|>", mutation_scale=6, lw=0.7, color=col, alpha=0.8,
                                            shrinkA=4, shrinkB=2, connectionstyle="arc3,rad=0.15", zorder=4))
+    # (user, 2026-12-01): the new interface of (b) enters the redesign at O's design, the start of the descent
+    sx, sy = land_xy(path[0, 0], path[0, 1], pz[0])
+    fig.patches.append(FancyArrowPatch((1.30 / W_, sy), (sx, sy), transform=fig.transFigure, arrowstyle="-|>",
+                                       mutation_scale=7, lw=0.8, color="#8a8a87", shrinkA=0, shrinkB=3, zorder=4))
+    fig.text((1.30 / W_ + sx) / 2, sy - 0.04 / H_, "new contact\ninterface\nintegration", fontsize=5.8, color=INK,
+             ha="center", va="top", linespacing=1.0)
     fig.text(*inch(2.45, y3 - 0.03), "dashed:\nthe original\nhand", fontsize=5.4, color=INK2, ha="center", va="top",
              linespacing=1.0)
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
