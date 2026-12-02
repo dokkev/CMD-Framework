@@ -720,3 +720,11 @@ pairing and are not yet rechecked.
 unchanged conclusion (CoDe least in every task with a prism roller too); the manuscript keeps the cylinder runs.
 Rebuttal note: hold 9/83/69, acquisition 10/107/73, dial 23/43/47, retargeted 8/28/28 with the prism. Fig. 5's
 Drake row is labelled "Drake (sim-to-sim transfer)".
+
+2026-12-02 (user): Eq. 9 now reads e_H = D_H/D_O - 1 (fig4_sync.py and table_signed.py always computed this), so a
+positive e_H overstates O's effect and e_H < -100% reports the opposite sign whatever D_O's sign (the -41% example:
+Coverage's +48% gives e_H = -217%). |e_H|, so E, is unchanged. Small D_O: pairs are kept where |D_O| exceeds the
+task's resolution (acquisition 0.3 mm, dials and pivot 0.3 deg, pull-out D_O != 0); dropping the four Drake point
+pull-out pairs with |D_O| < 0.1 N changes no E (they already fail the hands' gates). Sec. III-A states rigid
+interfaces, the same flexion, F_prox as a translated F_base, and that Eqs. 2-5 assume a shared initial contact point
+while Eq. 6 scores designs that move it.
