@@ -64,8 +64,8 @@ def clean(ax):
         ax.spines[s].set_visible(False)
 
 
-def label(fig, x, y, text, h):
-    fig.text(x / W, y / h, text, fontsize=7.5, fontweight="bold", family="Nimbus Sans", va="top", ha="left")
+def label(fig, x, y, text, h, ha="left"):
+    fig.text(x / W, y / h, text, fontsize=7.5, fontweight="bold", family="Nimbus Sans", va="top", ha=ha)
 
 
 def rot(points, q, c):
@@ -618,8 +618,10 @@ def fig3():
     bw = bscale * (BXL[1] - BXL[0])
     RX = BX + bw + 0.10  # the right block
     PX0 = RX + 0.34
-    PW = (W - 0.06 - PX0 - 2 * 0.08) / 3
-    label(fig, RX, h - 0.02, "(c) Coverage", h)
+    LGW = 0.74  # the legend, a column at the right edge (user, 2026-12-01)
+    PW = (W - 0.04 - LGW - PX0 - 2 * 0.08) / 3
+    PMID = PX0 + 1.5 * PW + 0.08  # the plots' centre: (c) and (d) titles centred over them
+    label(fig, PMID, h - 0.02, "(c) Coverage", h, ha="center")
     for j, q in enumerate((90.0, 120.0, 150.0)):
         ax = fig.add_axes(((PX0 + j * (PW + 0.08)) / W, (h - 0.70) / h, PW / W, 0.42 / h))
         for k, key in enumerate(ARCH):
@@ -638,8 +640,7 @@ def fig3():
             ax.set_ylabel("$\\bar C_{\\mathrm{pad}}$ (%)", labelpad=1)
         else:
             ax.set_yticklabels([])
-        if j == 1:
-            ax.set_xlabel("pad thickness (mm);  $\\times$: no feasible design", labelpad=1, fontsize=6.2)
+        # no x label: (c) and (d) share the thickness axis, labelled once under (d) (user, 2026-12-01)
         clean(ax)
     # (b) left: how coverage is measured (problem formulation A.3): at each pose of Q_eval the pads' faces, extended,
     # cross at X; a cylinder inscribed in the V touches both faces at the same distance t from X; the pads hold it
@@ -679,7 +680,7 @@ def fig3():
                 ax.add_patch(Circle(ctr, tt * np.tan(alpha), fc="none", ec=GREEN, lw=0.6, zorder=22))
         ax.set_xlim(*BXL); ax.set_ylim(bymin[i], BTOP)
         ax.set_title(f"$q={qe:.0f}^\\circ$", fontsize=6.4, pad=1)
-    label(fig, RX, h - 0.92, "(d) Redesign, $3\\to5,7,9$ mm", h)
+    label(fig, PMID, h - 0.92, "(d) Redesign, $3\\to5,7,9$ mm", h, ha="center")
     # (c) right: each redesign's Delta_d^p in mm against the fixed-axis bound 2 sin(q/2)|Delta t| (dashed), every
     # condition (user, 2026-11-28: mm, not a normalized share); x: no feasible redesign
     YHI = 0.0
@@ -713,15 +714,16 @@ def fig3():
         else:
             ax.set_yticklabels([])
         if j == 1:
-            ax.set_xlabel("redesigned for (mm)", labelpad=1, fontsize=6.2)
+            ax.set_xlabel("interface thickness (mm)", labelpad=1, fontsize=6.2)
         if j == 2:
             ax.text(9.9, 2 * np.sin(np.radians(q) / 2) * 6.6 + 0.6, "fixed axis", fontsize=5.6, color=INK2,
                     va="bottom", ha="right")
         clean(ax)
     handles = [plt.Line2D([], [], ls="none", marker=ARCH[k][2], ms=3.4, color=ARCH[k][1], label=ARCH[k][0])
                for k in ARCH]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=((RX + 0.95) / W, (h + 0.005) / h), ncol=4, frameon=False, fontsize=6.0,
-               handletextpad=0.2, columnspacing=0.8)
+    handles.append(plt.Line2D([], [], ls="none", marker="x", ms=3.0, mew=0.7, color=INK2, label="infeasible"))
+    fig.legend(handles=handles, loc="center left", bbox_to_anchor=((W - 0.02 - LGW) / W, 0.5), ncol=1, frameon=False,
+               fontsize=6.0, handletextpad=0.2, labelspacing=0.8)
     save_figure(fig, DEST / "fig3.pdf")
     plt.close(fig)
     print("fig3", h)
