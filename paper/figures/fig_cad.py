@@ -528,7 +528,7 @@ def main() -> int:
     BONE = "#5b5b59"
     panel_ax = {}
     for j, (key, nm, col, verdict) in enumerate((("conv_e25", "Skeleton", TEAL_, "contact surface drifts"),
-                                                  ("mrmid_free", "CoDe", BLUE_, "contact surface kept"))):
+                                                  ("mrmid_free", "CoDe (Ours)", BLUE_, "contact surface kept"))):
         ax = fig.add_axes(((1.76 + j * 0.87) / W_, (y3 - 0.60) / H_, 0.80 / W_, 0.60 / H_))
         panel_ax[key] = ax
         # everything in the finger-base frame (the link line at y = 0): the distal link from the fingertip data, the
@@ -574,7 +574,8 @@ def main() -> int:
             else:  # CoDe on O's distal pad surface
                 ax.plot(*np.array([co[k_] - LP * d_, co[k_]]).T, color=INK, lw=0.5, ls=(0, (1.6, 1.8)), zorder=5)
         ax.set_xlim(-4, 100); ax.set_ylim(-52, 36); ax.set_aspect("equal"); ax.axis("off")
-        ax.text(50, 34, nm, fontsize=6.8, color=col, ha="center", va="top", linespacing=1.0, **BOLD)
+        # "(Ours)" (Mingyo, 2026-12-02): CoDe's title shifted right, clear of the dashed note between the panels
+        ax.text(50 if key == "conv_e25" else 62, 34, nm, fontsize=6.8, color=col, ha="center", va="top", linespacing=1.0, **BOLD)
         ax.text(50, -55, verdict, fontsize=5.6, color=col, ha="center", va="baseline", linespacing=1.1)
     from mpl_toolkits.mplot3d import proj3d
     fig.canvas.draw()
@@ -607,7 +608,7 @@ def main() -> int:
     ny0, ay = yd - 0.74, yd - 0.48
     NNS = 1.45
     nn_icon(cen[0] - 0.13 * NNS, ay, NNS, z=2)
-    fig.text(*inch(cen[0], ay + 0.11 * NNS + 0.04), "same learned\npolicy", fontsize=5.8, ha="center", va="bottom",
+    fig.text(*inch(cen[0], ay + 0.11 * NNS + 0.08), "same policy", fontsize=5.8, ha="center", va="bottom",
              linespacing=1.0, color=INK)
     walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_MRM.png")  # the redesign, its thicker interface recoloured
     HW, HH = 0.70, 0.58
@@ -638,7 +639,7 @@ def main() -> int:
     tax.spines["left"].set_linewidth(0.5); tax.spines["bottom"].set_linewidth(0.5)
     tax.set_xticklabels(["0", "10", "20 s"]); tax.set_ylabel("rotation (rad)", fontsize=5.6, labelpad=1)
     tax.text(tt[-1] * 0.98, xo[-1] * 1.04, "$O$", fontsize=6.4, color="#4D4D4D", ha="right", va="bottom")  # italic as in the text
-    tax.text(tt[-1] * 0.55, xc[len(xc) * 6 // 10] * 1.30, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
+    tax.text(tt[-1] * 0.06, xo.max() * 0.78, "CoDe (Ours)", fontsize=6.2, color=BLUE_, ha="left", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.98, xu[-1] - 0.10 * xo.max(), "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
     out = save_figure(fig, DEST / "fig1.pdf")
