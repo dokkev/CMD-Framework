@@ -996,10 +996,10 @@ def fig5():
     # (light) side by side (2026-12-02: point runs of the walk and relay with prism colliders, rl_drake_sync TAG_POINT)
     W1, h = 3.45, 2.16
     fig = plt.figure(figsize=(W1, h))
-    aw, ih = 0.78, 0.42
+    aw, ih = 0.86, 0.42  # wider panels: four bar groups (O added, user 2026-12-02)
     BH, B0, B1 = 0.50, 0.22, 0.86  # bar-panel height; bottoms of the Drake and the Isaac Lab rows
     for i, (k, title) in enumerate(cols):
-        x0 = 0.46 + i * (aw + 0.28)
+        x0 = 0.44 + i * (aw + 0.20)
         iax = fig.add_axes(((x0 - 0.06) / W1, (B1 + BH + 0.06) / h, (aw + 0.12) / W1, ih / h))
         iax.imshow(renders[k]); iax.set_aspect("equal"); iax.axis("off")
         # the object's motion in the task, drawn around it (located by its orange in the render)
@@ -1048,25 +1048,38 @@ def fig5():
                 # seed, mean over the seeds
                 dev = lambda r: float(np.mean(np.abs(np.asarray(r, float) - 1.0)))
                 if src == "isaac":
-                    ax.bar(j, dev(v), width=0.6, color=HC[hk], alpha=0.9, lw=0, zorder=2)
+                    ax.bar(j + 1, dev(v), width=0.6, color=HC[hk], alpha=0.9, lw=0, zorder=2)
                 else:  # hydroelastic solid, point light, side by side
-                    ax.bar(j - 0.16, dev(v), width=0.32, color=HC[hk], alpha=0.9, lw=0, zorder=2)
+                    ax.bar(j + 1 - 0.16, dev(v), width=0.32, color=HC[hk], alpha=0.9, lw=0, zorder=2)
                     if vpt.get(hh):
-                        ax.bar(j + 0.16, dev(vpt[hh]), width=0.32, color=HC[hk], alpha=0.35, lw=0, zorder=2)
+                        ax.bar(j + 1 + 0.16, dev(vpt[hh]), width=0.32, color=HC[hk], alpha=0.35, lw=0, zorder=2)
+            # O against the redesigns (user, 2026-12-02): a dashed rule, since O's bar has another reference
+            ax.axvline(0.5, color="#9a9a98", lw=0.5, ls=(0, (2, 2)), zorder=1)
+            if src == "isaac":  # O is the reference here
+                ax.text(0, 0.03, "ref.", fontsize=4.8, ha="center", va="bottom", color="#8c8c8a")
+            if src == "drake":  # O itself across simulators (user, 2026-12-02): |O's Drake score / its MJWarp score - 1|
+                o_iso = dict(zip(rl[k]["seeds"], rl[k]["O"]))
+                for c_, dx_, a_ in (("hydro", -0.16, 0.9), ("point", 0.16, 0.35)):
+                    t_ = dk.get(k, {}).get(c_, {})
+                    r_ = [so / o_iso[sd] for sd, so in zip(t_.get("seeds", []), t_.get("O_score", [])) if sd in o_iso]
+                    if r_:
+                        ax.bar(dx_, float(np.mean(np.abs(np.asarray(r_) - 1.0))), width=0.32, color="#8c8c8a", alpha=a_,
+                               lw=0, zorder=2)
             ax.set_ylim(0, 1.25); ax.set_yticks([0, 0.5, 1.0])
             ax.set_yticklabels(["0", "50%", "100%"] if i == 0 else [], fontsize=5.6)
-            ax.set_xticks(range(3)); ax.set_xlim(-0.6, 2.6)
+            ax.set_xticks(range(4)); ax.set_xlim(-0.6, 3.6)
             if row == 1:
-                ax.set_xticklabels([nm for _, _, nm in MAP], fontsize=5.6)
-                for lab_, (_, hk, _) in zip(ax.get_xticklabels(), MAP):
-                    lab_.set_color(HC[hk])
+                ax.set_xticklabels(["$O$"] + [nm for _, _, nm in MAP], fontsize=5.2)
+                for lab_, c_ in zip(ax.get_xticklabels(), ["#6b6b69"] + [HC[hk] for _, hk, _ in MAP]):
+                    lab_.set_color(c_)
             else:
                 ax.set_xticklabels([])
             clean(ax)
             if i == 0:
                 ax.text(-0.5, 1.2, {"isaac": "MJWarp (trained)",
                                     "drake": "Drake (run unchanged)"}[src],
-                        fontsize=5.6, ha="left", va="center", fontweight="bold")
+                        fontsize=5.6, ha="left", va="center", fontweight="bold", zorder=6,
+                        bbox=dict(fc="white", ec="none", pad=0.6))
         # the governing quantities are in Table II and the text (user, 2026-11-28: none under the bars)
     fig.text(0.02 / W1, (B0 + B1 + BH) / 2 / h, "task deviation from $O$", rotation=90, fontsize=5.8,
              ha="left", va="center")
