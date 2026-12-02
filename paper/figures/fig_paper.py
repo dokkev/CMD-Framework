@@ -807,14 +807,14 @@ def fig4():
     NT = 0.62  # the E / Delta / rho rows moved to Table II (user, 2026-11-28)
     h = 3.24 + B + LG - D - NB - NT
     fig = plt.figure(figsize=(W, h))
-    left, gapc = 0.12, 0.06
+    left, gapc = 0.22, 0.06  # room for the two-line y label (user, 2026-12-01)
     cw = (W - left - 0.04 - gapc * (len(cols) - 1)) / len(cols)
     tab = {}  # the task table (user, 2026-11-28: Fig. 4's numbers as a table, sections/table_tasks.tex)
     for i, (name, key, img, xl, yl, el) in enumerate(cols):
         x0 = left + i * (cw + gapc)
         tab[key] = {"name": name}
         fig.text((x0 + cw / 2) / W, (h - 0.02) / h, name, fontsize=7, fontweight="bold", ha="center", va="top")
-        ia = fig.add_axes((x0 / W, (h - 0.60) / h, cw / W, 0.42 / h))
+        ia = fig.add_axes((x0 / W, (h - 0.58) / h, cw / W, 0.40 / h))
         strip = np.asarray(Image.open(ROOT / "report" / "study3" / "figures" / img).convert("RGB"))
         wq = strip.shape[1] // 3
         rr = np.nonzero((strip.min(axis=2) < 240).any(axis=1))[0]
@@ -844,21 +844,29 @@ def fig4():
                 if src_.get(hh) and src_[hh].get("E") is not None]
         ytop = 1.12 * max(p_[3] for p_ in pts_)
         pw = (cw - 0.36 - 0.07) / 2
-        for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
-                                                      (2, "$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
-            ra = fig.add_axes(((x0 + 0.30 + m_ * (pw + 0.07)) / W, (h - 1.36 - LG) / h, pw / W, 0.68 / h))
+        # readable at first sight (user, 2026-12-01): the x axes named in words, each panel's Spearman rho above it
+        # (over the correlation set, as Table II: CoDe and Skeleton scored outside it), a band where a redesign
+        # reproduces O's effect (E <= 15%, the criterion of the threshold statistics), the y axis in words
+        corr_ = [p_ for p_ in pts_ if p_[0] not in ("C", "S")]
+        for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "contact change\n$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
+                                                      (2, "skeleton change\n$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
+            ra = fig.add_axes(((x0 + 0.30 + m_ * (pw + 0.07)) / W, (h - 1.47) / h, pw / W, 0.64 / h))
+            ra.axhspan(0, 15, color="#dfeedd", lw=0, zorder=0)
             for p_ in pts_:
                 if p_[0] not in HC:
-                    ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=2.6, mfc="#b9b9b7", mec="white", mew=0.3, zorder=2)
+                    ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=2.6, mfc="#a9a9a7", mec="white", mew=0.3, zorder=2)
             for hh in ("U", "S", "C"):
                 p_ = next((q_ for q_ in pts_ if q_[0] == hh), None)
                 if p_:
                     ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=4.2, mfc=HC[hh], mec="white", mew=0.5, zorder=4)
+            r_ = spearmanr([p_[3] for p_ in corr_], [p_[col_i] for p_ in corr_])
+            rtxt = f"{r_.correlation:+.2f}".replace("+0.", ".").replace("-0.", "\u2212.") + ("*" if r_.pvalue < 0.05 else "")
+            ra.set_title(f"$\\rho$ = {rtxt}", fontsize=5.8, pad=1.5, color=INK if r_.pvalue < 0.05 else INK2)
             ra.set_xlim(-0.04 * xmax, xmax); ra.set_ylim(0, ytop); ra.set_xticks(xt)
-            ra.set_xlabel(xlab, labelpad=1, fontsize=6.3)
+            ra.set_xlabel(xlab, labelpad=1, fontsize=5.8, linespacing=1.0)
             if m_ == 0:
                 if i == 0:
-                    ra.set_ylabel("effect error $E$ (%)", labelpad=1, fontsize=6.0)
+                    ra.set_ylabel("error in measured\nfriction effect, $E$ (%)", labelpad=1, fontsize=5.6, linespacing=1.0)
             else:
                 ra.set_yticklabels([])
             clean(ra)
@@ -899,9 +907,10 @@ def fig4():
                 r_ = spearmanr([src[hh]["E"] for hh in hm], [hdall[hh][k_] for hh in hm])
                 tab[key][("rho_" + mdl, k_)] = (r_.correlation, r_.pvalue)
     mk = lambda c_, ms_, lab_: plt.Line2D([], [], ls="none", marker="o", ms=ms_, mfc=c_, mec="white", mew=0.4, label=lab_)
-    handles = [mk(BLUE, 4.6, "CoDe"), mk(TEAL, 4.6, "Skeleton"), mk(AMBER, 4.6, "Coverage"),
-               mk("#b9b9b7", 3.2, "other redesigns (prescribed $\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$, varied $\\Delta_\\mathrm{skel}$)")]
-    fig.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, (h - 0.64 - LG / 2) / h), ncol=7, frameon=False, fontsize=6.0,
+    handles = [mk(BLUE, 4.6, "CoDe (keeps the contact motion)"), mk(TEAL, 4.6, "Skeleton (keeps the skeleton)"),
+               mk(AMBER, 4.6, "Coverage (keeps neither)"), mk("#a9a9a7", 3.2, "other redesigns"),
+               plt.Rectangle((0, 0), 1, 1, fc="#dfeedd", ec="none", label="$E\\leq15\\%$: reproduces $O$'s effect")]
+    fig.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, (h - 0.655) / h), ncol=7, frameon=False, fontsize=6.0,
                handletextpad=0.4, columnspacing=1.2, handlelength=1.8)
     save_figure(fig, Path(os.environ["FIG4_OUT"]) if os.environ.get("FIG4_OUT") else DEST / "fig4.pdf")
     plt.close(fig)
