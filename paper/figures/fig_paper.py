@@ -947,7 +947,9 @@ def fig4():
     for key in ("pull", "acquire", "dial", "pivot"):
         dev = [f"{100 * od[key][hh]['dev']:.0f} ({100 * odh[key][hh]['dev']:.0f})" for hh in ("C", "S", "U")]
         dev[0] = rf"\textbf{{{dev[0]}}}"
-        short = {"pull": "Hold", "acquire": "Acquire", "dial": "Dial", "pivot": "Pivot"}[key]
+        # the outcome compared with O's, named in the row (user, 2026-12-01)
+        short = {"pull": "Hold: pull-out load", "acquire": "Acquire: distance drawn in", "dial": "Dial: rotation",
+                 "pivot": "Pivot: block tilt"}[key]
         lines.append("    " + short + " & " + " & ".join(dev) + r" \\")
     lines += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}", ""]
     out = DEST.parent / "sections" / "table_tasks.tex"
