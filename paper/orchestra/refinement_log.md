@@ -681,3 +681,10 @@ error: O's outcome is not a truth, O's measured effect is. To fit the page the s
 (0.4-12.7 mm against 0.4-5.4 mm) left the text; Fig. 4's x axes show both ranges. Over the correlation set the
 deviation follows Delta^prox_c (rho .72, .71, .58, .58) and not Delta_skel (-.38, -.16, -.15) except in the pivot
 (.53); not in the manuscript.
+
+2026-12-01 (user): one question per float. Fig. 4 = the effect error E against the two changes, a point row and a
+hydroelastic row (rho per panel; hydro: hold .86*, acquire .85*, dial .44, pivot .42), height 2.29 in. Table II = the
+three redesigns' changes (mm) and their outcome deviation per task (point contact); no E and no rho in it. Table I
+unchanged (E across interface changes, solvers, commands). To fit 5 pages: Fig. 4 caption shortened (no "Top: the
+four Drake tasks", no left/right), "though rho falls to 0.42-0.69 in the dial and pivot, where every redesign errs
+less" became "more weakly in the dial and pivot", renders and panels smaller.

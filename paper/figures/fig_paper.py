@@ -805,7 +805,9 @@ def fig4():
     D = 0.12  # the bottom legend's room, now unused
     NB = 0.85  # the bias row dropped to fit 5 pages (2026-11-27): E under each task carries it
     NT = 0.62  # the E / Delta / rho rows moved to Table II (user, 2026-11-28)
-    h = 3.24 + B + LG - D - NB - NT
+    PH = 0.44  # a scatter panel's height
+    ROW2 = PH + 0.13  # the hydroelastic row under the point-contact one (user, 2026-12-01)
+    h = 3.24 + B + LG - D - NB - NT + ROW2 - (0.64 - PH) - 0.17
     fig = plt.figure(figsize=(W, h))
     left, gapc = 0.22, 0.06  # room for the two-line y label (user, 2026-12-01)
     cw = (W - left - 0.04 - gapc * (len(cols) - 1)) / len(cols)
@@ -814,7 +816,7 @@ def fig4():
         x0 = left + i * (cw + gapc)
         tab[key] = {"name": name}
         fig.text((x0 + cw / 2) / W, (h - 0.02) / h, name, fontsize=7, fontweight="bold", ha="center", va="top")
-        ia = fig.add_axes((x0 / W, (h - 0.58) / h, cw / W, 0.40 / h))
+        ia = fig.add_axes((x0 / W, (h - 0.47) / h, cw / W, 0.30 / h))
         strip = np.asarray(Image.open(ROOT / "report" / "study3" / "figures" / img).convert("RGB"))
         wq = strip.shape[1] // 3
         rr = np.nonzero((strip.min(axis=2) < 240).any(axis=1))[0]
@@ -840,35 +842,39 @@ def fig4():
             f32 = {"dial": "drake_e29z_point_first32.json", "pivot": "drake_e35_point_first32.json"}[key]
             src_ = {r["hand"]: r for r in json.load(open(S3 / f32))["rows"]}
             src_ = {**src_, **d.get("first32", {}).get(key, {})}  # the named hands on the same 32 draws (Table II's E)
-        pts_ = [(hh, hands_[hh]["d_contact"], hands_[hh]["d_skel"], 100 * src_[hh]["E"]) for hh in hands_
-                if src_.get(hh) and src_[hh].get("E") is not None]
-        ytop = 1.12 * max(p_[3] for p_ in pts_)
         pw = (cw - 0.36 - 0.07) / 2
         # readable at first sight (user, 2026-12-01): the x axes named in words, each panel's Spearman rho above it
-        # (over the correlation set, as Table II: CoDe and Skeleton scored outside it), the y axis in words; no
-        # E <= 15% band and no AUC (user, 2026-12-01: the bound was arbitrary, 3 of 64 redesigns under it)
-        corr_ = [p_ for p_ in pts_ if p_[0] not in ("C", "S")]
-        for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "contact change\n$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
-                                                      (2, "skeleton change\n$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
-            ra = fig.add_axes(((x0 + 0.30 + m_ * (pw + 0.07)) / W, (h - 1.47) / h, pw / W, 0.64 / h))
-            for p_ in pts_:
-                if p_[0] not in HC:
-                    ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=2.6, mfc="#a9a9a7", mec="white", mew=0.3, zorder=2)
-            for hh in ("U", "S", "C"):
-                p_ = next((q_ for q_ in pts_ if q_[0] == hh), None)
-                if p_:
-                    ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=4.2, mfc=HC[hh], mec="white", mew=0.5, zorder=4)
-            r_ = spearmanr([p_[3] for p_ in corr_], [p_[col_i] for p_ in corr_])
-            rtxt = f"{r_.correlation:+.2f}".replace("+0.", ".").replace("-0.", "\u2212.") + ("*" if r_.pvalue < 0.05 else "")
-            ra.set_title(f"$\\rho$ = {rtxt}", fontsize=5.8, pad=1.5, color=INK if r_.pvalue < 0.05 else INK2)
-            ra.set_xlim(-0.04 * xmax, xmax); ra.set_ylim(0, ytop); ra.set_xticks(xt)
-            ra.set_xlabel(xlab, labelpad=1, fontsize=5.8, linespacing=1.0)
-            if m_ == 0:
-                if i == 0:
-                    ra.set_ylabel("error in measured\nfriction effect, $E$ (%)", labelpad=1, fontsize=5.6, linespacing=1.0)
-            else:
-                ra.set_yticklabels([])
-            clean(ra)
+        # (over the correlation set: CoDe and Skeleton scored outside it), the y axis in words; no E <= 15% band and
+        # no AUC (the bound was arbitrary). Two rows: point contact, then hydroelastic contact (user, 2026-12-01)
+        for row_, (rname, rsrc) in enumerate((("point", src_), ("hydroelastic", d["hydro"][key]))):
+            pts_ = [(hh, hands_[hh]["d_contact"], hands_[hh]["d_skel"], 100 * rsrc[hh]["E"]) for hh in hands_
+                    if rsrc.get(hh) and rsrc[hh].get("E") is not None]
+            ytop = 1.12 * max(p_[3] for p_ in pts_)
+            corr_ = [p_ for p_ in pts_ if p_[0] not in ("C", "S")]
+            for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "contact change\n$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
+                                                          (2, "skeleton change\n$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
+                ra = fig.add_axes(((x0 + 0.30 + m_ * (pw + 0.07)) / W, (h - 0.74 - PH - row_ * ROW2) / h, pw / W, PH / h))
+                for p_ in pts_:
+                    if p_[0] not in HC:
+                        ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=2.6, mfc="#a9a9a7", mec="white", mew=0.3, zorder=2)
+                for hh in ("U", "S", "C"):
+                    p_ = next((q_ for q_ in pts_ if q_[0] == hh), None)
+                    if p_:
+                        ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=4.2, mfc=HC[hh], mec="white", mew=0.5, zorder=4)
+                r_ = spearmanr([p_[3] for p_ in corr_], [p_[col_i] for p_ in corr_])
+                rtxt = f"{r_.correlation:+.2f}".replace("+0.", ".").replace("-0.", "\u2212.") + ("*" if r_.pvalue < 0.05 else "")
+                ra.set_title(f"$\\rho$ = {rtxt}", fontsize=5.8, pad=1.5, color=INK if r_.pvalue < 0.05 else INK2)
+                ra.set_xlim(-0.04 * xmax, xmax); ra.set_ylim(0, ytop); ra.set_xticks(xt)
+                if row_ == 1:
+                    ra.set_xlabel(xlab, labelpad=1, fontsize=5.8, linespacing=1.0)
+                else:
+                    ra.set_xticklabels([])
+                if m_ == 0:
+                    if i == 0:
+                        ra.set_ylabel(rname, labelpad=1, fontsize=5.8)
+                else:
+                    ra.set_yticklabels([])
+                clean(ra)
         # the task's error E (median |bias| over placements) in both contact models; "n/a": no valid pair
         pt = d["tasks"][key]["hands"]
         if key in ("dial", "pivot"):  # the randomized tasks: point on the 32 draws the hydro rerun used
@@ -905,10 +911,12 @@ def fig4():
                 hm = [hh for hh in hdall if ok(src, hh)]
                 r_ = spearmanr([src[hh]["E"] for hh in hm], [hdall[hh][k_] for hh in hm])
                 tab[key][("rho_" + mdl, k_)] = (r_.correlation, r_.pvalue)
+    fig.text(0.035 / W, (h - 0.74 - PH / 2 - ROW2 / 2) / h, "error in measured friction effect, $E$ (%)", rotation=90,
+             fontsize=5.8, ha="center", va="center")
     mk = lambda c_, ms_, lab_: plt.Line2D([], [], ls="none", marker="o", ms=ms_, mfc=c_, mec="white", mew=0.4, label=lab_)
     handles = [mk(BLUE, 4.6, "CoDe (keeps the contact motion)"), mk(TEAL, 4.6, "Skeleton (keeps the skeleton)"),
                mk(AMBER, 4.6, "Coverage (keeps neither)"), mk("#a9a9a7", 3.2, "other redesigns")]
-    fig.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, (h - 0.655) / h), ncol=7, frameon=False, fontsize=6.0,
+    fig.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, (h - 0.545) / h), ncol=7, frameon=False, fontsize=6.0,
                handletextpad=0.4, columnspacing=1.2, handlelength=1.8)
     save_figure(fig, Path(os.environ["FIG4_OUT"]) if os.environ.get("FIG4_OUT") else DEST / "fig4.pdf")
     plt.close(fig)
@@ -918,30 +926,25 @@ def fig4():
     def rh2(t, k_):  # point (hydro), * for p < 0.05
         f = lambda rp: "$" + f"{rp[0]:+.2f}".replace("+0.", ".").replace("-0.", "-.") + ("^*" if rp[1] < 0.05 else "") + "$"
         return f"{f(t[('rho_pt', k_)])} ({f(t[('rho_hy', k_)])})"
-    # Table II (user, 2026-12-01): per task, how far each redesign's outcome is from O's under the same command
-    # (outcome deviation, report/study3/data/outcome_dev.json, paper/figures/outcome_dev.py) beside the effect error
-    # E, point (hydro); the correlations are in Fig. 4 (point) and the text; each hand's changes on top
+    # Table II (user, 2026-12-01): each hand's changes, then per task how far its outcome is from O's under the same
+    # command (outcome deviation, report/study3/data/outcome_dev.json, paper/figures/outcome_dev.py). The effect
+    # error E, point and hydroelastic, and its correlations are Fig. 4's two rows.
     od = json.load(open(S3 / "outcome_dev.json"))["tasks"]
-    lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{2.6pt}",
-             r"  \caption{Drake tasks at $7$\,mm: outcome deviation and effect error $E$ (\%)}",
-             r"  \label{tab:tasks}", r"  \begin{tabular}{lcccccc}", r"    \toprule",
-             r"    & \multicolumn{3}{c}{Outcome deviation} & \multicolumn{3}{c}{$E$, point (hydro.)} \\",
-             r"    \cmidrule(lr){2-4} \cmidrule(lr){5-7}",
-             r"    & \ourmethod{} & Skel. & Cov. & \ourmethod{} & Skel. & Cov. \\", r"    \midrule"]
+    lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{5pt}",
+             r"  \caption{The $7$\,mm redesigns: change from $O$ (mm) and outcome deviation in the Drake tasks (\%)}",
+             r"  \label{tab:tasks}", r"  \begin{tabular}{lccc}", r"    \toprule",
+             r"    & \ourmethod{} & Skel. & Cov. \\", r"    \midrule"]
     # Delta^base_c of the three named hands (sim/drake/anchor_f1.py deltas: mrmid_free, conv_e25, U)
     tab["delta", "d_mcp"] = {"C": 1.06, "S": 4.05, "U": 4.26}
-    for lab, k_ in ((r"$\Dcon$ (mm)", "d_contact"), (r"$\Dmcp$ (mm)", "d_mcp"), (r"$\Dskel$ (mm)", "d_skel")):
+    for lab, k_ in ((r"$\Dcon$", "d_contact"), (r"$\Dmcp$", "d_mcp"), (r"$\Dskel$", "d_skel")):
         dd = tab["delta", k_]
-        lines.append(f"    {lab} & " + " & ".join(f"{dd[hh]:.1f}" for hh in ("C", "S", "U")) + r" & & & \\")
+        lines.append(f"    {lab} & " + " & ".join(f"{dd[hh]:.1f}" for hh in ("C", "S", "U")) + r" \\")
     lines.append(r"    \midrule")
     for key in ("pull", "acquire", "dial", "pivot"):
-        t = tab[key]
         dev = [f"{100 * od[key][hh]['dev']:.0f}" for hh in ("C", "S", "U")]
         dev[0] = rf"\textbf{{{dev[0]}}}"
-        cells = [f"{pc(t[('point', hh)])} ({pc(t[('hydro', hh)])})" for hh in ("C", "S", "U")]
-        cells[0] = rf"\textbf{{{cells[0]}}}"
         short = {"pull": "Hold", "acquire": "Acquire", "dial": "Dial", "pivot": "Pivot"}[key]
-        lines.append("    " + short + " & " + " & ".join(dev + cells) + r" \\")
+        lines.append("    " + short + " & " + " & ".join(dev) + r" \\")
     lines += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}", ""]
     out = DEST.parent / "sections" / "table_tasks.tex"
     out.write_text("\n".join(lines))
