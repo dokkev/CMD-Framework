@@ -212,6 +212,11 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
   cut the figure height rather than leave an empty area, and put labels and arrows into space that would
   otherwise stay empty. Look at the PNG for empty bands and corners before committing.
 
+- Symmetry (user, 2026-12-01): parallel elements are drawn alike. Panels side by side get equal widths, a row
+  of items is split into equal slots with each item centred in its slot, arrows in a row have one length and
+  equal gaps to what they join, and matching labels share font size, baseline and position relative to their
+  item (e.g. both arrows of Fig. 1(c) land on their panel titles from above). Measure the PNG to check.
+
 - Tables carry no description (user, 2026-11-27): the caption is a title only, with no definitions, conditions,
   footnotes or notes, and the row and column labels read on their own. What a reader needs to read the table
   (the measure, its sign, the task, the reference, how a row's condition differs) goes in the text that cites it.

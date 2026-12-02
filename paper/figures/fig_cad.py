@@ -399,6 +399,8 @@ def main() -> int:
     fig.text(*inch(2.25, top - 0.025), "policy training", fontsize=5.4, ha="center", va="top", color=INK)
     arrow((2.83, TB + 0.38), (2.97, TB + 0.38), col="#8a8a87", lw=0.8)
     nn_icon(3.03, TB + 0.38, 0.95, z=9)
+    fig.text(*inch(3.03 + 0.13 * 0.95, TB + 0.56), "learned\npolicy", fontsize=5.4, ha="center", va="bottom",
+             linespacing=1.0, color=INK)
     # ---- (b): a separate row below (a), aligned with (c) and (d) in the reading order
     # (user, 2026-11-29): (b) as a 2 x 2 block beside the redesign landscape of (c); CoDe vs Skeleton on their own row
     b_y = TB - 1.42
