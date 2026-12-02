@@ -1051,7 +1051,7 @@ def fig5():
                 ax.set_xticklabels([])
             clean(ax)
             if i == 0:
-                ax.text(-0.5, 1.2, {"isaac": "Isaac Lab (trained)",
+                ax.text(-0.5, 1.2, {"isaac": "MJWarp (trained)",
                                     "drake": "Drake (run unchanged)"}[src],
                         fontsize=5.6, ha="left", va="center", fontweight="bold")
         # the governing quantities are in Table II and the text (user, 2026-11-28: none under the bars)
@@ -1120,7 +1120,7 @@ def table():
     # (user, 2026-12-01) every simulator and contact model on the same friction change (the Drake rows are also Fig. 4's
     # hold), the other interface changes, and the other commands on the friction change (MuJoCo-Warp, but the
     # re-referenced setpoint, experiment 27, is Drake point; the reused setpoint is the first row of each simulator)
-    groups = (("MuJoCo-Warp, point contact", ((MU_, st["friction, Isaac point"]),
+    groups = (("MJWarp, point contact", ((MU_, st["friction, Isaac point"]),
                                               (r"$k$ $2.5\to1$\,kN/m", st["stiffness, Isaac point"]),
                                               (MU_ + ", soft pad", st["friction softer pad, Isaac point"]))),
               ("Drake", ((MU_ + ", point", st["friction, Drake point"]),
