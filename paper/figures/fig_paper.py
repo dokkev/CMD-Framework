@@ -597,7 +597,7 @@ def fig3():
     traj = json.loads((ROOT / "design" / "output" / "paper" / "fig3_paths_q120_3to7.json").read_text())
     # layout (user, 2026-12-01): (a) the optimized designs 2 x 2, (b) the coverage evaluation 3 x 1 beside it, and on
     # the right (c) the coverage of every condition above (d) the redesigns, each 1 x 3 with the same q_req columns
-    h = 2.0
+    h = 1.88
     cell = (h - 0.17) / 2  # name, drawing, coverage value
     gh = cell - 0.27  # room between a cell's coverage value and the next cell's name
     gw = gh / aspect
@@ -805,7 +805,7 @@ def fig4():
     D = 0.12  # the bottom legend's room, now unused
     NB = 0.85  # the bias row dropped to fit 5 pages (2026-11-27): E under each task carries it
     NT = 0.62  # the E / Delta / rho rows moved to Table II (user, 2026-11-28)
-    PH = 0.44  # a scatter panel's height
+    PH = 0.40  # a scatter panel's height
     ROW2 = PH + 0.13  # the hydroelastic row under the point-contact one (user, 2026-12-01)
     h = 3.24 + B + LG - D - NB - NT + ROW2 - (0.64 - PH) - 0.27  # one-line x labels: symbols only (user, 2026-12-01)
     fig = plt.figure(figsize=(W, h))
