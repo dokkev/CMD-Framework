@@ -427,7 +427,6 @@ def main() -> int:
     kx.plot(*icr.T, color=PURPLE, lw=1.3, solid_capstyle="round", zorder=5)
     for pt_ in (PA, PAp):
         kx.plot(*pt_, marker="o", ms=1.8, color=INK, zorder=7)
-    kx.text(*(icr[0] + np.array([3.5, -1.0])), "ICR", fontsize=4.8, color=PURPLE, ha="left", va="top", zorder=8, **BOLD)
     # zoomed on the joint so the ICR's travel reads; the distal links run out of the frame
     kx.set_xlim(30.0, 90.0); kx.set_ylim(-18.0, 18.0)
     fig.text(*inch(rx + 0.35, TB + 0.57), "polycentric joint", fontsize=4.6,
