@@ -710,7 +710,7 @@ def fig3():
         ax.set_xticks([5, 7, 9]); ax.set_xlim(4, 10); ax.set_ylim(0, YHI)
         # no column titles: (d) shares (c)'s q_req columns (user, 2026-12-01)
         if j == 0:
-            ax.set_ylabel("$\\Delta^{\\mathrm{prox}}_\\mathrm{distal}$ (mm)", labelpad=1)
+            ax.set_ylabel("$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", labelpad=1)
         else:
             ax.set_yticklabels([])
         if j == 1:
@@ -845,7 +845,7 @@ def fig4():
         # the same under every task), under the E rows and aligned with them
         hd = d["tasks"]["pull"]["hands"]
         hdall = d["tasks"][key]["hands"]  # every hand's Delta_contact and Delta_skel
-        for j, (lab, k_) in enumerate((("$\\Delta^{\\mathrm{prox}}_\\mathrm{distal}$", "d_contact"), ("$\\Delta_\\mathrm{skel}$", "d_skel"))):
+        for j, (lab, k_) in enumerate((("$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$", "d_contact"), ("$\\Delta_\\mathrm{skel}$", "d_skel"))):
             yy = (0.40 + B - D - 0.115 * (j + 2) - 0.03) / h
             tab["delta", k_] = {hh: hd[hh][k_] for hh in ("C", "S", "U")}
             # Spearman rho of E with this quantity over the correlation's hands (Skeleton and CoDe = MO-Pad outside it), both contact
@@ -928,7 +928,7 @@ def fig5():
     d = json.load(open(S3 / "fig4_sync.json"))
     hd7 = d["tasks"]["pull"]["hands"]
     HC = {"C": BLUE, "U": AMBER, "S": TEAL}
-    gov = {"walk": ("$\\Delta^{\\mathrm{prox}}_\\mathrm{distal}$", {h: hd7[h]["d_contact"] for h in ("C", "S", "U")}),
+    gov = {"walk": ("$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$", {h: hd7[h]["d_contact"] for h in ("C", "S", "U")}),
            "relay": ("$\\Delta_\\mathrm{skel}$", {h: hd7[h]["d_skel"] for h in ("C", "S", "U")}),
            "cube": ("palm shift", {"C": 1.0, "S": 4.0, "U": 4.0})}  # Delta d_p in mm (docs/experimental/pr_mr.md)
     cols = (("walk", "Finger walk\n(on the pads)"), ("relay", "Relay dial\n(fingertip end)"),
