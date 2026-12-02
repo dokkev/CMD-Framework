@@ -698,3 +698,12 @@ the design keeps; O's own shape effect changes sign across placements (Drake e34
 and the Isaac crowned run (exp. 8) kept O's flat placements and was already out of Table I for that reason. The
 "compl." label was wrong: that setting is the friction change on a soft, thick pad against O with the same pad.
 Task deviation is now defined in the Results sentence that reports it, not in the Setup.
+
+2026-12-01 later (user): Table I back to every condition in one place, rows by the change they make: MuJoCo-Warp point
+(mu 1.3->2.0 10/222/124; k 2.5->1 kN/m 8/239/173; mu, soft pad 10/208/129), Drake (mu, point 8/86/72; mu,
+hydroelastic 13/388/254; mu, soft pad, hydroel. 17/490+/347), other commands on MuJoCo-Warp mu (joint torque
+11/37/28, close until touch 14/16/20, contact force 2/10/7, re-referenced setpoint 8/33/26). The Drake mu rows repeat
+Fig. 4's hold on purpose: the one condition every simulator shares. To fit five pages the text now cites Table I for
+the commands instead of giving numbers, the preload opener is one question, the Drake-block aside in the policy
+paragraph is gone, and the conclusion's hardware plan is shorter (no "predicted order fixed in advance", no contact
+migration; Mingyo asked for broader impact there anyway).

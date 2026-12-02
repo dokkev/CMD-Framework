@@ -1107,13 +1107,22 @@ def table():
     # against O carrying the same pad
     # no crowned rows (user, 2026-12-01): a crowned surface moves the contact itself, what the design keeps; O's own
     # shape effect changes sign across placements (Drake e34), and the Isaac run kept O's flat placements (exp. 8)
-    # each row by the change it makes (user, 2026-12-01): friction mu and contact stiffness k, the same friction range
-    # throughout; "soft pad": a pad as soft as it is thick, against O carrying the same pad
+    # each row by the change it makes: friction mu and contact stiffness k, the same friction range throughout;
+    # "soft pad": a pad as soft as it is thick, against O carrying the same pad
     MU_ = r"$\mu$ $1.3\to2.0$"
+    pr = t["protocols"]
+    # (user, 2026-12-01) every simulator and contact model on the same friction change (the Drake rows are also Fig. 4's
+    # hold), the other interface changes, and the other commands (MuJoCo-Warp, the friction change; the reused setpoint
+    # is the first row)
     groups = (("MuJoCo-Warp, point contact", ((MU_, st["friction, Isaac point"]),
                                               (r"$k$ $2.5\to1$\,kN/m", st["stiffness, Isaac point"]),
                                               (MU_ + ", soft pad", st["friction softer pad, Isaac point"]))),
-              ("Drake, hydroelastic contact", ((MU_ + ", soft pad", st["friction softer pad, Drake hydro"]),)))
+              ("Drake", ((MU_ + ", point", st["friction, Drake point"]),
+                         (MU_ + ", hydroelastic", st["friction, Drake hydro"]),
+                         (MU_ + ", soft pad, hydroel.", st["friction softer pad, Drake hydro"]))),
+              (r"Other commands (MuJoCo-Warp, $\mu$)", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
+                                                       ("contact force", pr["force"]),
+                                                       ("re-referenced setpoint", pr["contact setpoint"]))))
 
     def cell(d, hh):
         if hh not in d:
@@ -1122,7 +1131,7 @@ def table():
         v = rf"\textbf{{{v}}}" if hh == "C" else v
         return v + (r"$^\dagger$" if d[hh].get("pairs", 99) < 10 else "")
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{5pt}",
-             r"  \caption{Effect distortion $E$ (\%) of the $7$\,mm redesigns in the power-grasp hold under other interface changes and simulators}",
+             r"  \caption{Effect distortion $E$ (\%) of the $7$\,mm redesigns in the power-grasp hold across simulators, interface changes and commands}",
              r"  \label{tab:robust}", r"  \begin{tabular}{lccc}", r"    \toprule",
              r"    & \ourmethod{} & Skel. & Cov. \\"]
     for g, rows_ in groups:
