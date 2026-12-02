@@ -30,7 +30,7 @@ Two contributions, one per problem. Each is a claim to be tested, with a stated 
 
 - **C1 — A finger with room for thick pads.** A remote-actuated CFL finger meets its required flexion and keeps more contact surface than a servo-at-joint finger at every pad thickness and required flexion. *Fails if* the servo-at-joint finger matches it in any condition.
 - **C2 — A redesign that keeps the contact Jacobian.**
-  1. A fixed axis cannot keep it when an interface changes depth, and the change has a lower bound.
+  1. A fixed axis cannot keep it within the finger's packaging when an interface changes depth: it would have to move down with the contact surfaces into the interface's space, while its pin and lugs must stay above the interface's mount; the change then has a lower bound. (2026-12-02, user: the claim is packaging-constrained feasibility, not a theoretical impossibility; a linkage separates the pole from the pins.)
   2. The CFL can keep it, well inside that bound, at near-best contact surface, and with its pins off the link line it can also keep the proximal contact surface near its place on the hand.
   3. Keeping it lets the interface be studied independently of the finger: under joint commands that do not sense contact (the impedance setpoint a servo hand runs, reused or re-referenced from the kinematics), the part of a measured interface effect that a redesign adds follows the change in the contact Jacobian, not the skeleton's; the rest of the kinematics may change. Under commands re-referenced at sensed touch, the part that remains follows the skeleton instead.
 
