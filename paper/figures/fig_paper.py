@@ -851,16 +851,17 @@ def fig4():
                     if rsrc.get(hh) and rsrc[hh].get("E") is not None]
             ytop = 1.12 * max(p_[3] for p_ in pts_)
             corr_ = [p_ for p_ in pts_ if p_[0] not in ("C", "S")]
+            mkr, msc = ("o", 1.0) if row_ == 0 else ("D", 0.82)  # hydroelastic as diamonds (user, 2026-12-01)
             for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
                                                           (2, "$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
                 ra = fig.add_axes(((x0 + 0.30 + m_ * (pw + 0.07)) / W, (h - 0.74 - PH - row_ * ROW2) / h, pw / W, PH / h))
                 for p_ in pts_:
                     if p_[0] not in HC:
-                        ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=2.6, mfc="#a9a9a7", mec="white", mew=0.3, zorder=2)
+                        ra.plot(p_[col_i], p_[3], ls="none", marker=mkr, ms=2.6 * msc, mfc="#a9a9a7", mec="white", mew=0.3, zorder=2)
                 for hh in ("U", "S", "C"):
                     p_ = next((q_ for q_ in pts_ if q_[0] == hh), None)
                     if p_:
-                        ra.plot(p_[col_i], p_[3], ls="none", marker="o", ms=4.2, mfc=HC[hh], mec="white", mew=0.5, zorder=4)
+                        ra.plot(p_[col_i], p_[3], ls="none", marker=mkr, ms=4.2 * msc, mfc=HC[hh], mec="white", mew=0.5, zorder=4)
                 r_ = spearmanr([p_[3] for p_ in corr_], [p_[col_i] for p_ in corr_])
                 rtxt = f"{r_.correlation:+.2f}".replace("+0.", ".").replace("-0.", "\u2212.") + ("*" if r_.pvalue < 0.05 else "")
                 ra.set_title(f"$\\rho$ = {rtxt}", fontsize=5.8, pad=1.5, color=INK if r_.pvalue < 0.05 else INK2)
@@ -915,7 +916,9 @@ def fig4():
              fontsize=5.8, ha="center", va="center")
     mk = lambda c_, ms_, lab_: plt.Line2D([], [], ls="none", marker="o", ms=ms_, mfc=c_, mec="white", mew=0.4, label=lab_)
     handles = [mk(BLUE, 4.6, "CoDe (keeps the contact motion)"), mk(TEAL, 4.6, "Skeleton (keeps the skeleton)"),
-               mk(AMBER, 4.6, "Coverage (keeps neither)"), mk("#a9a9a7", 3.2, "other redesigns")]
+               mk(AMBER, 4.6, "Coverage (keeps neither)"), mk("#a9a9a7", 3.2, "other redesigns"),
+               plt.Line2D([], [], ls="none", marker="o", ms=3.4, mfc="none", mec=INK2, mew=0.6, label="point contact"),
+               plt.Line2D([], [], ls="none", marker="D", ms=3.0, mfc="none", mec=INK2, mew=0.6, label="hydroelastic")]
     fig.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, (h - 0.545) / h), ncol=7, frameon=False, fontsize=6.0,
                handletextpad=0.4, columnspacing=1.2, handlelength=1.8)
     save_figure(fig, Path(os.environ["FIG4_OUT"]) if os.environ.get("FIG4_OUT") else DEST / "fig4.pdf")
