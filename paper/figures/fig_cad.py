@@ -546,12 +546,6 @@ def main() -> int:
         fig.patches.append(FancyArrowPatch(land_xy(*p3), (b.x0 + b.width / 2, b.y1 + 0.03 / H_), transform=fig.transFigure,
                                            arrowstyle="-|>", mutation_scale=6, lw=0.7, color=col, alpha=0.8,
                                            shrinkA=4, shrinkB=2, connectionstyle=cs, zorder=4))
-    # (user, 2026-12-01): the new interface of (b) enters the redesign at O's design, the start of the descent
-    sx, sy = land_xy(path[0, 0], path[0, 1], pz[0])
-    fig.patches.append(FancyArrowPatch((1.70 / W_, sy), (sx, sy), transform=fig.transFigure, arrowstyle="-|>",
-                                       mutation_scale=7, lw=0.8, color="#8a8a87", shrinkA=0, shrinkB=3, zorder=4))
-    fig.text((1.70 / W_ + sx) / 2, sy - 0.04 / H_, "new contact\ninterface\nintegration", fontsize=5.8, color=INK,
-             ha="center", va="top", linespacing=1.0)
     fig.text(*inch(2.60, y3 + 0.01), "dashed:\nthe original\nhand", fontsize=5.2, color=INK2, ha="center", va="top",
              linespacing=1.0)
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
@@ -562,21 +556,29 @@ def main() -> int:
     rl = json.load(open(ROOT / "report" / "study4" / "data" / "rl_transfer.json"))["tasks"]["walk"]["ratio"]
     kept = {"O": 1.0, "MRM": float(np.mean(rl["MRM"])), "U": float(np.mean(rl["U"]))}
     # the policy: a small neural network, labelled pi_O, then the task it runs (the finger-walk render), then the hands
-    nx0, ny0 = 0.12, yd - 0.74
-    nn_icon(nx0 + 0.01, ny0 + 0.26, 1.30, z=2)
-    fig.text(*inch(0.30, ny0 + 0.44), "same learned\npolicy", fontsize=5.8, ha="center", va="bottom", linespacing=1.0,
-             color=INK)
+    # (d) row (user, 2026-12-01): network, hand and plot each centred in one third of the width, the arrows centred in
+    # the gaps between them and of one length
+    slot = (W_ - 0.04) / 3
+    cen = [0.02 + slot * (k + 0.5) for k in range(3)]
+    ny0, ay = yd - 0.74, yd - 0.48
+    NNS = 1.45
+    nn_icon(cen[0] - 0.13 * NNS, ay, NNS, z=2)
+    fig.text(*inch(cen[0], ay + 0.11 * NNS + 0.04), "same learned\npolicy", fontsize=5.8, ha="center", va="bottom",
+             linespacing=1.0, color=INK)
     walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_MRM.png")  # the redesign, its thicker interface recoloured
-    wax = fig.add_axes((0.817 / W_, (yd - 0.74) / H_, 0.62 / W_, 0.52 / H_))
+    HW, HH = 0.70, 0.58
+    wax = fig.add_axes(((cen[1] - HW / 2) / W_, (ay - HH / 2) / H_, HW / W_, HH / H_))
     wax.imshow(walk); wax.set_aspect("equal"); wax.axis("off")
-    fig.patches.append(FancyArrowPatch(inch(0.584, ny0 + 0.26), inch(0.784, ny0 + 0.26), transform=fig.transFigure,
-                                       arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
-    # (d) row (user, 2026-12-01): network, arrow, hand, arrow, plot, both arrows the same length, the four gaps equal
+    # the plot fills the last third: y label at its left edge, the "20 s" tick label at its right
+    PX0, PX1 = 0.02 + 2 * slot + 0.24, W_ - 0.10
+    nn_right, hand_l, hand_r, plot_l = cen[0] + 0.156 * NNS + 0.04, cen[1] - HW / 2, cen[1] + HW / 2, PX0 - 0.21
+    for g0, g1 in ((nn_right, hand_l), (hand_r, plot_l)):
+        gm = (g0 + g1) / 2
+        fig.patches.append(FancyArrowPatch(inch(gm - 0.10, ay), inch(gm + 0.10, ay), transform=fig.transFigure,
+                                           arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
     # measured trajectories (user, 2026-11-28: real cube data): mean cumulative cube rotation of the same seed-20
     # policy run unchanged on O, CoDe and Skeleton (report/study4/data/fig1_cube_trace.json)
-    fig.patches.append(FancyArrowPatch(inch(1.486, ny0 + 0.26), inch(1.686, ny0 + 0.26), transform=fig.transFigure,
-                                       arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
-    tax = fig.add_axes((1.93 / W_, (yd - 0.74) / H_, 1.37 / W_, 0.64 / H_))
+    tax = fig.add_axes((PX0 / W_, (yd - 0.74) / H_, (PX1 - PX0) / W_, 0.64 / H_))
     tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace_drake.json").read_text())
     rot = {k: np.deg2rad(np.array(v)) for k, v in tr["rotation_deg"].items()}  # radians
     tt = np.arange(len(rot["O"])) * tr["dt_s"]
@@ -593,7 +595,7 @@ def main() -> int:
     tax.set_xticklabels(["0", "10", "20 s"]); tax.set_ylabel("rotation (rad)", fontsize=5.6, labelpad=1)
     tax.text(tt[-1] * 0.98, xo[-1] * 1.04, "O", fontsize=6.0, color="#4D4D4D", ha="right", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.55, xc[len(xc) * 6 // 10] * 1.30, "CoDe", fontsize=6.2, color=BLUE_, ha="right", va="bottom", **BOLD)
-    tax.text(tt[-1] * 0.98, xu[-1] + 0.06 * xo.max(), "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="bottom", **BOLD)
+    tax.text(tt[-1] * 0.98, xu[-1] - 0.10 * xo.max(), "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
     out = save_figure(fig, DEST / "fig1.pdf")
     print(out, f"{W_} x {H_} in")
