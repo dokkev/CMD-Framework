@@ -1120,9 +1120,9 @@ def table():
               ("Drake", ((MU_ + ", point", st["friction, Drake point"]),
                          (MU_ + ", hydroelastic", st["friction, Drake hydro"]),
                          (MU_ + ", soft pad, hydroel.", st["friction softer pad, Drake hydro"]))),
-              (r"Other commands (MuJoCo-Warp unless noted)", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
-                                                       ("matched contact force (oracle)", pr["force"]),
-                                                       ("retargeted setpoint, Drake", pr["contact setpoint"]))))
+              ("Other commands", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
+                                  ("matched contact force (oracle)", pr["force"]))))  # MuJoCo-Warp; the retargeted
+    # setpoint (Drake, experiment 27) is in the text (user, 2026-12-01)
 
     def cell(d, hh):
         if hh not in d:
