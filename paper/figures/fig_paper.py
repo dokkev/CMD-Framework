@@ -807,7 +807,7 @@ def fig4():
     NT = 0.62  # the E / Delta / rho rows moved to Table II (user, 2026-11-28)
     PH = 0.44  # a scatter panel's height
     ROW2 = PH + 0.13  # the hydroelastic row under the point-contact one (user, 2026-12-01)
-    h = 3.24 + B + LG - D - NB - NT + ROW2 - (0.64 - PH) - 0.17
+    h = 3.24 + B + LG - D - NB - NT + ROW2 - (0.64 - PH) - 0.27  # one-line x labels: symbols only (user, 2026-12-01)
     fig = plt.figure(figsize=(W, h))
     left, gapc = 0.22, 0.06  # room for the two-line y label (user, 2026-12-01)
     cw = (W - left - 0.04 - gapc * (len(cols) - 1)) / len(cols)
@@ -851,8 +851,8 @@ def fig4():
                     if rsrc.get(hh) and rsrc[hh].get("E") is not None]
             ytop = 1.12 * max(p_[3] for p_ in pts_)
             corr_ = [p_ for p_ in pts_ if p_[0] not in ("C", "S")]
-            for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "contact change\n$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
-                                                          (2, "skeleton change\n$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
+            for m_, (col_i, xlab, xmax, xt) in enumerate(((1, "$\\Delta^{\\mathrm{prox}}_{\\mathbf{c}}$ (mm)", 7.4, (0, 3, 6)),
+                                                          (2, "$\\Delta_\\mathrm{skel}$ (mm)", 13.8, (0, 6, 12)))):
                 ra = fig.add_axes(((x0 + 0.30 + m_ * (pw + 0.07)) / W, (h - 0.74 - PH - row_ * ROW2) / h, pw / W, PH / h))
                 for p_ in pts_:
                     if p_[0] not in HC:
