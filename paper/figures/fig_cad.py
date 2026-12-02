@@ -652,7 +652,7 @@ def main() -> int:
     tax.text(tt[-1] * 0.06, xo.max() * 0.78, "CoDe (Ours)", fontsize=6.2, color=BLUE_, ha="left", va="bottom", **BOLD)
     tax.text(tt[-1] * 0.98, xu[-1] - 0.10 * xo.max(), "Skeleton", fontsize=6.2, color=TEAL_, ha="right", va="top", **BOLD)
     DEST.mkdir(parents=True, exist_ok=True)
-    out = save_figure(fig, DEST / "fig1.pdf")
+    out = save_figure(fig, DEST / "fig1.pdf", dpi=800)  # the prototype photo stays sharp at column width
     print(out, f"{W_} x {H_} in")
     return 0
 

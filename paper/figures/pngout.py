@@ -105,7 +105,11 @@ def outline_fonts(pdf: Path) -> None:
     if shutil.which("gs") is None:
         return
     tmp = pdf.with_suffix(".outlined.pdf")
-    subprocess.run(["gs", "-q", "-o", str(tmp), "-sDEVICE=pdfwrite", "-dNoOutputFonts", str(pdf)], check=True)
+    subprocess.run(["gs", "-q", "-o", str(tmp), "-sDEVICE=pdfwrite", "-dNoOutputFonts",
+                    # keep raster images lossless (gs re-encodes them as low-quality JPEG by default; user, 2026-12-02)
+                    "-dAutoFilterColorImages=false", "-dColorImageFilter=/FlateEncode",
+                    "-dAutoFilterGrayImages=false", "-dGrayImageFilter=/FlateEncode",
+                    "-dDownsampleColorImages=false", "-dDownsampleGrayImages=false", str(pdf)], check=True)
     tmp.replace(pdf)
 
 
