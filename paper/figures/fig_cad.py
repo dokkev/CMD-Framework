@@ -403,12 +403,12 @@ def main() -> int:
     # (user, 2026-11-29): (b) as a 2 x 2 block beside the redesign landscape of (c); CoDe vs Skeleton on their own row
     b_y = TB - 1.42
     b_h = TB - 0.04 - b_y
-    box(0.02, b_y, 1.27, b_h, "#f6f1e6", "#dccfb3", r=0.05, lw=0.6)
+    box(0.02, b_y, 1.66, b_h, "#f6f1e6", "#dccfb3", r=0.05, lw=0.6)
     plabel(0.07, b_y + b_h - 0.04, "b", "new contact interface")
     names = (("nari", "tactile"), ("honeycomb", "compliant"), ("traction", "traction"), ("soft", "gel pad"))
     for k, (kk, nm) in enumerate(names):
-        cx, cy = 0.36 + (k % 2) * 0.60, b_y + 0.76 - (k // 2) * 0.58
-        ax = fig.add_axes((*inch(cx - 0.26, cy), 0.52 / W_, 0.38 / H_))
+        cx, cy = 0.45 + (k % 2) * 0.80, b_y + 0.76 - (k // 2) * 0.58
+        ax = fig.add_axes((*inch(cx - 0.34, cy), 0.68 / W_, 0.44 / H_))
         fit_icon(ax, kk)
         fig.text(*inch(cx, cy - 0.01), nm, fontsize=5.2, ha="center", va="top", color=INK2)
     # ---- (c) the principle: a thicker pad, two ways to redesign; what each keeps of O's motion (simulated fingers,
@@ -418,7 +418,7 @@ def main() -> int:
     paths = json.load(open(ROOT / "design" / "output" / "paper" / "fig1_paths_ORU.json"))
     qd = np.linspace(0.0, 120.0, len(paths["O"]["contact"]))
     yc = TB - 0.06
-    plabel(1.40, yc, "c", "re-design optimization")
+    plabel(1.76, yc, "c", "re-design optimization")
     # illustrative (user, 2026-11-28: a schematic like a design-concept figure, not a plot): O's finger dashed, the
     # redesign solid, flexed to one pose, differences exaggerated. CoDe: thicker interfaces whose contact faces sit where
     # O's do, the skeleton (links and fingertip) moved; Coverage: the contact faces themselves moved.
@@ -450,7 +450,7 @@ def main() -> int:
         ax.plot(*tip, marker="o", ms=2.2, color=col, zorder=5)
     from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
     from matplotlib.colors import LinearSegmentedColormap
-    lax = fig.add_axes((1.48 / W_, (yc - 0.72) / H_, 1.92 / W_, 0.68 / H_), projection="3d")
+    lax = fig.add_axes((1.64 / W_, (yc - 0.72) / H_, 1.92 / W_, 0.68 / H_), projection="3d")
     gx, gy = np.meshgrid(np.linspace(-1, 1, 60), np.linspace(-1, 1, 60))
     zz = (0.55 + 0.25 * (gx ** 2 + gy ** 2) - 0.55 * np.exp(-((gx - 0.45) ** 2 + (gy + 0.35) ** 2) / 0.10)
           - 0.28 * np.exp(-((gx + 0.50) ** 2 + (gy - 0.40) ** 2) / 0.12))
@@ -485,7 +485,7 @@ def main() -> int:
     panel_ax = {}
     for j, (key, nm, col, verdict) in enumerate((("conv_e25", "Skeleton", TEAL_, "contact surface drifts"),
                                                   ("mrmid_free", "CoDe", BLUE_, "contact surface kept"))):
-        ax = fig.add_axes(((1.46 + j * 1.02) / W_, (y3 - 0.60) / H_, 0.92 / W_, 0.60 / H_))
+        ax = fig.add_axes(((1.76 + j * 0.87) / W_, (y3 - 0.60) / H_, 0.80 / W_, 0.60 / H_))
         panel_ax[key] = ax
         # everything in the finger-base frame (the link line at y = 0): the distal link from the fingertip data, the
         # pad surfaces from the contact-point data moved down by each hand's contact-surface depth
@@ -531,7 +531,7 @@ def main() -> int:
                 ax.plot(*np.array([co[k_] - LP * d_, co[k_]]).T, color=INK, lw=0.5, ls=(0, (1.6, 1.8)), zorder=5)
         ax.set_xlim(-4, 100); ax.set_ylim(-52, 36); ax.set_aspect("equal"); ax.axis("off")
         ax.text(50, 34, nm, fontsize=6.8, color=col, ha="center", va="top", linespacing=1.0, **BOLD)
-        ax.text(50, -46, verdict, fontsize=6.2, color=col, ha="center", va="top", linespacing=1.1)
+        ax.text(50, -55, verdict, fontsize=5.6, color=col, ha="center", va="baseline", linespacing=1.1)
     from mpl_toolkits.mplot3d import proj3d
     fig.canvas.draw()
 
@@ -548,11 +548,11 @@ def main() -> int:
                                            shrinkA=4, shrinkB=2, connectionstyle=cs, zorder=4))
     # (user, 2026-12-01): the new interface of (b) enters the redesign at O's design, the start of the descent
     sx, sy = land_xy(path[0, 0], path[0, 1], pz[0])
-    fig.patches.append(FancyArrowPatch((1.30 / W_, sy), (sx, sy), transform=fig.transFigure, arrowstyle="-|>",
+    fig.patches.append(FancyArrowPatch((1.70 / W_, sy), (sx, sy), transform=fig.transFigure, arrowstyle="-|>",
                                        mutation_scale=7, lw=0.8, color="#8a8a87", shrinkA=0, shrinkB=3, zorder=4))
-    fig.text((1.30 / W_ + sx) / 2, sy - 0.04 / H_, "new contact\ninterface\nintegration", fontsize=5.8, color=INK,
+    fig.text((1.70 / W_ + sx) / 2, sy - 0.04 / H_, "new contact\ninterface\nintegration", fontsize=5.8, color=INK,
              ha="center", va="top", linespacing=1.0)
-    fig.text(*inch(2.45, y3 - 0.03), "dashed:\nthe original\nhand", fontsize=5.4, color=INK2, ha="center", va="top",
+    fig.text(*inch(2.60, y3 + 0.01), "dashed:\nthe original\nhand", fontsize=5.2, color=INK2, ha="center", va="top",
              linespacing=1.0)
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
     # thicker interface; on CoDe it keeps working, so the interface can be evaluated through it. Finger walk, Isaac Lab,
@@ -567,15 +567,16 @@ def main() -> int:
     fig.text(*inch(0.30, ny0 + 0.44), "same learned\npolicy", fontsize=5.8, ha="center", va="bottom", linespacing=1.0,
              color=INK)
     walk = usd_render(ROOT / "paper" / "figures" / "cad" / "rl_cube_MRM.png")  # the redesign, its thicker interface recoloured
-    wax = fig.add_axes((0.62 / W_, (yd - 0.80) / H_, 0.78 / W_, 0.64 / H_))
+    wax = fig.add_axes((0.817 / W_, (yd - 0.74) / H_, 0.62 / W_, 0.52 / H_))
     wax.imshow(walk); wax.set_aspect("equal"); wax.axis("off")
-    fig.patches.append(FancyArrowPatch(inch(nx0 + 0.40, ny0 + 0.26), inch(0.56, ny0 + 0.26), transform=fig.transFigure,
+    fig.patches.append(FancyArrowPatch(inch(0.584, ny0 + 0.26), inch(0.784, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
+    # (d) row (user, 2026-12-01): network, arrow, hand, arrow, plot, both arrows the same length, the four gaps equal
     # measured trajectories (user, 2026-11-28: real cube data): mean cumulative cube rotation of the same seed-20
     # policy run unchanged on O, CoDe and Skeleton (report/study4/data/fig1_cube_trace.json)
-    fig.patches.append(FancyArrowPatch(inch(1.46, ny0 + 0.26), inch(1.74, ny0 + 0.26), transform=fig.transFigure,
+    fig.patches.append(FancyArrowPatch(inch(1.486, ny0 + 0.26), inch(1.686, ny0 + 0.26), transform=fig.transFigure,
                                        arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
-    tax = fig.add_axes((2.08 / W_, (yd - 0.74) / H_, 1.22 / W_, 0.64 / H_))
+    tax = fig.add_axes((1.93 / W_, (yd - 0.74) / H_, 1.37 / W_, 0.64 / H_))
     tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace_drake.json").read_text())
     rot = {k: np.deg2rad(np.array(v)) for k, v in tr["rotation_deg"].items()}  # radians
     tt = np.arange(len(rot["O"])) * tr["dt_s"]
