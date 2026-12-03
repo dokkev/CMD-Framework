@@ -804,3 +804,14 @@ hand can realize, and CoDe optimized toward it; (2) baselines/sampling: Skeleton
 correlation set sampled with prescribed Delta_prox; (1) no control-side baseline (the retargeting result in Q2 was not
 read as one); (2) simulator dependence of magnitudes, friction-only changes, force as the channel is what simulators
 model least reliably. References [6], [10] (and [3], [16]) flagged as unverified, not hallucinated.
+Revised after s1v16 (user, 2026-12-03): Q3 framed as prediction then test (each task's contact predicts its measure,
+the fingertip is the dial's contact surface); Hand designs say both the named redesigns and the correlation set are
+optimized from the same design problem; D_O 'since the control was made for O'; Stage-2 plan in broad strokes
+(repeated trials, a new task for the policy); Q2 explains in control terms why contact forces cannot be set
+(tau = J^T f, null space of internal forces decided by the contact geometry); Setup tightened; refs.bib fixed for ORCA
+(IROS 2025) and House of Dextra (ICLR 2026), the manuscript's entries were already right.
+Not taken (rebuttal lines): a control-side baseline is already bounded by the oracle (the strongest correction), and
+retargeting (Drake point: Skeleton 86 -> 33%, Coverage 72 -> 26%, CoDe 8% uncorrected) leaves both above CoDe;
+fine-tuning changes the policy, which the paper's measurement excludes by design. D_O 'favours CoDe': Skeleton is
+optimized toward O too, in another motion. Skeleton 'bad by construction': it optimizes (Delta_skel, -C-bar) and keeps
+O's fingertip within 0.3 mm, closer than CoDe keeps its pads (1.1 mm).
