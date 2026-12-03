@@ -31,7 +31,7 @@ the evidence are in `design/SSoT/` and are not repeated here.
 - Template: RSS (IEEEtran, natbib `plainnat`). Anonymous review.
 - Manuscript repo: private `dokkev/ContactCentricDesign-RSS2027`, synced with Overleaf, cloned at
   `../ContactCentricDesign-RSS2027`. It is the only LaTeX copy: pull before editing.
-- Local build: `conda run -n tex tectonic -X compile main.tex --outdir <scratch dir>`. Tectonic falls back to Latin Modern;
+- Local build: `conda run -n tex tectonic -X compile main.tex --outdir <scratch dir>`. For page counts and review PDFs, build a copy with `\usepackage{times}` replaced by `\usepackage{fontspec}\setmainfont{Nimbus Roman}` (and `\mingyo` emptied): tectonic ignores `times` and falls back to the wider Latin Modern, which adds about a page (2026-12-03: 7 pages locally, 6 on Overleaf and with Nimbus Roman). Tectonic falls back to Latin Modern;
   the submission PDF is the Overleaf (pdfLaTeX) build, which gives the template's Times.
 - `references.bib` in the manuscript carries no URL or DOI fields (page limit); the verified entries with
   URLs are in `paper/lit_review/refs.bib`. Cite only entries in that file.

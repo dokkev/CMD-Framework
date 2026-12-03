@@ -761,3 +761,6 @@ frame (r3: a skeleton-frame placement control); Delta_base added to CoDe's objec
 dial and pivot rho not significant (r2); which interface O carries when D_O is measured (r3).
 Verified against the manuscript: rho = 0.94 is in the abstract only; Table I oracle row 2/10/7; the 8% is the Drake
 point-contact retargeting, not in Table I.
+Correction: the page overrun is a local-build artifact. Tectonic ignored \usepackage{times} and set the paper in Latin
+Modern; with Nimbus Roman (Times metrics, as Overleaf's pdfLaTeX) it is 6 pages with the references on page 6. The
+format flags of r1 and r2 do not apply; review PDFs from now on use the Nimbus Roman build (paper/SSoT.md section 2).
