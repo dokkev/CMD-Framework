@@ -110,3 +110,19 @@ q0 110–115° 각도 조건(`angle`)이다. O의 F_limit 없음은 대부분 +x
 pad 기하뿐이다. 행 값은 **CoDe 21 % / Skeleton 159 % / Coverage 103 %** (쌍 34/31/31)다. Table I에 넣을 경우 표시해야 할 한계는
 time step 2 ms(1 ms 대비 D_O −4 %), noise floor 미측정, 쌍 수가 e21보다 적다는 점이다. 확장(noise floor, 1 ms 부분집합, 다른
 radius)은 손마다 placement 몇 개로 시작해서 검토 뒤에 키운다.
+
+## e23fem: grasp acquisition with FEM pads (probe only, 2026-12-03; not run)
+
+`sim/drake/two_pad_fem_acq.py` runs experiment 23's pullin task on two_pad_fem's FEM pads (O, CoDe, Skeleton,
+Coverage; offsets 3/6 mm, loads 1.5 N, spin damping 2.0, r 15/20, mu 1.3/2.0). Pre-set FEM gate: no solver failure,
+no inverted tetrahedron and attached vertices within ATTACH_MM at the end of the hold; pairs by analyze_roll's pullin
+rule.
+
+Probe (4 placements, r 15, offset 3, both mu; ~7 s per run on 4 workers):
+- Without a seat, the instant tip load slid the cylinder off the soft pad's end before its normal force built
+  (normal 0.3 N at the first step against 0.5 N tip load per finger).
+- With a 1/3 s seat under the face load alone: O (3 mm pad) still expelled the cylinder at the first step (likely an
+  initial overlap between the rigid cylinder and the FEM mesh); Skeleton (7 mm) held it, drew it 11-15 mm, but
+  inverted tetrahedra in every run (vol ratio -0.08 to -0.24), so the FEM gate failed 8/8.
+- Stopped before any full run: the contact initialisation and mesh need debugging, not an unattended batch. The probe
+  logs (tag probe23fem) were kept out of the analysis.
