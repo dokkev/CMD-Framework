@@ -36,7 +36,7 @@ OUT = ROOT / "design" / "output" / "study"
 S3 = ROOT / "report" / "study3" / "data"
 W = 7.16
 INK, INK2, LIGHT = "#111111", "#55534f", "#d9d9d6"
-# figures4papers house palette: method blue, comparator warm red, reference grey (paper/SSoT.md §6)
+# figures4papers house palette: method blue, comparator warm red, reference grey (paper/SSoT.md §6.1)
 BLUE, AMBER, GREY, TEAL, PURPLE = "#0F4D92", "#B64342", "#767676", "#42949E", "#9A4D8E"
 # display names without acronyms (v42 editing pass): servo at the joint, servo remote, rolling contact joint
 ARCH = {"2r_dd": ("At-joint", GREY, "^"), "2r_remote": ("Remote", AMBER, "s"), "rcj": ("RCJ", TEAL, "D"),

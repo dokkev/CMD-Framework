@@ -2,7 +2,9 @@
 
 This file fixes how the RSS 2027 manuscript is written: its format, its words, its figures and how it is
 revised. It does not decide what the paper claims. The problem, the contributions, what is not claimed and
-the evidence are in `design/SSoT/` and are not repeated here.
+the evidence are in `design/SSoT/` and are not repeated here. Writing rules that hold for any paper are in
+`paper/general-paper-guideline.md` (split out 2026-12-03). This file keeps only what is specific to this
+manuscript, and it wins where the two differ.
 
 ## 1. Precedence and sync
 
@@ -10,7 +12,7 @@ the evidence are in `design/SSoT/` and are not repeated here.
 |---|---|---|
 | 1 | `design/SSoT/north-star.md` | the story, the contributions, what is not claimed |
 | 2 | `design/SSoT/research-objective.md`, `problem_formulation.md` | the evidence each claim needs, the mathematics, the results' status |
-| 3 | this file | how the manuscript says it |
+| 3 | this file, then `paper/general-paper-guideline.md` | how the manuscript says it |
 | 4 | the manuscript (`../ContactCentricDesign-RSS2027`) | — |
 | 5 | `paper/orchestra/` inputs (`idea.md`, `experimental_log.md`) | — |
 
@@ -113,75 +115,19 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
 
 ## 5. Writing
 
-- **Editing principles (user, 2026-12-03):** remove repetition, not reasoning; explain why before how; interpret results rather than narrate figures. Edit by the role each sentence plays for the reader, not to cut words: the paper should read without the reader going back. Cut: a repeated claim, a detailed recap of a previous section, what an equation already shows, numbers the figure shows directly, emphasis, re-explained concepts. Keep: why an experiment is done, the link from one result to the next question, an equation's physical meaning and assumptions, the key numbers behind a claim, the link from observation to interpretation, the definition of each new concept. In the Experiments the Setup is compressed least (effect distortion is new to the reader: keep 'D_O as the reference interface effect, measured without changing the geometry of the original hand'), and the Predictions stay.
-- **No sentence split by an equation (user, 2026-12-02):** a display equation never interrupts a sentence. The sentence before it is complete and ends with a colon or the equation's own period, and the text after it starts a new sentence ("where ..." may follow a comma inside the equation). Not "... are [Eq.] apart" or "need a gap [Eq.] to flex".
-- **Related work (user, 2026-11-28):** concise; say what past work did, grouped by approach, and how we see the problem differently. No single work is singled out by name; citations stay grouped (Stage 1: only literature tied to the central problem).
+General writing rules (principles, sections, sentences, register, figures, review) are in
+`paper/general-paper-guideline.md`. Below is what applies to this manuscript only.
+
+- **Experiments Setup (user, 2026-12-03):** compressed least, since effect distortion is new to the reader. Keep 'D_O as the reference interface effect, measured without changing the geometry of the original hand'. The Predictions stay.
 - **Where to cut (user, 2026-11-28):** when the page limit forces cuts, cut from the Design section first.
-- **Results and Design are claims, not figure readings (user, 2026-11-28; RSS award papers: IRP, On-Palm, DiSECt, FEAST).** Each result carries its reason and its limit.
-  - The Results open with the questions they answer (Q1, Q2, ...), and each Results paragraph title is its claim, written as a sentence.
-  - The Design's subsection titles name the designed part (PLATO style, below).
-  - Each paragraph runs: claim -> 1-3 numbers with a reference point (Fig./Table in parentheses) -> why (the mechanism) -> where it stops holding (stated by us) -> what it means for the contribution.
-  - Never "Fig. N shows ..." as a subject. Never restate a table: the table holds the numbers, the text interprets them.
-- **Abstract (user, 2026-11-28): written like the abstract of "Attention Is All You Need".** Its moves, in order:
-  1. the dominant approach, in one plain sentence ("The dominant ... models are based on ...");
-  2. what the best of them also do, which sets up the gap;
-  3. "We propose a new, simple ..., based solely on ..., dispensing with ..." (the idea in one sentence, named);
-  4. experiments show it is better, with one or two concrete headline numbers and what they beat;
-  5. one sentence that it generalizes beyond the main setting.
-  Short declarative sentences, no hedges or qualifier chains, no implementation detail, every number a result.
+- **Titles (user, 2026-11-28):** the Design's subsection titles name the designed part (PLATO style). Results paragraph titles are claims (Q1-Q3).
 - **Opening (Mingyo, relayed by the user 2026-11-28):** start from general manipulation, not from learning-oriented hand platforms. Opening with LEAP/ORCA comparisons makes readers file the paper as a learning-hardware paper. Platforms appear only as part of the obstacle (servos at the joints take the room).
 - **Headings (user, 2026-11-28; 2026-12-02):** `\subsection` everywhere; `\paragraph` run-in heads only in the Experiment's Setup and Results (Mingyo, 2026-12-02). Never `\emph{Tasks.}`-style heads.
-- **Review is spear against shield** (user, 2026-11-27): a reviewer can thrust anywhere at no risk; we have one shield and limited pages, so we choose where to defend and concentrate there. In the body, as important as the novelty is creating no point of attack.
-- **Detail of logic, not of implementation** (user, 2026-11-27): when the body introduces a hypothesis or a result, the detail it gives is the detail of the logic (why the claim follows, what it is compared against, what would refute it). Implementation detail does not belong there: explaining it fully costs the page limit, crowds out the details that matter, and each item is a new target. Detail for reproducibility goes into an appendix after acceptance (see the appendix rule below).
-- **The core of the writing** (user, 2026-11-27): put everything we did well into the paper, with no gaps. State the weaknesses ourselves, plainly, in the Conclusion, so a reviewer has nothing left to discover and attack. A weakness the paper names is a stated scope; one the reviewer finds is a reason to reject. The body holds the principle, the comparison and the result (see the next rule); the Conclusion holds the limits.
-- **Appendix: future TODO.** RSS allows no appendix now. For a longer version (arXiv or journal), collect the implementation details there: finger length, contact parameters, thresholds, optimizer settings, placement counts and filters, and the Delta_t of each redesign.
-
-- **No implementation detail in the text** (user, 2026-11-27): every implementation choice stated in the manuscript (a length such as L_f = 90 mm, a stiffness, a threshold, a seed count, a grid, a count of placements) invites "why this value?" and a reject. The paper has no appendix, so such details stay in the repository (docs, report) and out of the manuscript, figures and captions. The text states the principle, the comparison and the result; a number appears only if it is a result the story needs. Check every sentence for this before writing, not after a review. Exception (user, 2026-11-28): the number of redesigns behind a correlation is part of the result and stands beside its rho ("rho = 0.94 over 27 redesigns"); placement counts, seeds and grids stay out.
-
-- **The interface effect is relative (user, 2026-12-03):** never 'the measured effect belongs to the interface (alone)'; the effect is defined against the original hand and control (D_O), and a redesign or an adapted policy 'adds another source of variation to the measured interface effect'. The oracle 'requires contact-force feedback that is not available from joint sensing alone' (not 'a real hand does not observe'). Figure captions claim no more than the text (Fig. 4: 'more strongly associated', since the Drake dial and pivot are not significant).
-
-- **No design history (user, 2026-12-03):** the paper is not the research plan. A design choice found during the experiments (e.g. Delta_base in CoDe's objective) is stated as the design with its reason, never with when or why it was added, and without an ablation that exposes the order (no 'without it, 10% -> 17%'). Answer a reviewer's 'post hoc' reading by the order of the text (the design states the reason first), not by more detail.
-
-- **Big picture over mechanism detail** (user, 2026-11-27): with the 5-page limit, do not spend text on detailed mechanism bookkeeping such as each hand's surface-depth change Δt or checking Eq. (4) hand by hand, even when a reviewer asks. State the principle and the result; leave per-hand mechanism numbers to the figures or out. Keep the high-level concept detailed, and leave out entirely what invites nitpicks without carrying the story (user, 2026-11-27): post hoc analyses, uncorrected p-values, design-side bookkeeping such as selection margins or pin heights, and arguments the data do not test. Fig. 1 shows only pre-registered results.
-
-- **Spoon-feed the reader (user, 2026-11-27).** The paper hands the reader every step. They should never have to infer, recompute or look elsewhere to follow the point.
-  - Say what to look at and what it shows, in the sentence that points to it.
-  - Name the comparison and its outcome explicitly: which is better, by how much, and why.
-  - Lead every figure, table and paragraph with its one takeaway.
-  - Mark the proposed method's results so they stand out at a glance (bold in tables, the strong blue in figures).
-  - Define a symbol where it is first used and restate it when it returns after a gap.
-  - Never leave a number without its meaning.
-- References (Wensing's register takes precedence when they pull apart):
-  - **Register and structure (how it reads as engineering):** Bhatia, Johnson and Mason, "Direct Drive Hands:
-    Force-Motion Transparency in Gripper Design" (RSS 2019, the DDHand paper), and Wensing et al.,
-    "Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical
-    Interaction for Dynamic Legged Robots" (IEEE T-RO 2017). Both are mechanism-design papers: a physical
-    requirement motivates a design principle; the principle is made measurable by a design metric defined
-    from first principles; simple models explain the trade-off against conventional designs; the comparison
-    and the validation follow from that metric. Plain, precise engineering prose, the design rationale stated
-    explicitly, each quantity defined before it is used.
-  - **Voice:** "we" is allowed but not overused. The introduction and the conclusion are written to draw the
-    reader in, and may say "we introduce", "our intuition", "our main contributions". In the design and
-    experiment sections the subject is the design, the mechanism or the analysis ("The CFL keeps …"), with the
-    passive where the actor does not matter.
-  - **Presenting design decisions:** Chi et al., "Universal Manipulation Interface: In-The-Wild Robot
-    Teaching Without In-The-Wild Robots" (RSS 2024). Each design choice is introduced by the requirement it
-    serves and the failure it prevents, so the reader sees why the system looks as it does before seeing how
-    well it works. Use it for the CoDe mechanism and for the design studies: requirement, choice, consequence.
-  - **Delivery (how fast the message lands):** Vaswani et al., "Attention Is All You Need" (NeurIPS 2017).
-    One message per paragraph, stated in its first sentence; sentences joined by explicit logical connectives
-    (thus, in contrast, as a result, to this end) as in Wensing, not chopped into fragments; few parentheses and
-    no semicolon chains; one or two numbers per sentence, the rest in tables and
-    figures; nothing the reader must hold in mind before it pays off.
-- Abstract: in the shape of the Attention abstract: the dominant approach, its limitation, the proposal ("This paper proposes …, dispensing with …"), what the analysis and the experiments show, one or two numbers.
-- Introduction: no equations and no experimental numbers. Say a result in words and point to its section.
-- State results directly. No sentence that concedes or cuts down the work to forestall a reviewer
-  ("That much is expected", "admittedly"). Answer an expected objection with the stronger result. Scope that
-  is part of a result ("in simulation", "under a reused setpoint") stays.
-- No detailed self-critique in the body. Limitations go in one big-picture paragraph of the conclusion,
-  each with its next step. Never make a claim that is true only with a caveat; narrow the claim instead.
-- **Design reading order (user, 2026-12-02):** concrete before abstract (the interference before the pole); question before equation; equation before implication; concept before metric (each Delta introduced where it is first needed); requirement before solution (why a CFL before the CFL); one paragraph, one purpose, closed within the paragraph. The reader should reach the authors' conclusion step by step: thick pads interfere -> move the center of rotation toward the surfaces -> it also sets the contact motion -> keep it under a new interface -> so the skeleton changes -> so a crossed four-bar. A, B and C keep the same order: clearance, then contact motion.
-- **Design section (user, 2026-12-02, after PLATO, arXiv 2602.05156):** intuitive and simple, the text must be easy to follow. No roadmap sentences ('In this subsection, we ...' wastes space). Each paragraph's first sentence is its point; short sentences, one idea each; no frame bookkeeping or abstract phrasing ('lugs', 'decides how it spends the budget'). A lead-in sentence before an equation and one plain sentence of its meaning after it. Decisions as motivation, then 'We therefore solve ...'. Implementation detail goes to captions or out. A self-evident fact (a thicker interface shifts the contact surface) is a subordinate clause, never its own sentence; the main clause carries what follows from it (user, 2026-12-03). No framing phrases that only announce an analysis ('As a simple model', 'The pole also determines'): state the conditions an equation needs and the equation.
+- **Appendix: future TODO.** RSS allows no appendix now. For a longer version (arXiv or journal), collect the implementation details there: finger length, contact parameters, thresholds, optimizer settings, placement counts and filters, and the Delta_t of each redesign. Examples of what stays out of this manuscript (user, 2026-11-27): L_f = 90 mm, stiffnesses, thresholds, seed counts, grids, placement counts; each redesign's Delta t or Eq. (4) checked hand by hand; selection margins and pin heights. Fig. 1 shows only pre-registered results.
+- **The interface effect is relative (user, 2026-12-03):** never 'the measured effect belongs to the interface (alone)'; the effect is defined against the original hand and control (D_O), and a redesign or an adapted policy 'adds another source of variation to the measured interface effect'. The oracle 'requires contact-force feedback that is not available from joint sensing alone' (not 'a real hand does not observe'). Fig. 4's caption says 'more strongly associated', since the Drake dial and pivot are not significant.
+- **No design history, this paper's case (user, 2026-12-03):** Delta_base in CoDe's objective is stated as the design with its reason, with no 'without it, 10% -> 17%'.
+- **Design reading order (user, 2026-12-02):** the reader reaches the conclusion step by step: thick pads interfere -> move the center of rotation toward the surfaces -> it also sets the contact motion -> keep it under a new interface -> so the skeleton changes -> so a crossed four-bar. A, B and C keep the same order: clearance, then contact motion. Each Delta is introduced where it is first needed.
+- **Voice:** in the design and experiment sections the subject is the design, the mechanism or the analysis ("The CFL keeps …").
 - The paper is a design-principle paper. The principle (place the pole by the contact surfaces; redesign by
   preserving the contact motion, not the skeleton motion) and what follows from it (the fixed-axis bound, the
   CFL finger, the simulated test) are the contributions. Pole kinematics and the clearance relations are
@@ -190,6 +136,8 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
   consequence of the lack of room; interface design exists and is not denied.
 
 ## 6. Figures
+
+General figure and table rules (figures4papers style, no empty space, symmetry, symbols as in the text, captionless tables) are in `paper/general-paper-guideline.md` §5. Below is this manuscript's production and its figures.
 
 - Draw at print size and include at scale 1: 3.45 in for a column, 7.16 in for the page; labels 6–7 pt.
   Prefer column floats; define a float in the section that discusses it; look at the page before committing.
@@ -205,26 +153,6 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
   under `design/output/paper/` (git-ignored); delete a cache to recompute.
 - Before submission, on the Overleaf PDF: `pdfimages -list` shows no `smask`, `pdffonts` shows every font
   embedded and no Type 3.
-- Style reference (user, 2026-11-26): follow figures4papers
-  (https://github.com/ChenLiu-1996/figures4papers, `scientific-figure-making/SKILL.md` and
-  `references/design-theory.md`) when making or restyling a figure. Take from it: top and right spines off,
-  frameless legends (a separate legend strip when panels are crowded), no grid or a faint one, explicit
-  y-limits around the data, 2–4 curves per axis with `fill_between` bands for spread, the same font sizes,
-  line widths and colour meaning across every panel of a row, the method of interest in the strong blue and
-  the comparator in a warm red family with neutral greys for references, hatching or markers where print in
-  grey must still separate series. The rules above win where they differ: print size with 6–7 pt labels
-  (not its 16–24 pt canvases), PNG only (not its PDF export), Helvetica Light.
-
-- No empty space (user, 2026-12-01): a figure uses its whole canvas. Gaps between panels, labels and
-  images are the smallest that keeps them apart; where a panel leaves room, enlarge its content or text or
-  cut the figure height rather than leave an empty area, and put labels and arrows into space that would
-  otherwise stay empty. Look at the PNG for empty bands and corners before committing.
-
-- Symmetry (user, 2026-12-01): parallel elements are drawn alike. Panels side by side get equal widths, a row
-  of items is split into equal slots with each item centred in its slot, arrows in a row have one length and
-  equal gaps to what they join, and matching labels share font size, baseline and position relative to their
-  item (e.g. both arrows of Fig. 1(c) land on their panel titles from above). Measure the PNG to check.
-
 - Symbols as in the text (user, 2026-12-01): a figure writes every symbol exactly as the manuscript's macros do:
   points italic capitals (J, A, B), vectors bold (c, p; the two tracked points are the contact point c(q) and the fingertip s(q)), frames calligraphic (F_base, F_prox), scalars italic
   with descriptive subscripts upright (q_req, Delta_prox), and the original hand $O$
@@ -237,10 +165,6 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
   (how far a redesign's own outcome lies from O's under the same command and the original interface, median
   |Y_H - Y_O| / |Y_O|). Never a bare "error" or "errs" where either could be meant; not "dynamics error" (O's
   outcome is no truth, and only one outcome value is compared).
-
-- Tables carry no description (user, 2026-11-27): the caption is a title only, with no definitions, conditions,
-  footnotes or notes, and the row and column labels read on their own. What a reader needs to read the table
-  (the measure, its sign, the task, the reference, how a row's condition differs) goes in the text that cites it.
 
 ### 6.1 Figure plan (user, 2026-11-24)
 
@@ -269,7 +193,7 @@ conclusion, with the report or output file it comes from (`report/`, `design/out
 
 ## 8. Revision and review
 
-- **No defensive growth in revisions (user, 2026-12-02):** a revision answers a critique by fixing the claim, the evidence or a figure, not by adding sentences that pre-empt objections. Space is short: say only the core. An added sentence must replace one; a critique that needs more than that, or that asks for scope already stated, is logged as not taken. Defensive text from earlier rounds is removed when found.
+- No defensive growth and the review-round rules: `paper/general-paper-guideline.md` §6.
 - **Review form (user, 2026-11-28):** review rounds use `paper/orchestra/prompt_reviewer_rss_stage1.txt`, the RSS 2027 Stage 1 form (Value of Hypothesis 1-4, Feasibility of Conclusion 1-4, Extension Charter, desk-reject flags; Invite to Rebuttal / Reject). The old 1-10 prompt (`prompt_reviewer.txt`) is not the venue's form; its 6/6/6-to-5/5/5 history is a calibration artifact (see refinement_log). A hypothesis shaped by the results is legitimate and is labelled as such (user, 2026-11-28: "가설을 세우고 결과를 보고 수정하는 게 비겁한 게 아니다"): the manuscript never says "pre-registered" (user, 2026-11-28: it invites a demand for the registration record; state each hypothesis with what refutes it instead); H3 says the simulated policies suggested it, names the motion each task touches (the pads' relative motion, the fingertip's path, the proximal pad's place against the palm), and is fixed now for the Stage 2 hardware test. Never present a rule found after the results as fixed before them. No H1/H2/H3 labels (user, 2026-11-28): the Experiment opens by saying which Introduction contribution it checks and what would show it false, and the Results answer that. Since 2026-12-02 (user) the Experiment opens with three questions Q1-Q3 (distortion and its predictor; beyond preload and across settings; policies), states the predictions in a Setup paragraph, and answers one question per Results paragraph: the answer first, two or three key numbers, the rest in the figures and Table I. The Experiments section (user, 2026-12-03) opens from the Design's conclusion (whether preserving contact motion isolates the interface's effect and lets a policy be reused), then Q1-Q3 as a list, then 'preliminary results in simulation using MJWarp and Drake' with the physical prototype pointed to in Fig. 1(a) (Mingyo); contact models are introduced in the setup where each task needs them. The CoDe Hand prototype was built on 2026-12-02; Fig. 1 labels CoDe "CoDe (Ours)". The body never describes the design search's internals (pivot or pin heights, mount options, which variables are free): each redesign is "optimized over the linkage parameters for its objective" (user, 2026-11-28: "it's like opening a can of worms").
 
 - Reviews follow the PaperOrchestra AgentReview step with Claude reviewers: three independent reviewers,
