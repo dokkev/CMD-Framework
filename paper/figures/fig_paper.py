@@ -1148,7 +1148,7 @@ def table():
     """Table I, a simulator check (user, 2026-12-01): the effect distortion E of the three 7 mm redesigns in the
     power-grasp hold under interface changes other than Fig. 4's friction, in Isaac Lab (MuJoCo-Warp, point contact)
     and Drake. The Drake friction rows are Fig. 4's hold panels and the command protocols are in the text, so neither is
-    here. A dagger marks a cell over fewer than 10 placements. Data: report/study3/data/table_signed.json
+    here. No dagger marks (user, 2026-12-03). Data: report/study3/data/table_signed.json
     (paper/figures/table_signed.py; median |bias| reproduces each setting's E)."""
     t = json.load(open(S3 / "table_signed.json"))
     st = t["settings"]
@@ -1183,7 +1183,7 @@ def table():
             return "--"
         v = f"{100 * d[hh]['E']:.0f}"
         v = rf"\textbf{{{v}}}" if hh == "C" else v
-        return v + (r"$^\dagger$" if d[hh].get("pairs", 99) < 10 else "")
+        return v  # no dagger for cells over fewer than 10 placements (user, 2026-12-03)
     # one table for the three 7 mm redesigns (user, 2026-12-01: Tables I and II merged): what each changes from O (mm),
     # how it distorts the measured effect in the power-grasp hold (%), and how far its own outcome lies from O's in the
     # setpoint tasks of Fig. 4 (%, point (hydroelastic); report/study3/data/outcome_dev.json)
