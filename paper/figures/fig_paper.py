@@ -990,6 +990,9 @@ def fig5():
     cols = (("walk", "Cylinder rolling"), ("relay", "Fingertip dial"), ("cube", "Cube rotation"))  # names a reader
     # can picture (user, 2026-12-02); the code keeps walk / relay
     MAP = (("MRM", "C", "CoDe"), ("SK", "S", "Skel."), ("U", "U", "Cov."))  # CoDe = MO-Pad (2026-11-27)
+    RHO = json.load(open(S3 / "rl_task_rho.json"))
+    RHO_AT = {"walk": ("$\\Delta_\\mathrm{prox}$", "prox"), "relay": ("$\\Delta_\\mathrm{skel}$", "skel"),
+              "cube": ("palm shift", "dt")}
     from fig_cad import usd_render
     from PIL import Image as _Image
     CADD = ROOT / "paper" / "figures" / "cad"
@@ -1043,7 +1046,13 @@ def fig5():
                                           connectionstyle="arc3,rad=0.45", **mot))
             iax.add_patch(FancyArrowPatch((ocx - 0.55 * ow, ocy + 0.30 * ow), (ocx + 0.62 * ow, ocy + 0.05 * ow),
                                           connectionstyle="arc3,rad=0.45", **mot))
-        iax.set_title(title, fontsize=6.0, pad=2, linespacing=1.0)
+        iax.set_title(title, fontsize=6.0, pad=8, linespacing=1.0)
+        # (user, 2026-12-03) each task's rho over the 7 mm redesigns with the motion at its contact
+        # (report/study3/data/rl_task_rho.json, rl_task_rho.py)
+        sym_, key_ = RHO_AT[k]
+        r_ = RHO["tasks"][k]["rho"][key_]["rho"]
+        iax.text(0.5, 1.0, f"$\\rho$({sym_}) = {r_:.2f}", transform=iax.transAxes, fontsize=5.2, ha="center",
+                 va="bottom", color=INK2)
         for row, (b0, src) in enumerate(((B1, "isaac"), (B0, "drake"))):
             ax = fig.add_axes((x0 / W1, b0 / h, aw / W1, BH / h))
             if src == "isaac":
