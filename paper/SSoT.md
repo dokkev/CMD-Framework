@@ -223,8 +223,8 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
 - Symbols as in the text (user, 2026-12-01): a figure writes every symbol exactly as the manuscript's macros do:
   points italic capitals (J, A, B), vectors bold (c, p; the two tracked points are the contact point c(q) and the fingertip s(q)), frames calligraphic (F_base, F_prox), scalars italic
   with descriptive subscripts upright (q_req, Delta_prox), and the original hand $O$
-  italic in labels, legends and axis titles too. A figure shows no symbol the text and caption do not define, and
-  never labels a measured quantity with the symbol of a bound. The pads' gap is G everywhere: the gap equation states the
+  italic in labels, legends and axis titles too. A figure may show symbols the text only points to by its Fig. reference
+  (user, 2026-12-02); it never labels a measured quantity with the symbol of a bound. The pads' gap is G everywhere: the gap equation states the
   requirement as G >= max 2[t - p_z(q)]_+ tan(q/2), the pole's depth written as the component p_z of p(q), never a separate z(q) (user, 2026-12-02), with no separate G_sym (user, 2026-12-01; the design SSoT keeps G_sym).
 
 - Two measures, two names (user, 2026-12-01): the effect distortion E (how wrongly a redesign measures the
