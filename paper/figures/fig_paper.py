@@ -1183,7 +1183,7 @@ def table():
                          (MU_ + ", hydroelastic", st["friction, Drake hydro"]),
                          (MU_ + ", soft contact, hydroel.", st["friction softer pad, Drake hydro"]),
                          (MU_ + ", deformable pad", fem))),
-              ("Other commands, MJWarp", (("joint torque", pr["torque"]), ("touch-referenced closure", pr["touch"]),
+              ("Other commands, MJWarp", (("joint torque", pr["torque"]),  # touch-referenced closure dropped (user, 2026-12-03)
                                   ("matched contact force (oracle)", pr["force"]))))  # MuJoCo-Warp; the retargeted
     # setpoint (Drake, experiment 27) is in the text (user, 2026-12-01)
 

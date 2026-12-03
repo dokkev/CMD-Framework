@@ -849,3 +849,6 @@ paper answers. Number audit of v63 (paper/orchestra/numbers_audit_v63.md): all n
 correlation set's Delta_prox upper end (5.4, not 5.5 mm) and Fig. 4's caption (plots 5-9 mm redesigns, not 7 mm);
 both fixed. Also fixed: the abstract names the force-matching oracle; the cube measure is glossed as the proximal
 surface's change in depth (Delta_t).
+Revised after s1v18 (user, 2026-12-03): touch-referenced closure removed from Table I and Q2 (the oracle covers
+contact information; rebuttal line in SSoT: it needs simulator contact detection, and a compliant interface makes
+contact onset gradual, not binary).
