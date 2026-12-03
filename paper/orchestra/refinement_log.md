@@ -790,3 +790,7 @@ distortion remains (partial rho 0.80, retargeting) while CoDe keeps it small; pr
 and a Stage-2 plan with a refutation (two physical interfaces of equal thickness, pull-out, O / CoDe / Skeleton; CoDe
 distorting more than Skeleton refutes it; the task-to-motion mapping fixed and tested on new tasks). Page fit kept by
 cutting the "search candidates without retraining" clause and tightening the plan.
+Then (user, 2026-12-03): per-task rho from existing evals answers "Q3 is post hoc": over the 7 mm redesigns the RL
+deviation follows Delta_prox in rolling (0.85, n 11), Delta_skel in the dial (0.87, n 9) and the palm shift in the
+cube (0.90, n 11), the other measures weaker or of opposite sign; shown in Fig. 5 and cited in Q3, replacing the
+rival-rule sentences and the mixed-thickness cube rho 0.98.
