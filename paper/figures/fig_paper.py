@@ -1178,11 +1178,11 @@ def table():
     # re-referenced setpoint, experiment 27, is Drake point; the reused setpoint is the first row of each simulator)
     groups = (("MJWarp, point contact", ((MU_, st["friction, Isaac point"]),
                                               (r"$k$ $2.5\to1$\,kN/m", st["stiffness, Isaac point"]),
-                                              (MU_ + ", soft pad", st["friction softer pad, Isaac point"]))),
+                                              (MU_ + ", soft contact", st["friction softer pad, Isaac point"]))),
               ("Drake", ((MU_ + ", point", st["friction, Drake point"]),
                          (MU_ + ", hydroelastic", st["friction, Drake hydro"]),
-                         (MU_ + ", soft pad, hydroel.", st["friction softer pad, Drake hydro"]),
-                         (MU_ + ", FEM pad", fem))),
+                         (MU_ + ", soft contact, hydroel.", st["friction softer pad, Drake hydro"]),
+                         (MU_ + ", deformable pad", fem))),
               ("Other commands, MJWarp", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
                                   ("matched contact force (oracle)", pr["force"]))))  # MuJoCo-Warp; the retargeted
     # setpoint (Drake, experiment 27) is in the text (user, 2026-12-01)

@@ -30,7 +30,7 @@ the draft (2026-11-24 to 2026-12-02), marked (Mingyo).
     placements. Each invites "why this value?". Such details stay in the repository and out of the
     manuscript, figures and captions, and go to an appendix in a longer version. A number appears only if
     it is a result the story needs. The number of samples behind a correlation is part of the result and
-    stands beside it ("rho = 0.94 over 27 designs").
+    stands beside it ("rho over N designs").
   - **Design history:** when or why a choice was added, or an ablation that exposes the order. The paper is
     not the research plan. A choice found during the experiments is stated as the design with its reason.
     Answer a "post hoc" reading by the order of the text (the reason comes first), not by more detail.
