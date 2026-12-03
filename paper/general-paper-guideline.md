@@ -50,6 +50,14 @@ the draft (2026-11-24 to 2026-12-02), marked (Mingyo).
 - **Label results honestly (Mingyo).** Simulation-only results are "preliminary results in simulation". If
   hardware exists, point to the figure that shows it.
 
+- **Target reader (user, 2026-12-03).** An undergraduate who has learned the basics of kinematics and control should
+  follow why the design was made, what was compared and what the results mean, without deriving every equation.
+- **Situation, then name, then meaning (user, 2026-12-03).** Each new concept is introduced in three steps: the
+  physical situation first (a thicker pad on the same finger moves the surfaces that touch the object), then its name
+  and symbol (contact motion), then how its value is read in the results. Before an equation, ask the question it
+  answers ("How wide must the gap be to flex without collision?"). Define a metric by what it tracks, from where, and
+  how it becomes one number. Read a ratio metric in plain words once (an E of 50% is not a 50% loss in performance).
+
 ## 2. Sections
 
 - **Every section, subsection and analysis opens with what it is for (Mingyo).** The high-level goal comes
