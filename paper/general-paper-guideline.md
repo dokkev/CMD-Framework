@@ -16,21 +16,23 @@ the draft (2026-11-24 to 2026-12-02), marked (Mingyo).
   State the weaknesses ourselves, plainly, in one big-picture paragraph of the Conclusion. A weakness the
   paper names is a stated scope, but one the reviewer finds is a reason to reject. No detailed self-critique
   in the body. Never make a claim that is true only with a caveat. Narrow the claim instead.
-- **Detail of logic, not of implementation.** When the body introduces a hypothesis or a result, the detail
-  it gives is the logic: why the claim follows, what it is compared against, what would refute it.
-- **No implementation detail in the text.** Every implementation choice in the manuscript (a length, a
-  stiffness, a threshold, a seed count, a grid, a count of placements) invites "why this value?" and a
-  reject. Such details stay in the repository and out of the manuscript, figures and captions, and go to an
-  appendix in a longer version. A number appears only if it is a result the story needs. The number of
-  samples behind a correlation is part of the result and stands beside it ("rho = 0.94 over 27 designs").
-  Check every sentence for this before writing, not after a review.
-- **No design history.** The paper is not the research plan. A choice found during the experiments is
-  stated as the design with its reason, never with when or why it was added, and without an ablation that
-  exposes the order. Answer a "post hoc" reading by the order of the text (the reason comes first), not by
-  more detail.
-- **Big picture over bookkeeping.** Keep the high-level concept detailed. Leave out what invites nitpicks
-  without carrying the story: per-item bookkeeping, post hoc analyses, uncorrected p-values, selection
-  margins, arguments the data do not test.
+- **Don't open a can of worms.** Disclose nothing that hands a reviewer a weakness to pull on: once it is in
+  the text, defending it takes one sentence after another, and the page limit cannot pay for them. Before
+  writing a sentence, ask whether it opens a question we would then have to answer. Keep only what carries
+  the story. The detail the body gives is the logic: why the claim follows, what it is compared against,
+  what would refute it. Typical cans of worms:
+  - **Implementation detail:** a length, a stiffness, a threshold, a seed count, a grid, a count of
+    placements. Each invites "why this value?". Such details stay in the repository and out of the
+    manuscript, figures and captions, and go to an appendix in a longer version. A number appears only if
+    it is a result the story needs. The number of samples behind a correlation is part of the result and
+    stands beside it ("rho = 0.94 over 27 designs").
+  - **Design history:** when or why a choice was added, or an ablation that exposes the order. The paper is
+    not the research plan. A choice found during the experiments is stated as the design with its reason.
+    Answer a "post hoc" reading by the order of the text (the reason comes first), not by more detail.
+  - **Search internals and bookkeeping:** which variables were free, per-item checks, selection margins.
+  - **Side analyses:** post hoc analyses, uncorrected p-values, arguments the data do not test.
+  Keep the high-level concept detailed instead. Check every sentence for this before writing, not after a
+  review.
 - **Spoon-feed the reader.** The reader should never have to infer, recompute or look elsewhere.
   - Say what to look at and what it shows, in the sentence that points to it.
   - Name the comparison and its outcome explicitly: which is better, by how much, and why.
