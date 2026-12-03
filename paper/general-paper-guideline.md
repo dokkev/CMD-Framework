@@ -9,6 +9,11 @@ the draft (2026-11-24 to 2026-12-02), marked (Mingyo).
 
 ## 1. Principles
 
+- **Deliver, don't just present (user, 2026-12-03).** Getting the point across matters more than stating
+  everything exactly. An equation or sentence that is complete and correct is useless if the reader cannot
+  understand it in one easy read. When precision and clarity pull apart, choose the form the reader gets the
+  first time, and leave the full precision to the figures, the repository or an appendix. Test each paragraph
+  by asking whether a reader who reads it once, without going back, comes away with its point.
 - **Review is spear against shield.** A reviewer can thrust anywhere at no risk. We have one shield and
   limited pages, so we choose where to defend and concentrate there. In the body, creating no point of
   attack matters as much as the novelty.
