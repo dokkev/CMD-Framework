@@ -783,3 +783,10 @@ tasks, no error bars, O's own MJWarp-to-Drake gap comparable to design differenc
 pivot n.s.), "validate", rho = 0.94 from a separate 27-design set vs Fig. 4's main-task rho; (2) correlation set
 construction unreported; (1) D_O is a counterfactual (new properties on O's 3 mm geometry); (1) frame/protocol
 confound; (2) two recent references (ORCA IROS 2025, House of Dextra ICLR 2026) could not be confirmed.
+Revised (user, 2026-12-03): Q2 reframed around the data the reviewers raised: the contact force is the main channel
+(oracle removes most), but the oracle needs force sensing and highly accurate torque control, and without it the
+distortion remains (partial rho 0.80, retargeting) while CoDe keeps it small; prediction Q2 and title follow. Abstract
+"only weakly with skeleton motion", "the ordering of the redesigns holds across two simulators"; Conclusion "support"
+and a Stage-2 plan with a refutation (two physical interfaces of equal thickness, pull-out, O / CoDe / Skeleton; CoDe
+distorting more than Skeleton refutes it; the task-to-motion mapping fixed and tested on new tasks). Page fit kept by
+cutting the "search candidates without retraining" clause and tightening the plan.
