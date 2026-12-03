@@ -116,6 +116,7 @@ In the introduction, "the joints and links" stands for the kinematic layout; no 
 
 ## 5. Writing
 
+- **No sentence split by an equation (user, 2026-12-02):** a display equation never interrupts a sentence. The sentence before it is complete and ends with a colon or the equation's own period, and the text after it starts a new sentence ("where ..." may follow a comma inside the equation). Not "... are [Eq.] apart" or "need a gap [Eq.] to flex".
 - **Related work (user, 2026-11-28):** concise; say what past work did, grouped by approach, and how we see the problem differently. No single work is singled out by name; citations stay grouped (Stage 1: only literature tied to the central problem).
 - **Where to cut (user, 2026-11-28):** when the page limit forces cuts, cut from the Design section first.
 - **Results and Design are claims, not figure readings (user, 2026-11-28; RSS award papers: IRP, On-Palm, DiSECt, FEAST).** The Design section follows the same pattern: it opens by saying what it shows, its titles are claims, and each result carries its reason and its limit.
