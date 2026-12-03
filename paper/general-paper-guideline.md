@@ -95,6 +95,14 @@ the draft (2026-11-24 to 2026-12-02), marked (Mingyo).
   - Keep: why an experiment is done, the link from one result to the next question, an equation's physical
     meaning and assumptions, the key numbers behind a claim, the step from observation to interpretation,
     the definition of each new concept.
+- **Read once, front to back (user, 2026-12-03).** Avoid sentence structures that make the reader jump back
+  and forth. Each sentence should be understood in the order it is read.
+  - No "respectively" lists that pair items by position ("A and B use X and Y, respectively"). Write one
+    clause per item.
+  - No "the former / the latter".
+  - No symbol or term used before it is defined, and no forward reference the sentence depends on.
+  - No long subject held open while nested clauses run before the verb. Put the subject and verb early.
+  - No pronoun whose referent sits in an earlier sentence among several candidates. Repeat the noun.
 - **No roadmap sentences.** "In this subsection, we ..." wastes space. Each paragraph's first sentence is its
   point.
 - **No framing phrases that only announce an analysis** ("As a simple model", "We now show"). State the
