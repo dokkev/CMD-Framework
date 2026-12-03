@@ -815,3 +815,9 @@ retargeting (Drake point: Skeleton 86 -> 33%, Coverage 72 -> 26%, CoDe 8% uncorr
 fine-tuning changes the policy, which the paper's measurement excludes by design. D_O 'favours CoDe': Skeleton is
 optimized toward O too, in another motion. Skeleton 'bad by construction': it optimizes (Delta_skel, -C-bar) and keeps
 O's fingertip within 0.3 mm, closer than CoDe keeps its pads (1.1 mm).
+Pivot heights (user, 2026-12-03): kept out of the text (the 2026-11-28 rule, not raised by any reviewer). Rebuttal line
+if asked: Coverage and Skeleton keep O's pivot heights on the link line; CoDe frees them, which is how it places the
+pole relative to the contact surfaces (Sec. III-A), not a looser search. The free-pin Skeleton (conv_e25f, pins freed,
+docs/experimental/pr_mr.md) barely improves the skeleton (Delta_skel 0.34 -> 0.23 mm); freeing the pins only lets its
+proximal pad mount shallower (Delta_prox 6.6 -> 4.5 mm), and it still distorts far more than CoDe (three-finger twist,
+point contact: 50% vs 7%). Its MJWarp pull-out (condition A) ran but is not tabulated.
