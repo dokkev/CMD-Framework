@@ -747,3 +747,17 @@ defines task deviation.
 Not taken (rule: no defensive growth): preload decomposition with CIs, shim alternative, symmetric correlation set,
 free-object task, redesign-set size table, CoDe naming split, hardware and deformable pads (Stage 2; the Newton
 compliant-pad run is in progress), Fig. 1(d) inset (caption is conceptual by decision).
+
+s1v14 (2026-12-03; Design rewritten as principle -> formulation -> comparison (pole, one design problem with three
+objectives, mechanisms compared on one criterion), Experiments as questions -> setup -> knowledge-first results;
+Mingyo's comments hidden; PDF 7 pages): (V3, F2, Invite), (V3, F2, Invite), (V3, F2, Invite); confidence 4. Same band
+as s1v13. Format flag true in two reviews (references run onto page 7).
+Common: (all three) page overrun; (all three) the abstract's rho = 0.94 over 27 redesigns appears nowhere in the body
+(the grid sentence was cut from Q1); (2-3) Table I's matched-force oracle row (2/10/7%) suggests preload carries most
+of the distortion, against Q2's framing; the retargeting 8% matches no table row (its "(Drake, point contact)" was cut);
+(all three) the motion that matters for policy reuse is chosen per task after the fact; (all three) no hardware data,
+simulator-dependent effect sizes, one deformable-pad condition. Also: the protocol places objects in the proximal-pad
+frame (r3: a skeleton-frame placement control); Delta_base added to CoDe's objective after the palm result (r1); Drake
+dial and pivot rho not significant (r2); which interface O carries when D_O is measured (r3).
+Verified against the manuscript: rho = 0.94 is in the abstract only; Table I oracle row 2/10/7; the 8% is the Drake
+point-contact retargeting, not in Table I.
