@@ -773,3 +773,13 @@ Not taken: hardware and deformable interfaces (Stage 2), skeleton-frame placemen
 Then (user): the 10 -> 17% Delta_base ablation removed (design history invites attack; the design states the reason);
 Q3 compares rival rules: a single skeleton or pad measure picks the least-deviating redesign in at most two of three
 tasks, the motion at each task's contact in all three.
+
+s1v15 (2026-12-03; v60, Nimbus Roman build, 6 pages; s1v14 fixes in): (V3, F2, Invite) x 3; confidence 4; no format
+flag. Feasibility 2 in all three for the same reasons: (all three) no hardware data and a Stage-2 plan of one line
+("hardware tests come next"); (all three) Q2 "beyond preload" overclaims: the matched-force oracle cuts E to 2/10/7%
+(Skeleton 222 -> 10%), so force carries most of it; (all three) Q3's task-to-motion mapping read as post hoc, three
+tasks, no error bars, O's own MJWarp-to-Drake gap comparable to design differences; (2) abstract/conclusion overclaim:
+"not with skeleton motion" (Delta_skel correlates under torque reuse), "hold across two simulators" (Drake dial and
+pivot n.s.), "validate", rho = 0.94 from a separate 27-design set vs Fig. 4's main-task rho; (2) correlation set
+construction unreported; (1) D_O is a counterfactual (new properties on O's 3 mm geometry); (1) frame/protocol
+confound; (2) two recent references (ORCA IROS 2025, House of Dextra ICLR 2026) could not be confirmed.
