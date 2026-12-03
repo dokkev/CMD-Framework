@@ -501,6 +501,24 @@ def fig2():
         kax.plot(*path_[:-2].T, color=INK2, lw=1.0, ls=(0, (0.1, 1.8)), dash_capstyle="round", zorder=34)
         kax.annotate("", xy=tuple(path_[-1]), xytext=tuple(path_[-3]), zorder=34,
                      arrowprops=dict(arrowstyle="-|>", lw=0.6, color=INK2, mutation_scale=5, shrinkA=0, shrinkB=0))
+    # the pole p(q) (user, 2026-12-02): the finite-displacement pole of the distal phalanx relative to the proximal one,
+    # from the model's B, B' (p = B(q) + R_q (p - B(0))); at q -> 0 it is the crossing of the links. Over 12 deg it
+    # moves < 1 mm, so its path is drawn over the whole range [0, 120 deg], dotted like c(q) and s(q)
+    qp = np.linspace(0.5, 120.0, 120)
+    swp = four.sweep(qp)
+    pole_ = []
+    for k_ in range(len(qp)):
+        th_ = np.arctan2(*(swp.bp[k_] - swp.b[k_])[::-1]) - ang0
+        Rq = np.array([[np.cos(th_), -np.sin(th_)], [np.sin(th_), np.cos(th_)]])
+        pole_.append(np.linalg.solve(np.eye(2) - Rq, swp.b[k_] - Rq @ b0))
+    pole_ = np.array(pole_)
+    kax.plot(*pole_[:-4].T, color=INK2, lw=1.0, ls=(0, (0.1, 1.8)), dash_capstyle="round", zorder=34,
+             path_effects=[pe.withStroke(linewidth=2.0, foreground="white")])
+    kax.annotate("", xy=tuple(pole_[-1]), xytext=tuple(pole_[-5]), zorder=34,
+                 arrowprops=dict(arrowstyle="-|>", lw=0.6, color=INK2, mutation_scale=5, shrinkA=0, shrinkB=0))
+    kax.plot(*pole_[0], marker="D", ms=2.8, mfc=INK, mec="white", mew=0.5, zorder=37)
+    kax.annotate("$\\mathbf{p}(q)$", xy=tuple(pole_[0]), xytext=(-10, 4), textcoords="offset points", fontsize=7,
+                 ha="center", va="center", color=INK, zorder=37, path_effects=halo)
     # legend for what is drawn on the CAD: pads and pivot clearance
     LX, LY = 57.0, 16.5  # the legend in the empty top right, above the distal phalanx (user, 2026-12-01)
     kax.add_patch(Polygon([(LX, LY - 1), (LX + 6, LY - 1), (LX + 6, LY + 1), (LX, LY + 1)], fc="#9cc0ea", ec=BLUE, lw=0.6,
