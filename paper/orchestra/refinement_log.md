@@ -835,3 +835,17 @@ computable D_O on hardware; (r2) contact-space stiffness/Jacobian as an alternat
 tautological, generality from a revolute original hand. Clarity (two or more): Fig. 3(d) 'starts elsewhere'
 cryptic; 'Either outcome is possible: ...' hard to parse; Fig. 5 'palm shift' vs text; Fig. 4 rho over grey and
 Coverage; C-bar at q_req = 90 deg; Gamma_base/Gamma_prox only in Fig. 2(b).
+
+s1v18 (2026-12-03; v63: after s1v17 fixes (touch-referenced closure, n/p in Q1, pair count for 490%), three
+self-reviews, the readability and undergraduate passes (Intro then reverted), Drake and Isaac Lab cited; 6 pages):
+(V3, F2, Invite) x 3; confidence 4; no flags. Common critiques: (all three) the headline gap is specific to the
+joint-angle setpoint: replayed torque narrows it (11/37/28) and touch-referenced closure nearly removes it (14/16/20)
+with the remainder following Delta_skel, so the abstract and contributions read broader than the evidence; (all three)
+Q3's task-to-measure mapping read as post hoc, Delta_t used both for interface-depth change and the cube's
+palm-relative shift; (all three) correlation set 'heuristically chosen', single design per objective, Pareto rule not
+operational, coverage of the chosen designs not in Table I; (r2, r3) Delta_prox confounded with flexion at first
+contact and contact stiffness; (r1, r3) retargeting has no number; (r2) the Intro's opening question is not what the
+paper answers. Number audit of v63 (paper/orchestra/numbers_audit_v63.md): all numbers match their data except the
+correlation set's Delta_prox upper end (5.4, not 5.5 mm) and Fig. 4's caption (plots 5-9 mm redesigns, not 7 mm);
+both fixed. Also fixed: the abstract names the force-matching oracle; the cube measure is glossed as the proximal
+surface's change in depth (Delta_t).
