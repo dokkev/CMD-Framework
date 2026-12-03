@@ -821,3 +821,17 @@ pole relative to the contact surfaces (Sec. III-A), not a looser search. The fre
 docs/experimental/pr_mr.md) barely improves the skeleton (Delta_skel 0.34 -> 0.23 mm); freeing the pins only lets its
 proximal pad mount shallower (Delta_prox 6.6 -> 4.5 mm), and it still distorts far more than CoDe (three-finger twist,
 point contact: 50% vs 7%). Its MJWarp pull-out (condition A) ran but is not tabulated.
+
+s1v17 (2026-12-03; v62: after the guideline self-review (one item per clause, terms defined before use, active
+voice, task names as Table I, Q2 'how does the distortion arise', no 27-redesign rho, Table I 'soft contact' and
+'deformable pad', Fig. 1 without Fig. 5); 6 pages): r1 (V2, F2, Invite), r2 (V3, F3, Invite), r3 (V3, F2, Invite);
+confidence 4; no flags. First F3 since the Stage-1 form. Common critiques: (all three) correlation set n, how the
+Delta_prox levels were set, Holm family size and CIs not given; (all three) the task-to-measure mapping in Q3 still
+read as assigned by us; (all three) no hardware data; (r1, r3; r2 notes it) 'close until touch' (14/16/20%) nearly
+ties the redesigns, read as a cheap control-side fix that undercuts the motivation and as H1 holding only for
+setpoint commands; (r1, r3) E as a ratio inflates near small |D_O| (490%), signed/absolute effects wanted; (r1, r3)
+O's own MJWarp-to-Drake deviation in Fig. 5 is as large as the redesign gaps; (r1) the Stage-2 test needs a
+computable D_O on hardware; (r2) contact-space stiffness/Jacobian as an alternative explanation; (r2) H3 near
+tautological, generality from a revolute original hand. Clarity (two or more): Fig. 3(d) 'starts elsewhere'
+cryptic; 'Either outcome is possible: ...' hard to parse; Fig. 5 'palm shift' vs text; Fig. 4 rho over grey and
+Coverage; C-bar at q_req = 90 deg; Gamma_base/Gamma_prox only in Fig. 2(b).
