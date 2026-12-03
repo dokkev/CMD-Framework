@@ -985,14 +985,14 @@ def fig5():
     HC = {"C": BLUE, "U": AMBER, "S": TEAL}
     gov = {"walk": ("$\\Delta_\\mathrm{prox}$", {h: hd7[h]["d_contact"] for h in ("C", "S", "U")}),
            "relay": ("$\\Delta_\\mathrm{skel}$", {h: hd7[h]["d_skel"] for h in ("C", "S", "U")}),
-           "cube": ("palm shift", {"C": 1.0, "S": 4.0, "U": 4.0})}  # Delta d_p in mm (docs/experimental/pr_mr.md)
+           "cube": ("proximal shift", {"C": 1.0, "S": 4.0, "U": 4.0})}  # Delta d_p in mm (docs/experimental/pr_mr.md)
     # (user, 2026-12-02) the task's name only; where it touches is in the text
     cols = (("walk", "Cylinder rolling"), ("relay", "Fingertip dial"), ("cube", "Cube rotation"))  # names a reader
     # can picture (user, 2026-12-02); the code keeps walk / relay
     MAP = (("MRM", "C", "CoDe"), ("SK", "S", "Skel."), ("U", "U", "Cov."))  # CoDe = MO-Pad (2026-11-27)
     RHO = json.load(open(S3 / "rl_task_rho.json"))
     RHO_AT = {"walk": ("$\\Delta_\\mathrm{prox}$", "prox"), "relay": ("$\\Delta_\\mathrm{skel}$", "skel"),
-              "cube": ("palm shift", "dt")}
+              "cube": ("proximal shift", "dt")}
     from fig_cad import usd_render
     from PIL import Image as _Image
     CADD = ROOT / "paper" / "figures" / "cad"
@@ -1183,7 +1183,7 @@ def table():
                          (MU_ + ", hydroelastic", st["friction, Drake hydro"]),
                          (MU_ + ", soft contact, hydroel.", st["friction softer pad, Drake hydro"]),
                          (MU_ + ", deformable pad", fem))),
-              ("Other commands, MJWarp", (("joint torque", pr["torque"]), ("close until touch", pr["touch"]),
+              ("Other commands, MJWarp", (("joint torque", pr["torque"]), ("touch-referenced closure", pr["touch"]),
                                   ("matched contact force (oracle)", pr["force"]))))  # MuJoCo-Warp; the retargeted
     # setpoint (Drake, experiment 27) is in the text (user, 2026-12-01)
 
@@ -1192,7 +1192,8 @@ def table():
             return "--"
         v = f"{100 * d[hh]['E']:.0f}"
         v = rf"\textbf{{{v}}}" if hh == "C" else v
-        return v  # no dagger for cells over fewer than 10 placements (user, 2026-12-03)
+        n = d[hh].get("pairs")  # valid pair count shown where it is small (user, 2026-12-03, after s1v17)
+        return v + (rf"$_{{n={n}}}$" if n is not None and n < 10 else "")
     # one table for the three 7 mm redesigns (user, 2026-12-01: Tables I and II merged): what each changes from O (mm),
     # how it distorts the measured effect in the power-grasp hold (%), and how far its own outcome lies from O's in the
     # setpoint tasks of Fig. 4 (%, point (hydroelastic); report/study3/data/outcome_dev.json)
