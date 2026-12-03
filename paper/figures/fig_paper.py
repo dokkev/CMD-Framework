@@ -1203,7 +1203,7 @@ def table():
     od, odh = odj["tasks"], odj["hydro"]
     HH = ("C", "S", "U")
     lines = [r"\begin{table}[t]", r"  \centering", r"  \footnotesize", r"  \setlength{\tabcolsep}{5pt}",
-             r"  \caption{The $7$\,mm redesigns: change from $O$, effect distortion $E$ in the power-grasp hold, and task deviation $|Y_H-Y_O|/|Y_O|$ of each setpoint task's outcome with the original interface}",
+             r"  \caption{The $7$\,mm redesigns: change from $O$, effect distortion $E$ in the power-grasp hold, and task deviation of each setpoint task}",
              r"  \label{tab:robust}", r"  \begin{tabular}{lccc}", r"    \toprule",
              r"    & \ourmethod{} & Skel. & Cov. \\", r"    \midrule",
              r"    \multicolumn{4}{l}{\textbf{Change from $O$ (mm)}} \\"]
