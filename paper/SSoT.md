@@ -96,7 +96,7 @@ model, the analysis and the design studies; Experiment holds simulation only.
 | contact-surface motion, c(q) | path of the distal-face point below the fingertip in the proximal-phalanx frame F_p |
 | contact Jacobian | not used in the paper (2026-12-02): say contact kinematics; J(q) stays the formal object of problem_formulation.md A.6.3 |
 | skeleton motion, r_C(q) | fingertip path written from the proximal link line |
-| Δ_contact, Δ_skel | their largest changes over [0, q_req], in mm |
+| Δ_contact, Δ_skel | their largest changes over [0, q_req], in mm. q_req is 'the flexion every design must reach', defined at first use; never q_max, which is each design's own reach (user, 2026-12-02) |
 | pole, P(q) | the point about which the distal phalanx rotates relative to the proximal one (finite pole). Introduced once with this gloss; "center of rotation" is not used as a second name |
 | face depth t | depth of a pad's contact face below the link line, set by the mounting rule |
 | the mounting rule | each pad at the shallowest depth clear of its joint hardware, no spacers |
