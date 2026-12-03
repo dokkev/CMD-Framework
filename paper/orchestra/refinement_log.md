@@ -794,3 +794,13 @@ Then (user, 2026-12-03): per-task rho from existing evals answers "Q3 is post ho
 deviation follows Delta_prox in rolling (0.85, n 11), Delta_skel in the dial (0.87, n 9) and the palm shift in the
 cube (0.90, n 11), the other measures weaker or of opposite sign; shown in Fig. 5 and cited in Q3, replacing the
 rival-rule sentences and the mixed-thickness cube rho 0.98.
+
+s1v16 (2026-12-03; v61: new abstract, Q2 force channel and oracle, Fig. 5 per-task rho, two-paragraph Conclusion
+with a refutation; 6 pages): (V3, F2, Invite) x 3; confidence 4; no flags. Feasibility now credits the stated
+refutation and the breadth of the simulation evidence; the 2 rests on: (all three) the hardware bridge is one task,
+one interface pair, no repetitions or statistical criterion; (all three) the task-to-motion mapping is still read off
+the same three tasks (per-task rho did not change this reading; CoDe worst on the dial); (2) D_O as a reference no 7 mm
+hand can realize, and CoDe optimized toward it; (2) baselines/sampling: Skeleton minimizes fingertip error only,
+correlation set sampled with prescribed Delta_prox; (1) no control-side baseline (the retargeting result in Q2 was not
+read as one); (2) simulator dependence of magnitudes, friction-only changes, force as the channel is what simulators
+model least reliably. References [6], [10] (and [3], [16]) flagged as unverified, not hallucinated.
