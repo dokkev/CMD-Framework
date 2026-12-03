@@ -852,3 +852,14 @@ surface's change in depth (Delta_t).
 Revised after s1v18 (user, 2026-12-03): touch-referenced closure removed from Table I and Q2 (the oracle covers
 contact information; rebuttal line in SSoT: it needs simulator contact detection, and a compliant interface makes
 contact onset gradual, not binary).
+
+s1v19 (2026-12-03; v64: touch-referenced closure dropped, number-audit fixes, fourth self-review; 6 pages):
+(V3, F2, Invite) x 3; confidence 4; no flags (r1 calls F2 'close to 3'). Common critiques, now stable across
+s1v17-s1v19: (all three) controller dependence (torque replay 11/37/28, Delta_skel also correlates): scope the claim
+to setpoint control; (all three) CoDe optimizes Delta_prox, so the independent evidence is the heuristically chosen
+correlation set (size, selection rule, decoupling, CIs); (all three) Q3's task-to-measure mapping read as post hoc,
+Delta_t not defined with the other measures, n = 9-11 unclear when three redesigns are named; (all three) O's own
+sim-to-sim gap as large as the Drake differences; (all three) no hardware data, thin Stage-2 plan; (two) contact
+stiffness / flexion-at-contact confound; retargeting has no number; Pareto rule not operational. New: r3 'CoDe' names
+the method, the hand and one redesign; r2 Isaac Lab defaults to PhysX (state the backend); r3 part of E on thick
+deformable pads may be a real physical change. No reviewer raised the removed touch-referenced closure.
