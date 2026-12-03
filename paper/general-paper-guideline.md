@@ -74,8 +74,8 @@ the draft (2026-11-24 to 2026-12-02), marked (Mingyo).
     itself, so the reader reaches the authors' conclusion step by step.
   - Present each design choice by the requirement it serves and the failure it prevents, so the reader
     sees why the system looks as it does before seeing how well it works (Chi et al., UMI).
-  - The subject is the design, the mechanism or the analysis, with the passive where the actor does not
-    matter.
+  - The subject is the design, the mechanism or the analysis, in the active voice ("The CFL places the pole
+    ..."). The passive only where the actor does not matter.
   - Classical results (kinematics, known relations) are cited and stated, never listed as our contribution.
 - **Results:**
   - Results are claims, not figure readings. They open with the questions they answer, and each paragraph
@@ -126,6 +126,21 @@ the draft (2026-11-24 to 2026-12-02), marked (Mingyo).
 
 ## 4. Reference papers for register
 
+- **Overall style (user, 2026-12-03):** Stephen King, *On Writing: A Memoir of the Craft* (2000; Korean
+  edition 『유혹하는 글쓰기』). The other references below set the technical register. King sets how the prose
+  reads:
+  - **Omit needless words.** Second draft = first draft − 10%. Cut what does not carry the point, however
+    well it sounds ("kill your darlings").
+  - **Plain words.** Use the first plain word that fits, not a fancier one. Vocabulary is not dressed up.
+  - **Few adverbs and qualifiers.** "The road to hell is paved with adverbs." A strong verb or a number
+    replaces an adverb (not "significantly reduces" but "reduces from 222% to 10%").
+  - **Active voice by default.** Use the passive only when the actor truly does not matter.
+  - **The paragraph is the unit.** Each paragraph has one point and the rhythm of the page depends on it.
+    Vary sentence length. Keep paragraphs short enough to see whole.
+  - **Write for one ideal reader.** Picture one specific reader (a smart colleague outside the subfield) and
+    ask whether they would follow and stay interested.
+  - **Draft with the door closed, rewrite with the door open.** The first draft gets the story out. The
+    rewrite asks what the story is and cuts everything that is not it.
 - **Engineering register:** Bhatia, Johnson and Mason, "Direct Drive Hands" (RSS 2019), and Wensing et al.,
   "Proprioceptive Actuator Design in the MIT Cheetah" (T-RO 2017). In both, a physical requirement motivates
   a principle, a metric from first principles makes it measurable, simple models explain the trade-off, and
