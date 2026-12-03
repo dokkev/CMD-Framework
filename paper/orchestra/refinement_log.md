@@ -770,3 +770,6 @@ sensing and highly accurate torque control, and retargeting "reduces, but does n
 8/86/72 -> 8/33/26, numbers not in the text); Delta_base presented as the design's reason with a 10 -> 17% ablation,
 not as "motivated" by the result; D_O measured with the new interface properties on O's own geometry.
 Not taken: hardware and deformable interfaces (Stage 2), skeleton-frame placement control, simulator spread.
+Then (user): the 10 -> 17% Delta_base ablation removed (design history invites attack; the design states the reason);
+Q3 compares rival rules: a single skeleton or pad measure picks the least-deviating redesign in at most two of three
+tasks, the motion at each task's contact in all three.
