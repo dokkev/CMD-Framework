@@ -1215,7 +1215,7 @@ def table():
         lines.append(rf"    \multicolumn{{4}}{{l}}{{\emph{{{g}}}}} \\")
         for name, d in rows_:
             lines.append(f"    \\quad {name} & " + " & ".join(cell(d, hh) for hh in HH) + r" \\")
-    lines += [r"    \midrule", r"    \multicolumn{4}{l}{\textbf{Task deviation (\%), point (hydroelastic)}} \\"]
+    lines += [r"    \midrule", r"    \multicolumn{4}{l}{\textbf{Task deviation (\%), Drake point (hydroelastic)}} \\"]
     for key, nm in (("pull", "Power-grasp hold"), ("acquire", "Grasp acquisition"), ("dial", "Pad-turned dial"),
                     ("pivot", "Box pivot")):
         dev = [f"{100 * od[key][h]['dev']:.0f} ({100 * odh[key][h]['dev']:.0f})" for h in HH]
