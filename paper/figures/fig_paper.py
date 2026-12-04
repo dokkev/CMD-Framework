@@ -1192,8 +1192,7 @@ def table():
             return "--"
         v = f"{100 * d[hh]['E']:.0f}"
         v = rf"\textbf{{{v}}}" if hh == "C" else v
-        n = d[hh].get("pairs")  # valid pair count shown where it is small (user, 2026-12-03, after s1v17)
-        return v + (rf"$_{{n={n}}}$" if n is not None and n < 10 else "")
+        return v  # no pair-count subscript (user, 2026-12-03, removed after adding it at s1v17)
     # one table for the three 7 mm redesigns (user, 2026-12-01: Tables I and II merged): what each changes from O (mm),
     # how it distorts the measured effect in the power-grasp hold (%), and how far its own outcome lies from O's in the
     # setpoint tasks of Fig. 4 (%, point (hydroelastic); report/study3/data/outcome_dev.json)
