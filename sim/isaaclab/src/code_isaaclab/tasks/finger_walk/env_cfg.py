@@ -19,8 +19,10 @@ from pathlib import Path
 
 import numpy as np
 
+import os
+
 import isaaclab.sim as sim_utils
-from isaaclab.assets import ArticulationCfg, RigidObjectCfg
+from isaaclab.assets import ArticulationCfg, AssetBaseCfg, RigidObjectCfg
 from isaaclab.envs import ManagerBasedRLEnvCfg
 from isaaclab.envs import mdp as base_mdp
 from isaaclab.managers import EventTermCfg, SceneEntityCfg
@@ -60,6 +62,11 @@ EPISODE_S = 10.0
 START_MAX_DEG = 25
 
 
+
+VIDEO_VISUALS = os.environ.get("CODE_VIDEO_VISUALS") == "1"
+"""Video clips only (``CODE_VIDEO_VISUALS=1``): the hand's visual meshes, a ground plane and a dome light. Off by
+default, so training and evaluation build the same collision-only scene as before."""
+
 @configclass
 class SceneCfg(InteractiveSceneCfg):
     num_envs: int = 4096
@@ -67,6 +74,8 @@ class SceneCfg(InteractiveSceneCfg):
     robot: ArticulationCfg = None
     object: RigidObjectCfg = None
     tip_touch: ContactSensorCfg = None
+    ground: AssetBaseCfg = None
+    light: AssetBaseCfg = None
 
 
 @configclass
@@ -175,10 +184,14 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
             ),
             init_state=RigidObjectCfg.InitialStateCfg(pos=tuple(float(v) for v in start), rot=_matrix_to_quat_xyzw(rot)),
         )  # fmt: skip
-        name = register_description_hand(f"finger_walk_{self.hand_key}_{profile.key()}", desc_path, obj,
+        name = register_description_hand(f"finger_walk_{self.hand_key}_{profile.key()}" + ("_vis" if VIDEO_VISUALS else ""), desc_path, obj,
                                          servo_saturation=(True, True), profile=profile, thumb_pad=True,
-                                         visuals=False, servo_colliders=("pip",))  # fmt: skip
+                                         visuals=VIDEO_VISUALS, servo_colliders=("pip",))  # fmt: skip
         spec = get_hand(name)
+        if VIDEO_VISUALS:
+            self.scene.ground = AssetBaseCfg(prim_path="/World/ground", spawn=sim_utils.GroundPlaneCfg())
+            self.scene.light = AssetBaseCfg(prim_path="/World/Light",
+                                            spawn=sim_utils.DomeLightCfg(intensity=2000.0, color=(0.75, 0.75, 0.75)))
         self.scene.robot = spec.robot_cfg.replace(
             init_state=spec.robot_cfg.init_state.replace(joint_pos=default_joint_pos(desc))
         )

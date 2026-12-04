@@ -11,7 +11,10 @@ from __future__ import annotations
 from pathlib import Path
 
 
-def write_dial_usd(path: Path, radius_m: float, thick_m: float, mass_kg: float, slide_m: float) -> Path:
+def write_dial_usd(path: Path, radius_m: float, thick_m: float, mass_kg: float, slide_m: float,
+                   visual: bool = False) -> Path:
+    """``visual``: also a visual-only copy of the disk (no collision, no mass), for video clips, where the viewer shows
+    visual geometry only."""
     from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics
 
     path = Path(path)
@@ -45,6 +48,19 @@ def write_dial_usd(path: Path, radius_m: float, thick_m: float, mass_kg: float, 
     mark.CreateSizeAttr(1.0)
     mark.AddTranslateOp().Set(Gf.Vec3d(radius_m * 0.6, 0.0, thick_m + 0.0005))
     mark.AddScaleOp().Set(Gf.Vec3f(radius_m * 0.8, 0.003, 0.001))
+    if visual:
+        look = UsdGeom.Cylinder.Define(stage, "/dial/disk/visual")
+        look.CreateRadiusAttr(radius_m)
+        look.CreateHeightAttr(thick_m)
+        look.CreateAxisAttr("Z")
+        look.AddTranslateOp().Set(Gf.Vec3d(0.0, 0.0, thick_m / 2))
+        look.CreateDisplayColorAttr([Gf.Vec3f(0.85, 0.62, 0.35)])
+        mark.CreateDisplayColorAttr([Gf.Vec3f(0.15, 0.15, 0.15)])
+        under = UsdGeom.Cube.Define(stage, "/dial/disk/marker_under")  # the mark seen from the hand's side
+        under.CreateSizeAttr(1.0)
+        under.AddTranslateOp().Set(Gf.Vec3d(radius_m * 0.6, 0.0, -0.0005))
+        under.AddScaleOp().Set(Gf.Vec3f(radius_m * 0.8, 0.003, 0.001))
+        under.CreateDisplayColorAttr([Gf.Vec3f(0.15, 0.15, 0.15)])
     del disk
 
     def joint(kind, name, b0, b1):

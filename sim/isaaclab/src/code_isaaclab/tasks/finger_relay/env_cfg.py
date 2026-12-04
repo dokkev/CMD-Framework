@@ -25,7 +25,7 @@ import numpy as np
 
 import isaaclab.sim as sim_utils
 from isaaclab.actuators import ImplicitActuatorCfg
-from isaaclab.assets import ArticulationCfg, RigidObjectCfg
+from isaaclab.assets import ArticulationCfg, AssetBaseCfg, RigidObjectCfg
 from isaaclab.envs import ManagerBasedRLEnvCfg
 from isaaclab.envs import mdp as base_mdp
 from isaaclab.managers import EventTermCfg, SceneEntityCfg
@@ -100,6 +100,11 @@ def default_joint_pos(desc: Description) -> dict[str, float]:
     return pose
 
 
+
+VIDEO_VISUALS = os.environ.get("CODE_VIDEO_VISUALS") == "1"
+"""Video clips only (``CODE_VIDEO_VISUALS=1``): the hand's visual meshes, a ground plane and a dome light. Off by
+default, so training and evaluation build the same collision-only scene as before."""
+
 @configclass
 class SceneCfg(InteractiveSceneCfg):
     num_envs: int = 4096
@@ -107,6 +112,8 @@ class SceneCfg(InteractiveSceneCfg):
     robot: ArticulationCfg = None
     dial: ArticulationCfg = None
     tip_touch: ContactSensorCfg = None
+    ground: AssetBaseCfg = None
+    light: AssetBaseCfg = None
 
 
 @configclass
@@ -198,10 +205,14 @@ class FingerRelayEnvCfg(ManagerBasedRLEnvCfg):
         desc = Description.load(desc_path)
         profile = PadProfile("dome1x1", crown_mm=1.0, crown_wid_mm=1.0)
         dummy = RigidObjectCfg(prim_path="{ENV_REGEX_NS}/unused", spawn=None)
-        name = register_description_hand(f"finger_relay_{self.hand_key}_{profile.key()}", desc_path, dummy,
+        name = register_description_hand(f"finger_relay_{self.hand_key}_{profile.key()}" + ("_vis" if VIDEO_VISUALS else ""), desc_path, dummy,
                                          servo_saturation=(True, True), profile=profile, thumb_pad=True,
-                                         visuals=False, servo_colliders=("pip",))  # fmt: skip
+                                         visuals=VIDEO_VISUALS, servo_colliders=("pip",))  # fmt: skip
         spec = get_hand(name)
+        if VIDEO_VISUALS:
+            self.scene.ground = AssetBaseCfg(prim_path="/World/ground", spawn=sim_utils.GroundPlaneCfg())
+            self.scene.light = AssetBaseCfg(prim_path="/World/Light",
+                                            spawn=sim_utils.DomeLightCfg(intensity=2000.0, color=(0.75, 0.75, 0.75)))
         self.scene.robot = spec.robot_cfg.replace(
             init_state=spec.robot_cfg.init_state.replace(joint_pos=default_joint_pos(desc))
         )
@@ -269,7 +280,9 @@ def mdp_usd_path() -> Path:
     from .dial_usd import write_dial_usd
 
     tag = f"r{RADIUS_M * 1e3:g}_t{THICK_M * 1e3:g}_m{DIAL_MASS_KG * 1e3:g}_s{SLIDE_M * 1e3:g}"
-    return write_dial_usd(ASSET / f"relay_dial_{tag}.usda", RADIUS_M, THICK_M, DIAL_MASS_KG, SLIDE_M)
+    vis = "_vis" if VIDEO_VISUALS else ""
+    return write_dial_usd(ASSET / f"relay_dial_{tag}{vis}.usda", RADIUS_M, THICK_M, DIAL_MASS_KG, SLIDE_M,
+                          visual=VIDEO_VISUALS)
 
 
 @configclass
