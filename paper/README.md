@@ -19,9 +19,17 @@ Scope (RSS 2027 Stage 1): hypotheses H1–H4. Studies 0–2 are the computationa
 ## Manuscript
 
 The LaTeX lives in the private repo `dokkev/ContactCentricDesign-RSS2027`, synced with Overleaf, cloned at
-`../ContactCentricDesign-RSS2027` (sibling of this repo). It is the only copy of the manuscript: edit it
-there or on Overleaf, and pull before editing. Figures are copied from `report/` by `paper/sync_figures.sh`
-(PNG only; `crop_figures.py` cuts compact strips from the report figures until they are redrawn).
+`../ContactCentricDesign-RSS2027` (sibling of this repo). Prose (`main.tex`, `sections/0*.tex`) may be edited either
+on Overleaf or locally, while generated figures (`figures/`), generated tables (`sections/table_*.tex`), and verified
+bibliography metadata (`lit_review/refs.bib`) are synchronized bidirectionally via [`sync.sh`](sync.sh) (backed by `scripts/sync_paper.py`):
+
+```bash
+bash paper/sync.sh                  # pull Overleaf + 1-way figure/table build + bib sync + audit + push Overleaf
+bash paper/sync.sh fig1 fig4        # rebuild/push only selected targets (fig1, fig2, fig3, fig4, rl, table)
+bash paper/sync.sh --pull-only      # pull Overleaf + reverse-sync references.bib + audit only
+bash paper/sync.sh --no-build       # bidirectional Overleaf sync only (skip rebuilding figures)
+bash paper/sync.sh --no-push        # pull + build + audit locally without committing/pushing Overleaf
+```
 Target: RSS 2027 extended abstract, **6 pages = 5 pages of content + 1 page of references**. As of
 2026-11-21 the content ends on page 5 (≈3,700 words) and the references on page 6, so any addition must
 be paid for by a cut. The manuscript `references.bib` has no URL/DOI fields (page limit); the verified

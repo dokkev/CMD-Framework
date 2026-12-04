@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 dest = Path(sys.argv[1])
 dest.mkdir(parents=True, exist_ok=True)
 
