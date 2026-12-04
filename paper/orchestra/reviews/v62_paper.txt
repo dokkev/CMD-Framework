@@ -1,0 +1,337 @@
+    Keep in Touch: Contact-Centric Hand Design for
+               Dexterous Manipulation
+                                        Author Names Omitted for Anonymous Review
+
+
+   Abstract—Contact interfaces shape how a hand acts on objects.
+Integrating a new one usually requires redesigning the finger,
+which changes how a policy acts on the object and distorts
+the measured effect of the interface. We propose contact-centric
+design (CoDe), which places the finger joint’s center of rotation
+relative to the contact surfaces so that a redesign accommodates
+a thicker interface while preserving the motion of the contact
+surfaces rather than of the skeleton. The CoDe Hand uses
+a crossed four-bar linkage driven by an off-joint servo. In
+simulation, changes in contact motion predict the distortion more
+strongly than changes in skeleton motion. For a 7 mm interface,
+CoDe limits the median distortion to 10%, compared with 222%
+for a skeleton-preserving redesign and 124% for a coverage-
+optimized one. The ordering holds across two simulators and
+contact models. Matching contact forces removes most of the
+distortion, and CoDe reduces it without contact-force feedback.
+Learned policies run unchanged deviate least on the redesign
+that preserves the motion at their task’s contact.
+
+                         I. Introduction
+   How can we identify suitable contact interfaces for a given
+set of tasks? As the last physical layer through which a policy
+acts on the world, contact interfaces shape how every contact
+deforms, sticks, slips and rolls [7, 24, 14, 28]. Answering this      Fig. 1. Contact-centric design. (a) Hardware prototype of the CoDe Hand
+question requires comparing interfaces of different geometries        as the original hand, its joint, and a policy learned on it. (b) A new contact
+and physical properties. Integrating new contact interfaces           interface. (c) Redesign for the new interface (dashed: the original hand). A
+                                                                      skeleton-centric redesign keeps the links and lets the contact surfaces drift.
+typically involves customizing them for the finger [29] or            Contact-centric design keeps the contact surfaces’ motion and lets the skeleton
+redesigning the finger around them. The finger is usually             change. (d) The same policy on the redesigned hands.
+redesigned [4, 13, 15], since its rigid links tend to be easier
+to change than a sensorized or compliant interface. However,
+finger redesign often changes the finger’s kinematics and thus        the links. This gives thicker interfaces clearance and leaves the
+how a learned policy acts on an object, which distorts the            skeleton free to change. The CoDe Hand realizes this design
+measured effect of the interface.                                     with a crossed four-bar linkage (CFL) and off-joint commercial
+   Retargeting, policy adaptation and cross-embodiment learn-         smart servos, which keep the platform accessible (Fig. 1).
+ing compensate for such kinematic changes on the control
+                                                                        Our contributions are:
+side [12, 21, 20, 27], but the policy then changes with the
+interface, adding another source of variation to the measured            • Contact-centric articulation design: a design that places
+interface effect. From a hardware perspective, a redesign faces            the joint’s center of rotation relative to the contact sur-
+a choice: when the interface depth changes, it cannot preserve             faces to accommodate new interfaces while preserving
+both how the contact surfaces move (contact motion) and                    contact motion.
+how the links move (skeleton motion). Retargeting and finger             • The CoDe Hand: a built, servo-driven platform for
+redesign usually take the skeleton as the reference [12, 21, 9].           contact-interface studies that accepts thicker exchangeable
+Which motion should a redesign preserve so that, without                   interfaces than servo-at-joint fingers and preserves contact
+adapting the policy, the interface’s effect is measured with               motion across them.
+minimal distortion?                                                      • Contact motion as the redesign criterion: evidence
+   Our insight is that a redesign that frees the joint from a fixed        that, without adapting the control, distortion in measured
+pin can keep the finger’s contact motion under a thicker inter-            interface effects follows changes in contact motion rather
+face, so that less retargeting and policy adaptation is needed.            than skeleton motion, and that a learned policy deviates
+We therefore introduce Contact-centric Design (CoDe), which                least on the redesign that preserves its task’s contact
+designs the articulation around the contact surfaces rather than           surfaces.
+                                                                                 by q about a point p(q), the finite-displacement pole [5, 19].
+                                                                                 Unlike a revolute joint’s fixed axis, the pole of a rolling-contact
+                                                                                 joint or linkage can move independently of any physical pivot.
+                                                                                    Pole placement governs both interface clearance and contact
+                                                                                 motion (Fig. 2(b)). For two contact surfaces at equal depth
+                                                                                 t below the link line (the line through the joints of the
+                                                                                 extended finger), with the pole horizontally centered between
+                                                                                 their facing ends, flexing without collision up to the required
+                                                                                 flexion qreq needs a gap G satisfying
+                                                                                                                            q
+                                                                                               G ≥ max 2 [ t − pz (q) ]+ tan ,                  (1)
+                                                                                                  0<q≤qreq                  2
+                                                                                 where pz (q) is the pole’s depth below the link line. Moving
+                                                                                 the pole toward the contact surfaces reduces the required gap.
+                                                                                    In a frame fixed to the proximal contact surface, a distal
+                                                                                 contact point starting at c0 moves as c(q) = p(q) + Rq (c0 −
+                                                                                 p(q)), where Rq rotates by q. For a reference design M0 and
+Fig. 2.     Pole placement governs interface clearance and contact motion.       a redesign M with the same extended finger length and initial
+(a) Poles each mechanism can reach for q ∈ [0, 120◦ ]. A revolute joint’s        contact point c0 ,
+pole stays at its axis, here on the link line. A rolling-contact joint (RCJ)
+keeps its pole at most r tan(q/4) below the rollers’ contact point, with r the                                            q
+roller radius. The crossed four-bar linkage (CFL) reaches the contact surfaces
+                                                                                            ∥c(M, q) − c(M0 , q)∥ = 2 sin ∥∆p(q)∥,          (2)
+                                                                                                                          2
+of thick interfaces. (b) The CFL finger at q = 0, with pivots A, A′ on
+the proximal phalanx and B, B ′ on the distal one (grey: their clearance),       where ∆p(q) = p(M, q) − p(M0 , q). Preserving the pole
+contact-surface depth t, gap G, contact point c(q), fingertip s(q) and pole      relative to the proximal contact surface thus preserves contact
+p(q) (dotted: their paths in flexion). Dashed: the proximal contact surface of
+an interface deeper by ∆t.                                                       motion.
+                                                                                    As the contact surface deepens, keeping the pole in place
+                                                                                 relative to it changes the skeleton motion (Fig. 2(b)). CoDe
+                            II. Related Work                                     prioritizes contact motion over skeleton motion. The pivot of
+   Prior hands make room for interfaces or use compact                           a revolute joint and the rolling geometry of a rolling-contact
+joints: tendon and linkage drives take the actuators off the                     joint constrain where their pole can lie (Fig. 2(a)). A linkage
+joints [6, 17], rolling-contact and crossed four-bar joints give                 can place its pole near the contact surfaces while keeping its
+polycentric articulation [16, 25, 3, 2], and remote-center-of-                   pivots outside the interfaces. We therefore adopt a crossed four-
+motion fingers carry thick skin across their joints [13, 15].                    bar linkage (CFL) [3].
+They free space at the joints or carry the interface across them,                B. Finger Design and Optimization
+but do not address which motion a finger must keep when its
+interface changes. Other work adapts the hand, the policy or                        The CoDe finger uses a CFL at the PIP joint (Fig. 2(b)).
+the interface: co-design reshapes the hand for a task [26, 10],                  Its PIP servo sits on the dorsal side of the proximal phalanx,
+cross-embodiment learning adapts the policy to a changed                         freeing the palmar space that servos at the joints occupy on
+hand [11, 27], and a shared tool fixes the interface across                      accessible hand platforms [23, 1, 6]. The servo drives link
+robots [22]. Each adaptation comes with the interface change,                    A′ B, which with AB ′ sets the distal phalanx pose by loop
+so the interface’s effect cannot be measured apart from it. We                   closure [18], and the MCP joint is driven directly.
+instead change only the interface and redesign the finger to                        We score interface clearance by coverage. At flexion q,
+keep its contact motion, so that commands and learned policies                   the extended contact surfaces intersect at a point X, and an
+can be reused to measure the interface’s effect.                                 inscribed cylinder touches both surfaces at the same distance
+                                                                                 s from X (Fig. 3(b)). With T1 and T2 the ranges of s over
+                     III. Contact-Centric Design                                 which each surface is available, the coverage is
+   To enable policy reuse, CoDe redesigns the finger to ac-                                                     2|T1 ∩ T2 |
+commodate new contact interfaces while minimizing changes                                              C(q) =               ,                   (3)
+                                                                                                                   ℓ(q)
+in contact motion.
+                                                                                 where ℓ(q) is the finger length along its phalanges and the
+A. Contact-Centric Articulation Design                                           factor 2 counts both surfaces. C̄ is its mean at 90◦ , qreq
+   In a revolute joint, thicker contact interfaces require a larger              and their midpoint. We measure the change in motion from
+gap to achieve the same flexion, leaving less of the phalanges                   a reference design M0 to a redesign M as the maximum
+for contact. This trade-off depends on the location of the center                distance between corresponding points at matched flexion over
+of rotation. In planar motion, the distal phalanx reaches any                    0 ≤ q ≤ qreq . ∆skel is taken at the fingertip s(q) relative to the
+nonzero flexion q from its extended configuration by a rotation                  hand. ∆prox is taken at c(q) relative to the proximal contact
+Fig. 3. Comparison of coverage and contact motion across four articulation mechanisms. (a) The highest-coverage design of each mechanism for 7 mm
+interfaces at qreq = 120◦ . (b) How coverage is scored (Eq. (3)): the pads hold an inscribed cylinder over T = T1 ∩ T2 at each pose. (c) The highest
+coverage for every interface thickness and required flexion. (d) ∆prox of each mechanism’s redesign, the highest-coverage design on its Pareto front. Dashed:
+the fixed-axis bound of Eq. (6), which holds from the same initial contact point (an at-joint design below it starts elsewhere). ×: infeasible.
+
+
+
+surface, and ∆base at c(q) relative to the hand, for objects the                Wherever the RCJ is feasible, it covers less than the CFL,
+palm supports (Sec. IV).                                                        which suggests that pole mobility alone is insufficient. By
+  For a given interface thickness h and required flexion qreq ,                 placing the pole near the contact surfaces, the CFL improves
+we formulate the design problem as                                              coverage over the at-joint design by 2.4–14.6 percentage points
+                                                                                in all ten conditions where both are feasible.
+                  min     f(M )
+                   M                                                               For a revolute joint whose axis keeps its depth relative to
+           subject to fixed extended finger length,                             the hand, a change ∆t in interface depth shifts the pole by
+                      fixed servo model,                                 (4)    ∆t relative to the contact surface. For matched initial contact
+                                                                                points, Eq. (2) then gives
+                      collision-free flexion to qreq ,                                                             qreq
+                      mechanism-specific constraints.                                               ∆prox ≥ 2 sin       |∆t|.               (6)
+                                                                                                                    2
+Three design approaches differ only in their objectives:                        The RCJ’s ∆prox falls below this bound in most conditions,
+                                                                               and the CFL achieves the lowest ∆prox in all nine redesign
+           
+           (−C̄(M ),                            Coverage,                      conditions (Fig. 3(d)). Together, the two comparisons support
+                                   )
+  f(M ) =      ∆skel (M ), −C̄(M ) ,             Skeleton,                      the design principle of Sec. III-A: placing the pole relative
+           
+           (                                 )                                 to the contact surfaces helps accommodate thicker interfaces
+               ∆prox (M ), ∆base (M ), −C̄(M ) , CoDe.
+                                                           (5)                  while minimizing changes in contact motion.
+Skeleton seeks to preserve skeleton motion and CoDe contact                                             IV. Experiments
+motion, both alongside coverage. We solve the problem for                          We examine whether preserving contact motion during
+each objective with NSGA-II [8]. From each front, we select                     finger redesign helps isolate the effects of contact interfaces
+the design that best preserves its target motion without a                      and reuse learned policies. We ask three questions. Which
+substantial loss of coverage.                                                   changes in motion account for the distortion of a measured
+C. Comparison of Articulation Mechanisms                                        interface effect (Q1)? How does the distortion arise, and does it
+                                                                                hold across contact conditions (Q2)? Which motion should be
+   We compare four mechanisms under the requirements of                         preserved to reuse a learned policy on a redesigned hand (Q3)?
+Eq. (4): a servo-at-joint revolute joint (at-joint), its belt-                  We present preliminary results in simulation, in MuJoCo Warp
+driven counterpart (remote), an equal-radius rolling-contact                    (MJWarp) and Drake. Fig. 1(a) shows the physical prototype
+joint (RCJ) [16], and the CFL (Fig. 3(a)). The remote design                    of the CoDe Hand.
+isolates the effect of servo placement. Interfaces are 3, 5, 7
+and 9 mm thick, with qreq ∈ {90◦ , 120◦ , 150◦ }. We compare                    A. Setup
+clearance on each mechanism’s Coverage design. For contact                           a) Hand designs: The original hand O uses CFL fingers
+motion, we redesign each mechanism from its own 3 mm Cov-                       with 3 mm contact interfaces. We redesign the fingers for 5, 7
+erage design with the CoDe objective and compare the highest-                   and 9 mm interfaces at qreq = 120◦ with the design problem
+coverage design on each Pareto front, so that no mechanism                      of Eq. (4). Each objective of Eq. (5) yields one optimized
+sacrifices coverage for contact motion.                                         redesign, named after it: Coverage, Skeleton and CoDe. To
+   Relocating the servo frees space but does not change the gap                 separate the effects of contact and skeleton motion, we also
+that a fixed joint axis requires. The remote design matches or                  optimize a correlation set from the same design problem, with
+exceeds the CFL’s coverage only at smaller flexion and thick-                   ∆prox held at chosen levels and ∆skel varied. Skeleton and
+ness. Beyond them, the gap limits the remote design (Fig. 3(c)).                CoDe are not part of this set.
+                                                                                                     TABLE I
+      b) Command and effect distortion: Each hand runs the          The 7 mm redesigns: change from O, effect distortion E in the power-grasp
+impedance setpoint of the original hand O, a target flexion         hold, and task deviation |YH − YO |/|YO | of each setpoint task’s outcome
+held at a joint stiffness, on the same object placements under                               with the original interface
+two interface conditions. Unless otherwise stated, we change
+the coefficient of friction from 1.3 to 2.0. Let DH denote                                                   CoDe        Skel.       Cov.
+the difference in task outcome between the two interface             Change from O (mm)
+                                                                      ∆prox                                   1.1         6.6        3.9
+conditions on hand H. We use DO as the reference interface            ∆base                                   1.1         4.0        4.3
+effect, measured with the new interface properties on the             ∆skel                                   4.8         0.3        3.4
+original hand’s own geometry, since the control was made             Effect distortion E (%), power-grasp hold
+for O. We define the effect distortion of a redesigned hand          MJWarp, point contact
+as E = median |DH − DO |/|DO |, taken over placements for              µ 1.3 → 2.0                           10          222         124
+                                                                       k 2.5 → 1 kN/m                         8          239         173
+which |DO | exceeds the task’s resolution. A reversal of the           µ 1.3 → 2.0, soft contact             10          208         129
+effect’s sign gives |DH −DO |/|DO | > 100% at that placement.        Drake
+As a reference, O under a perturbed command gives E ≤ 6%.              µ 1.3 → 2.0, point                     8           86          72
+                                                                       µ 1.3 → 2.0, hydroelastic             13          388         254
+      c) Tasks with prescribed commands: Our main task is a            µ 1.3 → 2.0, soft contact, hydroel.   17          490         347
+power-grasp hold: three fingers close on a cylinder, and a rising      µ 1.3 → 2.0, deformable pad           21          159         103
+load pulls it out of the grasp. We perform this task on the full     Other commands, MJWarp
+                                                                       joint torque                          11           37          28
+hand in Isaac Lab with MJWarp under point contact. We repeat           close until touch                     14           16          20
+the pull-out task with a single finger in Drake under point and        matched contact force (oracle)        2            10          7
+hydroelastic contact and consider three additional tasks: grasp      Task deviation (%), point (hydroelastic)
+acquisition (drawing a cylinder into the grasp), a pad-turned          Power-grasp hold                     8 (17)    113 (239)    92 (174)
+dial (a sprung dial turned by the distal pad) and a box pivot          Grasp acquisition                   15 (15)     65 (67)      71 (64)
+                                                                       Pad-turned dial                      11 (6)     31 (22)      33 (18)
+(dragging the box’s top).                                              Box pivot                             4 (4)     13 (12)      10 (11)
+      d) Tasks with learned policies: To examine policy reuse,
+we train PPO policies on the original hand O in MJWarp
+for three tasks: rolling a cylinder along the pads, turning a
+dial with the fingertip, and rotating a cube with the whole               b) Q2: Contact motion distorts the effect through the
+hand. Each policy is then evaluated on the redesigned hands, in     contact force: Changes in contact motion alter the contact
+MJWarp and in Drake, without further training or adaptation.        force that a reused command produces. Matching the contact
+      e) Predictions: If the contact motion sets the distortion,    force removes most of the distortion (Table I, oracle), so the
+E rises with ∆prox after controlling for ∆skel and does not         contact force carries most of it. This oracle requires contact-
+follow ∆skel (Q1). The distortion should act mainly through         force feedback that is not available from joint sensing alone. In
+the contact force, which a reused command does not control          a contact-rich grasp, joint torques reach the contacts through
+(Q2). A policy deviates least on the redesign that preserves the    τ = J ⊤ f , with J the contact Jacobian. With more contact-
+motion its task uses (Q3). Either outcome is possible: Skeleton     force components than joints, J ⊤ has a null space, so the
+changes O’s fingertip path by 0.3 mm, less than CoDe changes        torques fix f only up to internal forces that the contact
+its contact motion (1.1 mm).                                        geometry sets. Without force feedback, the distortion remains.
+                                                                    Under reused joint torques, ∆prox still correlates with E after
+B. Results                                                          accounting for differences in contact force (partial ρ = 0.80),
+     a) Q1: Contact motion predicts the distortion of mea-          and retargeting the setpoint to restore the original contact
+sured interface effects: Redesigning the finger can reverse the     location reduces the distortion but does not remove it. CoDe
+measured effect of an interface. A more compliant interface         keeps the distortion small without force feedback. The ordering
+reduces the pull-out load on O by 41%. CoDe measures a              of the redesigns persists across interface properties, contact
+similar 39% reduction, but Coverage reports a 48% increase.         models including a deformable pad, and commands (Table I).
+   Preserving skeleton motion alone does not prevent this              The relevant contact motion also depends on how the object
+distortion. Although Skeleton keeps the original fingertip path     is constrained. When the object is placed relative to the
+within 0.3 mm, its contact motion differs by 6.6 mm, and its        proximal contact surface, the distortion follows ∆prox . When it
+distortion exceeds Coverage’s at 7 mm (222% versus 124%).           is fixed relative to the palm, the distortion instead follows ∆base
+   Across the correlation set, changes in contact motion predict    (partial ρ = 0.68). Preserving the relative motion between the
+the effect distortion even after accounting for changes in skele-   two finger surfaces is therefore insufficient when the object
+ton motion (partial ρ = 0.86–0.91, Holm-corrected p < 0.001         also interacts with the palm, which is why CoDe’s objective
+in every MJWarp test). Under reused joint torques, the skeleton     includes ∆base (Eq. (5)).
+change is also correlated with E. The relationship holds in               c) Q3: Policy reuse depends on task-relevant contact mo-
+the four Drake tasks under both contact models, though not          tion: Where each task contacts the hand predicts which motion
+significantly in the dial and pivot (Fig. 4). CoDe limits the       its deviation follows: the pads’ relative motion (∆prox ) when
+distortion to 4% at 5 mm, 10% at 7 mm and 38% at 9 mm.              rolling a cylinder between them, the fingertip path (∆skel ) when
+Fig. 4. Effect distortion is more strongly associated with changes in contact motion than with changes in skeleton motion across the evaluated tasks. The
+effect distortion E of every 7 mm redesign in four setpoint tasks (friction 1.3 → 2.0) against its changes ∆prox and ∆skel . ρ: Spearman correlation over the
+correlation set (grey) and Coverage (∗ : p < 0.05).
+
+
+
+                                                                                  Contact-centric design addresses this by placing the pole
+                                                                                  relative to the contact surfaces, which gives thicker interfaces
+                                                                                  clearance while preserving contact motion. In simulation, the
+                                                                                  distortion follows the change in contact motion rather than
+                                                                                  skeleton motion, acts mainly through contact forces that the
+                                                                                  policy cannot set without force feedback, and stays small on
+                                                                                  CoDe without such feedback. Learned policies deviate least
+                                                                                  where their task’s contact is preserved. Contact interfaces such
+                                                                                  as tactile skins and compliant pads can thus be compared on
+                                                                                  a shared hand under the same control.
+                                                                                     The evidence is simulated, the finger is planar, and the dis-
+                                                                                  tortion grows at 9 mm (38%). Next, we compare two physical
+                                                                                  interfaces of equal thickness in repeated pull-out trials on the
+Fig. 5. Where a task touches the finger determines how far a policy learned
+on O departs from O’s score on a redesign. Each policy runs unchanged on          built hand with its original, CoDe and Skeleton fingers. A
+the 7 mm redesigns in MJWarp, where it was trained, and in Drake (solid:          larger distortion on CoDe than on Skeleton would refute the
+hydroelastic, light: point). Bars: task deviation from O in the same simulator,   principle. A policy learned on the original hand then tests the
+|YH − YO |/|YO | of the score (distance, dial turn, cube turn), mean over
+five training seeds that learned the task on O. Grey: O’s own deviation from      task-to-motion prediction on a new task.
+MJWarp to Drake. ρ: over the 7 mm redesigns, of the MJWarp deviation with
+the change at each task’s contact.
+
+
+
+turning a dial with the fingertip, and the proximal surfaces’
+place relative to the palm when rotating a cube in the whole
+hand. If the skeleton alone mattered, Skeleton would deviate
+least in every task. Instead, the least-deviating redesign changes
+with the task as predicted (Fig. 5). Skeleton deviates by 98%
+in rolling despite matching the original fingertip path. In dial
+turning, where the fingertip is the contact surface, Skeleton
+deviates least and CoDe, which changes the fingertip path to
+preserve contact motion, deviates most. In cube rotation, CoDe
+deviates least: its proximal surface moves by 1 mm, the others’
+by 4 mm. Across the 7 mm redesigns, each task’s deviation
+follows its predicted measure (ρ = 0.85–0.90), while the other
+measures are weaker or of opposite sign. The redesigns rank
+the same way in Drake under both contact models.
+                              V. Conclusion
+  Redesigning a finger for a new contact interface changes
+how a policy acts on the world through it, confounding the
+measured effect of the interface with that of the redesign.
+                          References                              [19] Richard M. Murray et al. A Mathematical Introduction
+                                                                       to Robotic Manipulation. CRC Press, 1994.
+ [1] Michael Ahn et al. ROBEL: Robotics benchmarks for            [20] Austin Patel and Shuran Song. GET-Zero: Graph embod-
+     learning with low-cost robots. In CoRL, 2019.                     iment transformer for zero-shot embodiment generaliza-
+ [2] Guochao Bai and Nicolas Rojas. Self-adaptive mono-                tion. arXiv preprint arXiv:2407.15002, 2024.
+     lithic anthropomorphic finger with teeth-guided compli-      [21] Yuzhe Qin, Wei Yang, Binghao Huang, Karl Van Wyk,
+     ant cross-four-bar joints for underactuated hands. In             Hao Su, Xiaolong Wang, Yu-Wei Chao, and Dieter Fox.
+     IEEE-RAS Humanoids, 2018.                                         AnyTeleop: A general vision-based dexterous robot arm-
+ [3] Guochao Bai et al. A two-fingered anthropomorphic                 hand teleoperation system. In Robotics: Science and
+     robotic hand with contact-aided cross four-bar mecha-             Systems (RSS), 2023.
+     nisms as finger joints. In Biomimetic and Biohybrid          [22] Mingyo Seo, H. Andy Park, Shenli Yuan, Yuke Zhu,
+     Systems (Living Machines 2016), 2016.                             and Luis Sentis. LEGATO: Cross-embodiment imitation
+ [4] Raunaq Bhirangi et al. All the feels: A dexterous                 using a grasping tool. IEEE Robot. Autom. Lett., 2025.
+     hand with large-area tactile sensing. arXiv preprint         [23] Kenneth Shaw et al. LEAP Hand: Low-cost, efficient, and
+     arXiv:2210.15658, 2022.                                           anthropomorphic hand for robot learning. In Robotics:
+ [5] Oene Bottema and Bernard Roth. Theoretical Kinematics.            Science and Systems (RSS), 2023.
+     North-Holland, 1979.                                         [24] Karun B. Shimoga and Andrew A. Goldenberg. Soft
+ [6] Clemens C. Christoph et al. ORCA: An open-source,                 robotic fingertips. Part I: A comparison of construction
+     reliable, cost-effective, anthropomorphic robotic hand for        materials; Part II: Modeling and impedance regulation.
+     uninterrupted dexterous task learning. In IEEE/RSJ                Int. J. Robot. Res., 1996.
+     IROS, 2025.                                                  [25] Yasunori Toshimitsu et al. Getting the ball rolling:
+ [7] Mark R. Cutkosky et al. Skin materials for robotic                Learning a dexterous policy for a biomimetic tendon-
+     fingers. In IEEE ICRA, 1987.                                      driven hand with rolling contact joints. In IEEE-RAS
+ [8] Kalyanmoy Deb et al. A fast and elitist multiobjective            Humanoids, 2023.
+     genetic algorithm: NSGA-II. IEEE Trans. Evol. Comput.,       [26] Jie Xu et al. An end-to-end differentiable framework for
+     2002.                                                             contact-aware robot design. In Robotics: Science and
+ [9] Jana Egli, Benedek Forrai, Thomas Buchner, Jiangtao Su,           Systems (RSS), 2021.
+     Xiaodong Chen, and Robert K. Katzschmann. Sensorized         [27] Haoqi Yuan et al. Cross-embodiment dexterous grasping
+     soft skin for dexterous robotic hands. In IEEE ICRA,              with reinforcement learning. In ICLR, 2025.
+     2024.                                                        [28] Wenzhen Yuan et al. GelSight: High-resolution robot tac-
+[10] Kehlani Fay et al. House of Dextra: Cross-embodied co-            tile sensors for estimating geometry and force. Sensors,
+     design for dexterous hands. In ICLR, 2026.                        2017.
+[11] Agrim Gupta et al. MetaMorph: Learning universal             [29] Jialiang Zhao and Edward H. Adelson. GelSight Svelte:
+     controllers with transformers. In ICLR, 2022.                     A human finger-shaped single-camera tactile robot finger
+[12] Ankur Handa, Karl Van Wyk, Wei Yang, Jacky Liang,                 with large sensing coverage and proprioceptive sensing.
+     Yu-Wei Chao, Qian Wan, Stan Birchfield, Nathan Ratliff,           In IEEE/RSJ IROS, 2023.
+     and Dieter Fox. DexPilot: Vision-based teleoperation of
+     dexterous robotic hand-arm system. In IEEE ICRA, pages
+     9164–9170, 2020.
+[13] Chincheng Hsu, Alexander Schmitz, Kosuke Kusayanagi,
+     and Shigeki Sugano. Robot finger with remote center of
+     motion mechanism for covering joints with thick skin. In
+     IEEE/RSJ IROS, pages 3172–3178, 2019.
+[14] Imin Kao et al. Contact modeling and manipulation. In
+     Springer Handbook of Robotics. 2nd edition, 2016.
+[15] Gagan Khullar et al. A multi-fingered robot hand with
+     remote center of motion mechanisms for covering joints
+     with soft skin. In IEEE ROBIO, pages 564–570, 2021.
+[16] Sang-hun Kim et al. Force characteristics of rolling
+     contact joint for compact structure. In IEEE BioRob,
+     2016.
+[17] Uikyum Kim et al. Integrated linkage-driven dexterous
+     anthropomorphic robotic hand. Nature Communications,
+     2021.
+[18] J. Michael McCarthy and Gim Song Soh. Geometric
+     Design of Linkages. Springer, 2nd edition, 2011.
+

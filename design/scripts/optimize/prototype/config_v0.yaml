@@ -1,0 +1,7 @@
+# Prototype v0 (2026-11-19): the setting fitted to the Onshape CAD
+# (core/morphology/code_hand/prototype.yaml), as config.yaml holds it: 8 mm
+# pivots, 4 mm pads, both alignments, the pivots' shares around the CAD's, two
+# objectives. Only what differs from config.yaml goes here (nothing yet).
+#
+#   python scripts/optimize/run.py scripts/optimize/prototype/config_v0.yaml
+base: config.yaml

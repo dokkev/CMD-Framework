@@ -1,0 +1,22 @@
+# Study 2, a quick look while iterating (the same study, a small search
+# budget; its "not found" means less than the full run's):
+#
+#   python scripts/study/study2_morphology_adaptation/run.py scripts/study/study2_morphology_adaptation/quick.yaml
+references: scripts/study/study2_morphology_adaptation/references_native.yaml
+targets: scripts/study/study2_morphology_adaptation/targets.yaml
+kinds: [native]
+external_range_mm: 20
+optimizer:
+  algorithm: nsga2
+  population: 32
+  generations: 20
+  # Every search runs once per seed (the optimizer's robustness); summary_best.csv
+  # takes the best and counts how many seeds found one.
+  seeds: [0, 1, 2]
+workers: 8
+output: output/study/study2_morphology_adaptation_native_quick
+
+# Actuation is swept outside the fixed-tilt morphology search.
+servo_tilt_sweep:
+  angles_deg: [0, 15, 30, 45]          # the native designs' tilt sensitivity (they search 0-45)
+  references: [cfl_native, 2r_dd_native, 2r_remote_native, rcj_native]
