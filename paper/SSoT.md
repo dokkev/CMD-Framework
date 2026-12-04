@@ -108,7 +108,7 @@ model, the analysis and the design studies; Experiment holds simulation only.
 | task names | power-grasp hold (its load test is the pull-out), grasp acquisition, pad-turned dial, box pivot; never "block" (2026-12-02). Text, Table I and Fig. 4 use the same names |
 | ell(q) | the finger's length along its phalanges at q (Eq. coverage); L_f is not in the text (2026-12-02) |
 | CoDe's pick | "the design on the Pareto front that minimizes max(Delta_prox, Delta_base) while maintaining at least the coverage of the Coverage design" (user, 2026-12-02); no "coverage floor" and no C-bar values in Table I: at 7 mm CoDe 0.735, Skeleton 0.684, Coverage 0.711, and Coverage below CoDe would expose the search spaces' difference (pins free for CoDe only; free-pin coverage optimum 0.743) |
-| the hand's name | \ourmethod{} (small caps) everywhere, \ourhand{} = "\ourmethod{} Hand", incl. the abstract and headings (2026-12-02) |
+| the hand's name | \ourmethod{} (small caps) everywhere, \ourhand{} = "\ourmethod{} Hand", incl. headings (2026-12-02); the abstract writes plain "CoDe" and "CoDe Hand", no macros (user, 2026-12-04) |
 | convex pad | a pad whose face bulges 2 mm at its middle (the shape change; user, 2026-11-27); never "crowned" |
 
 In the introduction, "the joints and links" stands for the kinematic layout; no new term is introduced for it.
