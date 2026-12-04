@@ -863,3 +863,18 @@ sim-to-sim gap as large as the Drake differences; (all three) no hardware data, 
 stiffness / flexion-at-contact confound; retargeting has no number; Pareto rule not operational. New: r3 'CoDe' names
 the method, the hand and one redesign; r2 Isaac Lab defaults to PhysX (state the backend); r3 part of E on thick
 deformable pads may be a real physical change. No reviewer raised the removed touch-referenced closure.
+
+s1v20 (2026-12-04; v65 = manuscript 2e1e4fb: contact motion as the one name, Newton cited for MJWarp and Isaac Lab
+for PPO, Setup states what each policy observes and outputs; 6 pages, pre-submission): r1 (V3, F2, Invite),
+r2 (V3, F2, Invite), r3 (V3, F3, Invite); confidence 4; no flags. Common critiques, stable since s1v17: (all three)
+Q3's task-to-measure mapping read as post hoc, n = 9-11 unclear with three named redesigns, Delta_t not defined with
+the other measures; (all three) correlation set heuristically chosen and small, one design per objective, Pareto pick
+'without a substantial loss of coverage' not operational; (all three) contact motion confounded with contact
+stiffness / flexion at first contact (r2, r1: test the onset-flexion change against Delta_prox); (all three) no
+hardware data, Stage-2 plan narrow (one task, one property); (r1, r2) claim tied to the setpoint command; (r1, r2)
+abstract 'lowest distortion in every contact model' to be qualified (among the three, 7 mm); (r2, r3) retargeting
+has no number; (r1, r2) E dispersion, placements and |D_O| resolution not given. New: (r1) Fig. 1(a) labels the joint
+'polycentric joint' while the text says CFL; (r1) h vs t vs Delta_t in Eq. (4); (r1) D_O is a property change on O's
+3 mm geometry, not the new thick interface itself; (r2) [19] Isaac Lab cited for PPO and [9] Egli et al. for a
+skeleton-referenced redesign read as miscitations; (r3) Delta_prox partly a proxy for thickness in the pooled 5-9 mm
+correlation set (per-thickness rho or Delta_t covariate wanted).

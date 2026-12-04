@@ -444,7 +444,7 @@ def main() -> int:
     # the whole linkage in both poses (user, 2026-12-01)
     allp = np.vstack([[J, PA, PAp], sw.b[list(POSES)], sw.bp[list(POSES)], sw.tip[list(POSES)], icr])
     kx.set_xlim(allp[:, 0].min() - 1.5, allp[:, 0].max() + 1.5); kx.set_ylim(allp[:, 1].min() - 2.0, allp[:, 1].max() + 1.5)
-    fig.text(*inch(rx + 0.43, TB + 0.59), "polycentric joint", fontsize=4.6,
+    fig.text(*inch(rx + 0.43, TB + 0.59), "crossed four-bar", fontsize=4.6,
              ha="center", va="top", color=INK2)
     rollout = np.asarray(Image.open(CAD / "rl_cube_training_rollout.png").convert("RGB"))
     image(rollout, 1.82, TB + 0.08, w=0.97)
