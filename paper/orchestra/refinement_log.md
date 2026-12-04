@@ -878,3 +878,9 @@ has no number; (r1, r2) E dispersion, placements and |D_O| resolution not given.
 3 mm geometry, not the new thick interface itself; (r2) [19] Isaac Lab cited for PPO and [9] Egli et al. for a
 skeleton-referenced redesign read as miscitations; (r3) Delta_prox partly a proxy for thickness in the pooled 5-9 mm
 correlation set (per-thickness rho or Delta_t covariate wanted).
+Revised after s1v20 (user, 2026-12-04; manuscript 383e027, de2f6c0, then this round): Fig. 1 joint label 'crossed
+four-bar'; abstract scopes the lowest distortion to the three redesigns and writes plain CoDe; PPO cites Schulman et
+al.; Delta_t defined in III-B with the motion measures (Q3 no longer glosses it); Q2 gives the retargeted setpoint's
+numbers (Drake point hold, table_signed.json protocols['contact setpoint']: Skeleton 86 -> 33%, Coverage 72 -> 26%,
+CoDe 8% without retargeting); Fig. 5 caption says n counts every evaluated 7 mm redesign, the three shown and other
+optimized ones.
