@@ -884,3 +884,14 @@ al.; Delta_t defined in III-B with the motion measures (Q3 no longer glosses it)
 numbers (Drake point hold, table_signed.json protocols['contact setpoint']: Skeleton 86 -> 33%, Coverage 72 -> 26%,
 CoDe 8% without retargeting); Fig. 5 caption says n counts every evaluated 7 mm redesign, the three shown and other
 optimized ones.
+Later on 2026-12-04 (user, with Mingyo's Overleaf edits): Q1-Q3 each close on a take-home sentence; the Setup states
+that the setpoint is in flexion q, mapped through each hand's theta_H(q) with the servo gain scaled by
+(dtheta_H/dq)^-2 (same flexion stiffness on every hand; sim/isaaclab flexion_control.py, sim/drake load_hand.py); the
+Pareto-pick sentence is removed, and the paper does not describe how the redesigns are picked or where their pins are.
+Rebuttal material for 'cherry-picked / weakened baseline' (not in the paper): objective x pins 2x2, 7 mm MJWarp
+friction hold, Table I's pairs and gates (paper/figures/table_signed.isaac_friction): skeleton objective pinned
+(conv_e25) 222% / free (conv_e25f) 188%; contact objective pinned (R) 21% / free (MO-Pad) 10%. The objective sets
+the distortion; freeing the pins changes Delta_skel little (0.34 -> 0.23 mm) but mounts the proximal pad at 0
+(Delta_t 4 -> 1, Delta_prox 6.61 -> 4.46 mm). Caveats before using it: the free contact cell also has the Delta_base
+objective; only this one setting; free-pin errs less than MO-Pad in the coin drag and pinch (pr_mr.md), and Q3's cube
+result depends on Skeleton's Delta_t of 4, which free pins would remove.
