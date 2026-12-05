@@ -881,10 +881,8 @@ def fig4():
                         ra.plot(p_[col_i], p_[3], ls="none", marker=mkr, ms=4.2 * msc, mfc=HC[hh], mec="white", mew=0.5, zorder=4)
                 r_ = spearmanr([p_[3] for p_ in corr_], [p_[col_i] for p_ in corr_])
                 rtxt = f"{r_.correlation:+.2f}".replace("+0.", ".").replace("-0.", "\u2212.") + ("*" if r_.pvalue < 0.05 else "")
-                # n: hands in the correlation set scored in this task and contact model (user, 2026-12-04: n in the
-                # plot, not the caption; the hold has 16, as its two largest-Delta_prox redesigns cannot hold)
-                ra.set_title(f"$\\rho$ = {rtxt}, $n$ = {len(corr_)}", fontsize=5.8, pad=1.5,
-                             color=INK if r_.pvalue < 0.05 else INK2)
+                # n (16 in the hold, 18 elsewhere) is in the caption, not the panels (user, 2026-12-04)
+                ra.set_title(f"$\\rho$ = {rtxt}", fontsize=5.8, pad=1.5, color=INK if r_.pvalue < 0.05 else INK2)
                 ra.set_xlim(-0.04 * xmax, xmax); ra.set_ylim(0, ytop); ra.set_xticks(xt)
                 if row_ == 1:
                     ra.set_xlabel(xlab, labelpad=1, fontsize=5.8, linespacing=1.0)
