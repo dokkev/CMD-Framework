@@ -903,3 +903,7 @@ where d4p5_s0 and d5p5_s0, the largest Delta_prox, cannot hold); rho is over gre
 Then (user): n moves into Fig. 4's panels (rho title 'rho = .67*, n = 16'; 16 in the hold, 18 elsewhere) and the
 selection rule into the Setup ('fix a correlation set from design metrics before any simulation'); the caption keeps
 only 'rho over the correlation set (grey and Coverage)'. Manuscript 3bb6cec.
+Thickness (user, 2026-12-04): Q1 says CoDe's distortion grows with its remaining Delta_prox (MJWarp friction hold,
+Table I's pairs and gates: CoDe 3.5 / 9.5 / 38.1% at Delta_prox 0.28 / 1.07 / 2.43 mm for 5 / 7 / 9 mm; Skeleton
+conv_e25 120 / 222 / 236%; Coverage hu/U 52 / 124 / 106%), and the conclusion ties the 9 mm 38% to the contact-motion
+change the CFL leaves. Not claimed: retargeting combined with CoDe at 9 mm (no run).
