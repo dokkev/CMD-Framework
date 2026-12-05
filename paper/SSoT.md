@@ -108,7 +108,7 @@ model, the analysis and the design studies; Experiment holds simulation only.
 | task names | power-grasp hold (its load test is the pull-out), grasp acquisition, pad-turned dial, box pivot; never "block" (2026-12-02). Text, Table I and Fig. 4 use the same names |
 | ell(q) | the finger's length along its phalanges at q (Eq. coverage); L_f is not in the text (2026-12-02) |
 | CoDe's pick | the paper does not say how the Skeleton and CoDe redesigns are picked from their fronts, and never mentions pivot (pin) placement (user, 2026-12-04, superseding 2026-12-02's wording). In the code: CoDe = least max(Delta_prox, Delta_base) at C-bar >= 0.70 (pins free); Skeleton = least Delta_skel at C-bar no more than 0.05 below the pins-fixed contact redesign R (pins fixed). If a reviewer asks, answer with the objective x pins 2x2 in orchestra/refinement_log.md (2026-12-04) |
-| the hand's name | \ourmethod{} (small caps) everywhere, \ourhand{} = "\ourmethod{} Hand", incl. headings (2026-12-02); the abstract writes plain "CoDe" and "CoDe Hand", no macros (user, 2026-12-04) |
+| the hand's name | \ourmethod{} (small caps) everywhere, \ourhand{} = "\ourmethod{} Hand", incl. headings (2026-12-02); the abstract uses \ourmethod{} too (user, 2026-12-04, reversing the plain-CoDe rule of the same day); the submission form gets plain "CoDe" |
 | convex pad | a pad whose face bulges 2 mm at its middle (the shape change; user, 2026-11-27); never "crowned" |
 
 In the introduction, "the joints and links" stands for the kinematic layout; no new term is introduced for it.
