@@ -895,3 +895,8 @@ the distortion; freeing the pins changes Delta_skel little (0.34 -> 0.23 mm) but
 (Delta_t 4 -> 1, Delta_prox 6.61 -> 4.46 mm). Caveats before using it: the free contact cell also has the Delta_base
 objective; only this one setting; free-pin errs less than MO-Pad in the coin drag and pinch (pr_mr.md), and Q3's cube
 result depends on Skeleton's Delta_t of 4, which free pins would remove.
+Correlation set (user, 2026-12-04): Fig. 4's caption says it is fixed from design metrics before any simulation (for
+each target Delta_prox, the highest-coverage redesigns with the least and the most Delta_skel; n = 18, 16 in the hold,
+where d4p5_s0 and d5p5_s0, the largest Delta_prox, cannot hold); rho is over grey and Coverage; the Setup drops
+'heuristically'. Not in the paper: the 45-hand MJWarp set (18 + a fixed 7 mm grid of 27) gives rho = 0.86
+[0.72, 0.94] (isaac_dose_A-grid_expanded.json), for a 'small set' critique in rebuttal.
