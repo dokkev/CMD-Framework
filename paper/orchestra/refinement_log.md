@@ -900,3 +900,6 @@ each target Delta_prox, the highest-coverage redesigns with the least and the mo
 where d4p5_s0 and d5p5_s0, the largest Delta_prox, cannot hold); rho is over grey and Coverage; the Setup drops
 'heuristically'. Not in the paper: the 45-hand MJWarp set (18 + a fixed 7 mm grid of 27) gives rho = 0.86
 [0.72, 0.94] (isaac_dose_A-grid_expanded.json), for a 'small set' critique in rebuttal.
+Then (user): n moves into Fig. 4's panels (rho title 'rho = .67*, n = 16'; 16 in the hold, 18 elsewhere) and the
+selection rule into the Setup ('fix a correlation set from design metrics before any simulation'); the caption keeps
+only 'rho over the correlation set (grey and Coverage)'. Manuscript 3bb6cec.
