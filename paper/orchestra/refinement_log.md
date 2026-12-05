@@ -907,3 +907,9 @@ Thickness (user, 2026-12-04): Q1 says CoDe's distortion grows with its remaining
 Table I's pairs and gates: CoDe 3.5 / 9.5 / 38.1% at Delta_prox 0.28 / 1.07 / 2.43 mm for 5 / 7 / 9 mm; Skeleton
 conv_e25 120 / 222 / 236%; Coverage hu/U 52 / 124 / 106%), and the conclusion ties the 9 mm 38% to the contact-motion
 change the CFL leaves. Not claimed: retargeting combined with CoDe at 9 mm (no run).
+Redesign pick, timing only (user, 2026-12-04): Fig. 4's caption says the three redesigns (one per optimization) and
+the correlation set are fixed from design metrics before any simulation; no rule or value. True of the pick within
+each front (CoDe: least max(Delta_prox, Delta_base) at C-bar >= 0.70; Skeleton: least Delta_skel within 0.05 of the
+pins-fixed R). Not true of the formulation: MO-Pad replaced R as the paper's CoDe on 2026-11-27 night after the
+reruns showed it halves the 7 mm error (R: 21%, still far below Skeleton 222% and Coverage 124%). Do not widen the
+caption's claim to the method choice.
