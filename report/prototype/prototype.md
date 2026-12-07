@@ -94,6 +94,27 @@ Design vector (`variable_names` 순서, mm·deg): `a_x 36.5, b_x 65.3, b_z 0, ap
 2. **탈락한 설계는 bar를 직선으로 보고 휨 탐색을 건너뛴다** (`solver.sampling.coverage_of_infeasible: false`). 한 run에서 평가하는 설계의 62–75%가 탈락한다. GA는 위반량이 같은 탈락 설계끼리 coverage로 순위를 가르므로 값을 아예 빼지 않고 직선 근사로 둔다. 같은 seed에서 원래와 같은 설계가 나왔다.
 3. **수렴하면 멈춘다** (`stall_generations: 150`, 최대 1000세대). 최고값은 GA 기준 200–300세대에 더 오르지 않는다.
 
+**2026-12-07 추가.** 아래 부분을 numba 커널로 옮기거나, 같은 설계에서 반복되는 준비 계산을 한 번만 하도록 고쳤다.
+- 4절 링크 sweep
+- pad–pin, pad–servo, servo–servo 간격
+- A–B′ 원호와 servo 간격: 현으로 가지치기
+- pad mounting 깊이 탐색
+
+GA 60세대 × 100개체, seed 0 기준 CPU 시간이다. 네 설정 모두 결과 설계와 목적값이 바뀌지 않았다.
+
+| 설정 | 전 | 후 |
+|---|---|---|
+| prototype (pivot 6 mm) | 22.5 s | 13.5 s |
+| study CFL | 63.8 s | 15.4 s |
+| 2R-DD | 14.3 s | 10.9 s |
+| RCJ | 13.5 s | 11.6 s |
+
+study CFL에서는 시간의 대부분이 mounting 깊이 탐색이었다. 설계마다 약 60개 깊이를 시도하면서 매번 조립체 전체를 새로 만들었다.
+
+검증에는 두 가지를 썼다.
+- `design/tests/test_collision_reference.py`: 속도를 바꾸기 전 코드로 저장한 8개 설정, 약 1,500개 설계의 제약값과 충돌 쌍 간격을 1e-9 안에서 비교한다.
+- 바꾼 커널마다 예전 계산과 비교하는 테스트를 추가했다.
+
 ## 5. 재현
 
 ```
