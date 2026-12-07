@@ -1,4 +1,4 @@
-"""The research joint search of O, CoDe and Skeleton (scripts/research/hardware/joint.py, 2026-12-07)."""
+"""The research joint design of O, CoDe and Skeleton (scripts/research/hardware/joint.py, 2026-12-07)."""
 
 from __future__ import annotations
 
@@ -34,31 +34,36 @@ def a_design(base, config):
     raise AssertionError("no feasible O found")
 
 
-def test_one_finger_as_all_three_hands_at_os_thickness_changes_nothing():
-    """At O's own thickness the same finger as O, CoDe and Skeleton has no path change, and its coverage three times."""
+def test_the_change_comes_first_and_the_coverage_second():
+    step = 0.1
+    assert joint.lexicographic(0.30, 0.10, step) < joint.lexicographic(0.40, 0.95, step)  # less change wins
+    assert joint.lexicographic(0.31, 0.90, step) < joint.lexicographic(0.29, 0.50, step)  # one step: coverage
 
-    limits = {"code_contact": 1.0, "code_base": 1.0, "skeleton": 1.0}
-    base, config = joint.joint_config(settings(free_heights=False, limits_mm=limits), 3.0)
+
+def test_one_finger_as_every_hand_at_os_thickness_changes_nothing():
+    """At O's own thickness the same finger as O and every redesign has no path change: each redesign's score is
+    minus its coverage, which is O's."""
+
+    base, config = joint.joint_config(settings(free_heights=False), [3.0])
     x = a_design(base, config.o)
     found = joint.Joint(base, config)
+    assert found.hands == ("o", "code_3", "skeleton_3")
     evaluation = found.evaluate(x * 3, config)
-    assert evaluation.changes_mm == {name: 0.0 for name in joint.CHANGES}
-    assert evaluation.total == pytest.approx(3 * float(base.report(base.evaluate(x, config.o))["c_pad_mean"]))
+    assert all(v == 0.0 for v in evaluation.changes_mm.values())
+    coverage = float(base.report(base.evaluate(x, config.o))["c_pad_mean"])
+    assert evaluation.code_score == pytest.approx(-coverage) and evaluation.skeleton_score == pytest.approx(-coverage)
     assert evaluation.feasible
     assert found.to_design(found.from_design(x * 3, config), config) is not None
 
 
 def test_a_thicker_pad_moves_the_contact_path_and_keeps_the_skeleton():
-    """O's finger with thicker pads: its tip path kept (Delta_skel 0), its contact path moved, by more the thicker;
-    the limits read per thickness."""
+    """O's finger with thicker pads: its tip path kept (Delta_skel 0), its contact path moved, by more the thicker."""
 
-    base, config = joint.joint_config(settings(free_heights=False), 5.0)
+    base, config = joint.joint_config(settings(free_heights=False), [5.0, 7.0])
     x = a_design(base, config.o)
-    moved = []
-    for h in (5.0, 7.0):
-        base, config = joint.joint_config(settings(free_heights=False), h)
-        evaluation = joint.Joint(base, config).evaluate(x * 3, config)
-        assert evaluation.changes_mm["skeleton"] == 0.0
-        moved.append(evaluation.changes_mm["code_contact"])
-        assert config.limits_mm == {name: float(v) for name, v in settings()["limits_mm"][int(h)].items()}
-    assert 0.0 < moved[0] < moved[1]
+    found = joint.Joint(base, config)
+    assert found.hands == ("o", "code_5", "skeleton_5", "code_7", "skeleton_7")
+    changes = found.evaluate(x * 5, config).changes_mm
+    assert changes["skeleton_5"] == changes["skeleton_7"] == 0.0
+    assert 0.0 < changes["code_5"] < changes["code_7"]
+    assert changes["code_5"] == max(changes["code_5:prox"], changes["code_5:base"])
