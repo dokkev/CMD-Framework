@@ -11,11 +11,11 @@
 #   - every pivot's clearance diameter 6 mm (A' too; the study's is 10).
 #
 # The crossing bars' occlusion of the contact faces is counted, the bars
-# 6 mm wide and each an arc bowed off its chord up to 10 mm dorsally (away
-# from the pads) and 5 mm palmarly, whichever hides least (goal.loss:
+# 6 mm wide and each an arc bowed off its chord up to 10 mm either way
+# (2026-12-07; 5 before), whichever hides least (goal.loss:
 # include_linkage_occlusion, linkage_occlusion_width_mm,
-# linkage_bar_sagitta_max_mm, linkage_bar_sagitta_dorsal_max_mm); the bars'
-# collisions are not checked, nor the linkage against the PIP servo.
+# linkage_bar_sagitta_max_mm); the bars' collisions are not checked, nor the
+# linkage against the PIP servo.
 #
 #   python scripts/optimize/run.py scripts/research/<file>.yaml
 #
@@ -120,8 +120,7 @@ goal:
   loss:
     include_linkage_occlusion: true
     linkage_occlusion_width_mm: 6    # each bar a 6 mm wide capsule about its centre line
-    linkage_bar_sagitta_max_mm: 5    # each bar an arc bowed up to 5 mm either way, the least hiding,
-    linkage_bar_sagitta_dorsal_max_mm: 10   # but up to 10 mm dorsally (2026-12-07)
+    linkage_bar_sagitta_max_mm: 10   # each bar an arc bowed up to 10 mm either way, the least hiding
 
 
 # 2. Solver -------------------------------------------------------------------

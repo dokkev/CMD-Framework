@@ -39,7 +39,7 @@ CONFIGS = {
     "research_cfl": ("linkage", "scripts/research/cfl.yaml", ("goal.collision.check.a_pin_and_pip_servo=true",
                                                               "goal.collision.check.b_pin_and_pip_servo=true",
                                                               "goal.pads.extension_mm=[0, 12]",
-                                                              "goal.loss.linkage_bar_sagitta_dorsal_max_mm=null")),
+                                                              "goal.loss.linkage_bar_sagitta_max_mm=5")),
     "study_2r_dd": ("revolute", "scripts/study/2r_dd.yaml", ()),
     "study_2r_remote": ("revolute_parallel", "scripts/study/2r_remote.yaml", ()),
     "study_rcj": ("rcj", "scripts/study/rcj.yaml", ()),
