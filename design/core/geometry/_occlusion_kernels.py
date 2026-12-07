@@ -141,6 +141,18 @@ def bar_hidden(f0, f1, normal, start, end, width, sagitta, segments):
 
 
 @njit(cache=True)
+def bars_hidden_total(f0, f1, normals, starts, ends, width, sagitta, segments):
+    """The sum over rows of what one bar ``starts[i] -> ends[i]`` hides of the
+    face ``f0[i] -> f1[i]`` (``measure(bar_hidden(...))``, in the rows' order;
+    ``motion._hidden_mm`` in one call, 2026-12-07)."""
+
+    total = 0.0
+    for i in range(f0.shape[0]):
+        total += measure(bar_hidden(f0[i], f1[i], normals[i], starts[i], ends[i], width, sagitta, segments))
+    return total
+
+
+@njit(cache=True)
 def merge(intervals):
     """``IntervalSet``'s order and merge of the rows ``(k, 2)``."""
 

@@ -256,8 +256,10 @@ def _least_hiding_sagitta(poses, width_mm: float, limit_mm: float) -> float:
     the least of the faces over ``poses`` (``(faces, bar)`` each); the
     straightest on a tie."""
 
+    packed = _packed(poses)
+
     def hidden(sagitta: float) -> float:
-        return _hidden_mm(poses, width_mm, sagitta)
+        return _hidden_mm(packed, width_mm, sagitta)
 
     straight = hidden(0.0)
     steps = int(math.floor(limit_mm / BAR_SAGITTA_STEP_MM + 1e-9))
@@ -279,17 +281,28 @@ def _least_hiding_sagitta(poses, width_mm: float, limit_mm: float) -> float:
 
 
 def _hidden_mm(poses, width_mm: float, sagitta: float) -> float:
-    """How much of the faces one bar of ``sagitta`` hides over ``poses`` (``(faces, bar)`` each, mm)."""
+    """How much of the faces one bar of ``sagitta`` hides over ``poses`` (``(faces, bar)``
+    each, or :func:`_packed` ones, mm)."""
 
-    total = 0.0
-    for faces, bar in poses:
-        start, end = np.asarray(bar[0], dtype=float), np.asarray(bar[1], dtype=float)
-        for face, normal in faces:
-            face = np.asarray(face, dtype=float)
-            total += _kernels.measure(_kernels.bar_hidden(face[0], face[1], np.asarray(normal, dtype=float),
-                                                          start, end, float(width_mm), float(sagitta),
-                                                          ARC_SEGMENTS))
-    return total
+    packed = poses if isinstance(poses, _Packed) else _packed(poses)
+    return _kernels.bars_hidden_total(*packed, float(width_mm), float(sagitta), ARC_SEGMENTS)
+
+
+class _Packed(tuple):
+    """``poses`` (``(faces, bar)`` each) as the rows ``bars_hidden_total`` takes:
+    each face's two ends and normal and its pose's bar's two ends."""
+
+
+def _packed(poses) -> _Packed:
+    rows = [(face, normal, bar) for faces, bar in poses for face, normal in faces]
+    if not rows:
+        empty = np.empty((0, 2))
+        return _Packed((empty, empty, empty, empty, empty))
+    face = np.array([np.asarray(face, dtype=float) for face, _, _ in rows])
+    return _Packed((np.ascontiguousarray(face[:, 0]), np.ascontiguousarray(face[:, 1]),
+                    np.array([np.asarray(normal, dtype=float) for _, normal, _ in rows]),
+                    np.array([np.asarray(bar[0], dtype=float) for _, _, bar in rows]),
+                    np.array([np.asarray(bar[1], dtype=float) for _, _, bar in rows])))
 
 
 def _bars_hidden(face, normal, bars, width_mm: float, sagittas) -> IntervalSet:
@@ -311,8 +324,9 @@ def _least_hiding_of(poses, width_mm: float, sagittas: Sequence[float]) -> float
     if not len(sagittas):
         return 0.0
     best, least = None, math.inf
+    packed = _packed(poses)
     for value in sorted(sagittas, key=lambda v: (abs(v), v)):
-        hidden = _hidden_mm(poses, width_mm, value)
+        hidden = _hidden_mm(packed, width_mm, value)
         if hidden < least - 1e-9:
             best, least = value, hidden
     return float(best)

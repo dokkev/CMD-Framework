@@ -281,9 +281,24 @@ def layout(packaging: LinkagePackaging) -> Layout:
     return Layout(parts, JOINTS, tuple(keep_outs), frozenset(unchecked))
 
 
+_LAST_ASSEMBLY: list = [None, None, None]
+"""The last :func:`assembly`: its finger and packaging (held, so their
+identity is theirs) and what was built. An evaluation asks for one design's
+three times (the static checks, the sweep, its resampling; 2026-12-07)."""
+
+
 def assembly(finger: Finger, packaging: LinkagePackaging) -> Assembly:
     """The design's parts, each in its body's frame (the distal body's: ``B``, along ``B->C``)."""
 
+    last_finger, last_packaging, built = _LAST_ASSEMBLY
+    if last_finger is finger and last_packaging is packaging:
+        return built
+    built = _assembly(finger, packaging)
+    _LAST_ASSEMBLY[:] = [finger, packaging, built]
+    return built
+
+
+def _assembly(finger: Finger, packaging: LinkagePackaging) -> Assembly:
     four_bar(finger)
     radius = packaging.pivot_radius_mm
     shapes = {
@@ -299,7 +314,10 @@ def assembly(finger: Finger, packaging: LinkagePackaging) -> Assembly:
         "coupler": Bar("ap", "b"),
         "pip_shaft": Disk("ap", packaging.ap_clearance_diameter_mm / 2.0),
     }
-    return Assembly(layout(packaging), shapes)
+    for shape in shapes.values():  # shared by the calls that ask again: read-only
+        if isinstance(shape, Polygon):
+            shape.points.setflags(write=False)
+    return Assembly(layout(packaging), MappingProxyType(shapes))
 
 
 def poses(finger: Finger, b: np.ndarray, c: np.ndarray, bp: np.ndarray,
