@@ -9,12 +9,11 @@ and pivot heights free as the redesigns'; :class:`Joint`): one O, chosen for how
 changes come first, the coverage second (user, 2026-12-07: the change matters more), in two objectives (NSGA-II), no
 limit on any change:
 
-- CoDe: the least change of its contact motion from O's, summed over the thicknesses; second, the mean C_pad of O
-  and the CoDe hands. The motion's change is the contact path's once both start at the same point
-  (``contact_kinematics.anchored``): the integral term of Delta_contact, the change of the contact Jacobian
-  (SSoT/problem_formulation.md), the same from the proximal pad and from F_1. The start's offset is left free (user,
-  2026-12-07: where the extended pose cannot be kept, the motion at least): a thicker pad deepens the proximal face
-  by at least max(0, h - 6) mm, so Delta^prox and Delta^base cannot both be kept (reported, not searched);
+- CoDe: the least change of its contact paths from O's (the larger of Delta^prox, seen from the proximal pad, and
+  Delta^base, seen from F_1: MO-Pad's form), summed over the thicknesses; second, the mean C_pad of O and the CoDe
+  hands. The path's change once it starts where O's does (its motion alone, ``contact_kinematics.anchored``) and its
+  start's offset are reported, not searched (2026-12-07, user: tried as the objective; with the object held in the
+  hand's frame its offset turns into the distal face's normal offset, and MO-Pad erred least in the experiments);
 - Skeleton: the least change of its fingertip paths from O's (Delta_skel), summed; second, the mean C_pad of O and
   the Skeleton hands.
 
@@ -80,8 +79,8 @@ class JointEvaluation:
     hands: Mapping[str, Any]
     coverage: Mapping[str, float]
     changes_mm: Mapping[str, float]
-    """CoDe: its contact motion's (``<hand>``), its start's offset (``<hand>:start``) and its whole path's from the
-    proximal pad and from F_1 (``<hand>:prox``, ``<hand>:base``); Skeleton: Delta_skel (``<hand>``)."""
+    """CoDe: the larger of Delta^prox and Delta^base (``<hand>``), the two apart (``<hand>:prox``, ``<hand>:base``),
+    its motion's alone (``<hand>:motion``) and its start's offset (``<hand>:start``); Skeleton: Delta_skel."""
     code_score: float
     skeleton_score: float
     g: tuple[float, ...]
@@ -200,9 +199,10 @@ class Joint(Mechanism):
 
 
 def path_changes(base: Mechanism, hands: Mapping[str, Any], found: Mapping[str, Any]) -> dict[str, float]:
-    """Each redesign's change from O (mm; :data:`FAR_MM` where a path is missing): CoDe's its contact motion's
-    (the path's once it starts at O's start), its start's offset and its whole path's from the proximal pad and
-    from F_1 (``<hand>``, ``<hand>:start``, ``<hand>:prox``, ``<hand>:base``); Skeleton's its fingertip path's."""
+    """Each redesign's change from O (mm; :data:`FAR_MM` where a path is missing): CoDe's the larger of its contact
+    path's from the proximal pad and from F_1 (``<hand>``; the two apart, ``<hand>:prox`` and ``<hand>:base``; its
+    motion's alone, the path once it starts at O's start, ``<hand>:motion``; its start's offset, ``<hand>:start``);
+    Skeleton's its fingertip path's."""
 
     o = found["o"]
     depth_o = float(base.report(hands["o"])["proximal_depth_mm"])
@@ -221,8 +221,9 @@ def path_changes(base: Mechanism, hands: Mapping[str, Any], found: Mapping[str, 
             prox = min(path_change(own["contact"], o["contact"], 1.0), FAR_MM)
             base_change = min(path_change(in_base_frame(own["contact"], depth),
                                           in_base_frame(o["contact"], depth_o), 1.0), FAR_MM)
-        changes[f"{hand}:start"], changes[f"{hand}:prox"], changes[f"{hand}:base"] = start, prox, base_change
-        changes[hand] = motion
+        changes[f"{hand}:prox"], changes[f"{hand}:base"] = prox, base_change
+        changes[f"{hand}:motion"], changes[f"{hand}:start"] = motion, start
+        changes[hand] = max(prox, base_change)
     return changes
 
 
