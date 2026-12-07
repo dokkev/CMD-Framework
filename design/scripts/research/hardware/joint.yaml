@@ -19,7 +19,7 @@ config: scripts/research/hardware/cfl_hw.yaml   # research base: extension 0, 6 
 required_flexion_deg: 120
 reference_thickness_mm: 3                       # O
 thickness_mm: [5, 7, 9]                         # one O for all three
-redesign_set: ["goal.link.finger_length_mm=[85, 95]"]   # CoDe's and Skeleton's finger length (O's as cfl_hw)
+set: ["goal.link.finger_length_mm=[85, 100]"]   # every hand's finger length, O's too (2026-12-07, user; before: O 90, redesigns 85-95)
 free_heights: true                              # CoDe's and Skeleton's pivots off their link lines (redesign.FREE_HEIGHTS)
 change_step_mm: 0.1
 # The runs start from O's own search (cfl_hw, 3 mm, extension 0) as every hand, beside the random designs.
