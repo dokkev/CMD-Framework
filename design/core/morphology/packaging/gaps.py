@@ -15,7 +15,7 @@ from core.morphology.packaging.hardware import MARGIN_TOLERANCE_MM, Packaging
 from core.morphology.packaging.shapes import (
     servo_footprint,
     ServoFootprint,
-    polygon_to_footprint,
+    polygon_footprint_gaps,
     polygons_gap,
     signed_gaps,
 )
@@ -41,10 +41,10 @@ def footprint_gaps(polygons: np.ndarray, footprint: ServoFootprint, packaging: P
     """Gap per sample between ``(n, m, 2)`` polygons and a servo footprint
     (signed as :func:`polygon_gaps`)."""
 
-    gap = polygon_to_footprint(polygons, footprint)
-    if not packaging.overlap_depth:
-        return gap
-    return signed_gaps(gap, polygons, np.broadcast_to(footprint.outline, (len(polygons), *footprint.outline.shape)))
+    # polygon_to_footprint, then signed_gaps, in one kernel pass (2026-12-07)
+    polygons = np.asarray(polygons, dtype=float)
+    return polygon_footprint_gaps(len(polygons), polygons, footprint, False, EXACT_BAND_MM,
+                                  bool(packaging.overlap_depth))
 
 
 def mcp_servo_gaps(polygons: np.ndarray, packaging: Packaging, mcp_samples_rad: Sequence[float]) -> np.ndarray:

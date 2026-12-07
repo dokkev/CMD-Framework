@@ -301,3 +301,52 @@ def test_the_linkage_mounting_is_the_one_its_checks_give_pad_by_pad():
                 deep += any(d is not None and d > 0.0 for d in expected)
             tried += 1
         assert tried > 30 and deep > 10
+
+
+@pytest.mark.parametrize("mech_name, path", [("linkage", "scripts/study/cfl.yaml"),
+                                             ("revolute", "scripts/study/2r_dd.yaml"),
+                                             ("revolute_parallel", "scripts/study/2r_remote.yaml"),
+                                             ("rcj", "scripts/study/rcj.yaml")])
+def test_checking_each_pad_when_read_gives_the_mounting_of_checking_both(monkeypatch, mech_name, path):
+    """The search reads a pad's check only while that pad moves (2026-12-07):
+    every mechanism's mountings are those it gives with both pads checked at
+    every depth it tries."""
+
+    from core.optimization import mounting as M
+    from core.optimization.mechanism import read_config_file
+    from core.optimization.study import MechanismProblem
+
+    found = mechanism(mech_name)
+    values = read_config_file(Path(__file__).resolve().parents[1] / path, ())
+    values.pop("mechanism", None)
+    values.pop("output", None)
+    config = found.config_from_mapping(found.split_settings(values)[0])
+    problem = MechanismProblem(found, config)
+    rng = np.random.default_rng(11)
+    designs = []
+    while len(designs) < 120:
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is not None:
+            designs.append(x)
+
+    def mountings():
+        M._CACHE.clear()
+        out = []
+        for x in designs:
+            try:
+                out.append(M.mounting(mech_name, x, config))
+            except ValueError:
+                out.append(None)
+        return out
+
+    lazy = mountings()
+
+    class Eager(M._PerPad):
+        def __init__(self, checks):
+            super().__init__(checks)
+            for index in range(len(checks)):
+                self[index]
+
+    monkeypatch.setattr(M, "_PerPad", Eager)
+    assert mountings() == lazy
+    assert sum(m is not None and any(d is not None and d > 0.0 for d in m.depths_mm) for m in lazy) > 10
