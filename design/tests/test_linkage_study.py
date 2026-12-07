@@ -1073,3 +1073,34 @@ def test_the_pip_sweep_kernel_keeps_going_where_the_circles_share_a_centre():
     np.testing.assert_array_equal(got_bp, expected_bp)
     np.testing.assert_array_equal(got_b, expected_bp + bar[:count])
     assert np.isnan(got_bp[0]).all()
+
+
+def test_the_research_configs_check_no_linkage_part_against_the_pip_servo():
+    """Research (2026-12-07): no pin housing and no bar against the PIP servo
+    body; the pads and the MCP servo still are. The prototype keeps them."""
+
+    import glob
+
+    from core.morphology.mechanism.linkage.packaging import layout
+
+    linkage = {"a_pin", "ap_pin", "b_pin", "bp_pin", "pip_shaft", "driver_link", "coupler"}
+    root = Path(__file__).resolve().parents[1]
+
+    def servo_pairs(path):
+        values = read_config_file(path, ())
+        values.pop("mechanism", None)
+        values.pop("output", None)
+        config = MECHANISM.config_from_mapping(MECHANISM.split_settings(values)[0])
+        checked = layout(config.packaging)
+        return config, {p.key for p in (*checked.pairs, *checked.kept) if "pip_servo" in p.key or "pip_shaft" in p.key}
+
+    files = [Path(f) for f in sorted(glob.glob(str(root / "scripts/research/**/*.yaml"), recursive=True))
+             if read_config_file(Path(f), ()).get("mechanism") == "linkage"]
+    assert len(files) > 5
+    for path in files:
+        config, pairs = servo_pairs(path)
+        assert not any(set(key) & linkage for key in pairs), (path.name, pairs)
+        assert not config.packaging.driver_link_servo_check
+        assert ("distal_pad", "pip_servo") in pairs
+    _, prototype = servo_pairs(root / "scripts/optimize/prototype/config.yaml")
+    assert ("a_pin", "pip_servo") in prototype and ("b_pin", "pip_servo") in prototype

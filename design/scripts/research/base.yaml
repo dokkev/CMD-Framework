@@ -100,12 +100,14 @@ goal:
         a_prime: 6
         b: 6
         b_prime: 6
-    # Which pairs are checked (the study ran with these; the prototype's
-    # defaults differ for B' and A-B).
+    # Which pairs are checked. The linkage (its pins' housings and the bar
+    # A-B') against the PIP servo body: none (2026-12-07, user).
     check:
-      a_pin_and_pip_servo: true
-      a_pin_and_a_prime_pin: false        # implied by a_pin_and_pip_servo
-      b_prime_pin_and_pip_servo: false    # the driver link in another layer than the servo
+      a_pin_and_pip_servo: false
+      a_pin_and_a_prime_pin: false
+      b_prime_pin_and_pip_servo: false
+      b_pin_and_pip_servo: false
+      a_b_prime_bar_and_pip_servo: false
       proximal_pad_and_distal_pad: true
       pip_servo_and_proximal_pad: true    # the servo may come down to the pad's top face
       mcp_servo_and_proximal_pad: true    # the proximal pad starts at the MCP servo's shaft disk

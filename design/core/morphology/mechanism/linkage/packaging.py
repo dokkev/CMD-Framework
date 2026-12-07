@@ -114,6 +114,10 @@ class LinkagePackaging(Packaging):
     """``True``: the ``B'`` pin envelope may pass through the PIP servo body
     (the driver link sits in another Y layer). ``False``: it keeps the body
     clearance from the body over the motion, which ends the safe range."""
+    b_pin_servo_check: bool = True
+    """``True``: the ``B`` pin envelope keeps the body clearance from the PIP
+    servo body over the motion (the pin rule). ``False``: it may pass through
+    it (2026-12-07)."""
     driver_link_servo_check: bool = False
     """``True``: the bar ``A-B'`` (its width and bow the goal's crossing bars')
     shares the PIP servo's layer and must clear its body over ``[0, q_req]``;
@@ -241,7 +245,8 @@ def layout(packaging: LinkagePackaging) -> Layout:
     a body it joins are the joint; a pin's housing only against
     :data:`PIN_CHECKED`); the packaging's switches leave pairs out
     (``pad_pad_check``, ``pad_checks_mcp``, ``B'`` passing the servo with
-    ``allow_collision_pip_servo_to_joint_bp``). Kept apart whatever the rule:
+    ``allow_collision_pip_servo_to_joint_bp``, ``B`` without
+    ``b_pin_servo_check``). Kept apart whatever the rule:
     two pins on one link (``A``-``B'``, ``B'``-``B``; their housings may
     touch), the pin off the PIP servo and the servo's shaft (unless
     ``allow_collision_pip_servo_to_joint_a``), ``A`` and the servo's body
@@ -260,6 +265,8 @@ def layout(packaging: LinkagePackaging) -> Layout:
         unchecked.add(("distal_pad", "mcp_servo"))
     if packaging.allow_collision_pip_servo_to_joint_bp:
         unchecked.add(("bp_pin", "pip_servo"))
+    if not packaging.b_pin_servo_check:
+        unchecked.add(("b_pin", "pip_servo"))
     if packaging.pin_a_b_check:
         unchecked.discard(("a_pin", "b_pin"))
     servo_parts = () if packaging.pip_servo_body else ("pip_servo", "pip_shaft")

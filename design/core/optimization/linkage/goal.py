@@ -253,6 +253,7 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
         pip_servo_above_oa=False, pip_servo_pad_check=checks["pip_servo_and_proximal_pad"],
         pad_mcp_check=checks["mcp_servo_and_proximal_pad"], distal_pad_mcp_check=True,
         driver_link_servo_check=checks["a_b_prime_bar_and_pip_servo"],
+        b_pin_servo_check=checks["b_pin_and_pip_servo"],
     )
 
     # The hypervolume reference point (optional: absent, 0 for every objective).
