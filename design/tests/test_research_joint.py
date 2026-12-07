@@ -36,8 +36,13 @@ def a_design(base, config):
 
 def test_the_change_comes_first_and_the_coverage_second():
     step = 0.1
-    assert joint.lexicographic(0.30, 0.10, step) < joint.lexicographic(0.40, 0.95, step)  # less change wins
-    assert joint.lexicographic(0.31, 0.90, step) < joint.lexicographic(0.29, 0.50, step)  # one step: coverage
+    assert joint.lexicographic([0.3, 1.0], [0.1, 0.1], step) < joint.lexicographic([0.4, 1.0], [0.95, 0.95], step)
+    assert joint.lexicographic([0.31, 1.0], [0.9, 0.9], step) < joint.lexicographic([0.29, 1.0], [0.5, 0.5], step)
+    # O's coverage is second in both objectives, as each redesign's
+    coverage = {"o": 0.7, "code_5": 0.6, "skeleton_5": 0.5}
+    changes = {"code_5": 1.0, "skeleton_5": 0.4}
+    assert joint.score(changes, coverage, "code", step) == pytest.approx(10 - 0.65)
+    assert joint.score(changes, coverage, "skeleton", step) == pytest.approx(4 - 0.6)
 
 
 def test_one_finger_as_every_hand_at_os_thickness_changes_nothing():

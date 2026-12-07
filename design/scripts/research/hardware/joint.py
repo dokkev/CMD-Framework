@@ -5,17 +5,18 @@
         [--thickness 5 7 9] [--workers 8]
 
 One search over O (3 mm pads) and, for each thicker pad ``h``, its CoDe and Skeleton redesigns (their finger length
-and pivot heights free as the redesigns'; :class:`Joint`): one O, chosen with how easily it is redesigned. Three
-objectives (NSGA-II), no limit on any change:
+and pivot heights free as the redesigns'; :class:`Joint`): one O, chosen for how little its redesigns change. The
+changes come first, the coverage second (user, 2026-12-07: the change matters more), in two objectives (NSGA-II), no
+limit on any change:
 
-- O: the most C_pad(O);
-- CoDe: the least change of its contact path from O's (the larger of Delta^prox, seen from the proximal pad, and
-  Delta^base, seen from F_1), its coverage second;
-- Skeleton: the least change of its fingertip path from O's (Delta_skel), its coverage second;
+- CoDe: the least change of its contact paths from O's (the larger of Delta^prox, seen from the proximal pad, and
+  Delta^base, seen from F_1), summed over the thicknesses; second, the mean C_pad of O and the CoDe hands;
+- Skeleton: the least change of its fingertip paths from O's (Delta_skel), summed; second, the mean C_pad of O and
+  the Skeleton hands.
 
-each redesign's summed over the thicknesses. "Second" is lexicographic: a change counts in steps of ``change_step_mm``
-and the coverage (below 1) is taken off it, ``round(Delta / step) - C_pad``, so a step less change beats any
-coverage, and coverage decides within a step. Each finger still meets its own constraints.
+"Second" is lexicographic: each change counts in steps of ``change_step_mm`` and the mean coverage (below 1) is taken
+off the sum, so a step less change anywhere beats any coverage, and coverage decides within a step. Each finger
+still meets its own constraints.
 
 Writes ``<output>/<preset>/front.csv``: every run's front, one row a design (each hand's coverage and changes, its
 design vector).
@@ -86,10 +87,19 @@ class JointEvaluation:
         return all(value <= 0.0 for value in self.g)
 
 
-def lexicographic(change_mm: float, coverage: float, step_mm: float) -> float:
-    """The change first, in ``step_mm`` steps, the coverage second (a step less change beats any coverage)."""
+def lexicographic(changes_mm: Sequence[float], coverages: Sequence[float], step_mm: float) -> float:
+    """The changes first, each in ``step_mm`` steps, summed; the mean coverage second (below 1: a step less change
+    anywhere beats any coverage)."""
 
-    return round(change_mm / step_mm) - coverage
+    return sum(round(change / step_mm) for change in changes_mm) - sum(coverages) / len(coverages)
+
+
+def score(changes: Mapping[str, float], coverage: Mapping[str, float], kind: str, step_mm: float) -> float:
+    """``kind``'s (``code``, ``skeleton``) objective: its hands' changes, then the coverage of O and its hands."""
+
+    hands = [hand for hand in coverage if hand.startswith(f"{kind}_")]
+    return lexicographic([changes[hand] for hand in hands], [coverage["o"], *(coverage[hand] for hand in hands)],
+                         step_mm)
 
 
 class Joint(Mechanism):
@@ -102,7 +112,6 @@ class Joint(Mechanism):
         self.variable_names = tuple(f"{hand}:{name}" for hand in self.hands for name in base.variable_names)
         self.constraint_names = tuple(f"{hand}:{name}" for hand in self.hands for name in base.constraint_names)
         self.objectives = {
-            "c_pad_o": Objective(lambda e: -e.coverage["o"], "c_pad_o", "C_O", "most_o_coverage", True),
             "code": Objective(lambda e: e.code_score, "code", "F_CoDe", "least_code_change", True),
             "skeleton": Objective(lambda e: e.skeleton_score, "skeleton", "F_Skel", "least_skeleton_change", True)}
         self._sizes = {hand: len(base.search_names(config.of(hand))) for hand in self.hands}
@@ -174,11 +183,8 @@ class Joint(Mechanism):
             coverage[hand] = float(value) if value not in (None, "") and math.isfinite(float(value)) else 0.0
             found[hand] = paths(self.base, parts[hand], config.of(hand), evaluation)
         changes = path_changes(self.base, hands, found)
-        step = config.change_step_mm
-        code_score = sum(lexicographic(changes[hand], coverage[hand], step) for hand in self.hands
-                         if hand.startswith("code_"))
-        skeleton_score = sum(lexicographic(changes[hand], coverage[hand], step) for hand in self.hands
-                             if hand.startswith("skeleton_"))
+        code_score, skeleton_score = (score(changes, coverage, kind, config.change_step_mm)
+                                      for kind in ("code", "skeleton"))
         g = tuple(float(v) for hand in self.hands for v in hands[hand].g)
         return JointEvaluation(hands, coverage, changes, code_score, skeleton_score, g)
 

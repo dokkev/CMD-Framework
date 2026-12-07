@@ -1,18 +1,19 @@
 # O, CoDe and Skeleton designed together (2026-12-07, user): one search over
 # O (3 mm pads) and, for each thicker pad, its CoDe and Skeleton redesigns,
 # not O first and the redesigns after it (study2.yaml, redesign.py,
-# skeleton.py). One O, chosen with how easily it is redesigned.
+# skeleton.py). One O, chosen for how little its redesigns change.
 #
 #   python scripts/research/hardware/joint.py [scripts/research/hardware/joint.yaml] [--preset quick]
 #
-# Three objectives (NSGA-II), no limit on any change (joint.py):
-#   O:        the most C_pad;
-#   CoDe:     the least change of its contact path from O's (the larger of
-#             Delta^prox and Delta^base), its C_pad second;
-#   Skeleton: the least change of its fingertip path from O's (Delta_skel),
-#             its C_pad second;
-# the redesigns' summed over the thicknesses. Second: lexicographic, the
-# change counted in change_step_mm steps (a step less change beats any C_pad).
+# The changes first, the coverage second (user, 2026-12-07), in two
+# objectives (NSGA-II), no limit on any change (joint.py):
+#   CoDe:     the least change of its contact paths from O's (the larger of
+#             Delta^prox and Delta^base), summed over the thicknesses; then
+#             the mean C_pad of O and the CoDe hands;
+#   Skeleton: the least change of its fingertip paths (Delta_skel), summed;
+#             then the mean C_pad of O and the Skeleton hands.
+# Second: lexicographic, each change counted in change_step_mm steps (a step
+# less change anywhere beats any C_pad).
 
 config: scripts/research/hardware/cfl_hw.yaml   # research base: extension 0, 6 mm bars bowed <= 10 mm
 required_flexion_deg: 120
