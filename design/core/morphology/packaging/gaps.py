@@ -41,7 +41,7 @@ def footprint_gaps(polygons: np.ndarray, footprint: ServoFootprint, packaging: P
     """Gap per sample between ``(n, m, 2)`` polygons and a servo footprint
     (signed as :func:`polygon_gaps`)."""
 
-    # polygon_to_footprint, then signed_gaps, in one kernel pass (2026-12-07)
+    # polygon_to_footprint, then signed_gaps, in one kernel pass
     polygons = np.asarray(polygons, dtype=float)
     return polygon_footprint_gaps(len(polygons), polygons, footprint, False, EXACT_BAND_MM,
                                   bool(packaging.overlap_depth))
@@ -61,14 +61,19 @@ def mcp_servo_gaps(polygons: np.ndarray, packaging: Packaging, mcp_samples_rad: 
     """
 
     polygons = np.ascontiguousarray(np.asarray(polygons, dtype=float))
-    return _kernels.mcp_polygon_gaps(polygons, *_mcp_setup(packaging, tuple(float(q) for q in mcp_samples_rad)))
+    return _kernels.mcp_polygon_gaps(polygons, *mcp_setup(packaging, mcp_samples_rad))
+
+
+def mcp_setup(packaging: Packaging, mcp_samples_rad: Sequence[float]) -> tuple:
+    """The MCP servo turning about ``O`` as the kernels take it (``_kernels``:
+    ``mcp``, ``angles``, ``sizes``, ``outline``), the same for every design
+    of a study: made once per packaging and MCP samples."""
+
+    return _mcp_setup(packaging, tuple(float(q) for q in mcp_samples_rad))
 
 
 @functools.lru_cache(maxsize=256)
 def _mcp_setup(packaging: Packaging, mcp_samples_rad: tuple[float, ...]) -> tuple:
-    """:func:`mcp_servo_gaps`' kernel arguments after the polygons: the MCP
-    servo and its angles, the same for every design of a study (made once,
-    2026-12-07)."""
 
     servo = packaging.mcp_footprint()
     samples = np.asarray(mcp_samples_rad, dtype=float)
@@ -77,22 +82,20 @@ def _mcp_setup(packaging: Packaging, mcp_samples_rad: tuple[float, ...]) -> tupl
     stride = max(1, int(round(_MCP_COARSE_STEP_RAD / max(np.diff(samples).min(initial=math.inf), 1e-12))))
     coarse = np.unique(np.append(samples[::stride], samples[-1]))
     slack = servo.reach_mm * stride * (np.diff(samples).max(initial=0.0)) / 2.0
-    forward = -np.asarray(servo.rear, dtype=float)
-    side = np.array((-forward[1], forward[0]))
-    # Turning the MCP servo by +q is turning the pads by -q about O.
-    depth_c = np.array([math.cos(-angle) for angle in samples])
-    depth_s = np.array([math.sin(-angle) for angle in samples])
-    arguments = (
-        float(servo.reach_mm), float(packaging.mcp_pad_clearance_mm + EXACT_BAND_MM),
-        np.cos(coarse), -np.sin(coarse), float(slack), np.cos(samples), -np.sin(samples),
-        float(servo.pivot[0]), float(servo.pivot[1]), float(forward[0]), float(forward[1]),
-        float(side[0]), float(side[1]), float(servo.radius_mm), float(servo.rear_extent_mm),
-        float(servo.front_mm), float(servo.cap), bool(packaging.overlap_depth), float(MARGIN_TOLERANCE_MM),
-        depth_c, depth_s, np.ascontiguousarray(servo.outline, dtype=float))
-    for value in arguments:
-        if isinstance(value, np.ndarray):
-            value.setflags(write=False)
-    return arguments
+    mcp = np.array((servo.reach_mm, packaging.mcp_pad_clearance_mm + EXACT_BAND_MM, slack, MARGIN_TOLERANCE_MM,
+                    float(bool(packaging.overlap_depth)), *servo.kernel_arguments()), dtype=float)
+    # Turning the MCP servo by +q is turning the pads by -q about O: rows of
+    # cosines and sines, the coarse angles', every angle's, the depth turns'.
+    turns = (np.cos(coarse), -np.sin(coarse), np.cos(samples), -np.sin(samples),
+             np.array([math.cos(-angle) for angle in samples]), np.array([math.sin(-angle) for angle in samples]))
+    angles = np.zeros((6, max(len(row) for row in turns)))
+    for index, row in enumerate(turns):
+        angles[index, :len(row)] = row
+    sizes = np.array((len(coarse), len(samples), len(samples)), dtype=np.int64)
+    outline = np.ascontiguousarray(servo.outline, dtype=float)
+    for value in (mcp, angles, sizes, outline):
+        value.setflags(write=False)
+    return mcp, angles, sizes, outline
 
 
 def proximal_pad_mcp_gap(polygon: np.ndarray, packaging: Packaging, mcp_samples_rad: Sequence[float]) -> float:

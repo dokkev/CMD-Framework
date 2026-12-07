@@ -30,7 +30,7 @@ import numpy as np
 
 from core.hardware import DShapedExtrusion, XM335Actuator
 from core.morphology.packaging import _kernels
-from core.morphology.packaging.shapes import ServoFootprint, separation, turn_points, servo_footprint
+from core.morphology.packaging.shapes import ServoFootprint, servo_footprint
 
 PIVOT_CLEARANCE_DIAMETER_MM = 8.0
 """Diameter of the metal around each pivot pin (``A``, ``A'``, ``B``, ``B'``) in
@@ -218,26 +218,6 @@ class Packaging:
             np.ascontiguousarray(mcp.outline, dtype=float),
             np.array([math.cos(q) for q in samples]), np.array([math.sin(q) for q in samples]),
             pip_servo.kernel_arguments(), mcp.kernel_arguments(), bool(self.overlap_depth), MARGIN_TOLERANCE_MM))
-
-    def mcp_servo_gap_mm_reference(self, pip_servo: ServoFootprint, mcp_samples_rad: Sequence[float]) -> float:
-        """:meth:`mcp_servo_gap_mm` as numpy arrays (before 2026-12-07), for the tests."""
-
-        mcp = self.mcp_footprint()
-        pip_outline, mcp_outline = pip_servo.outline, mcp.outline
-        pip_edges = [turn_points(pip_outline, -q) for q in mcp_samples_rad]
-        mcp_edges = [turn_points(mcp_outline, q) for q in mcp_samples_rad]
-        start = np.concatenate(pip_edges)
-        end = np.concatenate([np.roll(edge, -1, axis=0) for edge in pip_edges])
-        to_mcp = float(mcp.distance_to_segments(start, end).min())
-        start = np.concatenate(mcp_edges)
-        end = np.concatenate([np.roll(edge, -1, axis=0) for edge in mcp_edges])
-        gap = min(to_mcp, float(pip_servo.distance_to_segments(start, end).min()))
-        if self.overlap_depth and gap <= MARGIN_TOLERANCE_MM:
-            depth = float(separation(np.stack(pip_edges), np.broadcast_to(
-                mcp_outline, (len(pip_edges), *mcp_outline.shape))).min())
-            gap = min(gap, depth) if depth < 0.0 else gap
-        return gap
-
 
 PIN_RADIUS_MM = Packaging().pin_radius_mm
 

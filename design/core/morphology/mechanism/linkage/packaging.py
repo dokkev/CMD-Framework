@@ -72,7 +72,6 @@ import numpy as np
 
 from core.morphology.finger import Finger
 from core._validation import require_nonnegative
-from core.geometry.primitives import rect_disk_gap_mm
 from core.morphology.mechanism.linkage.model import four_bar
 from core.morphology.packaging.assembly import (
     PALM,
@@ -663,18 +662,9 @@ def pip_servo_pad_gap_mm(finger: Finger, packaging: LinkagePackaging) -> float:
 
     The pair as :func:`margins` takes it (one body: no broad phase; a touch
     pair: no clearance; within rounding of 0 it is 0), without building the
-    whole assembly: the mounting asks it at every depth it tries (2026-12-07;
-    :func:`pip_servo_pad_gap_mm_reference` builds it)."""
+    whole assembly: the mounting asks it at every depth it tries."""
 
     return mounting_gaps(finger, packaging)[2](finger.pad_offsets_mm[0])
-
-
-def pip_servo_pad_gap_mm_reference(finger: Finger, packaging: LinkagePackaging) -> float:
-    """:func:`pip_servo_pad_gap_mm` through the assembly's margins, for the tests."""
-
-    found = margins(assembly(finger, packaging), reference_poses(finger), packaging,
-                    [Pair("pip_servo", "proximal_pad", "touch")])
-    return float(found[("pip_servo", "proximal_pad")][0])
 
 
 def pivot_pin_gap_mm(packaging: LinkagePackaging, finger: Finger) -> float:

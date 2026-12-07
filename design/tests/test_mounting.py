@@ -15,6 +15,8 @@ from core.optimization.mechanism import mechanism
 from core.optimization.mounting import footprint_reach_mm, mounting
 from core.optimization.study import load_yaml
 
+import oracles
+
 CONFIG = Path(__file__).resolve().parents[1] / "scripts" / "optimize" / "prototype" / "config.yaml"
 RULES = (  # the hardware these tests were written for (pivots 6/10/6/6 mm, 5 mm pads)
     "goal.pads.extend_past_pivots=false", 
@@ -249,7 +251,7 @@ def test_the_linkage_mounting_is_the_one_its_checks_give_pad_by_pad():
 
     from core.geometry.primitives import rect_disk_gap_mm
     from core.morphology.mechanism.linkage.design import decode
-    from core.morphology.mechanism.linkage.packaging import pad_offsets, pad_spans, pip_servo_pad_gap_mm_reference
+    from core.morphology.mechanism.linkage.packaging import pad_offsets, pad_spans
     from core.optimization import mounting as M
     from core.optimization.mechanism import read_config_file
     from core.optimization.study import MechanismProblem
@@ -272,7 +274,7 @@ def test_the_linkage_mounting_is_the_one_its_checks_give_pad_by_pad():
             gaps = own_pin_gaps(posed, packaging)
             proximal = gaps[0] >= -M.TOLERANCE_MM
             if proximal and packaging.pip_servo_pad_check:
-                proximal = pip_servo_pad_gap_mm_reference(posed, packaging) >= -M.TOLERANCE_MM
+                proximal = oracles.pip_servo_pad_gap_mm(posed, packaging) >= -M.TOLERANCE_MM
             return [proximal, gaps[1] >= -M.TOLERANCE_MM]
         return clear
 
@@ -341,12 +343,12 @@ def test_checking_each_pad_when_read_gives_the_mounting_of_checking_both(monkeyp
 
     lazy = mountings()
 
-    class Eager(M._PerPad):
+    class Eager(M._LazyAnswers):
         def __init__(self, checks):
             super().__init__(checks)
             for index in range(len(checks)):
                 self[index]
 
-    monkeypatch.setattr(M, "_PerPad", Eager)
+    monkeypatch.setattr(M, "_LazyAnswers", Eager)
     assert mountings() == lazy
     assert sum(m is not None and any(d is not None and d > 0.0 for d in m.depths_mm) for m in lazy) > 10

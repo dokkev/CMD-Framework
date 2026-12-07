@@ -40,6 +40,7 @@ depth is never deepened to dodge them.
 from __future__ import annotations
 
 import dataclasses
+import functools
 import math
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -98,10 +99,9 @@ def clearing_depth_mm(span: tuple[float, float], center: tuple[float, float], ra
     return max(0.0, math.sqrt(radius * radius - reach * reach) - dorsal)
 
 
-class _PerPad(Sequence):
-    """``clear``'s answer at some depths, each pad's checked when first read
-    (``checks``: one call per pad, at those depths; the search reads only the
-    pads still moving, 2026-12-07)."""
+class _LazyAnswers(Sequence):
+    """A ``clear`` answer whose items are checked when first read: the search
+    reads only the pads still moving (each pad's check is its own depth's)."""
 
     def __init__(self, checks: Sequence[Callable[[], bool]]) -> None:
         self._checks, self._known = checks, {}
@@ -115,19 +115,6 @@ class _PerPad(Sequence):
         return self._known[index]
 
 
-def _once(make: Callable[[], object]) -> Callable[[], object]:
-    """``make()`` on the first call, the same value after."""
-
-    made = []
-
-    def value():
-        if not made:
-            made.append(make())
-        return made[0]
-
-    return value
-
-
 def shallowest(clear: Callable[[Sequence[float]], Sequence[bool]], guesses: Sequence[float],
                caps: Sequence[float], resolution: float) -> list[float | None]:
     """Each pad's least depth on the grid within ``[0, cap]`` that ``clear``
@@ -137,7 +124,7 @@ def shallowest(clear: Callable[[Sequence[float]], Sequence[bool]], guesses: Sequ
     grid = lambda value: round(round(value / resolution) * resolution, 9)  # noqa: E731
     depths = [grid(math.ceil(min(max(g, 0.0), cap) / resolution - 1e-9) * resolution)
               for g, cap in zip(guesses, caps)]
-    ok = clear(depths)  # read pad by pad: a lazy answer checks only the pads read
+    ok = clear(depths)  # (read pad by pad: a lazy answer checks only the pads read)
     found: list[float | None] = list(depths)
     rising = [i for i, fits in enumerate(ok) if not fits]
     while rising:
@@ -261,7 +248,7 @@ def _linkage_mounting(finger, config) -> Mounting:
                     on_grid(native, config.resolution_mm))
 
 
-def linkage_clear(finger, packaging, gaps=None) -> Callable[[Sequence[float]], "_PerPad"]:
+def linkage_clear(finger, packaging, gaps=None) -> Callable[[Sequence[float]], "_LazyAnswers"]:
     """CoDe's ``clear`` for :func:`shallowest`: at depths, whether each pad
     clears its own pins (``own_pin_gaps``) and the proximal pad the PIP servo
     (``pip_servo_pad_gap_mm``, with ``pip_servo_pad_check``), each pad
@@ -279,9 +266,9 @@ def linkage_clear(finger, packaging, gaps=None) -> Callable[[Sequence[float]], "
     def distal(depth: float) -> bool:
         return distal_pins(depth) >= -TOLERANCE_MM
 
-    def clear(depths: Sequence[float]) -> _PerPad:
+    def clear(depths: Sequence[float]) -> _LazyAnswers:
         proximal_depth, distal_depth = depths  # as given (the search moves its list on)
-        return _PerPad((lambda: proximal(proximal_depth), lambda: distal(distal_depth)))
+        return _LazyAnswers((lambda: proximal(proximal_depth), lambda: distal(distal_depth)))
 
     return clear
 
@@ -352,10 +339,10 @@ def _revolute_mounting(x: Sequence[float], config, servo=None) -> Mounting:
     def distal_gap(geo) -> float:
         return float(polygon_to_disk(geo.distal_pad_local[None], np.zeros((1, 2)), radius)[0]) - clearance
 
-    def clear(depths: Sequence[float]) -> _PerPad:
+    def clear(depths: Sequence[float]) -> _LazyAnswers:
         depths = tuple(depths)  # as given (the search moves its list on)
-        geo = _once(lambda: at(depths))  # the design at these depths, made once, each pad's gap when read
-        return _PerPad((lambda: proximal_gap(geo()) >= -TOLERANCE_MM, lambda: distal_gap(geo()) >= -TOLERANCE_MM))
+        geo = functools.cache(lambda: at(depths))  # the design at these depths: built once, if a pad is read
+        return _LazyAnswers((lambda: proximal_gap(geo()) >= -TOLERANCE_MM, lambda: distal_gap(geo()) >= -TOLERANCE_MM))
 
     geo = at((0.0, 0.0))
     spans = ((float(geo.proximal_pad[:, 0].min()), float(geo.proximal_pad[:, 0].max())),
@@ -437,10 +424,10 @@ def _rcj_mounting(x: Sequence[float], config) -> Mounting:
     def distal_gap(geo) -> float:
         return float(polygon_to_disk(geo.distal_pad_local[None], np.zeros((1, 2)), geo.roller_radius_mm)[0])
 
-    def clear(depths: Sequence[float]) -> _PerPad:
+    def clear(depths: Sequence[float]) -> _LazyAnswers:
         depths = tuple(depths)  # as given (the search moves its list on)
-        geo = _once(lambda: at(depths))  # the design at these depths, made once, each pad's gap when read
-        return _PerPad((lambda: proximal_gap(geo()) >= -TOLERANCE_MM, lambda: distal_gap(geo()) >= -TOLERANCE_MM))
+        geo = functools.cache(lambda: at(depths))  # the design at these depths: built once, if a pad is read
+        return _LazyAnswers((lambda: proximal_gap(geo()) >= -TOLERANCE_MM, lambda: distal_gap(geo()) >= -TOLERANCE_MM))
 
     geo = at((0.0, 0.0))
     r = geo.roller_radius_mm

@@ -215,23 +215,9 @@ def face_occluded_set(
     return IntervalSet(tuple((float(lo), float(hi)) for lo, hi in found))
 
 
-def face_occluded_set_reference(face, outward_normal, *, segments=(), disks=()) -> IntervalSet:
-    """:func:`face_occluded_set` in pure Python, one occluder at a time (the tests' reference)."""
-
-    f = np.asarray(face, dtype=float)
-    f0, f1 = f[0], f[1]
-    occluded = IntervalSet.empty()
-    for s0, s1 in segments:
-        occluded = occluded.union(segment_occluded_interval(f0, f1, outward_normal, s0, s1))
-    for center, radius in disks:
-        occluded = occluded.union(disk_occluded_interval(f0, f1, outward_normal, center, radius))
-    return occluded
-
-
 __all__ = [
     "IntervalSet",
     "disk_occluded_interval",
     "face_occluded_set",
-    "face_occluded_set_reference",
     "segment_occluded_interval",
 ]

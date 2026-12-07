@@ -24,10 +24,10 @@ import numpy as np
 
 from core.evaluation import MotionSamples, PoseCoverage, common_length_mm, posed_finger_length_mm
 from core.evaluation.motion import resample_between, uniform_samples_rad
-from core.geometry import _occlusion_kernels as _kernels
-from core.geometry.intervals import IntervalSet, face_occluded_set
+from core.geometry import _occlusion_kernels as _occlusion
+from core.geometry.intervals import IntervalSet
 from core.morphology.finger import Finger
-from core.morphology.mechanism.linkage import _kernels as _linkage_kernels
+from core.morphology.mechanism.linkage import _kernels as _linkage
 from core.morphology.mechanism.linkage.model import four_bar
 from core.morphology.mechanism.linkage.packaging import (
     FIXED_MARGIN_PAIRS,
@@ -36,7 +36,6 @@ from core.morphology.mechanism.linkage.packaging import (
     assembly,
     contact_faces,
     distal_pad_local,
-    distal_pad_polygon,
     link_capsule_margins,
     poses,
 )
@@ -125,17 +124,8 @@ def _moved_mm(finger: Finger, packaging: LinkagePackaging, b: np.ndarray, bp: np
 
     b, bp, tip = (np.ascontiguousarray(np.atleast_2d(v), dtype=float) for v in (b, bp, tip))
     axis = (tip - b) / finger.distal.end_mm  # the distal frame, as packaging._posed
-    return _linkage_kernels.moved_mm(b, bp, tip, np.ascontiguousarray(distal_pad_local(finger, packaging), dtype=float),
+    return _linkage.moved_mm(b, bp, tip, np.ascontiguousarray(distal_pad_local(finger, packaging), dtype=float),
                                      np.ascontiguousarray(axis))
-
-
-def _moved_mm_reference(finger: Finger, packaging: LinkagePackaging, b: np.ndarray, bp: np.ndarray,
-                        tip: np.ndarray) -> np.ndarray:
-    """:func:`_moved_mm` as numpy arrays (before 2026-12-07), for the tests."""
-
-    corners = distal_pad_polygon(finger, packaging, b, tip)
-    points = np.concatenate((b[:, None], bp[:, None], tip[:, None], corners), axis=1)
-    return np.max(np.linalg.norm(np.diff(points, axis=0), axis=2), axis=1)
 
 
 def sweep_flexion(finger: Finger, packaging: LinkagePackaging, settings: MotionSettings) -> LinkageMotion:
@@ -300,7 +290,7 @@ def _hidden_mm(poses, width_mm: float, sagitta: float) -> float:
     each, or :func:`_packed` ones, mm)."""
 
     packed = poses if isinstance(poses, _Packed) else _packed(poses)
-    return _kernels.bars_hidden_total(*packed, float(width_mm), float(sagitta), ARC_SEGMENTS)
+    return _occlusion.bars_hidden_total(*packed, float(width_mm), float(sagitta), ARC_SEGMENTS)
 
 
 class _Packed(tuple):
@@ -325,10 +315,10 @@ def _bars_hidden(face, normal, bars, width_mm: float, sagittas) -> IntervalSet:
     (``face_occluded_set`` of their ``bar_occluders``, in the kernels)."""
 
     face, normal = np.asarray(face, dtype=float), np.asarray(normal, dtype=float)
-    parts = [_kernels.bar_hidden(face[0], face[1], normal, np.asarray(start, dtype=float),
+    parts = [_occlusion.bar_hidden(face[0], face[1], normal, np.asarray(start, dtype=float),
                                  np.asarray(end, dtype=float), float(width_mm), float(sagitta), ARC_SEGMENTS)
              for (start, end), sagitta in zip(bars, sagittas)]
-    merged = _kernels.merge(np.concatenate(parts)) if parts else np.empty((0, 2))
+    merged = _occlusion.merge(np.concatenate(parts)) if parts else np.empty((0, 2))
     return IntervalSet(tuple((float(lo), float(hi)) for lo, hi in merged))
 
 

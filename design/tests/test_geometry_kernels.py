@@ -8,6 +8,8 @@ import pytest
 from core.morphology.packaging import shapes as P
 from core.morphology.packaging.shapes import ServoFootprint
 
+import oracles
+
 
 def _edges(polygons):
     return polygons, np.roll(polygons, -1, axis=-2)
@@ -200,6 +202,6 @@ def test_the_servo_pair_kernel_matches_the_array_form():
             pip = servo_footprint(packaging.pip_servo, pivot, (np.cos(turn), np.sin(turn)))
             samples = (0.0,) if rng.random() < 0.5 else tuple(np.radians(np.arange(0.0, 91.0, 7.5)))
             got = packaging.mcp_servo_gap_mm(pip, samples)
-            assert got == packaging.mcp_servo_gap_mm_reference(pip, samples)
+            assert got == oracles.mcp_servo_gap_mm(packaging, pip, samples)
             kinds.add("apart" if got > 0.0 else "overlap" if got < 0.0 else "touch")
     assert {"apart", "overlap", "touch"} <= kinds

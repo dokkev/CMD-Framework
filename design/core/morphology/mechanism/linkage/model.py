@@ -289,16 +289,6 @@ class FourBar:
                         margin_at_b_rad=at_b, margin_at_bp_rad=at_bp, servo_rad=servo,
                         icr=np.stack((icr_x, icr_z), axis=1))
 
-    def sweep_pip_reference(self, q_pip_rad: Sequence[float]) -> PipSweep:
-        """:meth:`sweep_pip` as numpy arrays (before 2026-12-07), for the tests."""
-
-        q = np.asarray(q_pip_rad, dtype=float)
-        a, ap = _xz(self.a), _xz(self.ap)
-        bar = turned(_xz(self.b) - _xz(self.bp), -q)
-        bp, count = _close_circles(ap - bar, a, np.linalg.norm(_xz(self.b) - ap),
-                                   np.linalg.norm(_xz(self.bp) - a), self._flexion_branch)
-        return self._sweep(bp, bp + bar[:count])
-
     def sweep_driver(self, q_driver_rad: Sequence[float]) -> PipSweep:
         """Solve the four-bar at a sequence of driver-link rotations starting from extension.
 

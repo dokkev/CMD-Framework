@@ -104,14 +104,9 @@ def polygon_footprint_gaps(count: int, polygons: np.ndarray, footprint: "ServoFo
     :func:`polygon_disk_gaps`), negative by the overlap's depth where
     ``signed`` (:func:`polygon_to_footprint`, :func:`signed_gaps`)."""
 
-    forward, side = footprint._axes()
     return _kernels.polygon_footprint_gaps(int(count), as_polygons(polygons),
                                            np.ascontiguousarray(footprint.outline, dtype=float), bool(broad),
-                                           float(band), bool(signed), _APART_MM,
-                                           float(footprint.pivot[0]), float(footprint.pivot[1]),
-                                           float(forward[0]), float(forward[1]), float(side[0]), float(side[1]),
-                                           float(footprint.radius_mm), float(footprint.rear_extent_mm),
-                                           float(footprint.front_mm), float(footprint.cap))
+                                           float(band), bool(signed), _APART_MM, footprint.kernel_arguments())
 
 
 def polygon_to_disk(polygons: np.ndarray, centers: np.ndarray, radius: float) -> np.ndarray:
@@ -250,27 +245,19 @@ class ServoFootprint:
     def distance_to_segments(self, start: np.ndarray, end: np.ndarray) -> np.ndarray:
         """Distance from each segment ``start[i]-end[i]`` to the footprint (0 if touching)."""
 
-        forward, side = self._axes()
-        return _kernels.footprint_distance(as_points(start), as_points(end), float(self.pivot[0]), float(self.pivot[1]),
-                                           float(forward[0]), float(forward[1]), float(side[0]), float(side[1]),
-                                           float(self.radius_mm), float(self.rear_extent_mm),
-                                           float(self.front_mm), float(self.cap))
+        return _kernels.footprint_distance(as_points(start), as_points(end), self.kernel_arguments())
 
     def distance_to_arcs(self, start, ends: np.ndarray, sagittas, segments: int) -> np.ndarray:
         """Per sagitta, the least distance from the arcs ``start -> ends[i]``
         (each bowed by that sagitta, ``segments`` pieces) to the footprint."""
 
-        forward, side = self._axes()
         return _kernels.arcs_footprint_distance(np.asarray(start, dtype=float), np.ascontiguousarray(ends, dtype=float),
                                                 np.asarray(sagittas, dtype=float), int(segments),
-                                                float(self.pivot[0]), float(self.pivot[1]),
-                                                float(forward[0]), float(forward[1]), float(side[0]), float(side[1]),
-                                                float(self.radius_mm), float(self.rear_extent_mm),
-                                                float(self.front_mm), float(self.cap))
+                                                self.kernel_arguments())
 
     def kernel_arguments(self) -> np.ndarray:
-        """Pivot, forward and side axes, radius, rear extent, front and cap,
-        as the kernels take them (``_kernels.servo_pair_gap``)."""
+        """The footprint packed as the kernels take it (``_kernels``' ``foot``):
+        pivot, forward and side axes, radius, rear extent, front and cap."""
 
         forward, side = self._axes()
         return np.array((float(self.pivot[0]), float(self.pivot[1]), float(forward[0]), float(forward[1]),
@@ -302,11 +289,7 @@ def _footprint_outline(footprint: ServoFootprint) -> np.ndarray:
 def polygon_to_footprint(polygons: np.ndarray, footprint: "ServoFootprint") -> np.ndarray:
     """Gap from ``(n, m, 2)`` polygons to a servo footprint (0 when they touch or overlap)."""
 
-    forward, side = footprint._axes()
-    return _kernels.polygon_to_footprint(as_polygons(polygons), float(footprint.pivot[0]), float(footprint.pivot[1]),
-                                         float(forward[0]), float(forward[1]), float(side[0]), float(side[1]),
-                                         float(footprint.radius_mm), float(footprint.rear_extent_mm),
-                                         float(footprint.front_mm), float(footprint.cap))
+    return _kernels.polygon_to_footprint(as_polygons(polygons), footprint.kernel_arguments())
 
 
 def servo_footprint(body, pivot: tuple[float, float], rear: tuple[float, float]) -> ServoFootprint:

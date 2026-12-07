@@ -1,10 +1,14 @@
-"""Numba kernel of ``FourBar.sweep_pip`` (2026-12-07): the circles closed, the
-joint angles unwrapped, the transmission margins and the bars' crossing, per
-sample in one compiled pass instead of some forty numpy calls on short arrays.
+"""Numba kernels of the four-bar's motion, each one compiled pass over the
+samples instead of dozens of numpy calls on short arrays:
 
-The arithmetic is the array form's, in its order (``model._close_circles``,
-``model._sweep``, ``np.unwrap``, ``model.bar_crossings``); the trig is libm's
-rather than numpy's, so values may differ in the last bit.
+- :func:`pip_sweep` (``FourBar.sweep_pip``): the circles closed, the joint
+  angles unwrapped, the transmission margins and the bars' crossing;
+- :func:`moved_mm` (``motion._moved_mm``): how far the distal body moves
+  from each sample to the next.
+
+The arithmetic is the array forms' in their order (``model._close_circles``,
+``model._sweep``, ``np.unwrap``, ``model.bar_crossings``); the results match
+them bit for bit (``tests/oracles.py``, ``tests/test_linkage_study.py``).
 """
 
 from __future__ import annotations
@@ -110,7 +114,7 @@ def pip_sweep(q, a, ap, b_ref, bp_ref, moving_radius, fixed_radius, branch, tole
 
 @njit(cache=True)
 def moved_mm(b, bp, tip, local, axis):
-    """``motion._moved_mm`` in one pass (2026-12-07): the most any of ``B``,
+    """``motion._moved_mm``: the most any of ``B``,
     ``B'``, ``C`` and the distal pad's corners (``local``, posed at ``B``
     along ``axis``, as ``packaging._posed``) moves from each sample to the next."""
 

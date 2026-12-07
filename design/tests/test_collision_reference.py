@@ -87,7 +87,9 @@ def test_all_pairs_in_one_kernel_pass_match_the_pairs_one_at_a_time(name):
 
     from core.morphology.mechanism.linkage.design import decode
     from core.morphology.mechanism.linkage.packaging import assembly, poses, reference_poses
-    from core.morphology.packaging.assembly import _plan, margins, margins_by_pair
+    from core.morphology.packaging._all_pairs import plan
+    from core.morphology.packaging.assembly import margins
+    from oracles import margins_by_pair
 
     found, config = _config(name)
     packaging = config.packaging
@@ -114,5 +116,5 @@ def test_all_pairs_in_one_kernel_pass_match_the_pairs_one_at_a_time(name):
                         np.testing.assert_array_equal(fast[key], slow[key], err_msg=f"{key}")
                         compared += 1
                     chosen = (*built.layout.pairs, *built.layout.kept) if pairs is None else tuple(pairs)
-                    kernel_rows += _plan(built, posed, chosen)[0].kinds.size
+                    kernel_rows += plan(built, posed, chosen)[0].kinds.size
     assert compared > 1000 and kernel_rows > compared / 2

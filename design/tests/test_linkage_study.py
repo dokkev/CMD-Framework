@@ -23,6 +23,8 @@ from core.morphology.mechanism.linkage.design import VARIABLE_NAMES, decode
 from core.optimization.mechanism import mechanism, read_config_file
 from core.optimization.study import load_yaml
 
+import oracles
+
 CONFIG = Path(__file__).resolve().parents[1] / "scripts" / "optimize" / "prototype" / "config.yaml"
 MECHANISM = mechanism("linkage")
 X = (40.6, 66.0, 0.0, 44.4, 12.1, 56.9, 6.0, 10.0, 33.9, 0.0, -7.0, -12.1)
@@ -883,7 +885,7 @@ def test_the_idealized_cfl_has_no_pip_servo_body():
 
 
 def test_the_occlusion_kernel_matches_the_pure_python_union():
-    from core.geometry.intervals import face_occluded_set, face_occluded_set_reference
+    from core.geometry.intervals import face_occluded_set
 
     rng = np.random.default_rng(11)
     for _ in range(300):
@@ -893,14 +895,13 @@ def test_the_occlusion_kernel_matches_the_pure_python_union():
         segments = [tuple(rng.uniform(-30, 30, (2, 2))) for _ in range(rng.integers(0, 12))]
         disks = [(rng.uniform(-30, 30, 2), float(rng.uniform(0, 5))) for _ in range(rng.integers(0, 6))]
         fast = face_occluded_set(face, normal, segments=segments, disks=disks)
-        slow = face_occluded_set_reference(face, normal, segments=segments, disks=disks)
+        slow = oracles.face_occluded_set(face, normal, segments=segments, disks=disks)
         assert len(fast.intervals) == len(slow.intervals)
         assert np.allclose(np.array(fast.intervals).reshape(-1, 2), np.array(slow.intervals).reshape(-1, 2),
                            atol=1e-12)
 
 
 def test_the_bar_kernels_hide_what_the_bar_occluders_hide():
-    from core.geometry.intervals import face_occluded_set_reference
     from core.morphology.mechanism.linkage.motion import _bars_hidden, _hidden_mm, bar_occluders
 
     rng = np.random.default_rng(13)
@@ -910,11 +911,11 @@ def test_the_bar_kernels_hide_what_the_bar_occluders_hide():
         normal /= np.linalg.norm(normal)
         bars = [tuple(rng.uniform(-30, 30, (2, 2))) for _ in range(2)]
         width, sagittas = float(rng.choice([0.0, 6.0])), tuple(float(v) for v in rng.integers(-5, 6, 2))
-        reference = face_occluded_set_reference(face, normal, **_listed(
+        reference = oracles.face_occluded_set(face, normal, **_listed(
             [bar_occluders([bar], width, s) for bar, s in zip(bars, sagittas)]))
         found = _bars_hidden(face, normal, bars, width, sagittas)
         assert found.measure == pytest.approx(reference.measure, abs=1e-9)
-        one = face_occluded_set_reference(face, normal, **_listed([bar_occluders([bars[0]], width, sagittas[0])]))
+        one = oracles.face_occluded_set(face, normal, **_listed([bar_occluders([bars[0]], width, sagittas[0])]))
         assert _hidden_mm([(((face, normal),), bars[0])], width, sagittas[0]) == pytest.approx(one.measure, abs=1e-9)
 
 
@@ -988,7 +989,7 @@ def test_the_pip_sweep_kernel_matches_the_array_form():
             continue
         joint = decode(x).joint
         for angles in (q, q[::-7], q[:1], q[:0], -q[:40]):
-            fast, slow = joint.sweep_pip(angles), joint.sweep_pip_reference(angles)
+            fast, slow = joint.sweep_pip(angles), oracles.sweep_pip(joint, angles)
             for field in dataclasses.fields(slow):
                 expected, got = getattr(slow, field.name), getattr(fast, field.name)
                 if expected is None:
@@ -1006,7 +1007,7 @@ def test_the_servo_pad_gap_matches_the_assembly_margin():
     assembly's margin of the pair gives it, at many pad depths: apart,
     touching and overlapping."""
 
-    from core.morphology.mechanism.linkage.packaging import pip_servo_pad_gap_mm, pip_servo_pad_gap_mm_reference
+    from core.morphology.mechanism.linkage.packaging import pip_servo_pad_gap_mm
     from core.optimization.study import MechanismProblem
 
     config = load()
@@ -1022,7 +1023,7 @@ def test_the_servo_pad_gap_matches_the_assembly_margin():
             for depth in np.arange(0.0, 12.01, 0.5):
                 posed = dataclasses.replace(finger, pad_offsets_mm=(float(depth), finger.pad_offsets_mm[1]))
                 got = pip_servo_pad_gap_mm(posed, packaging)
-                assert got == pip_servo_pad_gap_mm_reference(posed, packaging)
+                assert got == oracles.pip_servo_pad_gap_mm(posed, packaging)
                 signs.add(int(np.sign(got)))
     assert signs == {-1, 0, 1}
 
@@ -1030,7 +1031,7 @@ def test_the_servo_pad_gap_matches_the_assembly_margin():
 def test_the_moved_kernel_matches_the_array_form():
     """``motion._moved_mm`` in one numba pass (2026-12-07), bit for bit."""
 
-    from core.morphology.mechanism.linkage.motion import _moved_mm, _moved_mm_reference
+    from core.morphology.mechanism.linkage.motion import _moved_mm
     from core.optimization.study import MechanismProblem
 
     config = load()
@@ -1045,7 +1046,7 @@ def test_the_moved_kernel_matches_the_array_form():
         for q in (np.radians(np.arange(0.0, 181.0, 1.0)), np.radians([30.0]), np.radians([10.0, 10.5])):
             sweep = finger.sweep_pip(q)
             got = _moved_mm(finger, config.packaging, sweep.b, sweep.bp, sweep.tip)
-            np.testing.assert_array_equal(got, _moved_mm_reference(finger, config.packaging, sweep.b, sweep.bp,
+            np.testing.assert_array_equal(got, oracles.moved_mm(finger, config.packaging, sweep.b, sweep.bp,
                                                                    sweep.tip))
             checked += 1
     assert checked > 100
