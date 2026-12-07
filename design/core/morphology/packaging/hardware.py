@@ -29,6 +29,7 @@ from typing import Sequence
 import numpy as np
 
 from core.hardware import DShapedExtrusion, XM335Actuator
+from core.morphology.packaging import _kernels
 from core.morphology.packaging.shapes import ServoFootprint, separation, turn_points, servo_footprint
 
 PIVOT_CLEARANCE_DIAMETER_MM = 8.0
@@ -209,7 +210,19 @@ class Packaging:
         """Least gap between the PIP and MCP servo bodies over the MCP flexion samples."""
 
         mcp = self.mcp_footprint()
-        # Turning the MCP servo by +q is turning the PIP servo by -q about O.
+        # Turning the MCP servo by +q is turning the PIP servo by -q about O (one kernel pass, 2026-12-07).
+        samples = [float(q) for q in mcp_samples_rad]
+        return float(_kernels.servo_pair_gap(
+            np.ascontiguousarray(pip_servo.outline, dtype=float),
+            np.array([math.cos(-q) for q in samples]), np.array([math.sin(-q) for q in samples]),
+            np.ascontiguousarray(mcp.outline, dtype=float),
+            np.array([math.cos(q) for q in samples]), np.array([math.sin(q) for q in samples]),
+            pip_servo.kernel_arguments(), mcp.kernel_arguments(), bool(self.overlap_depth), MARGIN_TOLERANCE_MM))
+
+    def mcp_servo_gap_mm_reference(self, pip_servo: ServoFootprint, mcp_samples_rad: Sequence[float]) -> float:
+        """:meth:`mcp_servo_gap_mm` as numpy arrays (before 2026-12-07), for the tests."""
+
+        mcp = self.mcp_footprint()
         pip_outline, mcp_outline = pip_servo.outline, mcp.outline
         pip_edges = [turn_points(pip_outline, -q) for q in mcp_samples_rad]
         mcp_edges = [turn_points(mcp_outline, q) for q in mcp_samples_rad]

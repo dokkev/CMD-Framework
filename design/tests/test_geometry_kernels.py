@@ -128,3 +128,78 @@ def test_kernels_match_the_array_forms(seed):
     expected = np.where(ref_inside(np.broadcast_to(footprint.pivot, (2000, 1, 2)), first)[:, 0], 0.0,
                         ref_footprint(footprint, *edges).reshape(2000, -1).min(axis=1))
     assert P.polygon_to_footprint(first, footprint) == pytest.approx(expected, **tolerance)
+
+
+def _box_gaps(first, low, high):
+    """``assembly._gap``'s broad phase: the bounding boxes' gap per sample."""
+
+    return np.hypot(*np.maximum(np.maximum(low - first.max(axis=1), first.min(axis=1) - high), 0.0).T)
+
+
+@pytest.mark.parametrize("seed", [0, 1])
+def test_one_pass_pair_kernels_match_their_pieces(seed):
+    """The polygon-disk and polygon-footprint gaps in one pass (2026-12-07)
+    against the broad phase, the exact gap and the overlap's depth taken one
+    after another, as ``assembly._gap`` took them; a part that does not move
+    passed once (one row) or at every sample."""
+
+    rng = np.random.default_rng(seed)
+    count, band = 1500, 5.0
+    first = blocks(rng, count)
+    center = rng.uniform(-40, 40, (count, 2))
+    for radius in (0.5, 3.0):
+        for broad in (True, False):
+            box = _box_gaps(first, center - radius, center + radius)
+            exact = P.polygon_to_disk(first, center, radius)
+            expected = np.where(box > band, box, exact) if broad else exact
+            np.testing.assert_array_equal(P.polygon_disk_gaps(count, first, center, radius, broad, band), expected)
+            # One polygon (a fixed part) against moving disks, and moving polygons against one disk.
+            fixed = np.broadcast_to(first[:1], first.shape)
+            box = _box_gaps(fixed, center - radius, center + radius)
+            exact = P.polygon_to_disk(fixed, center, radius)
+            np.testing.assert_array_equal(P.polygon_disk_gaps(count, first[:1], center, radius, broad, band),
+                                          np.where(box > band, box, exact) if broad else exact)
+            one = np.broadcast_to(center[:1], center.shape)
+            box = _box_gaps(first, one - radius, one + radius)
+            exact = P.polygon_to_disk(first, one, radius)
+            np.testing.assert_array_equal(P.polygon_disk_gaps(count, first, center[:1], radius, broad, band),
+                                          np.where(box > band, box, exact) if broad else exact)
+    for footprint in (ServoFootprint((5.0, 3.0), (-np.cos(0.3), np.sin(0.3)), 9.5, 25.5),
+                      ServoFootprint((-4.0, 1.0), (np.cos(2.0), np.sin(2.0)), 6.0, 12.0, front_mm=5.0, cap_mm=0.0)):
+        outline = footprint.outline
+        solid = np.broadcast_to(outline, (count, *outline.shape))
+        for broad in (True, False):
+            for signed in (True, False):
+                box = _box_gaps(first, outline.min(axis=0), outline.max(axis=0))
+                exact = P.polygon_to_footprint(first, footprint)
+                if signed:
+                    exact = P.signed_gaps(exact, first, solid)
+                expected = np.where(box > band, box, exact) if broad else exact
+                got = P.polygon_footprint_gaps(count, first, footprint, broad, band, signed)
+                np.testing.assert_array_equal(got, expected)
+                assert (got < 0.0).any() == signed  # overlaps among them, told by depth only when signed
+
+
+def test_the_servo_pair_kernel_matches_the_array_form():
+    """``Packaging.mcp_servo_gap_mm`` in one pass (2026-12-07) against the
+    turned outlines' edges and the depth as numpy arrays, for PIP servos all
+    round the MCP servo, apart, touching and overlapping, at one or many MCP
+    angles."""
+
+    from core.morphology.packaging.hardware import Packaging
+    from core.morphology.packaging.shapes import servo_footprint
+
+    rng = np.random.default_rng(3)
+    kinds = set()
+    for overlap_depth in (True, False):
+        packaging = Packaging(overlap_depth=overlap_depth)
+        for _ in range(300):
+            heading = rng.uniform(0, 2 * np.pi)
+            pivot = tuple(rng.uniform(5, 45) * np.array((np.cos(heading), np.sin(heading))))
+            turn = rng.uniform(0, 2 * np.pi)
+            pip = servo_footprint(packaging.pip_servo, pivot, (np.cos(turn), np.sin(turn)))
+            samples = (0.0,) if rng.random() < 0.5 else tuple(np.radians(np.arange(0.0, 91.0, 7.5)))
+            got = packaging.mcp_servo_gap_mm(pip, samples)
+            assert got == packaging.mcp_servo_gap_mm_reference(pip, samples)
+            kinds.add("apart" if got > 0.0 else "overlap" if got < 0.0 else "touch")
+    assert {"apart", "overlap", "touch"} <= kinds

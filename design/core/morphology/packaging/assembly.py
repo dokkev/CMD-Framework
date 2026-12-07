@@ -28,10 +28,11 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from core.morphology.packaging import _kernels
 from core.morphology.packaging import gaps as _gaps
 from core.morphology.packaging.gaps import mcp_servo_gaps, proximal_pad_mcp_gap
 from core.morphology.packaging.hardware import MARGIN_TOLERANCE_MM, Packaging
-from core.morphology.packaging.shapes import polygon_pair_gaps
+from core.morphology.packaging.shapes import polygon_disk_gaps, polygon_footprint_gaps, polygon_pair_gaps
 from core.morphology.packaging.shapes import (
     ServoFootprint,
     point_segment_distance,
@@ -244,9 +245,9 @@ class Poses:
         local = shape.points
         if not self.moving(body):
             return np.broadcast_to(local, (self.count, *local.shape))
-        origin, e = self.origin[body], self.axis[body]
-        n = np.stack((-e[:, 1], e[:, 0]), axis=1)
-        return origin[:, None] + local[None, :, :1] * e[:, None] + local[None, :, 1:] * n[:, None]
+        return _kernels.pose_polygon(np.ascontiguousarray(local, dtype=float),
+                                     np.ascontiguousarray(self.origin[body], dtype=float),
+                                     np.ascontiguousarray(self.axis[body], dtype=float))
 
     def point(self, name: str) -> np.ndarray:
         return np.broadcast_to(self.points[name], (self.count, 2))
@@ -288,6 +289,14 @@ class _Posed:
             self._polygons[name] = self.poses.polygon(self.part(name).body, self.shape(name))
         return self._polygons[name]
 
+    def local_or_posed(self, name: str) -> np.ndarray:
+        """A polygon part posed at every sample, ``(n, m, 2)``, or ``(1, m, 2)``
+        as it is if its body does not move."""
+
+        if self.poses.moving(self.part(name).body):
+            return self.polygon(name)
+        return self.shape(name).points[None]
+
     def box(self, name: str) -> tuple[np.ndarray, np.ndarray]:
         if name not in self._boxes:
             shape, count = self.shape(name), self.poses.count
@@ -328,6 +337,15 @@ def _gap(first: str, second: str, posed: _Posed, packaging: Packaging) -> np.nda
         broad = posed.part(first).body != posed.part(second).body
         return polygon_pair_gaps(posed.polygon(first), posed.polygon(second), broad, _gaps.EXACT_BAND_MM,
                                  bool(packaging.overlap_depth))
+    if isinstance(one, Polygon) and isinstance(other, (Disk, Footprint)):  # one kernel pass (2026-12-07)
+        broad = posed.part(first).body != posed.part(second).body
+        polygons = posed.local_or_posed(first)
+        if isinstance(other, Disk):
+            center = poses.points[other.at]
+            return polygon_disk_gaps(count, polygons, center.reshape(-1, 2), other.radius_mm, broad,
+                                     _gaps.EXACT_BAND_MM)
+        return polygon_footprint_gaps(count, polygons, other.footprint, broad, _gaps.EXACT_BAND_MM,
+                                      bool(packaging.overlap_depth))
     if isinstance(one, Polygon) and not isinstance(other, Bar):
         if posed.part(first).body != posed.part(second).body:
             # Broad phase: the bounding boxes' gap bounds the gap from below.

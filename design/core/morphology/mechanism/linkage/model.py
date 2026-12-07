@@ -33,6 +33,7 @@ import numpy as np
 
 from core._validation import require_finite, require_positive
 from core.morphology.finger import PointXZ, turned
+from core.morphology.mechanism.linkage import _kernels
 
 
 _TOLERANCE = 1e-10
@@ -277,6 +278,19 @@ class FourBar:
         The distal segment turned by ``q_pip`` keeps ``B - B'``; ``B'`` lies
         on its circle about ``A`` and ``B`` on its circle about ``A'``.
         """
+
+        q = np.ascontiguousarray(q_pip_rad, dtype=float).reshape(-1)
+        a, ap, b, bp = _xz(self.a), _xz(self.ap), _xz(self.b), _xz(self.bp)
+        moving_radius = float(np.linalg.norm(b - ap))
+        bp, b, angles = _kernels.pip_sweep(q, a, ap, b, bp, moving_radius, float(np.linalg.norm(bp - a)),
+                                           float(self._flexion_branch), _TOLERANCE * max(1.0, moving_radius ** 2))
+        q_pip, driver, dip, distal, servo, at_b, at_bp, icr_x, icr_z = angles
+        return PipSweep(q_pip_rad=q_pip, q_driver_rad=driver, q_dip_rad=dip, bp=bp, b=b, distal_rad=distal,
+                        margin_at_b_rad=at_b, margin_at_bp_rad=at_bp, servo_rad=servo,
+                        icr=np.stack((icr_x, icr_z), axis=1))
+
+    def sweep_pip_reference(self, q_pip_rad: Sequence[float]) -> PipSweep:
+        """:meth:`sweep_pip` as numpy arrays (before 2026-12-07), for the tests."""
 
         q = np.asarray(q_pip_rad, dtype=float)
         a, ap = _xz(self.a), _xz(self.ap)

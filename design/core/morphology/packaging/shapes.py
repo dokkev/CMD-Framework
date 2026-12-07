@@ -86,6 +86,34 @@ def polygon_pair_gaps(first: np.ndarray, second: np.ndarray, broad: bool, band: 
                                       bool(signed), _APART_MM)
 
 
+def polygon_disk_gaps(count: int, polygons: np.ndarray, centers: np.ndarray, radius: float, broad: bool,
+                      band: float) -> np.ndarray:
+    """A polygon's gap to a disk at ``count`` samples in one kernel pass:
+    ``(n, m, 2)`` polygons and ``(n, 2)`` centres, or one row of either (a
+    part that does not move); with ``broad`` a sample whose bounding boxes are
+    more than ``band`` apart reports that box gap (:func:`polygon_to_disk`)."""
+
+    return _kernels.polygon_disk_gaps(int(count), as_polygons(polygons), as_points(centers), float(radius),
+                                      bool(broad), float(band))
+
+
+def polygon_footprint_gaps(count: int, polygons: np.ndarray, footprint: "ServoFootprint", broad: bool,
+                           band: float, signed: bool) -> np.ndarray:
+    """A polygon's gap to a servo footprint at ``count`` samples in one kernel
+    pass (``(n, m, 2)`` or ``(1, m, 2)`` polygons; the broad phase as
+    :func:`polygon_disk_gaps`), negative by the overlap's depth where
+    ``signed`` (:func:`polygon_to_footprint`, :func:`signed_gaps`)."""
+
+    forward, side = footprint._axes()
+    return _kernels.polygon_footprint_gaps(int(count), as_polygons(polygons),
+                                           np.ascontiguousarray(footprint.outline, dtype=float), bool(broad),
+                                           float(band), bool(signed), _APART_MM,
+                                           float(footprint.pivot[0]), float(footprint.pivot[1]),
+                                           float(forward[0]), float(forward[1]), float(side[0]), float(side[1]),
+                                           float(footprint.radius_mm), float(footprint.rear_extent_mm),
+                                           float(footprint.front_mm), float(footprint.cap))
+
+
 def polygon_to_disk(polygons: np.ndarray, centers: np.ndarray, radius: float) -> np.ndarray:
     """Gap from ``(n, m, 2)`` polygons to disks at ``(n, 2)`` centres (negative: overlap)."""
 
@@ -239,6 +267,15 @@ class ServoFootprint:
                                                 float(forward[0]), float(forward[1]), float(side[0]), float(side[1]),
                                                 float(self.radius_mm), float(self.rear_extent_mm),
                                                 float(self.front_mm), float(self.cap))
+
+    def kernel_arguments(self) -> np.ndarray:
+        """Pivot, forward and side axes, radius, rear extent, front and cap,
+        as the kernels take them (``_kernels.servo_pair_gap``)."""
+
+        forward, side = self._axes()
+        return np.array((float(self.pivot[0]), float(self.pivot[1]), float(forward[0]), float(forward[1]),
+                         float(side[0]), float(side[1]), float(self.radius_mm), float(self.rear_extent_mm),
+                         float(self.front_mm), float(self.cap)))
 
     def _axes(self) -> tuple[np.ndarray, np.ndarray]:
         """Unit vectors of the servo frame: ``forward`` (away from the rear body) and ``side``."""

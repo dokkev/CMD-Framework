@@ -60,6 +60,16 @@ def mcp_servo_gaps(polygons: np.ndarray, packaging: Packaging, mcp_samples_rad: 
     report their bound.
     """
 
+    polygons = np.ascontiguousarray(np.asarray(polygons, dtype=float))
+    return _kernels.mcp_polygon_gaps(polygons, *_mcp_setup(packaging, tuple(float(q) for q in mcp_samples_rad)))
+
+
+@functools.lru_cache(maxsize=256)
+def _mcp_setup(packaging: Packaging, mcp_samples_rad: tuple[float, ...]) -> tuple:
+    """:func:`mcp_servo_gaps`' kernel arguments after the polygons: the MCP
+    servo and its angles, the same for every design of a study (made once,
+    2026-12-07)."""
+
     servo = packaging.mcp_footprint()
     samples = np.asarray(mcp_samples_rad, dtype=float)
     # Coarse pass: every angle is within half a coarse step of one, which
@@ -72,17 +82,35 @@ def mcp_servo_gaps(polygons: np.ndarray, packaging: Packaging, mcp_samples_rad: 
     # Turning the MCP servo by +q is turning the pads by -q about O.
     depth_c = np.array([math.cos(-angle) for angle in samples])
     depth_s = np.array([math.sin(-angle) for angle in samples])
-    polygons = np.ascontiguousarray(np.asarray(polygons, dtype=float))
-    return _kernels.mcp_polygon_gaps(
-        polygons, float(servo.reach_mm), float(packaging.mcp_pad_clearance_mm + EXACT_BAND_MM),
+    arguments = (
+        float(servo.reach_mm), float(packaging.mcp_pad_clearance_mm + EXACT_BAND_MM),
         np.cos(coarse), -np.sin(coarse), float(slack), np.cos(samples), -np.sin(samples),
         float(servo.pivot[0]), float(servo.pivot[1]), float(forward[0]), float(forward[1]),
         float(side[0]), float(side[1]), float(servo.radius_mm), float(servo.rear_extent_mm),
         float(servo.front_mm), float(servo.cap), bool(packaging.overlap_depth), float(MARGIN_TOLERANCE_MM),
         depth_c, depth_s, np.ascontiguousarray(servo.outline, dtype=float))
+    for value in arguments:
+        if isinstance(value, np.ndarray):
+            value.setflags(write=False)
+    return arguments
 
 
 def proximal_pad_mcp_gap(polygon: np.ndarray, packaging: Packaging, mcp_samples_rad: Sequence[float]) -> float:
+    """:func:`_proximal_pad_mcp_gap`, kept per pad (a design's static check
+    and its sweeps ask for the same one; 2026-12-07)."""
+
+    polygon = np.ascontiguousarray(polygon, dtype=float)
+    return _proximal_pad_mcp_gap_of(polygon.tobytes(), polygon.shape, packaging,
+                                    tuple(float(q) for q in mcp_samples_rad))
+
+
+@functools.lru_cache(maxsize=256)
+def _proximal_pad_mcp_gap_of(data: bytes, shape: tuple[int, ...], packaging: Packaging,
+                             mcp_samples_rad: tuple[float, ...]) -> float:
+    return _proximal_pad_mcp_gap(np.frombuffer(data).reshape(shape), packaging, mcp_samples_rad)
+
+
+def _proximal_pad_mcp_gap(polygon: np.ndarray, packaging: Packaging, mcp_samples_rad: Sequence[float]) -> float:
     """Gap of the proximal pad (``(m, 2)``, fixed in the proximal frame) to the
     MCP servo over the MCP flexion samples.
 

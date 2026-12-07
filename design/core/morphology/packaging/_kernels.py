@@ -13,7 +13,6 @@ import math
 import numpy as np
 from numba import njit
 
-from core.geometry._occlusion_kernels import arc_points
 
 
 @njit(cache=True, inline="always")
@@ -27,6 +26,19 @@ def _point_segment(px, py, sx, sy, ex, ey):
 
 
 @njit(cache=True, inline="always")
+def _point_segment_squared(px, py, sx, sy, ex, ey):
+    """The square under :func:`_point_segment`'s root (the root of the least of
+    several is the least of their roots, as the root is monotone and rounded)."""
+
+    dx, dy = ex - sx, ey - sy
+    length_squared = dx * dx + dy * dy
+    t = ((px - sx) * dx + (py - sy) * dy) / length_squared if length_squared > 0.0 else 0.0
+    t = min(max(t, 0.0), 1.0)
+    nx, ny = px - (sx + t * dx), py - (sy + t * dy)
+    return nx * nx + ny * ny
+
+
+@njit(cache=True, inline="always")
 def _cross(ox, oy, px, py, qx, qy):
     return (px - ox) * (qy - oy) - (py - oy) * (qx - ox)
 
@@ -37,6 +49,23 @@ def _segments_cross(ax, ay, bx, by, cx, cy, dx, dy):
     d3, d4 = _cross(cx, cy, dx, dy, ax, ay), _cross(cx, cy, dx, dy, bx, by)
     collinear = d1 == 0.0 and d2 == 0.0
     return d1 * d2 <= 0.0 and d3 * d4 <= 0.0 and not collinear
+
+
+@njit(cache=True)
+def pose_polygon(local, origin, axis):
+    """``assembly.Poses.polygon`` for a moving body: ``(m, 2)`` points in the
+    body's frame placed at each ``origin`` along each unit ``axis``
+    (``(n, 2)``), ``origin + x e + z n`` with ``n = (-e_z, e_x)``, in its order."""
+
+    n, m = origin.shape[0], local.shape[0]
+    out = np.empty((n, m, 2))
+    for i in range(n):
+        ox, oz, ex, ez = origin[i, 0], origin[i, 1], axis[i, 0], axis[i, 1]
+        for p in range(m):
+            lx, lz = local[p, 0], local[p, 1]
+            out[i, p, 0] = ox + lx * ex + lz * -ez
+            out[i, p, 1] = oz + lx * ez + lz * ex
+    return out
 
 
 @njit(cache=True)
@@ -164,6 +193,9 @@ def _polygons_gap_one(first, second):
     for q in range(k):
         if _inside(second[q, 0], second[q, 1], first):
             return 0.0
+    # The least of the edges' distances, as before, in less work (2026-12-07):
+    # a crossing is 0 at once (no distance is below it), and the squares'
+    # least takes the one root (the root is monotone and correctly rounded).
     least = np.inf
     for a in range(m):
         b = (a + 1) % m
@@ -172,14 +204,13 @@ def _polygons_gap_one(first, second):
             d = (c + 1) % k
             q0x, q0y, q1x, q1y = second[c, 0], second[c, 1], second[d, 0], second[d, 1]
             if _segments_cross(p0x, p0y, p1x, p1y, q0x, q0y, q1x, q1y):
-                least = 0.0
-                continue
-            distance = min(min(_point_segment(p0x, p0y, q0x, q0y, q1x, q1y),
-                               _point_segment(p1x, p1y, q0x, q0y, q1x, q1y)),
-                           min(_point_segment(q0x, q0y, p0x, p0y, p1x, p1y),
-                               _point_segment(q1x, q1y, p0x, p0y, p1x, p1y)))
-            least = min(least, distance)
-    return least
+                return 0.0
+            least = min(least,
+                        _point_segment_squared(p0x, p0y, q0x, q0y, q1x, q1y),
+                        _point_segment_squared(p1x, p1y, q0x, q0y, q1x, q1y),
+                        _point_segment_squared(q0x, q0y, p0x, p0y, p1x, p1y),
+                        _point_segment_squared(q1x, q1y, p0x, p0y, p1x, p1y))
+    return math.sqrt(least)
 
 
 @njit(cache=True)
@@ -250,6 +281,10 @@ def polygon_to_disk(polygons, centers, radius):
 def _box_distance(x, z, radius, rear, front):
     dx = max(max(-rear - x, 0.0), x - front)
     dz = max(abs(z) - radius, 0.0)
+    if dx == 0.0:  # hypot(0, d) is |d| exactly (C99 F.9.4.3): the call only when both are off
+        return dz
+    if dz == 0.0:
+        return dx
     return math.hypot(dx, dz)
 
 
@@ -259,15 +294,24 @@ def _footprint_segment(sx, sy, ex, ey, radius, rear, front, cap):
     ``[-rear, front] x [-radius, radius]`` and, if ``cap`` > 0, a disk of
     ``cap`` about the shaft (a D-shaped body: ``front`` 0, ``cap`` the radius)."""
 
-    disk = max(_point_segment(0.0, 0.0, sx, sy, ex, ey) - cap, 0.0) if cap > 0.0 else np.inf
-    to_box = min(_box_distance(sx, sy, radius, rear, front), _box_distance(ex, ey, radius, rear, front))
+    # The same value as the min of the disk's and the box's distances, each
+    # piece as before, in less work (2026-12-07): a crossing or an end inside
+    # the box is 0 at once (the disk's is never below), and the box's corners
+    # take one root.
     cx = (-rear, front, front, -rear)
     cz = (-radius, -radius, radius, radius)
     for k in range(4):
-        to_box = min(to_box, _point_segment(cx[k], cz[k], sx, sy, ex, ey))
         n = (k + 1) % 4
         if _segments_cross(sx, sy, ex, ey, cx[k], cz[k], cx[n], cz[n]):
-            to_box = 0.0
+            return 0.0
+    to_box = min(_box_distance(sx, sy, radius, rear, front), _box_distance(ex, ey, radius, rear, front))
+    if to_box == 0.0:
+        return 0.0
+    corner = np.inf
+    for k in range(4):
+        corner = min(corner, _point_segment_squared(cx[k], cz[k], sx, sy, ex, ey))
+    to_box = min(to_box, math.sqrt(corner))
+    disk = max(_point_segment(0.0, 0.0, sx, sy, ex, ey) - cap, 0.0) if cap > 0.0 else np.inf
     return min(disk, to_box)
 
 
@@ -306,23 +350,206 @@ def polygon_to_footprint(polygons, pivot_x, pivot_z, fx, fz, sx, sz, radius, rea
     return out
 
 
+@njit(cache=True, inline="always")
+def _box_gap(polygon, olx, olz, ohx, ohz):
+    """The gap of a polygon's bounding box to the box ``[olx, ohx] x [olz, ohz]``
+    (``assembly._gap``'s broad phase)."""
+
+    lx, lz, hx, hz = np.inf, np.inf, -np.inf, -np.inf
+    for p in range(polygon.shape[0]):
+        lx, lz = min(lx, polygon[p, 0]), min(lz, polygon[p, 1])
+        hx, hz = max(hx, polygon[p, 0]), max(hz, polygon[p, 1])
+    return math.hypot(max(max(olx - hx, lx - ohx), 0.0), max(max(olz - hz, lz - ohz), 0.0))
+
+
+@njit(cache=True)
+def polygon_disk_gaps(count, polygons, centers, radius, broad, band):
+    """``assembly._gap`` of a polygon and a disk at ``count`` samples in one
+    pass (2026-12-07): ``polygons`` ``(n, m, 2)`` and ``centers`` ``(n, 2)``,
+    or one row of either for a part that does not move. With ``broad`` a
+    sample whose bounding boxes are more than ``band`` apart reports that box
+    gap; the rest :func:`polygon_to_disk`'s (negative: overlap)."""
+
+    out = np.empty(count)
+    for i in range(count):
+        polygon = polygons[0 if polygons.shape[0] == 1 else i]
+        j = 0 if centers.shape[0] == 1 else i
+        cx, cy = centers[j, 0], centers[j, 1]
+        if broad:
+            box = _box_gap(polygon, cx - radius, cy - radius, cx + radius, cy + radius)
+            if box > band:
+                out[i] = box
+                continue
+        if _inside(cx, cy, polygon):
+            out[i] = 0.0 - radius
+            continue
+        least = np.inf
+        m = polygon.shape[0]
+        for a in range(m):
+            b = (a + 1) % m
+            least = min(least, _point_segment_squared(cx, cy, polygon[a, 0], polygon[a, 1],
+                                                      polygon[b, 0], polygon[b, 1]))
+        out[i] = math.sqrt(least) - radius
+    return out
+
+
+@njit(cache=True)
+def polygon_footprint_gaps(count, polygons, outline, broad, band, signed, apart,
+                           pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap):
+    """``assembly._gap`` of a polygon and a servo footprint (its ``outline``)
+    at ``count`` samples in one pass (2026-12-07): ``polygons`` ``(n, m, 2)``,
+    or one row for a part that does not move. The broad phase as
+    :func:`polygon_disk_gaps`; the rest :func:`polygon_to_footprint`'s gap,
+    made negative by the overlap's depth (``signed``) where it is at most
+    ``apart`` (``shapes.signed_gaps``)."""
+
+    olx, olz, ohx, ohz = np.inf, np.inf, -np.inf, -np.inf
+    for p in range(outline.shape[0]):
+        olx, olz = min(olx, outline[p, 0]), min(olz, outline[p, 1])
+        ohx, ohz = max(ohx, outline[p, 0]), max(ohz, outline[p, 1])
+    out = np.empty(count)
+    for i in range(count):
+        polygon = polygons[0 if polygons.shape[0] == 1 else i]
+        if broad:
+            box = _box_gap(polygon, olx, olz, ohx, ohz)
+            if box > band:
+                out[i] = box
+                continue
+        if _inside(pivot_x, pivot_z, polygon):
+            gap = 0.0
+        else:
+            gap = np.inf
+            m = polygon.shape[0]
+            for a in range(m):
+                b = (a + 1) % m
+                gap = min(gap, _segment_to_footprint(polygon[a, 0], polygon[a, 1], polygon[b, 0], polygon[b, 1],
+                                                     pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap))
+        if signed and gap <= apart:
+            depth = _separation_one(polygon, outline)
+            if depth < 0.0:
+                gap = depth
+        out[i] = gap
+    return out
+
+
+@njit(cache=True, inline="always")
+def _segment_to_footprint(x0, z0, x1, z1, pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap):
+    """:func:`_footprint_segment` of a linkage-plane segment."""
+
+    ax, az = x0 - pivot_x, z0 - pivot_z
+    bx, bz = x1 - pivot_x, z1 - pivot_z
+    return _footprint_segment(ax * fx + az * fz, ax * sx + az * sz, bx * fx + bz * fz, bx * sx + bz * sz,
+                              radius, rear, front, cap)
+
+
+@njit(cache=True)
+def _arc_to_footprint(x0, z0, x1, z1, sagitta, segments, pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front,
+                      cap):
+    """The least distance to the footprint of the arc ``(x0, z0) -> (x1, z1)``
+    in ``segments`` pieces (``core.geometry._occlusion_kernels.arc_points``'
+    points; here each turned from the last by the step, 3 trig calls an arc,
+    not 2 per point, equal to ~1e-13 mm), 0 once a piece touches."""
+
+    cx, cz = x1 - x0, z1 - z0
+    length = math.sqrt(cx * cx + cz * cz)
+    if sagitta == 0.0 or length == 0.0:
+        return _segment_to_footprint(x0, z0, x1, z1, pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap)
+    bow = abs(sagitta)
+    r = (length * length / 4.0 + bow * bow) / (2.0 * bow)
+    shift = sagitta - math.copysign(r, sagitta)
+    ox, oz = (x0 + x1) / 2.0 - cz / length * shift, (z0 + z1) / 2.0 + cx / length * shift
+    # The arc turns about its centre by twice the half angle the chord subtends,
+    # clockwise for a bow to the chord's left (past a semicircle, the long way).
+    step = -math.copysign(2.0 * math.atan2(length / 2.0, r - bow), sagitta) / segments
+    c, s = math.cos(step), math.sin(step)
+    vx, vz = x0 - ox, z0 - oz
+    least, lx, lz = np.inf, x0, z0
+    for j in range(1, segments + 1):
+        vx, vz = c * vx - s * vz, s * vx + c * vz
+        qx, qz = (ox + vx, oz + vz) if j < segments else (x1, z1)
+        least = min(least, _segment_to_footprint(lx, lz, qx, qz, pivot_x, pivot_z, fx, fz, sx, sz,
+                                                 radius, rear, front, cap))
+        if least <= 0.0:
+            return least
+        lx, lz = qx, qz
+    return least
+
+
+@njit(cache=True)
+def _turned_edges_gap(outline, c, s, pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap):
+    """The least distance to a footprint of ``outline``'s edges turned by each
+    ``(c, s)`` about ``O`` (``shapes.turn_points``)."""
+
+    m = outline.shape[0]
+    least = np.inf
+    for t in range(len(c)):
+        for a in range(m):
+            b = (a + 1) % m
+            least = min(least, _segment_to_footprint(
+                c[t] * outline[a, 0] - s[t] * outline[a, 1], s[t] * outline[a, 0] + c[t] * outline[a, 1],
+                c[t] * outline[b, 0] - s[t] * outline[b, 1], s[t] * outline[b, 0] + c[t] * outline[b, 1],
+                pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap))
+    return least
+
+
+@njit(cache=True)
+def servo_pair_gap(pip_outline, pip_c, pip_s, mcp_outline, mcp_c, mcp_s, pip, mcp, signed, touching):
+    """``Packaging.mcp_servo_gap_mm`` in one pass (2026-12-07): the PIP
+    servo's edges turned by ``(pip_c, pip_s)`` against the MCP servo's
+    footprint and the MCP servo's turned by ``(mcp_c, mcp_s)`` against the
+    PIP servo's (``pip``, ``mcp``: each footprint's pivot, axes and sizes),
+    the least; with ``signed``, a gap at most ``touching`` made negative by
+    the least separation of the turned PIP servo and the MCP servo's outline."""
+
+    gap = min(_turned_edges_gap(pip_outline, pip_c, pip_s, mcp[0], mcp[1], mcp[2], mcp[3], mcp[4], mcp[5],
+                                mcp[6], mcp[7], mcp[8], mcp[9]),
+              _turned_edges_gap(mcp_outline, mcp_c, mcp_s, pip[0], pip[1], pip[2], pip[3], pip[4], pip[5],
+                                pip[6], pip[7], pip[8], pip[9]))
+    if signed and gap <= touching:
+        m = pip_outline.shape[0]
+        turned = np.empty((m, 2))
+        depth = np.inf
+        for t in range(len(pip_c)):
+            for p in range(m):
+                turned[p, 0] = pip_c[t] * pip_outline[p, 0] - pip_s[t] * pip_outline[p, 1]
+                turned[p, 1] = pip_s[t] * pip_outline[p, 0] + pip_c[t] * pip_outline[p, 1]
+            depth = min(depth, _separation_one(turned, mcp_outline))
+        if depth < 0.0:
+            gap = min(gap, depth)
+    return gap
+
+
 @njit(cache=True)
 def arcs_footprint_distance(a, ends, sagittas, segments, pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap):
     """Per sagitta, the least distance to a servo footprint of the arcs from
     ``a`` to each of ``ends`` (``core.geometry._occlusion_kernels.arc_points``,
-    ``segments`` pieces), 0 once one touches or overlaps it (2026-12-06)."""
+    ``segments`` pieces), 0 once one touches or overlaps it (2026-12-06).
 
+    An arc of sagitta ``s`` no longer than half its chord lies within ``|s|``
+    of the chord, so it is no nearer than the chord's distance less ``|s|``
+    (the distance moves by at most what the point does): the ends are taken
+    nearest chord first, and once that bound passes the least so far, no
+    later arc can lower it (2026-12-07)."""
+
+    n = ends.shape[0]
+    chord = np.empty(n)
+    shortest = np.inf
+    for i in range(n):
+        chord[i] = _segment_to_footprint(a[0], a[1], ends[i, 0], ends[i, 1], pivot_x, pivot_z, fx, fz, sx, sz,
+                                         radius, rear, front, cap)
+        shortest = min(shortest, 0.5 * math.hypot(ends[i, 0] - a[0], ends[i, 1] - a[1]))
+    order = np.argsort(chord)
     out = np.empty(len(sagittas))
     for k in range(len(sagittas)):
+        bow = abs(sagittas[k])
+        bounded = bow <= shortest
         least = np.inf
-        for i in range(ends.shape[0]):
-            points = arc_points(a[0], a[1], ends[i, 0], ends[i, 1], sagittas[k], segments)
-            for j in range(points.shape[0] - 1):
-                ax, az = points[j, 0] - pivot_x, points[j, 1] - pivot_z
-                bx, bz = points[j + 1, 0] - pivot_x, points[j + 1, 1] - pivot_z
-                least = min(least, _footprint_segment(ax * fx + az * fz, ax * sx + az * sz,
-                                                      bx * fx + bz * fz, bx * sx + bz * sz,
-                                                      radius, rear, front, cap))
+        for r in range(n):
+            i = order[r]
+            if bounded and chord[i] - bow - 1e-9 > least:
+                break
+            least = min(least, _arc_to_footprint(a[0], a[1], ends[i, 0], ends[i, 1], sagittas[k], segments,
+                                                 pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap))
             if least <= 0.0:
                 break
         out[k] = least

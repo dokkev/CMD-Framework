@@ -939,3 +939,63 @@ def test_the_arc_servo_kernel_matches_the_arcs_piece_by_piece():
             points = arc_points_many(np.broadcast_to(a, ends.shape), ends, value)
             slow = servo.distance_to_segments(points[:, :-1].reshape(-1, 2), points[:, 1:].reshape(-1, 2)).min()
             assert got == pytest.approx(slow, abs=1e-9)
+
+
+def test_the_pruned_arc_servo_kernel_matches_every_arc_taken():
+    """The kernel skips arcs whose chord, less the sagitta, is past the least so
+    far, and steps each arc by a turn (2026-12-07): the same least as every
+    arc's pieces, apart or touching, box or D-shaped, and for bows past the
+    half chord (the long way round, where no arc is skipped)."""
+
+    from core.morphology.mechanism.linkage.motion import ARC_SEGMENTS, arc_points_many
+    from core.morphology.packaging.shapes import ServoFootprint
+
+    rng = np.random.default_rng(23)
+    positive = 0
+    for trial in range(200):
+        turn = rng.uniform(0, 2 * np.pi)
+        servo = ServoFootprint(pivot=tuple(rng.uniform(-3, 3, 2)), rear=(math.cos(turn), math.sin(turn)),
+                               radius_mm=float(rng.uniform(3, 8)), rear_extent_mm=float(rng.uniform(5, 25)),
+                               front_mm=float(rng.choice([0.0, 4.0])), cap_mm=float(rng.choice([0.0, 6.0])))
+        a = rng.uniform(-40, 40, 2)
+        heading = rng.uniform(0, 2 * np.pi) + rng.uniform(-1.0, 1.0, 30)
+        reach = rng.uniform(2.0, 25.0) + rng.uniform(-0.5, 0.5, 30)  # a driver link: one length, as posed
+        ends = a + reach[:, None] * np.stack((np.cos(heading), np.sin(heading)), axis=1)
+        sagittas = [0.0, -1.0, 1.0, -3.0, 3.0, -5.0, 5.0, -12.0, 12.0]
+        fast = servo.distance_to_arcs(a, ends, sagittas, ARC_SEGMENTS)
+        for value, got in zip(sagittas, fast):
+            points = arc_points_many(np.broadcast_to(a, ends.shape), ends, value)
+            slow = servo.distance_to_segments(points[:, :-1].reshape(-1, 2), points[:, 1:].reshape(-1, 2)).min()
+            assert got == pytest.approx(slow, abs=1e-9), (trial, value)
+            positive += slow > 0.0
+    assert positive > 300  # most apart, so the skipping is exercised
+
+
+def test_the_pip_sweep_kernel_matches_the_array_form():
+    """``FourBar.sweep_pip`` in one numba pass (2026-12-07) against the numpy
+    arrays it replaced: every field, and where the four-bar stops closing."""
+
+    from core.optimization.study import MechanismProblem
+
+    config = load()
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(5)
+    q = np.radians(np.arange(0.0, 180.5, 0.5))
+    lengths, short = set(), 0
+    for _ in range(300):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        joint = decode(x).joint
+        for angles in (q, q[::-7], q[:1], q[:0], -q[:40]):
+            fast, slow = joint.sweep_pip(angles), joint.sweep_pip_reference(angles)
+            for field in dataclasses.fields(slow):
+                expected, got = getattr(slow, field.name), getattr(fast, field.name)
+                if expected is None:
+                    assert got is None
+                    continue
+                assert got.shape == expected.shape, field.name
+                np.testing.assert_allclose(got, expected, rtol=0.0, atol=1e-9, err_msg=field.name)
+        lengths.add(len(joint.sweep_pip(q).q_pip_rad))
+        short += len(joint.sweep_pip(q).q_pip_rad) < len(q)
+    assert short > 10 and len(lengths) > 10  # some stop closing, at many places
