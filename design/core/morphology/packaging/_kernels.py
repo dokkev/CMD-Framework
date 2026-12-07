@@ -114,6 +114,34 @@ def probe_polygon(start, end, polygons):
     return out
 
 
+@njit(cache=True, inline="always")
+def _separation_one(first, second):
+    """Signed separation of two convex polygons ``(m, 2)``, ``(k, 2)`` (see :func:`separation`)."""
+
+    best = -np.inf
+    for which in range(2):
+        polygon = first if which == 0 else second
+        m = len(polygon)
+        for a in range(m):
+            b = (a + 1) % m
+            ex, ey = polygon[b, 0] - polygon[a, 0], polygon[b, 1] - polygon[a, 1]
+            nx, ny = ey, -ex
+            length = math.sqrt(nx * nx + ny * ny)
+            if not length > 0.0:  # a repeated vertex is no axis
+                continue
+            nx, ny = nx / length, ny / length
+            low1, high1 = np.inf, -np.inf
+            for p in range(first.shape[0]):
+                value = nx * first[p, 0] + ny * first[p, 1]
+                low1, high1 = min(low1, value), max(high1, value)
+            low2, high2 = np.inf, -np.inf
+            for p in range(second.shape[0]):
+                value = nx * second[p, 0] + ny * second[p, 1]
+                low2, high2 = min(low2, value), max(high2, value)
+            best = max(best, max(low2 - high1, low1 - high2))
+    return best
+
+
 @njit(cache=True)
 def separation(first, second):
     """Signed separation of convex polygons per sample (see ``packaging._separation``)."""
@@ -121,67 +149,80 @@ def separation(first, second):
     count = first.shape[0]
     out = np.empty(count)
     for i in range(count):
-        best = -np.inf
-        for which in range(2):
-            polygon = first[i] if which == 0 else second[i]
-            m = len(polygon)
-            for a in range(m):
-                b = (a + 1) % m
-                ex, ey = polygon[b, 0] - polygon[a, 0], polygon[b, 1] - polygon[a, 1]
-                nx, ny = ey, -ex
-                length = math.sqrt(nx * nx + ny * ny)
-                if not length > 0.0:  # a repeated vertex is no axis
-                    continue
-                nx, ny = nx / length, ny / length
-                low1, high1 = np.inf, -np.inf
-                for p in range(first.shape[1]):
-                    value = nx * first[i, p, 0] + ny * first[i, p, 1]
-                    low1, high1 = min(low1, value), max(high1, value)
-                low2, high2 = np.inf, -np.inf
-                for p in range(second.shape[1]):
-                    value = nx * second[i, p, 0] + ny * second[i, p, 1]
-                    low2, high2 = min(low2, value), max(high2, value)
-                best = max(best, max(low2 - high1, low1 - high2))
-        out[i] = best
+        out[i] = _separation_one(first[i], second[i])
     return out
+
+
+@njit(cache=True, inline="always")
+def _polygons_gap_one(first, second):
+    """Gap between two convex polygons ``(m, 2)``, ``(k, 2)``, 0 when they touch or overlap."""
+
+    m, k = first.shape[0], second.shape[0]
+    for p in range(m):
+        if _inside(first[p, 0], first[p, 1], second):
+            return 0.0
+    for q in range(k):
+        if _inside(second[q, 0], second[q, 1], first):
+            return 0.0
+    least = np.inf
+    for a in range(m):
+        b = (a + 1) % m
+        p0x, p0y, p1x, p1y = first[a, 0], first[a, 1], first[b, 0], first[b, 1]
+        for c in range(k):
+            d = (c + 1) % k
+            q0x, q0y, q1x, q1y = second[c, 0], second[c, 1], second[d, 0], second[d, 1]
+            if _segments_cross(p0x, p0y, p1x, p1y, q0x, q0y, q1x, q1y):
+                least = 0.0
+                continue
+            distance = min(min(_point_segment(p0x, p0y, q0x, q0y, q1x, q1y),
+                               _point_segment(p1x, p1y, q0x, q0y, q1x, q1y)),
+                           min(_point_segment(q0x, q0y, p0x, p0y, p1x, p1y),
+                               _point_segment(q1x, q1y, p0x, p0y, p1x, p1y)))
+            least = min(least, distance)
+    return least
 
 
 @njit(cache=True)
 def polygons_gap(first, second):
     """Gap between convex polygons per sample, 0 when they touch or overlap."""
 
-    count, m, k = first.shape[0], first.shape[1], second.shape[1]
+    count = first.shape[0]
     out = np.empty(count)
     for i in range(count):
-        overlap = False
-        for p in range(m):
-            if _inside(first[i, p, 0], first[i, p, 1], second[i]):
-                overlap = True
-                break
-        if not overlap:
-            for q in range(k):
-                if _inside(second[i, q, 0], second[i, q, 1], first[i]):
-                    overlap = True
-                    break
-        if overlap:
-            out[i] = 0.0
-            continue
-        least = np.inf
-        for a in range(m):
-            b = (a + 1) % m
-            p0x, p0y, p1x, p1y = first[i, a, 0], first[i, a, 1], first[i, b, 0], first[i, b, 1]
-            for c in range(k):
-                d = (c + 1) % k
-                q0x, q0y, q1x, q1y = second[i, c, 0], second[i, c, 1], second[i, d, 0], second[i, d, 1]
-                if _segments_cross(p0x, p0y, p1x, p1y, q0x, q0y, q1x, q1y):
-                    least = 0.0
-                    continue
-                distance = min(min(_point_segment(p0x, p0y, q0x, q0y, q1x, q1y),
-                                   _point_segment(p1x, p1y, q0x, q0y, q1x, q1y)),
-                               min(_point_segment(q0x, q0y, p0x, p0y, p1x, p1y),
-                                   _point_segment(q1x, q1y, p0x, p0y, p1x, p1y)))
-                least = min(least, distance)
-        out[i] = least
+        out[i] = _polygons_gap_one(first[i], second[i])
+    return out
+
+
+@njit(cache=True)
+def polygon_pair_gaps(first, second, broad, band, signed, apart):
+    """``assembly._gap`` for two posed convex polygons ``(n, m, 2)``, ``(n, k, 2)``
+    in one pass (2026-12-06): with ``broad`` (parts of different bodies) a
+    sample whose bounding boxes are more than ``band`` apart reports that box
+    gap; the rest their exact gap, made negative by the overlap's depth
+    (``signed``) where it is at most ``apart``."""
+
+    count = first.shape[0]
+    out = np.empty(count)
+    for i in range(count):
+        if broad:
+            lx, lz, hx, hz = np.inf, np.inf, -np.inf, -np.inf
+            for p in range(first.shape[1]):
+                lx, lz = min(lx, first[i, p, 0]), min(lz, first[i, p, 1])
+                hx, hz = max(hx, first[i, p, 0]), max(hz, first[i, p, 1])
+            olx, olz, ohx, ohz = np.inf, np.inf, -np.inf, -np.inf
+            for p in range(second.shape[1]):
+                olx, olz = min(olx, second[i, p, 0]), min(olz, second[i, p, 1])
+                ohx, ohz = max(ohx, second[i, p, 0]), max(ohz, second[i, p, 1])
+            box = math.hypot(max(max(olx - hx, lx - ohx), 0.0), max(max(olz - hz, lz - ohz), 0.0))
+            if box > band:
+                out[i] = box
+                continue
+        gap = _polygons_gap_one(first[i], second[i])
+        if signed and gap <= apart:
+            depth = _separation_one(first[i], second[i])
+            if depth < 0.0:
+                gap = depth
+        out[i] = gap
     return out
 
 
@@ -285,4 +326,54 @@ def arcs_footprint_distance(a, ends, sagittas, segments, pivot_x, pivot_z, fx, f
             if least <= 0.0:
                 break
         out[k] = least
+    return out
+
+
+@njit(cache=True)
+def mcp_polygon_gaps(polygons, reach, exact, coarse_c, coarse_s, slack, fine_c, fine_s,
+                     pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap,
+                     signed, touching, depth_c, depth_s, outline):
+    """``gaps.mcp_servo_gaps`` in one pass (2026-12-06): each polygon's least
+    edge gap to the MCP servo over the MCP angles (the edges turned by
+    ``(c, s)``: ``x' = c x - s z``, ``z' = s x + c z``), an edge farther than
+    ``exact`` by the ``|p| - reach`` bound reporting it, else the coarse
+    angles less ``slack``, else every angle; with ``signed``, a polygon at most
+    ``touching`` away made negative by its least separation over the
+    ``depth`` turns."""
+
+    n, m = polygons.shape[0], polygons.shape[1]
+    out = np.empty(n)
+    turned = np.empty((m, 2))
+    for i in range(n):
+        least = np.inf
+        for a in range(m):
+            b = (a + 1) % m
+            x0, z0, x1, z1 = polygons[i, a, 0], polygons[i, a, 1], polygons[i, b, 0], polygons[i, b, 1]
+            gap = _point_segment(0.0, 0.0, x0, z0, x1, z1) - reach
+            if gap <= exact:
+                for stage in range(2):
+                    cs, ss = (coarse_c, coarse_s) if stage == 0 else (fine_c, fine_s)
+                    nearest = np.inf
+                    for t in range(len(cs)):
+                        c, s = cs[t], ss[t]
+                        ax, az = c * x0 - s * z0 - pivot_x, s * x0 + c * z0 - pivot_z
+                        bx, bz = c * x1 - s * z1 - pivot_x, s * x1 + c * z1 - pivot_z
+                        nearest = min(nearest, _footprint_segment(ax * fx + az * fz, ax * sx + az * sz,
+                                                                  bx * fx + bz * fz, bx * sx + bz * sz,
+                                                                  radius, rear, front, cap))
+                    gap = nearest - slack if stage == 0 else nearest
+                    if gap > exact:
+                        break
+            least = min(least, gap)
+        if signed and least <= touching:
+            depth = np.inf
+            for t in range(len(depth_c)):
+                c, s = depth_c[t], depth_s[t]
+                for p in range(m):
+                    turned[p, 0] = c * polygons[i, p, 0] - s * polygons[i, p, 1]
+                    turned[p, 1] = s * polygons[i, p, 0] + c * polygons[i, p, 1]
+                depth = min(depth, _separation_one(turned, outline))
+            if depth < 0.0:
+                least = depth
+        out[i] = least
     return out

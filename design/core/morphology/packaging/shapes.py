@@ -76,6 +76,16 @@ def polygons_gap(first: np.ndarray, second: np.ndarray) -> np.ndarray:
     return _kernels.polygons_gap(as_polygons(first), as_polygons(second))
 
 
+def polygon_pair_gaps(first: np.ndarray, second: np.ndarray, broad: bool, band: float, signed: bool) -> np.ndarray:
+    """Two posed convex polygons' gap per sample in one kernel pass: with
+    ``broad`` a sample whose bounding boxes are more than ``band`` apart
+    reports that box gap, the rest the exact gap, negative by the overlap's
+    depth where ``signed`` (:func:`polygons_gap`, :func:`signed_gaps`)."""
+
+    return _kernels.polygon_pair_gaps(as_polygons(first), as_polygons(second), bool(broad), float(band),
+                                      bool(signed), _APART_MM)
+
+
 def polygon_to_disk(polygons: np.ndarray, centers: np.ndarray, radius: float) -> np.ndarray:
     """Gap from ``(n, m, 2)`` polygons to disks at ``(n, 2)`` centres (negative: overlap)."""
 

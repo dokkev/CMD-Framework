@@ -31,6 +31,7 @@ import numpy as np
 from core.morphology.packaging import gaps as _gaps
 from core.morphology.packaging.gaps import mcp_servo_gaps, proximal_pad_mcp_gap
 from core.morphology.packaging.hardware import MARGIN_TOLERANCE_MM, Packaging
+from core.morphology.packaging.shapes import polygon_pair_gaps
 from core.morphology.packaging.shapes import (
     ServoFootprint,
     point_segment_distance,
@@ -323,6 +324,10 @@ def _gap(first: str, second: str, posed: _Posed, packaging: Packaging) -> np.nda
         first, second = second, first
     one, other = posed.shape(first), posed.shape(second)
     count = poses.count
+    if isinstance(one, Polygon) and isinstance(other, Polygon):  # one kernel pass (2026-12-06)
+        broad = posed.part(first).body != posed.part(second).body
+        return polygon_pair_gaps(posed.polygon(first), posed.polygon(second), broad, _gaps.EXACT_BAND_MM,
+                                 bool(packaging.overlap_depth))
     if isinstance(one, Polygon) and not isinstance(other, Bar):
         if posed.part(first).body != posed.part(second).body:
             # Broad phase: the bounding boxes' gap bounds the gap from below.
