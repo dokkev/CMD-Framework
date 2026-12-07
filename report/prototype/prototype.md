@@ -101,7 +101,7 @@ Design vector (`variable_names` 순서, mm·deg): `a_x 36.5, b_x 65.3, b_z 0, ap
 - pad mounting 깊이 탐색
 - linkage sweep의 모든 충돌 쌍: numba 호출 한 번에 계산 (`_kernels.pair_margins`)
 
-GA 60세대 × 100개체, seed 0 기준 CPU 시간이다. 네 설정 모두 결과 설계와 목적값이 바뀌지 않았다.
+GA 개체 60 × 100세대, seed 0 기준 CPU 시간이다. 네 설정 모두 결과 설계와 목적값이 바뀌지 않았다.
 
 | 설정 | 전 | 후 |
 |---|---|---|

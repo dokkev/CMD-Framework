@@ -5,9 +5,8 @@
 #
 #   - each pad's inner end held past its own pin housing by
 #     goal.pads.extension_mm (e): A'' = A + r_A + e, B'' = B - r_B - e,
-#     e searched from 0 with no cap, each pad on its own (2026-12-07; before,
-#     [0, 12]: 12 gave the best redesign and thick-pad coverage); each end
-#     reaches at most the other pivot's housing; 0 is just over the housing;
+#     e = 0: each pad's inner end just over its own pin housing (2026-12-07,
+#     user; before, searched in [0, 12], then with no cap);
 #   - every pivot's clearance diameter 6 mm (A' too; the study's is 10).
 #
 # The crossing bars' occlusion of the contact faces is counted, the bars
@@ -48,7 +47,7 @@ goal:
     # A'' = A + r_A + e, B'' = B - r_B - e; 0: just over the housing (r: the
     # pivot's clearance radius below). A number: e held; [low, high]: e
     # searched within it ([low, null]: no cap); null: the ends searched freely.
-    extension_mm: [0, null]
+    extension_mm: 0
     # Each pad's mounting depth set, not searched: 0 when the pad does not
     # reach its own joint hardware (case A), else the least depth that clears
     # it, no deeper than that hardware reaches below the line on the pad's own

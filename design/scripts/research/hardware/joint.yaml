@@ -1,0 +1,40 @@
+# O, CoDe and Skeleton searched together (2026-12-07, user): per thicker pad
+# h, one search over the three fingers at once, not O first and the
+# redesigns after it (study2.yaml, redesign.py, skeleton.py).
+#
+#   python scripts/research/hardware/joint.py [scripts/research/hardware/joint.yaml] [--preset quick]
+#
+# The most C_pad(O) + C_pad(CoDe) + C_pad(Skeleton), each finger meeting its
+# own constraints, and:
+#   CoDe:     its contact path within `limits_mm.code_contact` of O's, seen
+#             from the proximal pad (Delta^prox), and within
+#             `limits_mm.code_base` seen from the finger base F_1 (Delta^base);
+#   Skeleton: its fingertip path within `limits_mm.skeleton` of O's (Delta_skel).
+# Each the largest distance between the two paths over [0, q_req] (mm;
+# core.optimization.analysis.contact_kinematics). O is then not the best
+# 3 mm finger by itself: it gives coverage up for redesigns that keep their
+# paths.
+#
+# The limits (per thickness): about the paper's picks (study, q_req 120: CoDe Delta^prox
+# 0.43 / 1.03 / 2.27 mm and Delta^base 1.20 / 1.11 / 3.98 mm at 5 / 7 / 9 mm;
+# Skeleton Delta_skel 0.06 / 0.34 / 1.94 mm).
+
+config: scripts/research/hardware/cfl_hw.yaml   # research base: extension 0, 6 mm bars bowed <= 10 mm
+required_flexion_deg: 120
+reference_thickness_mm: 3                       # O
+thickness_mm: [5, 7, 9]                         # one search each
+redesign_set: ["goal.link.finger_length_mm=[85, 95]"]   # CoDe's and Skeleton's finger length (O's as cfl_hw)
+free_heights: true                              # CoDe's and Skeleton's pivots off their link lines (redesign.FREE_HEIGHTS)
+# Per thickness (mm): one set for all left 7 and 9 mm with no feasible design (quick, 2026-12-07); these sit
+# a little above the paper's picks.
+limits_mm:
+  5: {code_contact: 1.0, code_base: 1.5, skeleton: 0.5}
+  7: {code_contact: 1.5, code_base: 2.0, skeleton: 1.0}
+  9: {code_contact: 2.5, code_base: 4.0, skeleton: 2.0}
+# The runs start from O's own search (cfl_hw, 3 mm, extension 0) as all three hands, beside the random designs.
+warm_from: output/research/hardware/linkage/cfl_hw_q120_h3_e0/portfolio_001/seeds.csv
+presets:
+  quick: {algorithm: ga, population: 200, generations: 300, seeds: [0]}
+  search: {algorithm: ga, population: 300, generations: 1000, seeds: [0, 1, 2], stall_generations: 150}
+workers: 8
+output: output/research/hardware/joint
