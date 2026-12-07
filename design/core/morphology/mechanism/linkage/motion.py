@@ -27,6 +27,7 @@ from core.evaluation.motion import resample_between, uniform_samples_rad
 from core.geometry import _occlusion_kernels as _kernels
 from core.geometry.intervals import IntervalSet, face_occluded_set
 from core.morphology.finger import Finger
+from core.morphology.mechanism.linkage import _kernels as _linkage_kernels
 from core.morphology.mechanism.linkage.model import four_bar
 from core.morphology.mechanism.linkage.packaging import (
     FIXED_MARGIN_PAIRS,
@@ -34,6 +35,7 @@ from core.morphology.mechanism.linkage.packaging import (
     LinkagePackaging,
     assembly,
     contact_faces,
+    distal_pad_local,
     distal_pad_polygon,
     link_capsule_margins,
     poses,
@@ -121,6 +123,16 @@ def _moved_mm(finger: Finger, packaging: LinkagePackaging, b: np.ndarray, bp: np
     """How far the distal body's farthest points (``B``, ``B'``, ``C`` and the
     distal pad's corners) move from each sample to the next (mm)."""
 
+    b, bp, tip = (np.ascontiguousarray(np.atleast_2d(v), dtype=float) for v in (b, bp, tip))
+    axis = (tip - b) / finger.distal.end_mm  # the distal frame, as packaging._posed
+    return _linkage_kernels.moved_mm(b, bp, tip, np.ascontiguousarray(distal_pad_local(finger, packaging), dtype=float),
+                                     np.ascontiguousarray(axis))
+
+
+def _moved_mm_reference(finger: Finger, packaging: LinkagePackaging, b: np.ndarray, bp: np.ndarray,
+                        tip: np.ndarray) -> np.ndarray:
+    """:func:`_moved_mm` as numpy arrays (before 2026-12-07), for the tests."""
+
     corners = distal_pad_polygon(finger, packaging, b, tip)
     points = np.concatenate((b[:, None], bp[:, None], tip[:, None], corners), axis=1)
     return np.max(np.linalg.norm(np.diff(points, axis=0), axis=2), axis=1)
@@ -149,11 +161,14 @@ def sweep_flexion(finger: Finger, packaging: LinkagePackaging, settings: MotionS
 
         found = resample_between(q, found, _moved_mm(finger, packaging, b, bp, tip), settings.verify_step_rad,
                                  gaps_at)
-    least = np.min(np.stack(list(found.values())), axis=0) if found else np.full(count, math.inf)
-    reported = [gap for pair, gap in found.items() if pair not in FIXED_MARGIN_PAIRS]
-    reported_least = np.min(np.stack(reported), axis=0) if reported else np.full(count, math.inf)
-    overlapping = [(int(np.flatnonzero(gap < -TOUCH_MM)[0]), "/".join(pair))
-                   for pair, gap in found.items() if np.any(gap < -TOUCH_MM)]
+    keys = list(found)
+    stacked = np.stack(list(found.values())) if found else np.empty((0, count))
+    least = stacked.min(axis=0) if found else np.full(count, math.inf)
+    reported = [row for row, pair in enumerate(keys) if pair not in FIXED_MARGIN_PAIRS]
+    reported_least = stacked[reported].min(axis=0) if reported else np.full(count, math.inf)
+    # Each overlapping pair's first overlapping sample; the earliest names the collision.
+    bad = stacked < -TOUCH_MM
+    overlapping = [(int(np.argmax(bad[row])), "/".join(keys[row])) for row in np.flatnonzero(bad.any(axis=1))]
     first = min(overlapping)[1] if overlapping else ""
     valid = (least >= -TOUCH_MM) & (tip[:, 0] >= -TOUCH_MM)
     a = np.array((joint.a.x_mm, joint.a.z_mm))

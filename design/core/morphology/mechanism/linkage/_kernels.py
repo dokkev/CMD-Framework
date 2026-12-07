@@ -106,3 +106,31 @@ def pip_sweep(q, a, ap, b_ref, bp_ref, moving_radius, fixed_radius, branch, tole
             t = (gx * -sz - gz * -sx) / det
             out[7, i], out[8, i] = a[0] + t * fx, a[1] + t * fz
     return bp, b, out
+
+
+@njit(cache=True)
+def moved_mm(b, bp, tip, local, axis):
+    """``motion._moved_mm`` in one pass (2026-12-07): the most any of ``B``,
+    ``B'``, ``C`` and the distal pad's corners (``local``, posed at ``B``
+    along ``axis``, as ``packaging._posed``) moves from each sample to the next."""
+
+    n, m = b.shape[0], local.shape[0]
+    out = np.empty(max(n - 1, 0))
+    px = np.empty(3 + m)
+    pz = np.empty(3 + m)
+    for i in range(n):
+        x = np.empty(3 + m)
+        z = np.empty(3 + m)
+        x[0], z[0], x[1], z[1], x[2], z[2] = b[i, 0], b[i, 1], bp[i, 0], bp[i, 1], tip[i, 0], tip[i, 1]
+        ex, ez = axis[i, 0], axis[i, 1]
+        for k in range(m):
+            x[3 + k] = b[i, 0] + local[k, 0] * ex + local[k, 1] * -ez
+            z[3 + k] = b[i, 1] + local[k, 0] * ez + local[k, 1] * ex
+        if i > 0:
+            most = -np.inf
+            for k in range(3 + m):
+                dx, dz = x[k] - px[k], z[k] - pz[k]
+                most = max(most, math.sqrt(dx * dx + dz * dz))
+            out[i - 1] = most
+        px[:], pz[:] = x, z
+    return out

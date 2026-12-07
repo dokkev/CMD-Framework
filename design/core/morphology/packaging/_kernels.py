@@ -224,6 +224,26 @@ def polygons_gap(first, second):
     return out
 
 
+@njit(cache=True, inline="always")
+def _polygon_pair_one(first, second, broad, band, signed, apart):
+    """One sample of :func:`polygon_pair_gaps`: polygons ``(m, 2)``, ``(k, 2)``."""
+
+    if broad:
+        olx, olz, ohx, ohz = np.inf, np.inf, -np.inf, -np.inf
+        for p in range(second.shape[0]):
+            olx, olz = min(olx, second[p, 0]), min(olz, second[p, 1])
+            ohx, ohz = max(ohx, second[p, 0]), max(ohz, second[p, 1])
+        box = _box_gap(first, olx, olz, ohx, ohz)
+        if box > band:
+            return box
+    gap = _polygons_gap_one(first, second)
+    if signed and gap <= apart:
+        depth = _separation_one(first, second)
+        if depth < 0.0:
+            gap = depth
+    return gap
+
+
 @njit(cache=True)
 def polygon_pair_gaps(first, second, broad, band, signed, apart):
     """``assembly._gap`` for two posed convex polygons ``(n, m, 2)``, ``(n, k, 2)``
@@ -235,25 +255,7 @@ def polygon_pair_gaps(first, second, broad, band, signed, apart):
     count = first.shape[0]
     out = np.empty(count)
     for i in range(count):
-        if broad:
-            lx, lz, hx, hz = np.inf, np.inf, -np.inf, -np.inf
-            for p in range(first.shape[1]):
-                lx, lz = min(lx, first[i, p, 0]), min(lz, first[i, p, 1])
-                hx, hz = max(hx, first[i, p, 0]), max(hz, first[i, p, 1])
-            olx, olz, ohx, ohz = np.inf, np.inf, -np.inf, -np.inf
-            for p in range(second.shape[1]):
-                olx, olz = min(olx, second[i, p, 0]), min(olz, second[i, p, 1])
-                ohx, ohz = max(ohx, second[i, p, 0]), max(ohz, second[i, p, 1])
-            box = math.hypot(max(max(olx - hx, lx - ohx), 0.0), max(max(olz - hz, lz - ohz), 0.0))
-            if box > band:
-                out[i] = box
-                continue
-        gap = _polygons_gap_one(first[i], second[i])
-        if signed and gap <= apart:
-            depth = _separation_one(first[i], second[i])
-            if depth < 0.0:
-                gap = depth
-        out[i] = gap
+        out[i] = _polygon_pair_one(first[i], second[i], broad, band, signed, apart)
     return out
 
 
@@ -362,6 +364,24 @@ def _box_gap(polygon, olx, olz, ohx, ohz):
     return math.hypot(max(max(olx - hx, lx - ohx), 0.0), max(max(olz - hz, lz - ohz), 0.0))
 
 
+@njit(cache=True, inline="always")
+def _polygon_disk_one(polygon, cx, cy, radius, broad, band):
+    """One sample of :func:`polygon_disk_gaps`."""
+
+    if broad:
+        box = _box_gap(polygon, cx - radius, cy - radius, cx + radius, cy + radius)
+        if box > band:
+            return box
+    if _inside(cx, cy, polygon):
+        return 0.0 - radius
+    least = np.inf
+    m = polygon.shape[0]
+    for a in range(m):
+        b = (a + 1) % m
+        least = min(least, _point_segment_squared(cx, cy, polygon[a, 0], polygon[a, 1], polygon[b, 0], polygon[b, 1]))
+    return math.sqrt(least) - radius
+
+
 @njit(cache=True)
 def polygon_disk_gaps(count, polygons, centers, radius, broad, band):
     """``assembly._gap`` of a polygon and a disk at ``count`` samples in one
@@ -372,25 +392,44 @@ def polygon_disk_gaps(count, polygons, centers, radius, broad, band):
 
     out = np.empty(count)
     for i in range(count):
-        polygon = polygons[0 if polygons.shape[0] == 1 else i]
         j = 0 if centers.shape[0] == 1 else i
-        cx, cy = centers[j, 0], centers[j, 1]
-        if broad:
-            box = _box_gap(polygon, cx - radius, cy - radius, cx + radius, cy + radius)
-            if box > band:
-                out[i] = box
-                continue
-        if _inside(cx, cy, polygon):
-            out[i] = 0.0 - radius
-            continue
-        least = np.inf
+        out[i] = _polygon_disk_one(polygons[0 if polygons.shape[0] == 1 else i], centers[j, 0], centers[j, 1],
+                                   radius, broad, band)
+    return out
+
+
+@njit(cache=True, inline="always")
+def _outline_box(outline):
+    olx, olz, ohx, ohz = np.inf, np.inf, -np.inf, -np.inf
+    for p in range(outline.shape[0]):
+        olx, olz = min(olx, outline[p, 0]), min(olz, outline[p, 1])
+        ohx, ohz = max(ohx, outline[p, 0]), max(ohz, outline[p, 1])
+    return olx, olz, ohx, ohz
+
+
+@njit(cache=True, inline="always")
+def _polygon_footprint_one(polygon, outline, olx, olz, ohx, ohz, broad, band, signed, apart,
+                           pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap):
+    """One sample of :func:`polygon_footprint_gaps` (``ol..``, ``oh..``: the outline's box)."""
+
+    if broad:
+        box = _box_gap(polygon, olx, olz, ohx, ohz)
+        if box > band:
+            return box
+    if _inside(pivot_x, pivot_z, polygon):
+        gap = 0.0
+    else:
+        gap = np.inf
         m = polygon.shape[0]
         for a in range(m):
             b = (a + 1) % m
-            least = min(least, _point_segment_squared(cx, cy, polygon[a, 0], polygon[a, 1],
-                                                      polygon[b, 0], polygon[b, 1]))
-        out[i] = math.sqrt(least) - radius
-    return out
+            gap = min(gap, _segment_to_footprint(polygon[a, 0], polygon[a, 1], polygon[b, 0], polygon[b, 1],
+                                                 pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap))
+    if signed and gap <= apart:
+        depth = _separation_one(polygon, outline)
+        if depth < 0.0:
+            gap = depth
+    return gap
 
 
 @njit(cache=True)
@@ -403,32 +442,12 @@ def polygon_footprint_gaps(count, polygons, outline, broad, band, signed, apart,
     made negative by the overlap's depth (``signed``) where it is at most
     ``apart`` (``shapes.signed_gaps``)."""
 
-    olx, olz, ohx, ohz = np.inf, np.inf, -np.inf, -np.inf
-    for p in range(outline.shape[0]):
-        olx, olz = min(olx, outline[p, 0]), min(olz, outline[p, 1])
-        ohx, ohz = max(ohx, outline[p, 0]), max(ohz, outline[p, 1])
+    olx, olz, ohx, ohz = _outline_box(outline)
     out = np.empty(count)
     for i in range(count):
-        polygon = polygons[0 if polygons.shape[0] == 1 else i]
-        if broad:
-            box = _box_gap(polygon, olx, olz, ohx, ohz)
-            if box > band:
-                out[i] = box
-                continue
-        if _inside(pivot_x, pivot_z, polygon):
-            gap = 0.0
-        else:
-            gap = np.inf
-            m = polygon.shape[0]
-            for a in range(m):
-                b = (a + 1) % m
-                gap = min(gap, _segment_to_footprint(polygon[a, 0], polygon[a, 1], polygon[b, 0], polygon[b, 1],
-                                                     pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap))
-        if signed and gap <= apart:
-            depth = _separation_one(polygon, outline)
-            if depth < 0.0:
-                gap = depth
-        out[i] = gap
+        out[i] = _polygon_footprint_one(polygons[0 if polygons.shape[0] == 1 else i], outline, olx, olz, ohx, ohz,
+                                        broad, band, signed, apart,
+                                        pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap)
     return out
 
 
@@ -556,6 +575,46 @@ def arcs_footprint_distance(a, ends, sagittas, segments, pivot_x, pivot_z, fx, f
     return out
 
 
+@njit(cache=True, inline="always")
+def _mcp_polygon_one(polygon, turned, reach, exact, coarse_c, coarse_s, slack, fine_c, fine_s,
+                     pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap,
+                     signed, touching, depth_c, depth_s, outline):
+    """One polygon ``(m, 2)`` of :func:`mcp_polygon_gaps` (``turned``: ``(m, 2)`` room)."""
+
+    m = polygon.shape[0]
+    least = np.inf
+    for a in range(m):
+        b = (a + 1) % m
+        x0, z0, x1, z1 = polygon[a, 0], polygon[a, 1], polygon[b, 0], polygon[b, 1]
+        gap = _point_segment(0.0, 0.0, x0, z0, x1, z1) - reach
+        if gap <= exact:
+            for stage in range(2):
+                cs, ss = (coarse_c, coarse_s) if stage == 0 else (fine_c, fine_s)
+                nearest = np.inf
+                for t in range(len(cs)):
+                    c, s = cs[t], ss[t]
+                    ax, az = c * x0 - s * z0 - pivot_x, s * x0 + c * z0 - pivot_z
+                    bx, bz = c * x1 - s * z1 - pivot_x, s * x1 + c * z1 - pivot_z
+                    nearest = min(nearest, _footprint_segment(ax * fx + az * fz, ax * sx + az * sz,
+                                                              bx * fx + bz * fz, bx * sx + bz * sz,
+                                                              radius, rear, front, cap))
+                gap = nearest - slack if stage == 0 else nearest
+                if gap > exact:
+                    break
+        least = min(least, gap)
+    if signed and least <= touching:
+        depth = np.inf
+        for t in range(len(depth_c)):
+            c, s = depth_c[t], depth_s[t]
+            for p in range(m):
+                turned[p, 0] = c * polygon[p, 0] - s * polygon[p, 1]
+                turned[p, 1] = s * polygon[p, 0] + c * polygon[p, 1]
+            depth = min(depth, _separation_one(turned[:m], outline))
+        if depth < 0.0:
+            least = depth
+    return least
+
+
 @njit(cache=True)
 def mcp_polygon_gaps(polygons, reach, exact, coarse_c, coarse_s, slack, fine_c, fine_s,
                      pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap,
@@ -572,35 +631,89 @@ def mcp_polygon_gaps(polygons, reach, exact, coarse_c, coarse_s, slack, fine_c, 
     out = np.empty(n)
     turned = np.empty((m, 2))
     for i in range(n):
-        least = np.inf
-        for a in range(m):
-            b = (a + 1) % m
-            x0, z0, x1, z1 = polygons[i, a, 0], polygons[i, a, 1], polygons[i, b, 0], polygons[i, b, 1]
-            gap = _point_segment(0.0, 0.0, x0, z0, x1, z1) - reach
-            if gap <= exact:
-                for stage in range(2):
-                    cs, ss = (coarse_c, coarse_s) if stage == 0 else (fine_c, fine_s)
-                    nearest = np.inf
-                    for t in range(len(cs)):
-                        c, s = cs[t], ss[t]
-                        ax, az = c * x0 - s * z0 - pivot_x, s * x0 + c * z0 - pivot_z
-                        bx, bz = c * x1 - s * z1 - pivot_x, s * x1 + c * z1 - pivot_z
-                        nearest = min(nearest, _footprint_segment(ax * fx + az * fz, ax * sx + az * sz,
-                                                                  bx * fx + bz * fz, bx * sx + bz * sz,
-                                                                  radius, rear, front, cap))
-                    gap = nearest - slack if stage == 0 else nearest
-                    if gap > exact:
-                        break
-            least = min(least, gap)
-        if signed and least <= touching:
-            depth = np.inf
-            for t in range(len(depth_c)):
-                c, s = depth_c[t], depth_s[t]
-                for p in range(m):
-                    turned[p, 0] = c * polygons[i, p, 0] - s * polygons[i, p, 1]
-                    turned[p, 1] = s * polygons[i, p, 0] + c * polygons[i, p, 1]
-                depth = min(depth, _separation_one(turned, outline))
-            if depth < 0.0:
-                least = depth
-        out[i] = least
+        out[i] = _mcp_polygon_one(polygons[i], turned, reach, exact, coarse_c, coarse_s, slack, fine_c, fine_s,
+                                  pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap,
+                                  signed, touching, depth_c, depth_s, outline)
+    return out
+
+
+POLY_POLY, POLY_DISK, POLY_FOOT, DISK_DISK, DISK_FOOT, PALM_POLY = range(6)
+"""The pair kinds :func:`pair_margins` takes (``assembly._gap``'s branches)."""
+
+
+@njit(cache=True)
+def pair_margins(kinds, firsts, seconds, broads, clearances, settings,
+                 poly_local, poly_size, poly_body, origins, axes, points, disk_point, disk_radius,
+                 feet, foot_outline, foot_size, mcp, angles, angle_size, mcp_outline):
+    """Every pair's margin at the samples in one pass (2026-12-07):
+    ``assembly._gap`` of each pair (its kind, its parts' indices, whether it
+    is broad-phased), less its clearance, snapped to 0 within the tolerance
+    when set; ``(pairs, count)``.
+
+    ``settings``: snap, tolerance, band, signed, apart. The parts: polygons
+    in their body's frame (``poly_local[p, :poly_size[p]]``, posed by
+    ``origins[b]``, ``axes[b]`` (``(count, 2)``) for a body ``b`` that moves,
+    else as they are), disks on ``points[q]`` (``(count, 2)``), footprints
+    (``feet[f]``: pivot, axes and sizes; their outlines) and the MCP servo
+    for a moving polygon against the palm (``gaps._mcp_setup``: ``mcp`` its
+    scalars, ``angles`` its coarse, fine and depth turns' cosines and sines).
+    The arithmetic is the one-pair kernels' (the same helpers)."""
+
+    count = points.shape[1]
+    snap, tolerance, band, signed, apart = settings[0] != 0.0, settings[1], settings[2], settings[3] != 0.0, settings[4]
+    reach, exact, slack, touching, mcp_signed = mcp[0], mcp[1], mcp[2], mcp[3], mcp[4] != 0.0
+    coarse_c, coarse_s = angles[0, :angle_size[0]], angles[1, :angle_size[0]]
+    fine_c, fine_s = angles[2, :angle_size[1]], angles[3, :angle_size[1]]
+    depth_c, depth_s = angles[4, :angle_size[2]], angles[5, :angle_size[2]]
+    polygons = poly_local.shape[0]
+    largest = poly_local.shape[1]
+    posed = np.empty((polygons, count, largest, 2))
+    for p in range(polygons):
+        b = poly_body[p]
+        if b < 0:
+            continue
+        for i in range(count):
+            ox, oz, ex, ez = origins[b, i, 0], origins[b, i, 1], axes[b, i, 0], axes[b, i, 1]
+            for k in range(poly_size[p]):
+                lx, lz = poly_local[p, k, 0], poly_local[p, k, 1]
+                posed[p, i, k, 0] = ox + lx * ex + lz * -ez
+                posed[p, i, k, 1] = oz + lx * ez + lz * ex
+    turned = np.empty((largest, 2))
+    out = np.empty((len(kinds), count))
+    outline = foot_outline[0, :0]  # (foot_outline has a row, a dummy if no footprint)
+    olx, olz, ohx, ohz = 0.0, 0.0, 0.0, 0.0
+    for r in range(len(kinds)):
+        kind, a, b, broad = kinds[r], firsts[r], seconds[r], broads[r]
+        if kind == POLY_FOOT:
+            outline = foot_outline[b, :foot_size[b]]
+            olx, olz, ohx, ohz = _outline_box(outline)
+        for i in range(count):
+            if kind == DISK_DISK:
+                p0, p1 = points[disk_point[a], i], points[disk_point[b], i]
+                gap = math.hypot(p0[0] - p1[0], p0[1] - p1[1]) - (disk_radius[a] + disk_radius[b])
+            elif kind == DISK_FOOT:
+                c = points[disk_point[a], i]
+                f = feet[b]
+                gap = _segment_to_footprint(c[0], c[1], c[0], c[1], f[0], f[1], f[2], f[3], f[4], f[5],
+                                            f[6], f[7], f[8], f[9]) - disk_radius[a]
+            else:
+                polygon = posed[a, i, :poly_size[a]] if poly_body[a] >= 0 else poly_local[a, :poly_size[a]]
+                if kind == POLY_POLY:
+                    other = posed[b, i, :poly_size[b]] if poly_body[b] >= 0 else poly_local[b, :poly_size[b]]
+                    gap = _polygon_pair_one(polygon, other, broad, band, signed, apart)
+                elif kind == POLY_DISK:
+                    c = points[disk_point[b], i]
+                    gap = _polygon_disk_one(polygon, c[0], c[1], disk_radius[b], broad, band)
+                elif kind == POLY_FOOT:
+                    f = feet[b]
+                    gap = _polygon_footprint_one(polygon, outline, olx, olz, ohx, ohz, broad, band, signed, apart,
+                                                 f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7], f[8], f[9])
+                else:  # PALM_POLY
+                    gap = _mcp_polygon_one(polygon, turned, reach, exact, coarse_c, coarse_s, slack, fine_c, fine_s,
+                                           mcp[5], mcp[6], mcp[7], mcp[8], mcp[9], mcp[10], mcp[11], mcp[12],
+                                           mcp[13], mcp[14], mcp_signed, touching, depth_c, depth_s, mcp_outline)
+            margin = gap - clearances[r]
+            if snap and abs(margin) < tolerance:
+                margin = 0.0
+            out[r, i] = margin
     return out

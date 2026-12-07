@@ -32,7 +32,7 @@ from core.morphology.packaging import _kernels
 from core.morphology.packaging import gaps as _gaps
 from core.morphology.packaging.gaps import mcp_servo_gaps, proximal_pad_mcp_gap
 from core.morphology.packaging.hardware import MARGIN_TOLERANCE_MM, Packaging
-from core.morphology.packaging.shapes import polygon_disk_gaps, polygon_footprint_gaps, polygon_pair_gaps
+from core.morphology.packaging.shapes import _APART_MM, polygon_disk_gaps, polygon_footprint_gaps, polygon_pair_gaps
 from core.morphology.packaging.shapes import (
     ServoFootprint,
     point_segment_distance,
@@ -259,6 +259,248 @@ def margins(assembly: Assembly, poses: Poses, packaging: Packaging, pairs: Seque
     negative: too near), by its key; every checked pair by default. ``snap``:
     a margin within ``MARGIN_TOLERANCE_MM`` of 0 is 0 (a part set exactly the
     clearance away must not fail by rounding)."""
+
+    pairs = (*assembly.layout.pairs, *assembly.layout.kept) if pairs is None else tuple(pairs)
+    clearance = {"body": 0.0, "mcp": packaging.mcp_pad_clearance_mm, "touch": 0.0}
+    plan, table = _plan(assembly, poses, pairs)
+    rows = _kernel_margins(plan, table, assembly, poses, packaging, clearance, snap) if plan.kinds.size else None
+    posed = None
+    result = {}
+    for index, pair in enumerate(pairs):
+        row = plan.row_of[index]
+        if row >= 0:
+            result[pair.key] = rows[row]
+            continue
+        posed = posed or _Posed(assembly, poses)
+        margin = _gap(pair.first, pair.second, posed, packaging) - clearance[pair.clearance]
+        result[pair.key] = np.where(np.abs(margin) < MARGIN_TOLERANCE_MM, 0.0, margin) if snap else margin
+    return result
+
+
+# All pairs in one kernel pass (2026-12-07) ------------------------------------
+#
+# margins() hands the pairs whose kind _kernels.pair_margins knows (polygons,
+# disks and footprints of the moving and fixed bodies; a moving polygon
+# against the palm's servo) to one kernel call; the rest (bars, the palm's
+# fixed parts, two footprints) still go through _gap. The plan of a pair list
+# is made once per layout; the parts' arrays once per assembly.
+
+_KINDS = {(Polygon, Polygon): _kernels.POLY_POLY, (Polygon, Disk): _kernels.POLY_DISK,
+          (Polygon, Footprint): _kernels.POLY_FOOT, (Disk, Disk): _kernels.DISK_DISK,
+          (Disk, Footprint): _kernels.DISK_FOOT}
+
+
+@dataclass(frozen=True)
+class _Plan:
+    """Which pairs the kernel takes and how (``assembly._gap``'s order of each
+    pair's parts), by the parts' places in :func:`_parts_arrays`."""
+
+    row_of: tuple[int, ...]
+    """Per pair: its kernel row, -1: through ``_gap``."""
+    kinds: np.ndarray
+    firsts: np.ndarray
+    seconds: np.ndarray
+    broads: np.ndarray
+    clearances: tuple[str, ...]
+    poly_body: np.ndarray
+    bodies: tuple[str, ...]
+    """The moving bodies the polygons are posed by."""
+    palm: str | None
+    """The palm's part, if a moving polygon is checked against it."""
+    used_points: tuple[int, ...] = ()
+    """The table's points the pairs' disks sit on (the rest are not read)."""
+
+
+@dataclass(frozen=True)
+class _Table:
+    """A layout's parts by shape, in its parts' order: the kernel's indices."""
+
+    polygons: tuple[str, ...]
+    disks: tuple[str, ...]
+    feet: tuple[str, ...]
+    points: tuple[str, ...]
+    disk_point: np.ndarray
+
+
+_PLANS: dict = {}
+
+
+def _table(assembly: Assembly) -> _Table:
+    shapes = assembly.shapes
+    names = [part.name for part in assembly.layout.parts]
+    polygons = tuple(name for name in names if isinstance(shapes[name], Polygon))
+    disks = tuple(name for name in names if isinstance(shapes[name], Disk))
+    feet = tuple(name for name in names if isinstance(shapes[name], Footprint))
+    points = tuple(dict.fromkeys(shapes[name].at for name in disks))
+    return _Table(polygons, disks, feet, points,
+                  np.array([points.index(shapes[name].at) for name in disks], dtype=np.int64))
+
+
+def _plan(assembly: Assembly, poses: Poses, pairs: tuple[Pair, ...]) -> tuple[_Plan, _Table]:
+    layout = assembly.layout
+    moving = tuple(sorted(poses.origin))
+    types = tuple(type(assembly.shapes[part.name]) for part in layout.parts)
+    key = (id(layout), pairs, moving, types)
+    found = _PLANS.get(key)
+    if found is None or found[0] is not layout:
+        if len(_PLANS) > 256:
+            _PLANS.clear()
+        # One table per layout (and its parts' shapes): every plan of it, and the
+        # assembly's arrays made for it, share it.
+        table_key = (id(layout), types)
+        held = _PLANS.get(table_key)
+        if held is None or held[0] is not layout:
+            held = _PLANS[table_key] = (layout, _table(assembly))
+        found = _PLANS[key] = (layout, (_make_plan(assembly, held[1], moving, pairs), held[1]))
+    return found[1]
+
+
+def _make_plan(assembly: Assembly, table: _Table, moving: tuple[str, ...], pairs: tuple[Pair, ...]) -> _Plan:
+    layout, shapes = assembly.layout, assembly.shapes
+    body = lambda name: layout.part(name).body  # noqa: E731
+
+    def part(name: str) -> int:
+        shape = shapes[name]
+        listed = table.polygons if isinstance(shape, Polygon) else table.disks if isinstance(shape, Disk) else table.feet
+        return listed.index(name)
+
+    rows, kinds, firsts, seconds, broads, clearances, palm = [], [], [], [], [], [], None
+    for pair in pairs:
+        first, second = pair.first, pair.second
+        if body(second) == PALM:
+            first, second = second, first
+        kind = None
+        if body(first) == PALM:
+            if isinstance(shapes[second], Polygon) and body(second) in moving and palm in (None, first):
+                palm, kind, first, second = first, _kernels.PALM_POLY, second, None
+        else:
+            if _RANK[type(shapes[first])] > _RANK[type(shapes[second])]:
+                first, second = second, first
+            kind = _KINDS.get((type(shapes[first]), type(shapes[second])))
+        if kind is None:
+            rows.append(-1)
+            continue
+        rows.append(len(kinds))
+        kinds.append(kind)
+        firsts.append(part(first))
+        seconds.append(-1 if second is None else part(second))
+        broads.append(second is not None and body(first) != body(second))
+        clearances.append(pair.clearance)
+    bodies = tuple(dict.fromkeys(body(name) for name in table.polygons if body(name) in moving))
+    used = sorted({int(table.disk_point[index]) for kind, first, second in zip(kinds, firsts, seconds)
+                   for index in ((first,) if kind in (_kernels.DISK_DISK, _kernels.DISK_FOOT) else ())
+                   + ((second,) if kind in (_kernels.POLY_DISK, _kernels.DISK_DISK) else ())})
+    poly_body = [bodies.index(body(name)) if body(name) in moving else -1 for name in table.polygons]
+    return _Plan(tuple(rows), np.array(kinds, dtype=np.int64), np.array(firsts, dtype=np.int64),
+                 np.array(seconds, dtype=np.int64), np.array(broads, dtype=np.bool_), tuple(clearances),
+                 np.array(poly_body or [-1], dtype=np.int64), bodies, palm, tuple(used))
+
+
+def _parts_arrays(assembly: Assembly, table: _Table) -> tuple:
+    """The assembly's parts as the kernel takes them (``table``'s order), made once per assembly."""
+
+    found = assembly.__dict__.get("_kernel_parts")
+    if found is not None and found[0] is table:
+        return found[1]
+    shapes = assembly.shapes
+    local = [np.asarray(shapes[name].points, dtype=float) for name in table.polygons]
+    largest = max((len(points) for points in local), default=1)
+    poly_local = np.zeros((max(len(local), 1), largest, 2))
+    for p, points in enumerate(local):
+        poly_local[p, :len(points)] = points
+    poly_size = np.array([len(points) for points in local] or [0], dtype=np.int64)
+    disk_radius = np.array([float(shapes[name].radius_mm) for name in table.disks] or [0.0])
+    footprints = [shapes[name].footprint for name in table.feet]
+    outlines = [np.asarray(footprint.outline, dtype=float) for footprint in footprints]
+    widest = max((len(outline) for outline in outlines), default=1)
+    foot_outline = np.zeros((max(len(outlines), 1), widest, 2))
+    for f, outline in enumerate(outlines):
+        foot_outline[f, :len(outline)] = outline
+    foot_size = np.array([len(outline) for outline in outlines] or [0], dtype=np.int64)
+    feet = np.array([footprint.kernel_arguments() for footprint in footprints] or [np.zeros(10)])
+    disk_point = table.disk_point if len(table.disk_point) else np.zeros(1, dtype=np.int64)
+    arrays = (poly_local, poly_size, disk_point, disk_radius, feet, foot_outline, foot_size)
+    object.__setattr__(assembly, "_kernel_parts", (table, arrays))
+    return arrays
+
+
+@functools.lru_cache(maxsize=256)
+def _mcp_arrays(packaging: Packaging, mcp_samples_rad: tuple[float, ...]) -> tuple:
+    """``gaps._mcp_setup`` packed for :func:`_kernels.pair_margins`: its
+    scalars, its turns' cosines and sines (rows: coarse, fine, depth) and the outline."""
+
+    (reach, exact, coarse_c, coarse_s, slack, fine_c, fine_s, *servo, signed, touching,
+     depth_c, depth_s, outline) = _gaps._mcp_setup(packaging, mcp_samples_rad)
+    scalars = np.array([reach, exact, slack, touching, float(signed), *servo], dtype=float)
+    turns = (coarse_c, coarse_s, fine_c, fine_s, depth_c, depth_s)
+    angles = np.zeros((6, max(len(t) for t in turns)))
+    for row, values in enumerate(turns):
+        angles[row, :len(values)] = values
+    sizes = np.array([len(coarse_c), len(fine_c), len(depth_c)], dtype=np.int64)
+    return scalars, angles, sizes, outline
+
+
+def _kernel_margins(plan: _Plan, table: _Table, assembly: Assembly, poses: Poses, packaging: Packaging,
+                    clearance: Mapping[str, float], snap: bool) -> np.ndarray:
+    count = poses.count
+    poly_local, poly_size, disk_point, disk_radius, feet, foot_outline, foot_size = _parts_arrays(assembly, table)
+    if plan.palm is not None and assembly.shapes[plan.palm] != Footprint(packaging.mcp_footprint()):
+        raise ValueError("the palm holds the packaging's MCP servo only")
+    points = np.full((max(len(table.points), 1), count, 2), np.nan)
+    for q in plan.used_points:
+        points[q] = poses.points[table.points[q]]
+    origins = np.empty((max(len(plan.bodies), 1), count, 2))
+    axes = np.empty_like(origins)
+    for b, name in enumerate(plan.bodies):
+        origins[b], axes[b] = poses.origin[name], poses.axis[name]
+    clearances = np.array([clearance[name] for name in plan.clearances], dtype=float)
+    settings = np.array((float(snap), MARGIN_TOLERANCE_MM, _gaps.EXACT_BAND_MM, float(bool(packaging.overlap_depth)),
+                         _APART_MM))
+    return _kernels.pair_margins(plan.kinds, plan.firsts, plan.seconds, plan.broads, clearances, settings,
+                                 poly_local, poly_size, plan.poly_body, origins, axes, points, disk_point, disk_radius,
+                                 feet, foot_outline, foot_size,
+                                 *_mcp_arrays(packaging, tuple(float(q) for q in poses.mcp_samples_rad)))
+
+
+class PoseMargins:
+    """An assembly's margins in a few poses (a static check: one pose), not
+    snapped, asked for a few pairs at a time: the pairs the one-pass kernel
+    takes, all at the first ask, in one call; the others when asked
+    (2026-12-07). The same numbers as :func:`margins` of those pairs."""
+
+    def __init__(self, assembly: Assembly, poses: Poses, packaging: Packaging) -> None:
+        self.assembly, self.poses, self.packaging = assembly, poses, packaging
+        self._found: dict[tuple[str, str], np.ndarray] | None = None
+
+    def of(self, pairs: Sequence[Pair]) -> dict[tuple[str, str], np.ndarray]:
+        """Each pair's margin (``(n,)``), by its key, in ``pairs``' order."""
+
+        if self._found is None:
+            every = (*self.assembly.layout.pairs, *self.assembly.layout.kept)
+            plan, _ = _plan(self.assembly, self.poses, every)
+            taken = [pair for pair, row in zip(every, plan.row_of) if row >= 0]
+            self._found = margins(self.assembly, self.poses, self.packaging, taken, snap=False) if taken else {}
+        missing = [pair for pair in pairs if pair.key not in self._found]
+        if missing:
+            self._found.update(margins(self.assembly, self.poses, self.packaging, missing, snap=False))
+        return {pair.key: self._found[pair.key] for pair in pairs}
+
+    def least(self, *pairs: tuple[str, str]) -> float:
+        """The least margin of these checked pairs (``linkage.packaging.least_margin_mm``)."""
+
+        found = self.of([self.assembly.layout.pair(*pair) for pair in pairs])
+        return min(float(margin[0]) for margin in found.values())
+
+
+def snapped(margin: np.ndarray) -> np.ndarray:
+    """A margin within ``MARGIN_TOLERANCE_MM`` of 0 made 0 (:func:`margins`' ``snap``)."""
+
+    return np.where(np.abs(margin) < MARGIN_TOLERANCE_MM, 0.0, margin)
+
+
+def margins_by_pair(assembly: Assembly, poses: Poses, packaging: Packaging, pairs: Sequence[Pair] | None = None,
+                    snap: bool = True) -> dict[tuple[str, str], np.ndarray]:
+    """:func:`margins` one pair at a time through ``_gap`` (before 2026-12-07), for the tests."""
 
     pairs = (*assembly.layout.pairs, *assembly.layout.kept) if pairs is None else pairs
     posed = _Posed(assembly, poses)

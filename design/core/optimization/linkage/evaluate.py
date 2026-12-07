@@ -50,7 +50,7 @@ from core.morphology.mechanism.linkage.packaging import (
     pip_footprint,
     reference_poses,
 )
-from core.morphology.packaging.assembly import margins
+from core.morphology.packaging.assembly import PoseMargins, snapped
 from core.morphology.packaging.hardware import violation_mm
 from core.morphology.packaging.shapes import ServoFootprint
 from core.optimization.linkage.config import LinkageConfig
@@ -286,7 +286,8 @@ def _static_constraints(finger: Finger, footprint: ServoFootprint, config: Linka
     # Every gap is the packaging's (its rigid bodies and their keep-outs), in the extended pose.
     built, rest = assembly(finger, packaging), reference_poses(finger, config.mcp_samples_rad)
     # A keep-out's violation: its least margin, negated (0 within rounding of touching).
-    least = lambda *pairs: least_margin_mm(built, rest, packaging, *pairs)  # noqa: E731
+    at_rest = PoseMargins(built, rest, packaging)  # every pair the kernel takes, in one call at the first ask
+    least = at_rest.least
     short = lambda *pairs: violation_mm(least(*pairs))  # noqa: E731
 
     # 1. Lengths, pins and the pads' room: closed forms.
@@ -371,7 +372,7 @@ def _static_constraints(finger: Finger, footprint: ServoFootprint, config: Linka
         return {**constraints, **{name: UNSWEPT for name in pads}}
 
     # 3. The pads against every checked part, extended.
-    found = margins(built, rest, packaging, built.layout.pairs_with(PADS))
+    found = {key: snapped(margin) for key, margin in at_rest.of(built.layout.pairs_with(PADS)).items()}
     constraints["static_pad_collision_mm"] = -min(float(margin.min()) for margin in found.values())
     return constraints
 

@@ -1025,3 +1025,27 @@ def test_the_servo_pad_gap_matches_the_assembly_margin():
                 assert got == pip_servo_pad_gap_mm_reference(posed, packaging)
                 signs.add(int(np.sign(got)))
     assert signs == {-1, 0, 1}
+
+
+def test_the_moved_kernel_matches_the_array_form():
+    """``motion._moved_mm`` in one numba pass (2026-12-07), bit for bit."""
+
+    from core.morphology.mechanism.linkage.motion import _moved_mm, _moved_mm_reference
+    from core.optimization.study import MechanismProblem
+
+    config = load()
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(8)
+    checked = 0
+    for _ in range(200):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        finger = decode(x)
+        for q in (np.radians(np.arange(0.0, 181.0, 1.0)), np.radians([30.0]), np.radians([10.0, 10.5])):
+            sweep = finger.sweep_pip(q)
+            got = _moved_mm(finger, config.packaging, sweep.b, sweep.bp, sweep.tip)
+            np.testing.assert_array_equal(got, _moved_mm_reference(finger, config.packaging, sweep.b, sweep.bp,
+                                                                   sweep.tip))
+            checked += 1
+    assert checked > 100

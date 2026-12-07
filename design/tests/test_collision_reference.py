@@ -77,3 +77,42 @@ def test_every_pair_gap_along_the_motion_is_as_stored(stored, name):
         assert set(got) == set(expected), index
         for pair, gap in expected.items():
             np.testing.assert_allclose(got[pair], gap, rtol=0.0, atol=TOLERANCE, err_msg=f"design {index}, {pair}")
+
+
+@pytest.mark.parametrize("name", [n for n, (m, _, _) in _maker.CONFIGS.items() if m.startswith("linkage")])
+def test_all_pairs_in_one_kernel_pass_match_the_pairs_one_at_a_time(name):
+    """``margins`` hands the pairs to one kernel call (2026-12-07): every pair's
+    margin, snapped and not, at the motion's samples and in the extended pose
+    (over the MCP angles), as ``_gap`` gives them pair by pair, bit for bit."""
+
+    from core.morphology.mechanism.linkage.design import decode
+    from core.morphology.mechanism.linkage.packaging import assembly, poses, reference_poses
+    from core.morphology.packaging.assembly import _plan, margins, margins_by_pair
+
+    found, config = _config(name)
+    packaging = config.packaging
+    rng = np.random.default_rng(2)
+    stored = dict(np.load(REFERENCE))[f"{name}/x"]
+    kernel_rows = compared = 0
+    for padded in stored[rng.permutation(len(stored))[:120]]:
+        try:
+            finger = decode(tuple(float(v) for v in padded[~np.isnan(padded)]), config.link_length_resolution_mm)
+        except ValueError:
+            continue
+        built = assembly(finger, packaging)
+        sweep = finger.sweep_pip(np.radians(np.arange(0.0, 181.0, 2.0)))
+        cases = [poses(finger, sweep.b, sweep.tip, sweep.bp, config.mcp_samples_rad),
+                 reference_poses(finger, config.mcp_samples_rad),
+                 reference_poses(finger, np.asarray(config.mcp_servo_angles_rad))]
+        for posed in cases:
+            for pairs in (None, built.layout.pairs[::2], built.layout.kept):
+                for snap in (True, False):
+                    fast = margins(built, posed, packaging, pairs, snap)
+                    slow = margins_by_pair(built, posed, packaging, pairs, snap)
+                    assert list(fast) == list(slow)
+                    for key in slow:
+                        np.testing.assert_array_equal(fast[key], slow[key], err_msg=f"{key}")
+                        compared += 1
+                    chosen = (*built.layout.pairs, *built.layout.kept) if pairs is None else tuple(pairs)
+                    kernel_rows += _plan(built, posed, chosen)[0].kinds.size
+    assert compared > 1000 and kernel_rows > compared / 2
