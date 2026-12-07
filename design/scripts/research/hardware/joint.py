@@ -217,17 +217,18 @@ def path_changes(base: Mechanism, hands: Mapping[str, Any], found: Mapping[str, 
 def joint_config(settings: Mapping[str, Any], thicknesses: Sequence[float]) -> tuple[Mechanism, JointConfig]:
     """O's config (the reference thickness) and each thickness's redesign config, from joint.yaml's ``settings``."""
 
-    flexion = f"goal.motion.required_flexion_deg={float(settings['required_flexion_deg']):g}"
+    flexion = (f"goal.motion.required_flexion_deg={float(settings['required_flexion_deg']):g}",
+               *settings.get("set", ()))  # (``set``: every hand's overrides)
 
     def heights(h: float) -> tuple[str, str]:
         return f"goal.pads.proximal.height_mm={h:g}", f"goal.pads.distal.height_mm={h:g}"
 
     base, o = shared.load_config(settings["config"], ROOT, None,
-                                 (flexion, *heights(float(settings["reference_thickness_mm"]))))
+                                 (*flexion, *heights(float(settings["reference_thickness_mm"]))))
     redesigns = {}
     for h in thicknesses:
         _, own = shared.load_config(settings["config"], ROOT, None,
-                                    (flexion, *heights(float(h)), *settings.get("redesign_set", ())))
+                                    (*flexion, *heights(float(h)), *settings.get("redesign_set", ())))
         redesigns[float(h)] = code.free_heights(own) if settings.get("free_heights", False) else own
     return base, JointConfig(o, redesigns, float(settings["change_step_mm"]), float(o.resolution_mm))
 

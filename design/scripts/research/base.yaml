@@ -6,7 +6,9 @@
 #   - each pad's inner end held past its own pin housing by
 #     goal.pads.extension_mm (e): A'' = A + r_A + e, B'' = B - r_B - e,
 #     e = 0: each pad's inner end just over its own pin housing (2026-12-07,
-#     user; before, searched in [0, 12], then with no cap);
+#     user: far easier to build; it costs about 0.01 of O's C_pad and 0.04-0.05
+#     of the redesigns' in the joint design's quick runs, accepted; before,
+#     searched in [0, 12], then with no cap);
 #   - every pivot's clearance diameter 6 mm (A' too; the study's is 10).
 #
 # The crossing bars' occlusion of the contact faces is counted, the bars
