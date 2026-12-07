@@ -357,13 +357,9 @@ def driver_link_servo_clearance_mm(a: np.ndarray, bp: np.ndarray, footprint, wid
     bp = np.atleast_2d(np.asarray(bp, dtype=float))
     if not len(bp):
         return {float(s): math.inf for s in sagittas}
-    a = np.broadcast_to(np.asarray(a, dtype=float), bp.shape)
-    found = {}
-    for sagitta in sagittas:
-        points = arc_points_many(a, bp, float(sagitta))
-        starts, ends = points[:, :-1].reshape(-1, 2), points[:, 1:].reshape(-1, 2)
-        found[float(sagitta)] = float(np.min(footprint.distance_to_segments(starts, ends))) - width_mm / 2.0
-    return found
+    values = [float(s) for s in sagittas]
+    distances = footprint.distance_to_arcs(np.asarray(a, dtype=float), bp, values, ARC_SEGMENTS)
+    return {value: float(distance) - width_mm / 2.0 for value, distance in zip(values, distances)}
 
 
 def arc_points(start, end, sagitta_mm: float, segments: int = ARC_SEGMENTS) -> np.ndarray:

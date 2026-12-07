@@ -13,6 +13,8 @@ import math
 import numpy as np
 from numba import njit
 
+from core.geometry._occlusion_kernels import arc_points
+
 
 @njit(cache=True, inline="always")
 def _point_segment(px, py, sx, sy, ex, ey):
@@ -260,4 +262,27 @@ def polygon_to_footprint(polygons, pivot_x, pivot_z, fx, fz, sx, sz, radius, rea
             least = min(least, _footprint_segment(ax * fx + az * fz, ax * sx + az * sz,
                                                   bx * fx + bz * fz, bx * sx + bz * sz, radius, rear, front, cap))
         out[i] = least
+    return out
+
+
+@njit(cache=True)
+def arcs_footprint_distance(a, ends, sagittas, segments, pivot_x, pivot_z, fx, fz, sx, sz, radius, rear, front, cap):
+    """Per sagitta, the least distance to a servo footprint of the arcs from
+    ``a`` to each of ``ends`` (``core.geometry._occlusion_kernels.arc_points``,
+    ``segments`` pieces), 0 once one touches or overlaps it (2026-12-06)."""
+
+    out = np.empty(len(sagittas))
+    for k in range(len(sagittas)):
+        least = np.inf
+        for i in range(ends.shape[0]):
+            points = arc_points(a[0], a[1], ends[i, 0], ends[i, 1], sagittas[k], segments)
+            for j in range(points.shape[0] - 1):
+                ax, az = points[j, 0] - pivot_x, points[j, 1] - pivot_z
+                bx, bz = points[j + 1, 0] - pivot_x, points[j + 1, 1] - pivot_z
+                least = min(least, _footprint_segment(ax * fx + az * fz, ax * sx + az * sz,
+                                                      bx * fx + bz * fz, bx * sx + bz * sz,
+                                                      radius, rear, front, cap))
+            if least <= 0.0:
+                break
+        out[k] = least
     return out

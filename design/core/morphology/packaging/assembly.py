@@ -133,8 +133,17 @@ class Layout:
     unchecked: frozenset[tuple[str, str]] = frozenset()
     """Pairs (sorted names) the rule would check that this model leaves out."""
 
+    def _memo(self, key: str, make):
+        """A value derived from this (frozen) layout, made once per instance."""
+
+        found = self.__dict__.get(key)
+        if found is None:
+            found = make()
+            object.__setattr__(self, key, found)
+        return found
+
     def part(self, name: str) -> Part:
-        return next(part for part in self.parts if part.name == name)
+        return self._memo("_by_name", lambda: {part.name: part for part in self.parts})[name]
 
     @property
     def pairs(self) -> tuple[Pair, ...]:
@@ -142,13 +151,14 @@ class Layout:
         not one joint, less the unchecked and the keep-outs' (each part with
         every later one, in the parts' order)."""
 
-        return _pairs(self)
+        return self._memo("_pairs", lambda: _pairs(self))
 
     @property
     def kept(self) -> tuple[Pair, ...]:
         """The keep-outs' pairs, in their order."""
 
-        return tuple(Pair(*sorted((k.first, k.second)), "touch" if k.touch else "body") for k in self.keep_outs)
+        return self._memo("_kept", lambda: tuple(Pair(*sorted((k.first, k.second)), "touch" if k.touch else "body")
+                                                 for k in self.keep_outs))
 
     def pairs_with(self, names: Sequence[str]) -> tuple[Pair, ...]:
         """The rule's pairs that involve any of ``names``."""
@@ -160,7 +170,8 @@ class Layout:
         """The checked pair (the rule's or a keep-out's) of two parts; ``None``: not checked."""
 
         key = tuple(sorted((first, second)))
-        return next((pair for pair in (*self.pairs, *self.kept) if pair.key == key), None)
+        found = self._memo("_by_key", lambda: {pair.key: pair for pair in reversed((*self.pairs, *self.kept))})
+        return found.get(key)
 
     def separated(self, names: Sequence[str]) -> tuple[tuple[str, str], ...]:
         """Pairs of ``names`` with parts of other bodies they share no layer
@@ -189,7 +200,6 @@ class Assembly:
         return self.layout.part(name), self.shapes[name]
 
 
-@functools.lru_cache(maxsize=256)
 def _pairs(layout: Layout) -> tuple[Pair, ...]:
     names = {part.name for part in layout.parts}
     for keep in layout.keep_outs:

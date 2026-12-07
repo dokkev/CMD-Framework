@@ -218,6 +218,18 @@ class ServoFootprint:
                                            float(self.radius_mm), float(self.rear_extent_mm),
                                            float(self.front_mm), float(self.cap))
 
+    def distance_to_arcs(self, start, ends: np.ndarray, sagittas, segments: int) -> np.ndarray:
+        """Per sagitta, the least distance from the arcs ``start -> ends[i]``
+        (each bowed by that sagitta, ``segments`` pieces) to the footprint."""
+
+        forward, side = self._axes()
+        return _kernels.arcs_footprint_distance(np.asarray(start, dtype=float), np.ascontiguousarray(ends, dtype=float),
+                                                np.asarray(sagittas, dtype=float), int(segments),
+                                                float(self.pivot[0]), float(self.pivot[1]),
+                                                float(forward[0]), float(forward[1]), float(side[0]), float(side[1]),
+                                                float(self.radius_mm), float(self.rear_extent_mm),
+                                                float(self.front_mm), float(self.cap))
+
     def _axes(self) -> tuple[np.ndarray, np.ndarray]:
         """Unit vectors of the servo frame: ``forward`` (away from the rear body) and ``side``."""
 

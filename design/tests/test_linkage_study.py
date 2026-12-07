@@ -922,3 +922,20 @@ def _listed(parts):
     segments = [tuple(piece) for part in parts for piece in part["segments"]]
     disks = [(c, r) for part in parts for c, r in zip(*part["disks"])]
     return {"segments": segments, "disks": disks}
+
+
+def test_the_arc_servo_kernel_matches_the_arcs_piece_by_piece():
+    from core.morphology.mechanism.linkage.motion import ARC_SEGMENTS, arc_points_many
+    from core.morphology.packaging.shapes import ServoFootprint
+
+    rng = np.random.default_rng(17)
+    for _ in range(40):
+        servo = ServoFootprint(pivot=tuple(rng.uniform(-5, 5, 2)), rear=tuple(np.array((-1.0, 0.3)) / np.hypot(1, 0.3)),
+                               radius_mm=float(rng.uniform(5, 12)), rear_extent_mm=30.0)
+        a, ends = rng.uniform(-15, 15, 2), rng.uniform(-30, 30, (20, 2))
+        sagittas = [-5.0, -2.0, 0.0, 3.0, 5.0]
+        fast = servo.distance_to_arcs(a, ends, sagittas, ARC_SEGMENTS)
+        for value, got in zip(sagittas, fast):
+            points = arc_points_many(np.broadcast_to(a, ends.shape), ends, value)
+            slow = servo.distance_to_segments(points[:, :-1].reshape(-1, 2), points[:, 1:].reshape(-1, 2)).min()
+            assert got == pytest.approx(slow, abs=1e-9)
