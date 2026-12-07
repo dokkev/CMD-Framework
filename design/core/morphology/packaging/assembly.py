@@ -31,16 +31,14 @@ from core.morphology.packaging import _kernels
 from core.morphology.packaging import gaps as _gaps
 from core.morphology.packaging.gaps import mcp_servo_gaps, proximal_pad_mcp_gap
 from core.morphology.packaging.hardware import MARGIN_TOLERANCE_MM, Packaging
-from core.morphology.packaging.shapes import polygon_disk_gaps, polygon_footprint_gaps, polygon_pair_gaps
 from core.morphology.packaging.shapes import (
     ServoFootprint,
     point_segment_distance,
-    polygon_to_disk,
-    polygon_to_footprint,
-    polygons_gap,
+    polygon_disk_gaps,
+    polygon_footprint_gaps,
+    polygon_pair_gaps,
     segment_polygon_gaps,
     segments_cross,
-    signed_gaps,
 )
 
 PALM = "palm"
@@ -287,7 +285,8 @@ class PoseMargins:
 
     def __init__(self, assembly: Assembly, poses: Poses, packaging: Packaging) -> None:
         self.assembly, self.poses, self.packaging = assembly, poses, packaging
-        self._found: dict[tuple[str, str], np.ndarray] | None = None
+        self._found: dict[Pair, np.ndarray] | None = None
+        """By pair (its parts and its clearance)."""
 
     def of(self, pairs: Sequence[Pair]) -> dict[tuple[str, str], np.ndarray]:
         """Each pair's margin (``(n,)``), by its key, in ``pairs``' order."""
@@ -297,12 +296,19 @@ class PoseMargins:
 
             every = (*self.assembly.layout.pairs, *self.assembly.layout.kept)
             plan, _ = _all_pairs.plan(self.assembly, self.poses, every)
-            taken = [pair for pair, row in zip(every, plan.row_of) if row >= 0]
-            self._found = margins(self.assembly, self.poses, self.packaging, taken, snap=False) if taken else {}
-        missing = [pair for pair in pairs if pair.key not in self._found]
-        if missing:
-            self._found.update(margins(self.assembly, self.poses, self.packaging, missing, snap=False))
-        return {pair.key: self._found[pair.key] for pair in pairs}
+            self._found = {}
+            self._add([pair for pair, row in zip(every, plan.row_of) if row >= 0])
+        self._add([pair for pair in pairs if pair not in self._found])
+        return {pair.key: self._found[pair] for pair in pairs}
+
+    def _add(self, pairs: list[Pair]) -> None:
+        if len({pair.key for pair in pairs}) < len(pairs):  # one pair at two clearances: margins() keys by parts
+            for pair in dict.fromkeys(pairs):
+                self._add([pair])
+            return
+        if pairs:
+            found = margins(self.assembly, self.poses, self.packaging, pairs, snap=False)
+            self._found.update((pair, found[pair.key]) for pair in pairs)
 
     def least(self, *pairs: tuple[str, str]) -> float:
         """The least margin of these checked pairs (``linkage.packaging.least_margin_mm``)."""
@@ -318,12 +324,11 @@ def snapped(margin: np.ndarray) -> np.ndarray:
 
 
 class _Posed:
-    """An assembly's parts posed once per call, with their bounding boxes."""
+    """An assembly's parts posed once per call."""
 
     def __init__(self, assembly: Assembly, poses: Poses) -> None:
         self.assembly, self.poses = assembly, poses
         self._polygons: dict[str, np.ndarray] = {}
-        self._boxes: dict[str, tuple[np.ndarray, np.ndarray]] = {}
 
     def part(self, name: str) -> Part:
         return self.assembly.layout.part(name)
@@ -344,32 +349,14 @@ class _Posed:
             return self.polygon(name)
         return self.shape(name).points[None]
 
-    def box(self, name: str) -> tuple[np.ndarray, np.ndarray]:
-        if name not in self._boxes:
-            shape, count = self.shape(name), self.poses.count
-            if isinstance(shape, Polygon):
-                polygon = self.polygon(name)
-                box = (polygon.min(axis=1), polygon.max(axis=1))
-            elif isinstance(shape, Disk):
-                center = self.poses.point(shape.at)
-                box = (center - shape.radius_mm, center + shape.radius_mm)
-            elif isinstance(shape, Footprint):
-                outline = shape.footprint.outline
-                box = (np.broadcast_to(outline.min(axis=0), (count, 2)), np.broadcast_to(outline.max(axis=0), (count, 2)))
-            else:
-                start, end = self.poses.point(shape.start), self.poses.point(shape.end)
-                box = (np.minimum(start, end) - shape.radius_mm, np.maximum(start, end) + shape.radius_mm)
-            self._boxes[name] = box
-        return self._boxes[name]
-
 
 _RANK = {Polygon: 0, Disk: 1, Bar: 2, Footprint: 3}
 
 
 def _gap(first: str, second: str, posed: _Posed, packaging: Packaging) -> np.ndarray:
     """Two parts' gap at every sample (signed by the overlap's depth as the
-    packaging says). Parts of different bodies past the exact band may report
-    their bounding boxes' gap; one body's (a keep-out) are always exact."""
+    packaging says). A polygon and a part of another body past the exact band
+    may report their bounding boxes' gap; one body's (a keep-out) are always exact."""
 
     poses = posed.poses
     if posed.part(second).body == PALM:
@@ -393,30 +380,6 @@ def _gap(first: str, second: str, posed: _Posed, packaging: Packaging) -> np.nda
                                      _gaps.EXACT_BAND_MM)
         return polygon_footprint_gaps(count, polygons, other.footprint, broad, _gaps.EXACT_BAND_MM,
                                       bool(packaging.overlap_depth))
-    if isinstance(one, Polygon) and not isinstance(other, Bar):
-        if posed.part(first).body != posed.part(second).body:
-            # Broad phase: the bounding boxes' gap bounds the gap from below.
-            (low, high), (other_low, other_high) = posed.box(first), posed.box(second)
-            result = np.hypot(*np.maximum(np.maximum(other_low - high, low - other_high), 0.0).T)
-            near = np.flatnonzero(result <= _gaps.EXACT_BAND_MM)
-            if not near.size:
-                return result
-        else:
-            result, near = np.zeros(count), np.arange(count)
-        polygon = posed.polygon(first)[near]
-        if isinstance(other, Disk):  # signed already: the centre's distance less the radius
-            result[near] = polygon_to_disk(polygon, poses.point(other.at)[near], other.radius_mm)
-            return result
-        if isinstance(other, Polygon):
-            solid = posed.polygon(second)[near]
-            result[near] = polygons_gap(polygon, solid)
-        else:
-            outline = other.footprint.outline
-            solid = np.broadcast_to(outline, (near.size, *outline.shape))
-            result[near] = polygon_to_footprint(polygon, other.footprint)
-        if packaging.overlap_depth:
-            result[near] = signed_gaps(result[near], polygon, solid)
-        return result
     if isinstance(one, Polygon):  # and a bar
         return segment_polygon_gaps(posed.polygon(first), poses.point(other.start), poses.point(other.end)) \
             - other.radius_mm

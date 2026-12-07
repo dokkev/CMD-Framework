@@ -1050,3 +1050,26 @@ def test_the_moved_kernel_matches_the_array_form():
                                                                    sweep.tip))
             checked += 1
     assert checked > 100
+
+
+def test_the_pip_sweep_kernel_keeps_going_where_the_circles_share_a_centre():
+    """Where ``A' - (B - B')`` lands on ``A`` (``B - B' == A' - A``: a
+    parallelogram at extension) the circles' centres coincide: the arrays
+    gave NaN there and went on; so does the kernel (it raised before)."""
+
+    from core.morphology.mechanism.linkage import _kernels
+    from core.morphology.mechanism.linkage.model import _close_circles
+
+    a, ap, bp, b = (np.array(v) for v in ((10.0, 0.0), (12.0, 5.0), (40.0, 0.0), (42.0, 5.0)))
+    q = np.array([0.0, 0.1, 0.2])
+    moving, fixed = float(np.linalg.norm(b - ap)), float(np.linalg.norm(bp - a))
+    tolerance = 1e-10 * max(1.0, moving ** 2)
+    got_bp, got_b, _ = _kernels.pip_sweep(q, a, ap, b, bp, moving, fixed, 1.0, tolerance)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        bar = np.stack((np.cos(-q) * (b - bp)[0] - np.sin(-q) * (b - bp)[1],
+                        np.sin(-q) * (b - bp)[0] + np.cos(-q) * (b - bp)[1]), axis=1)
+        expected_bp, count = _close_circles(ap - bar, a, moving, fixed, 1)
+    assert len(got_bp) == count
+    np.testing.assert_array_equal(got_bp, expected_bp)
+    np.testing.assert_array_equal(got_b, expected_bp + bar[:count])
+    assert np.isnan(got_bp[0]).all()

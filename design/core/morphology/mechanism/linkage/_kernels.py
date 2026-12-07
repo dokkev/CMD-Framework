@@ -19,7 +19,7 @@ import numpy as np
 from numba import njit
 
 
-@njit(cache=True, inline="always")
+@njit(cache=True, inline="always", error_model="numpy")
 def _angle(rx, rz, cx, cz):
     """``model._rotation``'s angle, before unwrapping."""
 
@@ -46,13 +46,13 @@ def _unwrap(p):
         previous = current
 
 
-@njit(cache=True, inline="always")
+@njit(cache=True, inline="always", error_model="numpy")
 def _margin(fx, fz, sx, sz):
     angle = abs(math.atan2(fx * sz - fz * sx, fx * sx + fz * sz))
     return min(angle, math.pi - angle)
 
 
-@njit(cache=True)
+@njit(cache=True, error_model="numpy")  # a division by 0 gives inf/NaN, as the arrays did
 def pip_sweep(q, a, ap, b_ref, bp_ref, moving_radius, fixed_radius, branch, tolerance):
     """``FourBar.sweep_pip``'s arrays at the PIP angles ``q`` (up to the first
     sample that does not close): ``bp``, ``b`` ``(n, 2)`` and, ``(9, n)``,

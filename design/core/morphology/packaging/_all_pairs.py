@@ -98,11 +98,13 @@ _PLANS: dict = {}
 
 def plan(assembly: Assembly, poses: Poses, pairs: tuple[Pair, ...]) -> tuple[PairPlan, PartTable]:
     """The plan of ``pairs`` and the table it indexes, made once per layout,
-    pair list, moving bodies and parts' shapes."""
+    pair list, moving bodies and parts' shapes (and disks' points)."""
 
     layout = assembly.layout
     moving = tuple(sorted(poses.origin))
-    shapes = tuple(type(assembly.shapes[part.name]) for part in layout.parts)
+    # What the table and the plan read of the parts: each one's shape, and the point a disk sits on.
+    shapes = tuple((type(shape), shape.at if isinstance(shape, Disk) else None)
+                   for shape in (assembly.shapes[part.name] for part in layout.parts))
     key = (id(layout), pairs, moving, shapes)
     found = _PLANS.get(key)
     if found is None or found[0] is not layout:
@@ -208,4 +210,9 @@ def kernel_margins(pairs: PairPlan, table: PartTable, assembly: Assembly, poses:
         pairs.kinds, pairs.firsts, pairs.seconds, pairs.broads, clearances, bool(snap), MARGIN_TOLERANCE_MM,
         _gaps.EXACT_BAND_MM, bool(packaging.overlap_depth), _APART_MM,
         poly_local, poly_size, pairs.poly_body, origins, axes, points, disk_point, disk_radius,
-        feet, foot_outline, foot_size, *_gaps.mcp_setup(packaging, poses.mcp_samples_rad))
+        feet, foot_outline, foot_size,
+        *(_NO_MCP if pairs.palm is None else _gaps.mcp_setup(packaging, poses.mcp_samples_rad)))
+
+
+_NO_MCP = (np.zeros(15), np.zeros((6, 1)), np.zeros(3, dtype=np.int64), np.zeros((1, 2)))
+"""The MCP servo's place in the kernel's arguments when no pair is checked against the palm (not read)."""

@@ -391,3 +391,34 @@ def test_a_distal_dead_point_fails_the_reference_check_not_the_sweep():
     joint = FourBar(PointXZ(10.0, 0.0), PointXZ(10.0, 10.0), PointXZ(30.0, 0.0), PointXZ(20.0, -5.0))
     with pytest.raises(ValueError, match="dead point of the distal segment"):
         joint.check()
+
+
+def test_one_pass_margins_need_the_mcp_samples_only_for_the_palm():
+    """No palm pair: the poses' MCP samples are not read (none may be given)."""
+
+    built = toy_assembly(square=Polygon(SQUARE), disk=Disk("p", 1.0))
+    poses = Poses(1, points={"p": np.array((3.0, 0.5))}, mcp_samples_rad=())
+    assert margins(built, poses, Packaging(), [Pair("disk", "square")])[("disk", "square")][0] == pytest.approx(1.0)
+
+
+def test_one_pass_margins_read_each_assemblys_own_disk_points():
+    """Two assemblies on one layout, a disk on a different point: each measured from its own."""
+
+    layout = toy_assembly(square=Polygon(SQUARE), disk=Disk("p", 1.0)).layout
+    poses = Poses(1, points={"p": np.array((3.0, 0.5)), "q": np.array((5.0, 0.5))})
+    for at, expected in (("p", 1.0), ("q", 3.0)):
+        built = Assembly(layout, {"square": Polygon(SQUARE), "disk": Disk(at, 1.0)})
+        assert margins(built, poses, Packaging(), [Pair("disk", "square")])[("disk", "square")][0] \
+            == pytest.approx(expected)
+
+
+def test_pose_margins_keep_a_pair_at_each_clearance():
+    """``PoseMargins`` keeps one pair asked at two clearances apart."""
+
+    from core.morphology.packaging.assembly import PoseMargins
+
+    packaging = Packaging(pad_mcp_clearance_mm=0.5)
+    built = toy_assembly(square=Polygon(SQUARE), disk=Disk("p", 1.0))
+    asked = PoseMargins(built, Poses(1, points={"p": np.array((3.0, 0.5))}), packaging)
+    assert asked.of([Pair("disk", "square", "mcp")])[("disk", "square")][0] == pytest.approx(0.5)
+    assert asked.of([Pair("disk", "square", "touch")])[("disk", "square")][0] == pytest.approx(1.0)
