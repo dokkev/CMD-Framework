@@ -217,7 +217,9 @@ class LinkageConfig:
     pad_extension_max_mm: float | None = None
     """``goal.pads.extension_mm: [low, high]``: ``e`` searched from
     ``pad_extension_mm`` (the low end) up to this, each pad on its own;
-    ``None``: ``e`` held at ``pad_extension_mm`` (2026-12-06)."""
+    ``None``: ``e`` held at ``pad_extension_mm`` (2026-12-06). ``inf``
+    (``[low, null]``): no cap, each end as far as the other pivot's housing
+    (2026-12-07)."""
     pads_extend_past_pivots: bool = False
     """``goal.pads.extend_past_pivots``: each pad's inner end at or past its own
     pivot toward the joint, ``A''_x >= A_x`` and ``B''_x <= B_x`` in the extended
@@ -276,6 +278,11 @@ class LinkageConfig:
     either side, its sagitta the one that hides the least of the faces
     (``motion.coverage``); 0: the bars straight. The bars' collisions are not
     checked (2026-12-06)."""
+    linkage_bar_sagitta_dorsal_max_mm: float | None = None
+    """``goal.loss.linkage_bar_sagitta_dorsal_max_mm``: the most a bar may bow
+    toward the back of the finger (dorsal, ``+Z`` in the extended pose), the
+    palmar side kept to :attr:`linkage_bar_sagitta_max_mm`; ``None``: the
+    same both ways (2026-12-07)."""
     access_depth_mm: float = 20.0
     """``goal.loss.access_depth_mm``: the depth of the accessibility profile
     (reports only, not the objective)."""

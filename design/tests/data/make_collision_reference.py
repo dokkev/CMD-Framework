@@ -34,9 +34,12 @@ CONFIGS = {
     "prototype": ("linkage", "scripts/optimize/prototype/config.yaml", ()),
     "study_cfl": ("linkage", "scripts/study/cfl.yaml", ()),
     "study_cfl_ideal": ("linkage_idealized", "scripts/study/cfl_ideal.yaml", ()),
-    # (the research checks as they were when the reference was written: A's and B's housings off the PIP servo)
+    # (research as it was when the reference was written: A's and B's housings off the PIP servo, e in [0, 12],
+    # the bars' bows 5 mm either way)
     "research_cfl": ("linkage", "scripts/research/cfl.yaml", ("goal.collision.check.a_pin_and_pip_servo=true",
-                                                              "goal.collision.check.b_pin_and_pip_servo=true")),
+                                                              "goal.collision.check.b_pin_and_pip_servo=true",
+                                                              "goal.pads.extension_mm=[0, 12]",
+                                                              "goal.loss.linkage_bar_sagitta_dorsal_max_mm=null")),
     "study_2r_dd": ("revolute", "scripts/study/2r_dd.yaml", ()),
     "study_2r_remote": ("revolute_parallel", "scripts/study/2r_remote.yaml", ()),
     "study_rcj": ("rcj", "scripts/study/rcj.yaml", ()),

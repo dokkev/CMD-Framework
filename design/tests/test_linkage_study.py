@@ -1104,3 +1104,79 @@ def test_the_research_configs_check_no_linkage_part_against_the_pip_servo():
         assert ("distal_pad", "pip_servo") in pairs
     _, prototype = servo_pairs(root / "scripts/optimize/prototype/config.yaml")
     assert ("a_pin", "pip_servo") in prototype and ("b_pin", "pip_servo") in prototype
+
+
+def test_a_dorsal_bow_limit_lets_the_bars_bow_further_away_from_the_pads():
+    """``linkage_bar_sagitta_dorsal_max_mm`` (2026-12-07): a bar running toward
+    ``+X`` bows dorsally with a positive sagitta, one running back with a
+    negative one; the palmar side keeps ``linkage_bar_sagitta_max_mm``. Without
+    it the limits are the same both ways, the sagittas as before."""
+
+    from core.morphology.mechanism.linkage.motion import bar_sagitta_limits, coverage_with_bars, sagitta_grid
+    from core.optimization.linkage.evaluate import evaluation_poses_rad
+
+    assert bar_sagitta_limits((0, 0), (10, 3), 5.0) == (5.0, 5.0)
+    assert bar_sagitta_limits((0, 0), (10, 3), 5.0, 10.0) == (5.0, 10.0)
+    assert bar_sagitta_limits((10, 0), (0, 3), 5.0, 10.0) == (10.0, 5.0)
+    assert sagitta_grid((2.0, 3.0)) == (0.0, -1.0, 1.0, -2.0, 2.0, 3.0)
+    assert sagitta_grid(2.0) == sagitta_grid((2.0, 2.0))
+
+    config = load("goal.loss.include_linkage_occlusion=true", "goal.loss.linkage_occlusion_width_mm=6")
+    from core.optimization.study import MechanismProblem
+
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(12)
+    dorsal = farther = 0
+    for _ in range(150):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        try:
+            finger = decode(x)
+        except ValueError:
+            continue
+        poses = evaluation_poses_rad(config.required_rom_rad)
+        args = (finger, config.packaging, poses, True, 6.0)
+        same = coverage_with_bars(*args, 5.0)
+        assert coverage_with_bars(*args, 5.0, None, None) == same  # no dorsal limit: as before
+        assert coverage_with_bars(*args, 5.0, None, 5.0) == same  # a dorsal limit equal to it: the same
+        wide, (s_driver, s_coupler) = coverage_with_bars(*args, 5.0, None, 10.0)
+        j = finger.joint
+        for (start, end), sagitta in (((j.a, j.bp), s_driver), ((j.ap, j.b), s_coupler)):
+            negative, positive = bar_sagitta_limits((start.x_mm, start.z_mm), (end.x_mm, end.z_mm), 5.0, 10.0)
+            assert -negative - 1e-9 <= sagitta <= positive + 1e-9
+            farther += abs(sagitta) > 5.0
+        dorsal += 1
+    assert dorsal > 30
+
+
+def test_an_uncapped_extension_range_reaches_the_other_pivots_housing():
+    """``goal.pads.extension_mm: [0, null]`` (2026-12-07): each pad's inner end
+    searched on its own from just over its housing to the other pivot's
+    housing; a design maps to coordinates and back."""
+
+    from core.optimization.linkage.search import from_design
+    from core.optimization.study import MechanismProblem
+
+    config = load("goal.pads.extension_mm=[0, null]")
+    assert config.pad_extension_max_mm == math.inf
+    radius = config.packaging.pivot_radius_mm
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(4)
+    seen = []
+    for _ in range(300):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        d = dict(zip(VARIABLE_NAMES, x))
+        room = (d["b_x_mm"] - radius("b")) - (d["a_x_mm"] + radius("a"))
+        e_a = d["ap_x_mm"] + d["app_offset_mm"] - d["a_x_mm"] - radius("a")
+        e_b = d["b_x_mm"] - radius("b") - (d["bp_x_mm"] - d["bpp_offset_mm"])
+        assert -0.15 <= e_a <= room + 0.15 and -0.15 <= e_b <= room + 0.15
+        seen.append((e_a, e_b, e_a / room if room > 0.0 else 0.0, e_b / room if room > 0.0 else 0.0))
+        back = dict(zip(MECHANISM.search_names(config), from_design(x, config)))
+        assert problem.to_mm(problem.to_steps(x)) is not None
+        assert back["app_share"] == (pytest.approx(e_a / room, abs=0.01) if room > 0.0 else 0.0)
+    seen = np.array(seen)
+    assert len(seen) > 50 and seen.max() > 12.0  # past the old cap
+    assert abs(np.corrcoef(seen[:, 2], seen[:, 3])[0, 1]) < 0.3  # each end's share of the room on its own

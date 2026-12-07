@@ -38,6 +38,7 @@ from core.morphology.mechanism.linkage.motion import (
     MotionSettings,
     coverage_with_bars,
     driver_link_servo_clearance_mm,
+    bar_sagitta_limits,
     sagitta_grid,
     sweep_flexion,
 )
@@ -198,9 +199,11 @@ def evaluate(finger: Finger, config: LinkageConfig) -> LinkageEvaluation:
     driver_sagittas, driver_gap, driver_violation = None, math.nan, 0.0
     if packaging.driver_link_servo_check and packaging.pip_servo_body:
         a = np.array((finger.joint.a.x_mm, finger.joint.a.z_mm))
-        limit = config.linkage_bar_sagitta_max_mm if config.include_linkage_occlusion else 0.0
+        limits = (bar_sagitta_limits(a, (finger.joint.bp.x_mm, finger.joint.bp.z_mm), config.linkage_bar_sagitta_max_mm,
+                                     config.linkage_bar_sagitta_dorsal_max_mm)
+                  if config.include_linkage_occlusion else (0.0, 0.0))
         gaps = driver_link_servo_clearance_mm(a, motion.bp[window], footprint, config.linkage_occlusion_width_mm,
-                                              sagitta_grid(limit))
+                                              sagitta_grid(limits))
         driver_sagittas = [value for value, gap in gaps.items() if gap >= -TOUCH_MM]
         best = max(gaps.values())
         driver_violation = max(0.0, -best - TOUCH_MM) if not driver_sagittas else 0.0
@@ -217,7 +220,8 @@ def evaluate(finger: Finger, config: LinkageConfig) -> LinkageEvaluation:
     poses, sagittas = coverage_with_bars(finger, packaging, evaluation_poses_rad(q_req),
                                          config.include_linkage_occlusion, config.linkage_occlusion_width_mm,
                                          config.linkage_bar_sagitta_max_mm if exact else 0.0,
-                                         driver_sagittas if exact else None)
+                                         driver_sagittas if exact else None,
+                                         config.linkage_bar_sagitta_dorsal_max_mm if exact else None)
     if driver_sagittas is not None:
         driver_gap = gaps[sagittas[0]] if sagittas[0] in gaps else best
     return LinkageEvaluation(

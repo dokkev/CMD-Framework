@@ -5,15 +5,17 @@
 #
 #   - each pad's inner end held past its own pin housing by
 #     goal.pads.extension_mm (e): A'' = A + r_A + e, B'' = B - r_B - e,
-#     e searched in [0, 12] mm, each pad on its own (2026-12-06: 12 gave the
-#     best redesign and thick-pad coverage; a cap, not a hold, leaves the
-#     redesign its pad ends; 0 is just over the housing);
+#     e searched from 0 with no cap, each pad on its own (2026-12-07; before,
+#     [0, 12]: 12 gave the best redesign and thick-pad coverage); each end
+#     reaches at most the other pivot's housing; 0 is just over the housing;
 #   - every pivot's clearance diameter 6 mm (A' too; the study's is 10).
 #
 # The crossing bars' occlusion of the contact faces is counted, the bars
-# 6 mm wide and each an arc bowed up to 5 mm off its chord, whichever hides
-# least (goal.loss: include_linkage_occlusion, linkage_occlusion_width_mm,
-# linkage_bar_sagitta_max_mm); the bars' collisions are not checked.
+# 6 mm wide and each an arc bowed off its chord up to 10 mm dorsally (away
+# from the pads) and 5 mm palmarly, whichever hides least (goal.loss:
+# include_linkage_occlusion, linkage_occlusion_width_mm,
+# linkage_bar_sagitta_max_mm, linkage_bar_sagitta_dorsal_max_mm); the bars'
+# collisions are not checked, nor the linkage against the PIP servo.
 #
 #   python scripts/optimize/run.py scripts/research/<file>.yaml
 #
@@ -45,8 +47,8 @@ goal:
     on_links: false
     # A'' = A + r_A + e, B'' = B - r_B - e; 0: just over the housing (r: the
     # pivot's clearance radius below). A number: e held; [low, high]: e
-    # searched within it; null: the ends searched freely.
-    extension_mm: [0, 12]
+    # searched within it ([low, null]: no cap); null: the ends searched freely.
+    extension_mm: [0, null]
     # Each pad's mounting depth set, not searched: 0 when the pad does not
     # reach its own joint hardware (case A), else the least depth that clears
     # it, no deeper than that hardware reaches below the line on the pad's own
@@ -118,7 +120,8 @@ goal:
   loss:
     include_linkage_occlusion: true
     linkage_occlusion_width_mm: 6    # each bar a 6 mm wide capsule about its centre line
-    linkage_bar_sagitta_max_mm: 5    # each bar an arc bowed up to 5 mm either way, the least hiding
+    linkage_bar_sagitta_max_mm: 5    # each bar an arc bowed up to 5 mm either way, the least hiding,
+    linkage_bar_sagitta_dorsal_max_mm: 10   # but up to 10 mm dorsally (2026-12-07)
 
 
 # 2. Solver -------------------------------------------------------------------

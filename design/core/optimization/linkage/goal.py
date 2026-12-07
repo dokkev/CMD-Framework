@@ -75,6 +75,10 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
     if isinstance(sagitta, bool) or not isinstance(sagitta, (int, float)) or not math.isfinite(sagitta) \
             or sagitta < 0.0:
         raise ValueError("goal.loss.linkage_bar_sagitta_max_mm must be a length of 0 or more (mm)")
+    dorsal_sagitta = loss.values.pop("linkage_bar_sagitta_dorsal_max_mm", None)  # optional (absent: as either way)
+    if dorsal_sagitta is not None and (isinstance(dorsal_sagitta, bool) or not isinstance(dorsal_sagitta, (int, float))
+                                       or not math.isfinite(dorsal_sagitta) or dorsal_sagitta < 0.0):
+        raise ValueError("goal.loss.linkage_bar_sagitta_dorsal_max_mm must be a length of 0 or more (mm), or null")
     loss.done()
     if "hyperextension_deg" in motion.values:
         raise ValueError("goal.motion.hyperextension_deg was removed (no hyperextension requirement)")
@@ -138,8 +142,9 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
         if len(extension) != 2:
             raise ValueError("goal.pads.extension_mm: a number, [low, high] or null")
         extension, extension_max = extension
+        extension_max = math.inf if extension_max is None else extension_max  # [low, null]: no cap (2026-12-07)
         if isinstance(extension_max, bool) or not isinstance(extension_max, (int, float)):
-            raise ValueError("goal.pads.extension_mm: [low, high] needs a number (mm) for high")
+            raise ValueError("goal.pads.extension_mm: [low, high] needs a number (mm) or null for high")
         extension = 0.0 if extension is None else extension
     if extension is not None:
         if isinstance(extension, bool) or not isinstance(extension, (int, float)):
@@ -149,7 +154,7 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
             raise ValueError("goal.pads.extension_mm: 0 or more (0: each pad just over its own pin housing)")
         if extension_max is not None:
             extension_max = float(extension_max)
-            if not math.isfinite(extension_max) or extension_max < extension:
+            if math.isnan(extension_max) or extension_max < extension:
                 raise ValueError("goal.pads.extension_mm: [low, high] with low <= high")
         if on_links:
             raise ValueError("goal.pads.extension_mm and goal.pads.on_links exclude each other")
@@ -371,6 +376,7 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
         include_linkage_occlusion=include_linkage_occlusion,
         linkage_occlusion_width_mm=float(occlusion_width),
         linkage_bar_sagitta_max_mm=float(sagitta),
+        linkage_bar_sagitta_dorsal_max_mm=None if dorsal_sagitta is None else float(dorsal_sagitta),
         access_depth_mm=access_depth,
     )
 

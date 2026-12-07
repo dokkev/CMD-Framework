@@ -186,6 +186,7 @@ def coverage_with_bars(finger: Finger, packaging: LinkagePackaging, poses_rad: S
                        include_linkage_occlusion: bool, bar_width_mm: float = 0.0,
                        bar_sagitta_max_mm: float = 0.0,
                        driver_sagittas_mm: Sequence[float] | None = None,
+                       bar_sagitta_dorsal_max_mm: float | None = None,
                        ) -> tuple[tuple[PoseCoverage, ...], tuple[float, float]]:
     """The cylinder-based coverage at each pose (0 where the four-bar does not close)
     and the sagittas of the bars ``A-B'`` and ``A'-B`` it was found with.
@@ -200,6 +201,7 @@ def coverage_with_bars(finger: Finger, packaging: LinkagePackaging, poses_rad: S
     the sagittas ``A-B'`` may take (those clear of the PIP servo,
     :func:`driver_link_servo_clearance_mm`), the least hiding of them; none:
     the bar straight (the design fails the servo check anyway).
+    ``bar_sagitta_dorsal_max_mm``: the dorsal side's own limit (:func:`bar_sagitta_limits`).
     """
 
     joint = four_bar(finger)
@@ -223,12 +225,15 @@ def coverage_with_bars(finger: Finger, packaging: LinkagePackaging, poses_rad: S
         faces = ((proximal_face, proximal_normal), (distal_faces[0], distal_normals[0]))
         posed.append((b, tip, faces, ((a, bp), (ap, b))))
     sagittas = (0.0, 0.0)
-    if include_linkage_occlusion and bar_sagitta_max_mm > 0.0:
+    if include_linkage_occlusion and max(bar_sagitta_max_mm, bar_sagitta_dorsal_max_mm or 0.0) > 0.0:
         bars_posed = [[(pose[2], pose[3][k]) for pose in posed if pose is not None] for k in range(2)]
-        sagittas = (_least_hiding_sagitta(bars_posed[0], bar_width_mm, bar_sagitta_max_mm)
+        limits = [bar_sagitta_limits((start.x_mm, start.z_mm), (end.x_mm, end.z_mm), bar_sagitta_max_mm,
+                                     bar_sagitta_dorsal_max_mm)
+                  for start, end in ((joint.a, joint.bp), (joint.ap, joint.b))]  # A-B', A'-B
+        sagittas = (_least_hiding_sagitta(bars_posed[0], bar_width_mm, limits[0])
                     if driver_sagittas_mm is None else
                     _least_hiding_of(bars_posed[0], bar_width_mm, driver_sagittas_mm),
-                    _least_hiding_sagitta(bars_posed[1], bar_width_mm, bar_sagitta_max_mm))
+                    _least_hiding_sagitta(bars_posed[1], bar_width_mm, limits[1]))
     elif driver_sagittas_mm is not None and driver_sagittas_mm and 0.0 not in driver_sagittas_mm:
         sagittas = (min(driver_sagittas_mm, key=abs), 0.0)  # bent only to clear the servo
     found = []
@@ -256,9 +261,10 @@ ARC_SEGMENTS = 8
 """Straight pieces a curved bar is drawn with."""
 
 
-def _least_hiding_sagitta(poses, width_mm: float, limit_mm: float) -> float:
-    """The sagitta on the grid within ``+-limit_mm`` with which one bar hides
-    the least of the faces over ``poses`` (``(faces, bar)`` each); the
+def _least_hiding_sagitta(poses, width_mm: float, limits_mm: tuple[float, float]) -> float:
+    """The sagitta on the grid within ``limits_mm`` (the most to the negative
+    and to the positive side, :func:`bar_sagitta_limits`) with which one bar
+    hides the least of the faces over ``poses`` (``(faces, bar)`` each); the
     straightest on a tie."""
 
     packed = _packed(poses)
@@ -266,23 +272,43 @@ def _least_hiding_sagitta(poses, width_mm: float, limit_mm: float) -> float:
     def hidden(sagitta: float) -> float:
         return _hidden_mm(packed, width_mm, sagitta)
 
+    steps = {1.0: _steps(limits_mm[1]), -1.0: _steps(limits_mm[0])}
     straight = hidden(0.0)
-    steps = int(math.floor(limit_mm / BAR_SAGITTA_STEP_MM + 1e-9))
-    if straight <= 0.0 or steps == 0:
+    if straight <= 0.0 or not any(steps.values()):
         return 0.0
     # The side to bow it to: the one its full bow hides less on; then that
     # side's grid outward, stopping where nothing is hidden.
-    ends = {sign: hidden(sign * steps * BAR_SAGITTA_STEP_MM) for sign in (1.0, -1.0)}
+    ends = {sign: hidden(sign * count * BAR_SAGITTA_STEP_MM) for sign, count in steps.items() if count}
     sign = min(ends, key=ends.get)
     best, least = 0.0, straight
-    for step in range(1, steps + 1):
+    for step in range(1, steps[sign] + 1):
         sagitta = sign * step * BAR_SAGITTA_STEP_MM
-        value = ends[sign] if step == steps else hidden(sagitta)
+        value = ends[sign] if step == steps[sign] else hidden(sagitta)
         if value < least - 1e-9:
             best, least = sagitta, value
         if least <= 0.0:
             break
     return best
+
+
+def _steps(limit_mm: float) -> int:
+    return int(math.floor(limit_mm / BAR_SAGITTA_STEP_MM + 1e-9))
+
+
+def bar_sagitta_limits(start, end, limit_mm: float, dorsal_limit_mm: float | None = None) -> tuple[float, float]:
+    """The most a bar ``start -> end`` (in the extended pose) may bow to the
+    negative and to the positive side (a positive sagitta bows it to its
+    left): ``limit_mm`` both ways, but ``dorsal_limit_mm`` (if given) on the
+    side toward ``+Z``, which is the left for a bar running toward ``+X``."""
+
+    if dorsal_limit_mm is None:
+        return (limit_mm, limit_mm)
+    run = float(end[0]) - float(start[0])
+    if run > 0.0:
+        return (limit_mm, dorsal_limit_mm)
+    if run < 0.0:
+        return (dorsal_limit_mm, limit_mm)
+    return (limit_mm, limit_mm)  # a bar along Z: neither side is dorsal
 
 
 def _hidden_mm(poses, width_mm: float, sagitta: float) -> float:
@@ -337,11 +363,13 @@ def _least_hiding_of(poses, width_mm: float, sagittas: Sequence[float]) -> float
     return float(best)
 
 
-def sagitta_grid(limit_mm: float) -> tuple[float, ...]:
-    """The sagittas on ``BAR_SAGITTA_STEP_MM``'s grid within ``+-limit_mm``, the straightest first."""
+def sagitta_grid(limit_mm: float | tuple[float, float]) -> tuple[float, ...]:
+    """The sagittas on ``BAR_SAGITTA_STEP_MM``'s grid within ``+-limit_mm``
+    (or ``(negative, positive)`` limits), the straightest first."""
 
-    steps = int(math.floor(limit_mm / BAR_SAGITTA_STEP_MM + 1e-9))
-    return tuple(sorted((k * BAR_SAGITTA_STEP_MM for k in range(-steps, steps + 1)), key=lambda v: (abs(v), v)))
+    negative, positive = (limit_mm, limit_mm) if isinstance(limit_mm, (int, float)) else limit_mm
+    return tuple(sorted((k * BAR_SAGITTA_STEP_MM for k in range(-_steps(negative), _steps(positive) + 1)),
+                        key=lambda v: (abs(v), v)))
 
 
 def arc_points_many(start: np.ndarray, end: np.ndarray, sagitta_mm: float,
@@ -460,6 +488,7 @@ __all__ = [
     "coverage",
     "coverage_with_bars",
     "driver_link_servo_clearance_mm",
+    "bar_sagitta_limits",
     "sagitta_grid",
     "servo_sense",
     "sweep_flexion",

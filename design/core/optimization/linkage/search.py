@@ -74,6 +74,20 @@ def extension_range(config: LinkageConfig) -> tuple[float, float] | None:
     return float(config.pad_extension_mm), float(high)
 
 
+def _extension_span(config: LinkageConfig, a_x: float, b_x: float) -> tuple[float, float] | None:
+    """A design's range of each pad's extension: :func:`extension_range`; an
+    uncapped one (high ``inf``) up to the other pivot's housing (``A + r_A + e``
+    up to ``B - r_B``; ``B - r_B - e`` down to ``A + r_A``), ``None`` where
+    the housings leave no room for the low end."""
+
+    low, high = extension_range(config)
+    if math.isfinite(high):
+        return low, high
+    radius = config.packaging.pivot_radius_mm
+    room = (b_x - radius("b")) - (a_x + radius("a"))
+    return (low, room) if room >= low else None
+
+
 def search_names(config: LinkageConfig) -> tuple[str, ...]:
     """:data:`SEARCH_NAMES`, the pad offsets as shares with the pads off their
     pins, without ``B'`` in a symmetric four-bar, without the distal mounting
@@ -253,9 +267,13 @@ def to_design(coordinates: Sequence[float], config: LinkageConfig) -> tuple[floa
         v["app_offset_mm"], v["bpp_offset_mm"] = grid(a_x - ap_x), grid(bp_x - b_x)
     elif config.pad_extension_mm is not None:  # A'' at A + r_A + e, B'' at B - r_B - e
         radius, extension = config.packaging.pivot_radius_mm, config.pad_extension_mm
-        span = extension_range(config)
-        e_a, e_b = ((extension, extension) if span is None else
-                    tuple(span[0] + v[name] * (span[1] - span[0]) for name in PAD_SHARE_NAMES))
+        if extension_range(config) is None:
+            e_a = e_b = extension
+        else:
+            span = _extension_span(config, a_x, b_x)
+            if span is None:
+                return None
+            e_a, e_b = (span[0] + v[name] * (span[1] - span[0]) for name in PAD_SHARE_NAMES)
         v["app_offset_mm"] = grid(a_x + radius("a") + e_a - ap_x)
         v["bpp_offset_mm"] = grid(bp_x - (b_x - radius("b") - e_b))
     elif config.packaging.pads_off_pins:
@@ -322,8 +340,8 @@ def from_design(x: Sequence[float], config: LinkageConfig) -> tuple[float, ...]:
         **{name: d[name] for name in ("bc_length_mm", "b_z_mm", "a_z_mm", "app_offset_mm", "bpp_offset_mm",
                                       "proximal_mount_offset_mm", "distal_mount_offset_mm")},
     }
-    span = extension_range(config)
-    if span is not None:  # each end's extension as a share of the range
+    if extension_range(config) is not None:  # each end's extension as a share of the design's range
+        span = _extension_span(config, d["a_x_mm"], d["b_x_mm"]) or (config.pad_extension_mm,) * 2
         radius = config.packaging.pivot_radius_mm
         e_a = d["ap_x_mm"] + d["app_offset_mm"] - d["a_x_mm"] - radius("a")
         e_b = d["b_x_mm"] - radius("b") - (d["bp_x_mm"] - d["bpp_offset_mm"])
