@@ -26,7 +26,11 @@ RULES = (  # the hardware these tests were written for (pivots 6/10/6/6 mm, 5 mm
          "goal.link.distal_length_mm=[25, null]", "goal.link.joint_span_ratio=[null, null]",
          "goal.link.proximal_length_ratio=[null, null]", "goal.link.distal_length_ratio=[null, null]",
          "goal.pads.on_links=false", "goal.motion.required_flexion_deg=120",
-         "goal.pads.mount_policy=shallowest_supported")
+         "goal.pads.mount_policy=shallowest_supported",
+         # as before 2026-12-06: pad ends free, one floor 0.2, straight line-wide bars off the servo layer
+         "goal.pads.extension_mm=null", "goal.transmission.ma_min=0.2", "solver.objectives=[c_pad_mean, ma_wc]",
+         "goal.loss.linkage_occlusion_width_mm=0", "goal.loss.linkage_bar_sagitta_max_mm=0",
+         "goal.collision.check.a_b_prime_bar_and_pip_servo=false")
 LINKAGE, REVOLUTE = mechanism("linkage"), mechanism("revolute")
 CODE = [40.6, 66.0, 0.0, 44.4, 12.1, 56.9, 6.0, 10.0, 33.9, 0.0, -7.0, -12.1, 0.0, 0.0]
 """Both pads short of their pins: the proximal one ends 3 mm before A, the distal one starts 3 mm past B."""

@@ -1,0 +1,15 @@
+# e held at 12 against e in [0, 12] through the Eq. 9 redesign, 3 -> 9 mm, the
+# finger length free within 85-95 mm (2026-12-06). Quick: one seed.
+required_flexion_deg: [120]
+thickness_mm: [3, 9]
+native_thickness_mm: 5
+architectures:
+  cfl_e12:   {config: scripts/research/pad_ext/cfl_e12.yaml,   mechanism: linkage, runs: output/research}
+  cfl_cap12: {config: scripts/research/pad_ext/cfl_cap12.yaml, mechanism: linkage, runs: output/research}
+output: output/research/study2_fixed_finger_pad_ext
+redesign:
+  reference_thickness_mm: 3
+  set: ["goal.link.finger_length_mm=[85, 95]"]
+  search: {algorithm: nsga2, population: 200, generations: 200, seeds: [0]}
+  workers: 8
+  output: output/research/study2_redesign_pad_cap

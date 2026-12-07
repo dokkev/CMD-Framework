@@ -1,0 +1,13 @@
+# The research CFL with the pad extension capped, e in [0, 12] (base.yaml's
+# default since 2026-12-06), quick: the check against cfl_e12 (e held at 12).
+base: ../base.yaml
+mechanism: linkage
+goal:
+  pads:
+    extension_mm: [0, 12]
+  hardware:
+    pip_servo:
+      tilt_angle_deg: [0, 45]
+solver:
+  optimizer:
+    preset: quick

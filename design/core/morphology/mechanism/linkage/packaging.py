@@ -112,6 +112,11 @@ class LinkagePackaging(Packaging):
     """``True``: the ``B'`` pin envelope may pass through the PIP servo body
     (the driver link sits in another Y layer). ``False``: it keeps the body
     clearance from the body over the motion, which ends the safe range."""
+    driver_link_servo_check: bool = False
+    """``True``: the bar ``A-B'`` (its width and bow the goal's crossing bars')
+    shares the PIP servo's layer and must clear its body over ``[0, q_req]``;
+    its bow picked from those that do (2026-12-06). ``False``: its plates
+    straddle the servo in other layers (reported only)."""
     pip_servo_body: bool = True
     """``False``: no PIP servo body (the idealized CFL, ``linkage_idealized``):
     the linkage driven at ``A'`` from elsewhere, nothing of the servo checked

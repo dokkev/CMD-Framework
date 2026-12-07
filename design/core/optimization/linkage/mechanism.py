@@ -231,6 +231,9 @@ class LinkageMechanism(Mechanism):
             "app_offset_used_mm": round(e.finger.proximal.end_mm - e.finger.joint.ap.x_mm, 9),
             "bpp_offset_used_mm": round(e.finger.joint.bp.x_mm - e.finger.distal_start.x_mm, 9),
             "servo_lowest_z_mm": e.servo_lowest_z_mm,
+            "bar_a_bp_sagitta_mm": e.bar_sagittas_mm[0],
+            "bar_ap_b_sagitta_mm": e.bar_sagittas_mm[1],
+            "driver_link_servo_mm": e.driver_link_servo_mm,
             **dict(zip(LINK_COLUMNS, link_values(e.finger.joint))),
         }
 

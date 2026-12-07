@@ -1,0 +1,20 @@
+# The hardware hands' redesigns (2026-12-06): O (cfl_hw, 3 mm pads) redesigned
+# for 5, 7 and 9 mm pads.
+#   CoDe:     redesign.py --objective eq9 (pivot heights free), its pick
+#   Skeleton: skeleton.py, the same space, least skeleton change at no less
+#             than CoDe's coverage minus 0.05
+# The redesigns' finger length free within 85-95 mm (redesign.set; O's is 90):
+# a wider range sends the most-C_pad pick to 108-119 mm fingers that keep
+# no contact path (user, 2026-12-06).
+required_flexion_deg: [120]
+thickness_mm: [3, 5, 7, 9]
+native_thickness_mm: 0        # none: every folder names its thickness
+architectures:
+  cfl_hw: {config: scripts/research/hardware/cfl_hw.yaml, mechanism: linkage, runs: output/research/hardware}
+output: output/research/hardware/fixed_finger
+redesign:
+  reference_thickness_mm: 3
+  set: ["goal.link.finger_length_mm=[85, 95]"]   # 90 +- 5: the paper pick (most C_pad) stays sound
+  search: {algorithm: nsga2, population: 200, generations: 300, seeds: [0, 1, 2]}
+  workers: 8
+  output: output/research/hardware/code

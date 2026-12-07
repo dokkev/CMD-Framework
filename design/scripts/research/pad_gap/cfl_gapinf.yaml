@@ -1,0 +1,14 @@
+# Pad-extension sweep (2026-12-06), research goal with the pad ends searched:
+# no cap on |A''-A|, |B-B''|.
+# Quick budget, for choosing the cap.
+base: ../base.yaml
+mechanism: linkage
+goal:
+  pads:
+    extension_mm: null            # the inner ends searched
+  hardware:
+    pip_servo:
+      tilt_angle_deg: [0, 45]
+solver:
+  optimizer:
+    preset: quick

@@ -193,7 +193,30 @@ def face_occluded_set(
     segments: Sequence[tuple[np.ndarray, np.ndarray]] = (),
     disks: Sequence[tuple[np.ndarray, float]] = (),
 ) -> IntervalSet:
-    """Exact union ``O_i^link <= [0, l_i]`` of all segment and disk occluders in front of ``face``."""
+    """Exact union ``O_i^link <= [0, l_i]`` of all segment and disk occluders in front of ``face``
+    (``segments`` may be a ``(n, 2, 2)`` array, ``disks`` a pair of ``(m, 2)`` centres and ``(m,)``
+    radii; the work in ``_occlusion_kernels``)."""
+
+    from core.geometry._occlusion_kernels import occluded_intervals
+
+    f = np.asarray(face, dtype=float)
+    pieces = segments if isinstance(segments, np.ndarray) else np.asarray(
+        [(np.asarray(s0, dtype=float), np.asarray(s1, dtype=float)) for s0, s1 in segments], dtype=float)
+    pieces = pieces.reshape(-1, 2, 2)
+    if isinstance(disks, tuple) and len(disks) == 2 and isinstance(disks[0], np.ndarray) and disks[0].ndim == 2:
+        centers, radii = disks
+    else:
+        centers = np.asarray([np.asarray(c, dtype=float) for c, _ in disks], dtype=float).reshape(-1, 2)
+        radii = np.asarray([float(r) for _, r in disks], dtype=float)
+    found = occluded_intervals(np.ascontiguousarray(f[0]), np.ascontiguousarray(f[1]),
+                               np.asarray(outward_normal, dtype=float),
+                               np.ascontiguousarray(pieces[:, 0]), np.ascontiguousarray(pieces[:, 1]),
+                               np.ascontiguousarray(centers, dtype=float), np.asarray(radii, dtype=float))
+    return IntervalSet(tuple((float(lo), float(hi)) for lo, hi in found))
+
+
+def face_occluded_set_reference(face, outward_normal, *, segments=(), disks=()) -> IntervalSet:
+    """:func:`face_occluded_set` in pure Python, one occluder at a time (the tests' reference)."""
 
     f = np.asarray(face, dtype=float)
     f0, f1 = f[0], f[1]
@@ -209,5 +232,6 @@ __all__ = [
     "IntervalSet",
     "disk_occluded_interval",
     "face_occluded_set",
+    "face_occluded_set_reference",
     "segment_occluded_interval",
 ]

@@ -67,6 +67,14 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
     if raw_occlusion is not None and not isinstance(raw_occlusion, bool):
         raise ValueError("goal.loss.include_linkage_occlusion must be true or false")
     include_linkage_occlusion = resolve_linkage_occlusion(raw_occlusion, profile=profile)
+    occlusion_width = loss.values.pop("linkage_occlusion_width_mm", 0.0)  # optional (absent: the bars as lines)
+    if isinstance(occlusion_width, bool) or not isinstance(occlusion_width, (int, float)) \
+            or not math.isfinite(occlusion_width) or occlusion_width < 0.0:
+        raise ValueError("goal.loss.linkage_occlusion_width_mm must be a length of 0 or more (mm)")
+    sagitta = loss.values.pop("linkage_bar_sagitta_max_mm", 0.0)  # optional (absent: the bars straight)
+    if isinstance(sagitta, bool) or not isinstance(sagitta, (int, float)) or not math.isfinite(sagitta) \
+            or sagitta < 0.0:
+        raise ValueError("goal.loss.linkage_bar_sagitta_max_mm must be a length of 0 or more (mm)")
     loss.done()
     if "hyperextension_deg" in motion.values:
         raise ValueError("goal.motion.hyperextension_deg was removed (no hyperextension requirement)")
@@ -117,6 +125,34 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
     on_links = pads.values.pop("on_links", False)  # the pads' ends searched (2026-11-03; on links 2026-10-27 to then)
     if not isinstance(on_links, bool):
         raise ValueError("goal.pads.on_links must be true or false")
+    extension = pads.values.pop("extension_mm", None)  # optional (absent, null: the inner ends searched)
+    legacy = pads.values.pop("ends_at_pin_housings", None)  # its 2026-12-05 form: true is extension_mm 0
+    if legacy is not None:
+        if not isinstance(legacy, bool):
+            raise ValueError("goal.pads.ends_at_pin_housings must be true or false")
+        if legacy and extension is not None:
+            raise ValueError("goal.pads: give extension_mm, not ends_at_pin_housings too")
+        extension = 0.0 if legacy else extension
+    extension_max = None
+    if isinstance(extension, (list, tuple)):  # [low, high]: searched within it (2026-12-06)
+        if len(extension) != 2:
+            raise ValueError("goal.pads.extension_mm: a number, [low, high] or null")
+        extension, extension_max = extension
+        if isinstance(extension_max, bool) or not isinstance(extension_max, (int, float)):
+            raise ValueError("goal.pads.extension_mm: [low, high] needs a number (mm) for high")
+        extension = 0.0 if extension is None else extension
+    if extension is not None:
+        if isinstance(extension, bool) or not isinstance(extension, (int, float)):
+            raise ValueError("goal.pads.extension_mm must be a number (mm), [low, high] or null")
+        extension = float(extension)
+        if not math.isfinite(extension) or extension < 0.0:
+            raise ValueError("goal.pads.extension_mm: 0 or more (0: each pad just over its own pin housing)")
+        if extension_max is not None:
+            extension_max = float(extension_max)
+            if not math.isfinite(extension_max) or extension_max < extension:
+                raise ValueError("goal.pads.extension_mm: [low, high] with low <= high")
+        if on_links:
+            raise ValueError("goal.pads.extension_mm and goal.pads.on_links exclude each other")
     extend_past = pads.values.pop("extend_past_pivots", False)  # optional (absent: the pads may stop short)
     if not isinstance(extend_past, bool):
         raise ValueError("goal.pads.extend_past_pivots must be true or false")
@@ -216,6 +252,7 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
         links_clear_pads=True,  # the links bent around the pads: every face usable (2026-10-27)
         pip_servo_above_oa=False, pip_servo_pad_check=checks["pip_servo_and_proximal_pad"],
         pad_mcp_check=checks["mcp_servo_and_proximal_pad"], distal_pad_mcp_check=True,
+        driver_link_servo_check=checks["a_b_prime_bar_and_pip_servo"],
     )
 
     # The hypervolume reference point (optional: absent, 0 for every objective).
@@ -242,6 +279,9 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
     search.done()
     sampling = solver.table("sampling")
     steps = {name: math.radians(float(sampling.take(name))) for name in ("flexion_step_deg", "verify_step_deg")}
+    infeasible_coverage = sampling.values.pop("coverage_of_infeasible", True)  # optional
+    if not isinstance(infeasible_coverage, bool):
+        raise ValueError("solver.sampling.coverage_of_infeasible must be true or false")
     sampling.done()
     resolution = float(solver.take("prototyping_resolution_mm"))
     optimizer = solver.table("optimizer")
@@ -297,6 +337,7 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
         pip_servo_tilt_rad=tilt_rad,
         flexion_step_rad=steps["flexion_step_deg"],
         verify_step_rad=steps["verify_step_deg"],
+        coverage_of_infeasible=infeasible_coverage,
         resolution_mm=resolution,
         link_length_resolution_mm=resolution,
         objectives=objectives,
@@ -306,6 +347,8 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
         symmetric_four_bar=symmetric,
         proximal_pad_past_icr_max_mm=past_icr,
         pads_on_links=on_links,
+        pad_extension_mm=extension,
+        pad_extension_max_mm=extension_max,
         align_joint_axes=align_link,
         align_contact_faces=align,
         mount_policy=mount_policy,
@@ -325,6 +368,8 @@ def config_from_goal(values: Mapping[str, Any]) -> LinkageConfig:
         link_radius_mm=None if link_radius is None else float(link_radius),
         profile=profile,
         include_linkage_occlusion=include_linkage_occlusion,
+        linkage_occlusion_width_mm=float(occlusion_width),
+        linkage_bar_sagitta_max_mm=float(sagitta),
         access_depth_mm=access_depth,
     )
 

@@ -64,12 +64,24 @@ SYMMETRIC_DROPPED = ("bp_from_b_x_mm", "bp_from_b_z_mm")
 """Not searched in a symmetric four-bar: ``B'`` follows from ``A``, ``A'`` and ``B``."""
 
 
+def extension_range(config: LinkageConfig) -> tuple[float, float] | None:
+    """The pad extension's searched range ``(low, high)`` (``goal.pads.extension_mm: [low, high]``), or ``None``
+    when it is held or not used."""
+
+    high = config.pad_extension_max_mm
+    if high is None or config.pad_extension_mm is None:
+        return None
+    return float(config.pad_extension_mm), float(high)
+
+
 def search_names(config: LinkageConfig) -> tuple[str, ...]:
     """:data:`SEARCH_NAMES`, the pad offsets as shares with the pads off their
     pins, without ``B'`` in a symmetric four-bar, without the distal mounting
     offset when the two are aligned (the proximal one sets both)."""
 
-    if config.pads_on_links:  # the pads set by the links
+    if extension_range(config) is not None:  # the ends within a range past the housings, as shares of it
+        names = (*SEARCH_NAMES[:-2], *PAD_SHARE_NAMES)
+    elif config.pads_on_links or config.pad_extension_mm is not None:  # the pads' ends set, not searched
         names = SEARCH_NAMES[:-2]
     else:
         names = (*SEARCH_NAMES[:-2], *PAD_SHARE_NAMES) if config.packaging.pads_off_pins else SEARCH_NAMES
@@ -239,6 +251,13 @@ def to_design(coordinates: Sequence[float], config: LinkageConfig) -> tuple[floa
         bp_x, bp_z = grid(b_x + v["bp_from_b_x_mm"]), grid(v["b_z_mm"] + v["bp_from_b_z_mm"])
     if config.pads_on_links:  # A'' at A, B'' at B
         v["app_offset_mm"], v["bpp_offset_mm"] = grid(a_x - ap_x), grid(bp_x - b_x)
+    elif config.pad_extension_mm is not None:  # A'' at A + r_A + e, B'' at B - r_B - e
+        radius, extension = config.packaging.pivot_radius_mm, config.pad_extension_mm
+        span = extension_range(config)
+        e_a, e_b = ((extension, extension) if span is None else
+                    tuple(span[0] + v[name] * (span[1] - span[0]) for name in PAD_SHARE_NAMES))
+        v["app_offset_mm"] = grid(a_x + radius("a") + e_a - ap_x)
+        v["bpp_offset_mm"] = grid(bp_x - (b_x - radius("b") - e_b))
     elif config.packaging.pads_off_pins:
         icr_x = extended_icr_x((a_x, v["a_z_mm"]), (ap_x, ap_z), (b_x, v["b_z_mm"]), (bp_x, bp_z))
         (p_low, p_high), d_high = _pad_ranges(config, b_x, v["bc_length_mm"], icr_x)
@@ -303,7 +322,13 @@ def from_design(x: Sequence[float], config: LinkageConfig) -> tuple[float, ...]:
         **{name: d[name] for name in ("bc_length_mm", "b_z_mm", "a_z_mm", "app_offset_mm", "bpp_offset_mm",
                                       "proximal_mount_offset_mm", "distal_mount_offset_mm")},
     }
-    if config.packaging.pads_off_pins and not config.pads_on_links:
+    span = extension_range(config)
+    if span is not None:  # each end's extension as a share of the range
+        radius = config.packaging.pivot_radius_mm
+        e_a = d["ap_x_mm"] + d["app_offset_mm"] - d["a_x_mm"] - radius("a")
+        e_b = d["b_x_mm"] - radius("b") - (d["bp_x_mm"] - d["bpp_offset_mm"])
+        coordinates["app_share"], coordinates["bpp_share"] = share(e_a, *span), share(e_b, *span)
+    elif config.packaging.pads_off_pins and not (config.pads_on_links or config.pad_extension_mm is not None):
         icr_x = extended_icr_x((d["a_x_mm"], d["a_z_mm"]), (d["ap_x_mm"], d["ap_z_mm"]),
                                (d["b_x_mm"], d["b_z_mm"]), (d["bp_x_mm"], d["bp_z_mm"]))
         (p_low, p_high), d_high = _pad_ranges(config, d["b_x_mm"], d["bc_length_mm"], icr_x)
@@ -316,5 +341,5 @@ def from_design(x: Sequence[float], config: LinkageConfig) -> tuple[float, ...]:
     return tuple(coordinates[name] for name in search_names(config))
 
 
-__all__ = ["SEARCH_NAMES", "from_design", "least_ap_x", "search_box", "search_names", "search_steps",
+__all__ = ["SEARCH_NAMES", "extension_range", "from_design", "least_ap_x", "search_box", "search_names", "search_steps",
            "tilts_deg", "to_design"]

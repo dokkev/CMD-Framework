@@ -1,0 +1,8 @@
+# The research CFL (crossed four-bar linkage) under base.yaml: its PIP servo's
+# tilt searched in 0-45 deg with the rest.
+base: base.yaml
+mechanism: linkage
+goal:
+  hardware:
+    pip_servo:
+      tilt_angle_deg: [0, 45]

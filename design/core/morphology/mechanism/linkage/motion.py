@@ -24,6 +24,7 @@ import numpy as np
 
 from core.evaluation import MotionSamples, PoseCoverage, common_length_mm, posed_finger_length_mm
 from core.evaluation.motion import resample_between, uniform_samples_rad
+from core.geometry import _occlusion_kernels as _kernels
 from core.geometry.intervals import IntervalSet, face_occluded_set
 from core.morphology.finger import Finger
 from core.morphology.mechanism.linkage.model import four_bar
@@ -167,11 +168,33 @@ def sweep_flexion(finger: Finger, packaging: LinkagePackaging, settings: MotionS
 
 
 def coverage(finger: Finger, packaging: LinkagePackaging, poses_rad: Sequence[float],
-             include_linkage_occlusion: bool) -> tuple[PoseCoverage, ...]:
-    """The cylinder-based coverage at each pose (0 where the four-bar does not close).
+             include_linkage_occlusion: bool, bar_width_mm: float = 0.0,
+             bar_sagitta_max_mm: float = 0.0) -> tuple[PoseCoverage, ...]:
+    """The cylinder-based coverage at each pose (0 where the four-bar does not close);
+    :func:`coverage_with_bars` without the bars' sagittas."""
+
+    return coverage_with_bars(finger, packaging, poses_rad, include_linkage_occlusion, bar_width_mm,
+                              bar_sagitta_max_mm)[0]
+
+
+def coverage_with_bars(finger: Finger, packaging: LinkagePackaging, poses_rad: Sequence[float],
+                       include_linkage_occlusion: bool, bar_width_mm: float = 0.0,
+                       bar_sagitta_max_mm: float = 0.0,
+                       driver_sagittas_mm: Sequence[float] | None = None,
+                       ) -> tuple[tuple[PoseCoverage, ...], tuple[float, float]]:
+    """The cylinder-based coverage at each pose (0 where the four-bar does not close)
+    and the sagittas of the bars ``A-B'`` and ``A'-B`` it was found with.
 
     With ``include_linkage_occlusion`` the crossing bars ``A-B'`` and ``A'-B``
-    hide what they pass in front of on either face.
+    hide what they pass in front of on either face: each a line, or with
+    ``bar_width_mm`` a capsule of that width about its centre line. With
+    ``bar_sagitta_max_mm`` each bar may be a circular arc between its pins
+    (rigid: one sagitta at every pose), each bar's sagitta the one on
+    ``BAR_SAGITTA_STEP_MM``'s grid within the limit that hides the least of
+    the faces over the poses (the straight bar on a tie). ``driver_sagittas_mm``:
+    the sagittas ``A-B'`` may take (those clear of the PIP servo,
+    :func:`driver_link_servo_clearance_mm`), the least hiding of them; none:
+    the bar straight (the design fails the servo check anyway).
     """
 
     joint = four_bar(finger)
@@ -185,26 +208,220 @@ def coverage(finger: Finger, packaging: LinkagePackaging, poses_rad: Sequence[fl
     l1 = max(finger.proximal.end_mm, joint.a.x_mm + radius("a"))
     distal_from_b = min(finger.distal.start_mm, -radius("b"))  # along B -> C
     l2 = finger.distal.end_mm - distal_from_b
-    found = []
-    for index, q in enumerate(poses_rad):
+    posed = []
+    for index in range(len(poses_rad)):
         if index >= len(sweep.q_pip_rad):
-            found.append(PoseCoverage(float(q), 0.0, 0.0))
+            posed.append(None)
             continue
         b, bp, tip = sweep.b[index], sweep.bp[index], sweep.tip[index]
         proximal_face, proximal_normal, distal_faces, distal_normals = contact_faces(finger, packaging, b, tip)
-        distal_face, distal_normal = distal_faces[0], distal_normals[0]
+        faces = ((proximal_face, proximal_normal), (distal_faces[0], distal_normals[0]))
+        posed.append((b, tip, faces, ((a, bp), (ap, b))))
+    sagittas = (0.0, 0.0)
+    if include_linkage_occlusion and bar_sagitta_max_mm > 0.0:
+        bars_posed = [[(pose[2], pose[3][k]) for pose in posed if pose is not None] for k in range(2)]
+        sagittas = (_least_hiding_sagitta(bars_posed[0], bar_width_mm, bar_sagitta_max_mm)
+                    if driver_sagittas_mm is None else
+                    _least_hiding_of(bars_posed[0], bar_width_mm, driver_sagittas_mm),
+                    _least_hiding_sagitta(bars_posed[1], bar_width_mm, bar_sagitta_max_mm))
+    elif driver_sagittas_mm is not None and driver_sagittas_mm and 0.0 not in driver_sagittas_mm:
+        sagittas = (min(driver_sagittas_mm, key=abs), 0.0)  # bent only to clear the servo
+    found = []
+    for q, pose in zip(poses_rad, posed):
+        if pose is None:
+            found.append(PoseCoverage(float(q), 0.0, 0.0))
+            continue
+        b, tip, faces, bars = pose
         hidden = (IntervalSet(), IntervalSet())
         if include_linkage_occlusion:
-            bars = [(a, bp), (ap, b)]
-            hidden = (face_occluded_set(proximal_face, proximal_normal, segments=bars),
-                      face_occluded_set(distal_face, distal_normal, segments=bars))
+            hidden = tuple(_bars_hidden(face, normal, bars, bar_width_mm, sagittas) for face, normal in faces)
         distal_start = b + distal_from_b * (tip - b) / finger.distal.end_mm
         found.append(PoseCoverage(
             float(q),
-            common_length_mm(proximal_face, distal_face, hidden),
+            common_length_mm(faces[0][0], faces[1][0], hidden),
             posed_finger_length_mm(l1, l2, (l1, 0.0), distal_start),
         ))
-    return tuple(found)
+    return tuple(found), (float(sagittas[0]), float(sagittas[1]))
+
+
+BAR_SAGITTA_STEP_MM = 1.0
+"""The grid a curved bar's sagitta is chosen on (``coverage``)."""
+
+ARC_SEGMENTS = 8
+"""Straight pieces a curved bar is drawn with."""
+
+
+def _least_hiding_sagitta(poses, width_mm: float, limit_mm: float) -> float:
+    """The sagitta on the grid within ``+-limit_mm`` with which one bar hides
+    the least of the faces over ``poses`` (``(faces, bar)`` each); the
+    straightest on a tie."""
+
+    def hidden(sagitta: float) -> float:
+        return _hidden_mm(poses, width_mm, sagitta)
+
+    straight = hidden(0.0)
+    steps = int(math.floor(limit_mm / BAR_SAGITTA_STEP_MM + 1e-9))
+    if straight <= 0.0 or steps == 0:
+        return 0.0
+    # The side to bow it to: the one its full bow hides less on; then that
+    # side's grid outward, stopping where nothing is hidden.
+    ends = {sign: hidden(sign * steps * BAR_SAGITTA_STEP_MM) for sign in (1.0, -1.0)}
+    sign = min(ends, key=ends.get)
+    best, least = 0.0, straight
+    for step in range(1, steps + 1):
+        sagitta = sign * step * BAR_SAGITTA_STEP_MM
+        value = ends[sign] if step == steps else hidden(sagitta)
+        if value < least - 1e-9:
+            best, least = sagitta, value
+        if least <= 0.0:
+            break
+    return best
+
+
+def _hidden_mm(poses, width_mm: float, sagitta: float) -> float:
+    """How much of the faces one bar of ``sagitta`` hides over ``poses`` (``(faces, bar)`` each, mm)."""
+
+    total = 0.0
+    for faces, bar in poses:
+        start, end = np.asarray(bar[0], dtype=float), np.asarray(bar[1], dtype=float)
+        for face, normal in faces:
+            face = np.asarray(face, dtype=float)
+            total += _kernels.measure(_kernels.bar_hidden(face[0], face[1], np.asarray(normal, dtype=float),
+                                                          start, end, float(width_mm), float(sagitta),
+                                                          ARC_SEGMENTS))
+    return total
+
+
+def _bars_hidden(face, normal, bars, width_mm: float, sagittas) -> IntervalSet:
+    """What of ``face`` the ``bars`` (each with its sagitta) hide together
+    (``face_occluded_set`` of their ``bar_occluders``, in the kernels)."""
+
+    face, normal = np.asarray(face, dtype=float), np.asarray(normal, dtype=float)
+    parts = [_kernels.bar_hidden(face[0], face[1], normal, np.asarray(start, dtype=float),
+                                 np.asarray(end, dtype=float), float(width_mm), float(sagitta), ARC_SEGMENTS)
+             for (start, end), sagitta in zip(bars, sagittas)]
+    merged = _kernels.merge(np.concatenate(parts)) if parts else np.empty((0, 2))
+    return IntervalSet(tuple((float(lo), float(hi)) for lo, hi in merged))
+
+
+def _least_hiding_of(poses, width_mm: float, sagittas: Sequence[float]) -> float:
+    """Of ``sagittas``, the one with which one bar hides the least of the faces
+    over ``poses``; the straightest on a tie (0 when there are none)."""
+
+    if not len(sagittas):
+        return 0.0
+    best, least = None, math.inf
+    for value in sorted(sagittas, key=lambda v: (abs(v), v)):
+        hidden = _hidden_mm(poses, width_mm, value)
+        if hidden < least - 1e-9:
+            best, least = value, hidden
+    return float(best)
+
+
+def sagitta_grid(limit_mm: float) -> tuple[float, ...]:
+    """The sagittas on ``BAR_SAGITTA_STEP_MM``'s grid within ``+-limit_mm``, the straightest first."""
+
+    steps = int(math.floor(limit_mm / BAR_SAGITTA_STEP_MM + 1e-9))
+    return tuple(sorted((k * BAR_SAGITTA_STEP_MM for k in range(-steps, steps + 1)), key=lambda v: (abs(v), v)))
+
+
+def arc_points_many(start: np.ndarray, end: np.ndarray, sagitta_mm: float,
+                    segments: int = ARC_SEGMENTS) -> np.ndarray:
+    """:func:`arc_points` for many chords at once: ``(n, 2)`` ends to ``(n, segments + 1, 2)``
+    points (each chord's two ends repeated along it for 0)."""
+
+    start, end = np.atleast_2d(np.asarray(start, dtype=float)), np.atleast_2d(np.asarray(end, dtype=float))
+    start, end = np.broadcast_arrays(start, end)
+    t = np.linspace(0.0, 1.0, segments + 1)
+    if sagitta_mm == 0.0:
+        return start[:, None] + (end - start)[:, None] * t[None, :, None]
+    chord = end - start
+    length = np.maximum(np.linalg.norm(chord, axis=1), 1e-12)
+    left = np.stack((-chord[:, 1], chord[:, 0]), axis=1) / length[:, None]
+    radius = (length ** 2 / 4.0 + sagitta_mm ** 2) / (2.0 * abs(sagitta_mm))
+    centre = (start + end) / 2.0 + left * (sagitta_mm - np.copysign(radius, sagitta_mm))[:, None]
+    first, last = start - centre, end - centre
+    a0, a1 = np.arctan2(first[:, 1], first[:, 0]), np.arctan2(last[:, 1], last[:, 0])
+    sweep = (a1 - a0 + math.pi) % (2.0 * math.pi) - math.pi
+    sweep = np.where(abs(sagitta_mm) > radius, sweep - np.copysign(2.0 * math.pi, sweep), sweep)
+    angles = a0[:, None] + sweep[:, None] * t[None, :]
+    return centre[:, None] + radius[:, None, None] * np.stack((np.cos(angles), np.sin(angles)), axis=2)
+
+
+def driver_link_servo_clearance_mm(a: np.ndarray, bp: np.ndarray, footprint, width_mm: float,
+                                   sagittas: Sequence[float]) -> dict[float, float]:
+    """Per sagitta, the least clearance (mm) of the bar ``A-B'`` (an arc of that
+    sagitta, ``width_mm`` wide) from the PIP servo's body over the posed ``B'``
+    ``(n, 2)``, in the proximal frame (the servo's); negative: they overlap."""
+
+    bp = np.atleast_2d(np.asarray(bp, dtype=float))
+    if not len(bp):
+        return {float(s): math.inf for s in sagittas}
+    a = np.broadcast_to(np.asarray(a, dtype=float), bp.shape)
+    found = {}
+    for sagitta in sagittas:
+        points = arc_points_many(a, bp, float(sagitta))
+        starts, ends = points[:, :-1].reshape(-1, 2), points[:, 1:].reshape(-1, 2)
+        found[float(sagitta)] = float(np.min(footprint.distance_to_segments(starts, ends))) - width_mm / 2.0
+    return found
+
+
+def arc_points(start, end, sagitta_mm: float, segments: int = ARC_SEGMENTS) -> np.ndarray:
+    """Points along the circular arc from ``start`` to ``end`` whose middle is
+    ``sagitta_mm`` off the chord, to its left (``start -> end``) when positive;
+    the chord's two ends for 0."""
+
+    start, end = np.asarray(start, dtype=float), np.asarray(end, dtype=float)
+    chord = end - start
+    length = float(np.linalg.norm(chord))
+    if sagitta_mm == 0.0 or length == 0.0:
+        return np.stack((start, end))
+    left = np.array((-chord[1], chord[0])) / length
+    radius = (length ** 2 / 4.0 + sagitta_mm ** 2) / (2.0 * abs(sagitta_mm))
+    centre = (start + end) / 2.0 + left * (sagitta_mm - math.copysign(radius, sagitta_mm))
+    first, last = start - centre, end - centre
+    a0, a1 = math.atan2(first[1], first[0]), math.atan2(last[1], last[0])
+    sweep = (a1 - a0 + math.pi) % (2.0 * math.pi) - math.pi  # the short way, as the sagitta < radius
+    if abs(sagitta_mm) > radius:  # the long way (a sagitta past the semicircle)
+        sweep -= math.copysign(2.0 * math.pi, sweep)
+    angles = a0 + sweep * np.linspace(0.0, 1.0, segments + 1)
+    return centre + radius * np.stack((np.cos(angles), np.sin(angles)), axis=1)
+
+
+def _merged_occluders(parts) -> dict:
+    segments = [part["segments"] for part in parts]
+    centers = [part["disks"][0] for part in parts]
+    radii = [part["disks"][1] for part in parts]
+    return {"segments": np.concatenate(segments).reshape(-1, 2, 2) if segments else np.empty((0, 2, 2)),
+            "disks": (np.concatenate(centers).reshape(-1, 2) if centers else np.empty((0, 2)),
+                      np.concatenate(radii) if radii else np.empty(0))}
+
+
+def bar_occluders(bars, width_mm: float, sagitta_mm: float = 0.0) -> dict:
+    """``face_occluded_set``'s occluders for bars of ``width_mm`` (0: the lines
+    themselves), each straight or an arc of ``sagitta_mm`` (``arc_points``):
+    each piece's capsule as its two sides and its end disks, whose shadows
+    together are the capsule's. As arrays: ``segments`` ``(n, 2, 2)``,
+    ``disks`` (centres ``(m, 2)``, radii ``(m,)``)."""
+
+    segments, centers = [], []
+    for start, end in bars:
+        points = arc_points(start, end, sagitta_mm)
+        first, second = points[:-1], points[1:]
+        if width_mm <= 0.0:
+            segments.append(np.stack((first, second), axis=1))
+            continue
+        radius = width_mm / 2.0
+        along = second - first
+        length = np.linalg.norm(along, axis=1)
+        keep = length > 0.0
+        side = np.stack((-along[keep, 1], along[keep, 0]), axis=1) * (radius / length[keep])[:, None]
+        segments.append(np.stack((first[keep] + side, second[keep] + side), axis=1))
+        segments.append(np.stack((first[keep] - side, second[keep] - side), axis=1))
+        centers.append(points)
+    segments = np.concatenate(segments).reshape(-1, 2, 2) if segments else np.empty((0, 2, 2))
+    centers = np.concatenate(centers).reshape(-1, 2) if centers else np.empty((0, 2))
+    return {"segments": segments, "disks": (centers, np.full(len(centers), width_mm / 2.0))}
 
 
 def servo_sense(finger: Finger, step_rad: float) -> float:
@@ -226,6 +443,9 @@ __all__ = [
     "MotionSettings",
     "TOUCH_MM",
     "coverage",
+    "coverage_with_bars",
+    "driver_link_servo_clearance_mm",
+    "sagitta_grid",
     "servo_sense",
     "sweep_flexion",
     "transmission_angle",
