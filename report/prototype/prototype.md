@@ -99,13 +99,14 @@ Design vector (`variable_names` 순서, mm·deg): `a_x 36.5, b_x 65.3, b_z 0, ap
 - pad–pin, pad–servo, servo–servo 간격
 - A–B′ 원호와 servo 간격: 현으로 가지치기
 - pad mounting 깊이 탐색
+- linkage sweep의 모든 충돌 쌍: numba 호출 한 번에 계산 (`_kernels.pair_margins`)
 
 GA 60세대 × 100개체, seed 0 기준 CPU 시간이다. 네 설정 모두 결과 설계와 목적값이 바뀌지 않았다.
 
 | 설정 | 전 | 후 |
 |---|---|---|
-| prototype (pivot 6 mm) | 22.5 s | 13.5 s |
-| study CFL | 63.8 s | 15.4 s |
+| prototype (pivot 6 mm) | 22.5 s | 11.5 s |
+| study CFL | 63.8 s | 14.3 s |
 | 2R-DD | 14.3 s | 10.9 s |
 | RCJ | 13.5 s | 11.6 s |
 
