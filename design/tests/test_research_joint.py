@@ -71,4 +71,5 @@ def test_a_thicker_pad_moves_the_contact_path_and_keeps_the_skeleton():
     changes = found.evaluate(x * 5, config).changes_mm
     assert changes["skeleton_5"] == changes["skeleton_7"] == 0.0
     assert 0.0 < changes["code_5"] < changes["code_7"]
-    assert changes["code_5"] == max(changes["code_5:prox"], changes["code_5:base"])
+    # the motion's change: no more than the whole path's from the proximal pad, plus the start's offset
+    assert changes["code_5"] <= changes["code_5:prox"] + changes["code_5:start"] + 1e-9

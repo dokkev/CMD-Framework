@@ -9,8 +9,12 @@ and pivot heights free as the redesigns'; :class:`Joint`): one O, chosen for how
 changes come first, the coverage second (user, 2026-12-07: the change matters more), in two objectives (NSGA-II), no
 limit on any change:
 
-- CoDe: the least change of its contact paths from O's (the larger of Delta^prox, seen from the proximal pad, and
-  Delta^base, seen from F_1), summed over the thicknesses; second, the mean C_pad of O and the CoDe hands;
+- CoDe: the least change of its contact motion from O's, summed over the thicknesses; second, the mean C_pad of O
+  and the CoDe hands. The motion's change is the contact path's once both start at the same point
+  (``contact_kinematics.anchored``): the integral term of Delta_contact, the change of the contact Jacobian
+  (SSoT/problem_formulation.md), the same from the proximal pad and from F_1. The start's offset is left free (user,
+  2026-12-07: where the extended pose cannot be kept, the motion at least): a thicker pad deepens the proximal face
+  by at least max(0, h - 6) mm, so Delta^prox and Delta^base cannot both be kept (reported, not searched);
 - Skeleton: the least change of its fingertip paths from O's (Delta_skel), summed; second, the mean C_pad of O and
   the Skeleton hands.
 
@@ -42,7 +46,7 @@ for path in (ROOT, ROOT / "scripts" / "study", STUDY2):
 
 import redesign as code  # noqa: E402
 import shared  # noqa: E402
-from core.optimization.analysis.contact_kinematics import _picklable, in_base_frame, path_change, paths  # noqa: E402
+from core.optimization.analysis.contact_kinematics import _picklable, anchored, in_base_frame, path_change, paths  # noqa: E402
 from core.optimization.mechanism import Mechanism, Objective, read_config_file  # noqa: E402
 from core.optimization.optimizer import OptimizerSettings  # noqa: E402
 from core.optimization.study import run_study  # noqa: E402
@@ -76,8 +80,8 @@ class JointEvaluation:
     hands: Mapping[str, Any]
     coverage: Mapping[str, float]
     changes_mm: Mapping[str, float]
-    """CoDe: the larger of Delta^prox and Delta^base; Skeleton: Delta_skel (``<hand>``); and CoDe's two apart
-    (``<hand>:prox``, ``<hand>:base``)."""
+    """CoDe: its contact motion's (``<hand>``), its start's offset (``<hand>:start``) and its whole path's from the
+    proximal pad and from F_1 (``<hand>:prox``, ``<hand>:base``); Skeleton: Delta_skel (``<hand>``)."""
     code_score: float
     skeleton_score: float
     g: tuple[float, ...]
@@ -196,9 +200,9 @@ class Joint(Mechanism):
 
 
 def path_changes(base: Mechanism, hands: Mapping[str, Any], found: Mapping[str, Any]) -> dict[str, float]:
-    """Each redesign's change from O (mm; :data:`FAR_MM` where a path is missing): CoDe's the larger of its
-    contact path's from the proximal pad and from F_1 (also kept apart, ``<hand>:prox`` and ``<hand>:base``),
-    Skeleton's its fingertip path's."""
+    """Each redesign's change from O (mm; :data:`FAR_MM` where a path is missing): CoDe's its contact motion's
+    (the path's once it starts at O's start), its start's offset and its whole path's from the proximal pad and
+    from F_1 (``<hand>``, ``<hand>:start``, ``<hand>:prox``, ``<hand>:base``); Skeleton's its fingertip path's."""
 
     o = found["o"]
     depth_o = float(base.report(hands["o"])["proximal_depth_mm"])
@@ -209,14 +213,16 @@ def path_changes(base: Mechanism, hands: Mapping[str, Any], found: Mapping[str, 
         if hand.startswith("skeleton_"):
             changes[hand] = FAR_MM if o is None or own is None else min(path_change(own["tip"], o["tip"], 1.0), FAR_MM)
             continue
-        prox = base_change = FAR_MM
+        motion = start = prox = base_change = FAR_MM
         if o is not None and own is not None:
+            motion = min(path_change(anchored(own["contact"], o["contact"]), o["contact"], 1.0), FAR_MM)
+            start = min(float(math.dist(own["contact"][0], o["contact"][0])), FAR_MM)
             depth = float(base.report(hands[hand])["proximal_depth_mm"])
             prox = min(path_change(own["contact"], o["contact"], 1.0), FAR_MM)
             base_change = min(path_change(in_base_frame(own["contact"], depth),
                                           in_base_frame(o["contact"], depth_o), 1.0), FAR_MM)
-        changes[f"{hand}:prox"], changes[f"{hand}:base"] = prox, base_change
-        changes[hand] = max(prox, base_change)
+        changes[f"{hand}:start"], changes[f"{hand}:prox"], changes[f"{hand}:base"] = start, prox, base_change
+        changes[hand] = motion
     return changes
 
 

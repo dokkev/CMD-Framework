@@ -7,9 +7,10 @@
 #
 # The changes first, the coverage second (user, 2026-12-07), in two
 # objectives (NSGA-II), no limit on any change (joint.py):
-#   CoDe:     the least change of its contact paths from O's (the larger of
-#             Delta^prox and Delta^base), summed over the thicknesses; then
-#             the mean C_pad of O and the CoDe hands;
+#   CoDe:     the least change of its contact motion from O's (the contact
+#             path once it starts where O's does: the contact Jacobian; the
+#             start's offset free, 2026-12-07, user), summed over the
+#             thicknesses; then the mean C_pad of O and the CoDe hands;
 #   Skeleton: the least change of its fingertip paths (Delta_skel), summed;
 #             then the mean C_pad of O and the Skeleton hands.
 # Second: lexicographic, each change counted in change_step_mm steps (a step
