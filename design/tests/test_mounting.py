@@ -236,3 +236,68 @@ def test_the_idealized_rcj_mounts_its_pads_under_its_rollers_alone():
     assert ideal.bounds["roller_radius_mm"][0] == ideal.goal.packaging.pivot_radius_mm("a") == 3.0
     small = mounting("rcj_idealized", [36.0, 4.0, 35.0, 36.0, 8.6, 0.0, 0.0, 0.0], ideal)
     assert small.depths_mm == (4.0, 0.0) and small.cases == ("B", "A")
+
+
+def test_the_linkage_mounting_is_the_one_its_checks_give_pad_by_pad():
+    """The mounting's search with its checks made once per design and each pad
+    checked only when read (``linkage_clear``, 2026-12-07) against the search
+    as written before: the whole finger posed at each pair of depths, both
+    pads' pin gaps (``rect_disk_gap_mm``) and the servo gap through the
+    assembly's margin; from many first depths, on many designs."""
+
+    import dataclasses
+
+    from core.geometry.primitives import rect_disk_gap_mm
+    from core.morphology.mechanism.linkage.design import decode
+    from core.morphology.mechanism.linkage.packaging import pad_offsets, pad_spans, pip_servo_pad_gap_mm_reference
+    from core.optimization import mounting as M
+    from core.optimization.mechanism import read_config_file
+    from core.optimization.study import MechanismProblem
+
+    def own_pin_gaps(finger, packaging):
+        spans, offs = pad_spans(finger, packaging), pad_offsets(finger, packaging)
+        p_span, d_span = spans["proximal_pad"], spans["distal_pad"]
+        p_top, d_top = -offs["proximal_pad"], -offs["distal_pad"]
+        p_bot, d_bot = p_top - packaging.proximal_pad.height_mm, d_top - packaging.distal_pad.height_mm
+        j, r = finger.joint, packaging.pivot_radius_mm
+        p_box, d_box = (p_span.start_mm, p_span.end_mm, p_bot, p_top), (d_span.start_mm, d_span.end_mm, d_bot, d_top)
+        return (min(rect_disk_gap_mm(p_box, (j.a.x_mm, j.a.z_mm), r("a")),
+                    rect_disk_gap_mm(p_box, (j.ap.x_mm, j.ap.z_mm), r("ap"))),
+                min(rect_disk_gap_mm(d_box, (0.0, 0.0), r("b")),
+                    rect_disk_gap_mm(d_box, (j.bp.x_mm - j.b.x_mm, j.bp.z_mm - j.b.z_mm), r("bp"))))
+
+    def clear_before(finger, packaging):
+        def clear(depths):
+            posed = dataclasses.replace(finger, pad_offsets_mm=(float(depths[0]), float(depths[1])))
+            gaps = own_pin_gaps(posed, packaging)
+            proximal = gaps[0] >= -M.TOLERANCE_MM
+            if proximal and packaging.pip_servo_pad_check:
+                proximal = pip_servo_pad_gap_mm_reference(posed, packaging) >= -M.TOLERANCE_MM
+            return [proximal, gaps[1] >= -M.TOLERANCE_MM]
+        return clear
+
+    root = Path(__file__).resolve().parents[1]
+    rng = np.random.default_rng(4)
+    for path in ("scripts/study/cfl.yaml", "scripts/optimize/prototype/config.yaml"):
+        values = read_config_file(root / path, ())
+        values.pop("mechanism", None)
+        values.pop("output", None)
+        config = LINKAGE.config_from_mapping(LINKAGE.split_settings(values)[0])
+        problem = MechanismProblem(LINKAGE, config)
+        caps, resolution = M._caps(config), config.resolution_mm
+        tried = deep = 0
+        for _ in range(150):
+            x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+            if x is None:
+                continue
+            try:
+                finger = decode(x, config.link_length_resolution_mm)
+            except ValueError:  # the rounded bars do not close: no design
+                continue
+            finger = dataclasses.replace(finger, pad_offsets_mm=(0.0, 0.0))
+            for guesses in ((0.0, 0.0), tuple(rng.uniform(0.0, 6.0, 2))):
+                expected = M.shallowest(clear_before(finger, config.packaging), guesses, caps, resolution)
+                assert M.shallowest(M.linkage_clear(finger, config.packaging), guesses, caps, resolution) == expected
+                deep += any(d is not None and d > 0.0 for d in expected)
+            tried += 1
+        assert tried > 30 and deep > 10

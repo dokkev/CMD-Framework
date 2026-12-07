@@ -999,3 +999,29 @@ def test_the_pip_sweep_kernel_matches_the_array_form():
         lengths.add(len(joint.sweep_pip(q).q_pip_rad))
         short += len(joint.sweep_pip(q).q_pip_rad) < len(q)
     assert short > 10 and len(lengths) > 10  # some stop closing, at many places
+
+
+def test_the_servo_pad_gap_matches_the_assembly_margin():
+    """``pip_servo_pad_gap_mm`` straight from the two parts (2026-12-07), as the
+    assembly's margin of the pair gives it, at many pad depths: apart,
+    touching and overlapping."""
+
+    from core.morphology.mechanism.linkage.packaging import pip_servo_pad_gap_mm, pip_servo_pad_gap_mm_reference
+    from core.optimization.study import MechanismProblem
+
+    config = load()
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(9)
+    signs = set()
+    for packaging in (config.packaging, dataclasses.replace(config.packaging, overlap_depth=False)):
+        for _ in range(60):
+            x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+            if x is None:
+                continue
+            finger = decode(x)
+            for depth in np.arange(0.0, 12.01, 0.5):
+                posed = dataclasses.replace(finger, pad_offsets_mm=(float(depth), finger.pad_offsets_mm[1]))
+                got = pip_servo_pad_gap_mm(posed, packaging)
+                assert got == pip_servo_pad_gap_mm_reference(posed, packaging)
+                signs.add(int(np.sign(got)))
+    assert signs == {-1, 0, 1}

@@ -98,6 +98,23 @@ def clearing_depth_mm(span: tuple[float, float], center: tuple[float, float], ra
     return max(0.0, math.sqrt(radius * radius - reach * reach) - dorsal)
 
 
+class _PerPad(Sequence):
+    """``clear``'s answer at some depths, each pad's checked when first read
+    (a pad's check is its own depth's alone; the search reads only the pads
+    still moving, 2026-12-07)."""
+
+    def __init__(self, checks: Sequence[Callable[[float], bool]], depths: Sequence[float]) -> None:
+        self._checks, self._depths, self._known = checks, depths, {}
+
+    def __len__(self) -> int:
+        return len(self._checks)
+
+    def __getitem__(self, index: int) -> bool:
+        if index not in self._known:
+            self._known[index] = bool(self._checks[index](self._depths[index]))
+        return self._known[index]
+
+
 def shallowest(clear: Callable[[Sequence[float]], Sequence[bool]], guesses: Sequence[float],
                caps: Sequence[float], resolution: float) -> list[float | None]:
     """Each pad's least depth on the grid within ``[0, cap]`` that ``clear``
@@ -107,7 +124,7 @@ def shallowest(clear: Callable[[Sequence[float]], Sequence[bool]], guesses: Sequ
     grid = lambda value: round(round(value / resolution) * resolution, 9)  # noqa: E731
     depths = [grid(math.ceil(min(max(g, 0.0), cap) / resolution - 1e-9) * resolution)
               for g, cap in zip(guesses, caps)]
-    ok = list(clear(depths))
+    ok = clear(depths)  # read pad by pad: a lazy answer checks only the pads read
     found: list[float | None] = list(depths)
     rising = [i for i, fits in enumerate(ok) if not fits]
     while rising:
@@ -118,7 +135,7 @@ def shallowest(clear: Callable[[Sequence[float]], Sequence[bool]], guesses: Sequ
                 rising.remove(i)
         if not rising:
             break
-        ok = list(clear(depths))
+        ok = clear(depths)
         for i in list(rising):
             if ok[i]:
                 found[i] = depths[i]
@@ -127,7 +144,7 @@ def shallowest(clear: Callable[[Sequence[float]], Sequence[bool]], guesses: Sequ
     while falling:
         trial = [grid(found[i] - resolution) if i in falling else (found[i] if found[i] is not None else 0.0)
                  for i in range(len(found))]
-        ok = list(clear(trial))
+        ok = clear(trial)
         for i in list(falling):
             if ok[i]:
                 found[i] = trial[i]
@@ -200,10 +217,10 @@ def linkage_mounting(finger, config) -> Mounting:
 
 def _linkage_mounting(finger, config) -> Mounting:
 
-    from core.morphology.mechanism.linkage.packaging import (own_pin_gaps, pad_spans, pip_footprint,
-                                                              pip_servo_pad_gap_mm)
+    from core.morphology.mechanism.linkage.packaging import mounting_gaps, pad_spans, pip_footprint
 
     packaging = config.packaging
+    proximal_pins, distal_pins, servo_gap = mounting_gaps(finger, packaging)  # at any depths (the finger's are 0)
     spans = pad_spans(finger, packaging)
     spans = {"proximal": (spans["proximal_pad"].start_mm, spans["proximal_pad"].end_mm),
              "distal": (spans["distal_pad"].start_mm, spans["distal_pad"].end_mm)}
@@ -219,24 +236,37 @@ def _linkage_mounting(finger, config) -> Mounting:
         # The PIP servo is fixed on the proximal segment: where the pad runs
         # under its housing, the housing carries it (2026-11-05), as deep as
         # its footprint reaches over the pad. Never the distal pad's.
-        bare = dataclasses.replace(finger, pad_offsets_mm=(0.0, 0.0))
-        if pip_servo_pad_gap_mm(bare, packaging) < -TOLERANCE_MM:
+        if servo_gap(0.0) < -TOLERANCE_MM:
             a = np.array((finger.joint.a.x_mm, finger.joint.a.z_mm))
             e = a / np.linalg.norm(a)
             outline = pip_footprint(packaging, finger).outline @ np.column_stack((e, (-e[1], e[0])))
             native[0] = max(native[0], footprint_reach_mm(outline, spans["proximal"], 0.0))
 
-    def clear(depths: Sequence[float]) -> list[bool]:
-        posed = dataclasses.replace(finger, pad_offsets_mm=(float(depths[0]), float(depths[1])))
-        gaps = own_pin_gaps(posed, packaging)
-        proximal = gaps[0] >= -TOLERANCE_MM
-        if proximal and packaging.pip_servo_pad_check:
-            proximal = pip_servo_pad_gap_mm(posed, packaging) >= -TOLERANCE_MM
-        return [proximal, gaps[1] >= -TOLERANCE_MM]
-
+    clear = linkage_clear(finger, packaging, (proximal_pins, distal_pins, servo_gap))
     depths = shallowest(clear, guesses, _caps(config), config.resolution_mm)
     return Mounting(_aligned(depths, config.packaging) if config.align_contact_faces else tuple(depths),
                     on_grid(native, config.resolution_mm))
+
+
+def linkage_clear(finger, packaging, gaps=None) -> Callable[[Sequence[float]], "_PerPad"]:
+    """CoDe's ``clear`` for :func:`shallowest`: at depths, whether each pad
+    clears its own pins (``own_pin_gaps``) and the proximal pad the PIP servo
+    (``pip_servo_pad_gap_mm``, with ``pip_servo_pad_check``), each pad
+    checked when read. ``gaps``: ``mounting_gaps(finger, packaging)``, if made."""
+
+    from core.morphology.mechanism.linkage.packaging import mounting_gaps
+
+    proximal_pins, distal_pins, servo_gap = gaps or mounting_gaps(finger, packaging)
+
+    def proximal(depth: float) -> bool:
+        if proximal_pins(depth) < -TOLERANCE_MM:
+            return False
+        return not packaging.pip_servo_pad_check or servo_gap(depth) >= -TOLERANCE_MM
+
+    def distal(depth: float) -> bool:
+        return distal_pins(depth) >= -TOLERANCE_MM
+
+    return lambda depths: _PerPad((proximal, distal), depths)
 
 
 # 2R ---------------------------------------------------------------------------

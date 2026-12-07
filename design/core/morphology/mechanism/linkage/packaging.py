@@ -71,6 +71,7 @@ from typing import Sequence
 import numpy as np
 
 from core.morphology.finger import Finger
+from core._validation import require_nonnegative
 from core.geometry.primitives import rect_disk_gap_mm
 from core.morphology.mechanism.linkage.model import four_bar
 from core.morphology.packaging.assembly import (
@@ -88,8 +89,10 @@ from core.morphology.packaging.assembly import (
     Poses,
     margins,
 )
-from core.morphology.packaging.hardware import Packaging
-from core.morphology.packaging.shapes import PadSpan, ServoFootprint, pad_outline, segment_polygon_gaps, servo_footprint
+from core.morphology.packaging.gaps import EXACT_BAND_MM
+from core.morphology.packaging.hardware import MARGIN_TOLERANCE_MM, Packaging
+from core.morphology.packaging.shapes import (PadSpan, ServoFootprint, pad_outline, polygon_footprint_gaps,
+                                             segment_polygon_gaps, servo_footprint)
 
 
 DEFAULT_DRIVER_SAMPLES_RAD = tuple(math.radians(degrees) for degrees in range(0, 91))
@@ -348,26 +351,58 @@ def own_pin_gaps(finger: Finger, packaging: LinkagePackaging) -> tuple[float, fl
     the proximal pad to ``A`` and ``A'``, the distal pad to ``B`` and ``B'``
     (evaluated analytically in each body's local frame)."""
 
+    proximal, distal, _ = mounting_gaps(finger, packaging)
+    return (proximal(finger.pad_offsets_mm[0]), distal(finger.pad_offsets_mm[1]))
+
+
+def _rect_disk_gap(u0, u1, v0, v1, u, v, radius):
+    """``rect_disk_gap_mm`` of a valid radius (``primitives.point_rect_distance_mm``'s arithmetic)."""
+
+    u0, u1 = min(u0, u1), max(u0, u1)
+    v0, v1 = min(v0, v1), max(v0, v1)
+    return math.hypot(max(u0 - u, 0.0, u - u1), max(v0 - v, 0.0, v - v1)) - radius
+
+
+def mounting_gaps(finger: Finger, packaging: LinkagePackaging):
+    """:func:`own_pin_gaps` and :func:`pip_servo_pad_gap_mm` of ``finger``
+    with its pads at any depths, each a function of its pad's own depth,
+    ``(proximal_pins, distal_pins, servo)``: what the depths do not move made
+    once (the mounting tries many depths, ``core.optimization.mounting``;
+    2026-12-07)."""
+
     four_bar(finger)
     spans = pad_spans(finger, packaging)
-    offs = pad_offsets(finger, packaging)
     p_span, d_span = spans["proximal_pad"], spans["distal_pad"]
-    p_top = -offs["proximal_pad"]
-    p_bot = p_top - packaging.proximal_pad.height_mm
-    d_top = -offs["distal_pad"]
-    d_bot = d_top - packaging.distal_pad.height_mm
+    p_start, p_end, d_start, d_end = (float(v) for v in (p_span.start_mm, p_span.end_mm, d_span.start_mm,
+                                                         d_span.end_mm))
+    p_height, d_height = packaging.proximal_pad.height_mm, packaging.distal_pad.height_mm
     j = finger.joint
-    r = packaging.pivot_radius_mm
-    p_gap = min(
-        rect_disk_gap_mm((p_span.start_mm, p_span.end_mm, p_bot, p_top), (j.a.x_mm, j.a.z_mm), r("a")),
-        rect_disk_gap_mm((p_span.start_mm, p_span.end_mm, p_bot, p_top), (j.ap.x_mm, j.ap.z_mm), r("ap")),
-    )
-    bp_u, bp_v = j.bp.x_mm - j.b.x_mm, j.bp.z_mm - j.b.z_mm
-    d_gap = min(
-        rect_disk_gap_mm((d_span.start_mm, d_span.end_mm, d_bot, d_top), (0.0, 0.0), r("b")),
-        rect_disk_gap_mm((d_span.start_mm, d_span.end_mm, d_bot, d_top), (bp_u, bp_v), r("bp")),
-    )
-    return (p_gap, d_gap)
+    r = lambda name: require_nonnegative("radius_mm", packaging.pivot_radius_mm(name))  # noqa: E731
+    a, ap, r_a, r_ap = (float(j.a.x_mm), float(j.a.z_mm)), (float(j.ap.x_mm), float(j.ap.z_mm)), r("a"), r("ap")
+    bp, r_b, r_bp = (float(j.bp.x_mm - j.b.x_mm), float(j.bp.z_mm - j.b.z_mm)), r("b"), r("bp")
+
+    def proximal_pins(depth: float) -> float:
+        top = -float(depth)
+        bottom = float(top - p_height)
+        return min(_rect_disk_gap(p_start, p_end, bottom, top, *a, r_a),
+                   _rect_disk_gap(p_start, p_end, bottom, top, *ap, r_ap))
+
+    def distal_pins(depth: float) -> float:
+        top = -float(depth)
+        bottom = float(top - d_height)
+        return min(_rect_disk_gap(d_start, d_end, bottom, top, 0.0, 0.0, r_b),
+                   _rect_disk_gap(d_start, d_end, bottom, top, *bp, r_bp))
+
+    outline = pad_outline(p_span, packaging.proximal_pad)
+    footprint = pip_footprint(packaging, finger)
+
+    def servo(depth: float) -> float:
+        polygon = outline + (0.0, -float(depth))  # proximal_pad_polygon
+        gap = float(polygon_footprint_gaps(1, polygon[None], footprint, False, EXACT_BAND_MM,
+                                           bool(packaging.overlap_depth))[0])
+        return 0.0 if abs(gap) < MARGIN_TOLERANCE_MM else gap
+
+    return proximal_pins, distal_pins, servo
 
 
 def a_pin_servo_gap_mm(finger: Finger, packaging: LinkagePackaging) -> float:
@@ -606,7 +641,18 @@ def pad_margins(
 
 def pip_servo_pad_gap_mm(finger: Finger, packaging: LinkagePackaging) -> float:
     """Gap between the PIP servo body and the proximal pad (both fixed in the
-    proximal frame), signed as ``packaging.gaps.footprint_gaps``."""
+    proximal frame), signed as ``packaging.gaps.footprint_gaps``.
+
+    The pair as :func:`margins` takes it (one body: no broad phase; a touch
+    pair: no clearance; within rounding of 0 it is 0), without building the
+    whole assembly: the mounting asks it at every depth it tries (2026-12-07;
+    :func:`pip_servo_pad_gap_mm_reference` builds it)."""
+
+    return mounting_gaps(finger, packaging)[2](finger.pad_offsets_mm[0])
+
+
+def pip_servo_pad_gap_mm_reference(finger: Finger, packaging: LinkagePackaging) -> float:
+    """:func:`pip_servo_pad_gap_mm` through the assembly's margins, for the tests."""
 
     found = margins(assembly(finger, packaging), reference_poses(finger), packaging,
                     [Pair("pip_servo", "proximal_pad", "touch")])
