@@ -98,9 +98,31 @@ seed 2 설계:
 - **search 대비:** CoDe 합은 3.71에서 3.55 mm로, Skeleton 합은 1.68에서 1.43 mm로 줄었다. 9 mm CoDe는 2.04 mm에서 멈춘다.
 - **MA:** 모든 손이 MA ≥ 0.4인 설계가 search와 convergence front 어디에도 없다. CoDe 5 mm는 front 전체에서 MA가 최대 0.38이다. 가장 낮은 손은 대개 Skeleton 7 mm다. CoDe 최고 설계는 Skeleton 9 mm의 MA가 0.25다.
 
-## 5. 다음: 모든 손 MA ≥ 0.4
+## 5. 모든 손 MA ≥ 0.4
 
-`base.yaml`의 `goal.transmission.ma_min: 0.4`(`41701a8`, 사용자). 하나의 servo 명령으로 모든 손이 쥘 힘을 가지게 하려는 제약이다. search와 convergence front는 출발점으로만 쓴다. 먼저 `ma_quick`(200 × 300, seed 0)으로 제약을 만족하는 설계가 나오는지 본 뒤 `ma_convergence`(300 × 3000, seed 0–2)를 돌린다.
+`base.yaml`의 `goal.transmission.ma_min: 0.4`(`41701a8`, 사용자). 하나의 servo 명령으로 모든 손이 쥘 힘을 가지게 하려는 제약이다. 제약 없는 search와 convergence front에는 이를 만족하는 설계가 없었다. 두 front는 출발점으로만 썼다.
+
+- `ma_quick`(200 × 300, seed 0, 5분): 바로 만족하는 설계가 나왔다. CoDe 0.82 / 0.75 / 2.55 mm(합 4.12), Skeleton 0.64 / 0.35 / 0.55 mm(합 1.54).
+- `ma_convergence`(300 × 3000, seed 0–2, seed당 64–70분, `design/output/research/hardware/joint/ma_convergence/front.csv`, 428개 설계).
+
+| seed | 고른 기준 | O C̄ / MA / L_f | CoDe 5 / 7 / 9 mm (합) | Skeleton 5 / 7 / 9 mm (합) | MA CoDe 7 / Skel 7 | C̄ CoDe 7 / Skel 7 |
+|---|---|---|---|---|---|---|
+| 0 | CoDe 최고 | 0.605 / 0.41 / 90.8 | 0.65 / 0.74 / 2.44 (3.83) | 0.62 / 0.43 / 0.51 (1.57) | 0.56 / 0.40 | 0.548 / 0.515 |
+| 0 | Skeleton 최고 | 0.613 / 0.40 / 90.8 | 0.74 / 0.85 / 2.55 (4.14) | 0.55 / 0.45 / 0.45 (1.44) | 0.55 / 0.40 | 0.556 / 0.519 |
+| 1 | CoDe 최고 | 0.625 / 0.40 / 90.9 | 0.63 / 0.75 / 2.45 (3.83) | 0.54 / 0.35 / 0.55 (1.43) | 0.55 / 0.40 | 0.566 / 0.559 |
+| 1 | Skeleton 최고 | 0.625 / 0.40 / 90.9 | 0.64 / 0.73 / 2.44 (3.81) | 0.53 / 0.35 / 0.55 (1.43) | 0.55 / 0.40 | 0.565 / 0.559 |
+| 2 | 둘 다 최고 | 0.615 / 0.41 / 90.8 | **0.65 / 0.75 / 2.35 (3.75)** | **0.55 / 0.24 / 0.65 (1.44)** | 0.55 / 0.40 | 0.566 / 0.546 |
+
+- **수렴:** 세 seed 모두 L_f 90.8–90.9 mm의 O로 모였다. CoDe 합은 3.75–3.83 mm, Skeleton 합은 1.43–1.44 mm다(seed 0의 CoDe 최고 설계만 1.57). seed 2의 설계가 두 목적 모두에서 가장 좋다.
+- **MA 제약의 비용:** 제약 없는 convergence의 CoDe 최고(합 3.55, Skeleton 9 mm MA 0.25)보다 CoDe 합이 0.2 mm 크다. 7 mm는 거의 그대로다(0.75 mm).
+- **7 mm의 대비:** CoDe 7은 Δcontact 0.75 mm, Skeleton 7은 Δskel 0.24 mm다. 하드웨어 후보로 쓴다.
+- **CoDe 7의 구조:** PIP servo 축 A′이 O보다 7 mm 낮다(z 18.0 → 11.2). A와 B도 링크선 위로 3.5–3.7 mm 오른다. pad만이 아니라 proximal 링크(servo 마운트), distal 링크, bar를 바꾸는 손가락 모듈 교환이다. Skeleton 7은 A′을 거의 그대로 둔다(19.2).
+- **MA 곡선:** CoDe 7은 MA가 0.55 이상으로 O(0.40–0.47)보다 높다. 같은 servo kp면 관절 강성이 O의 1.4–2.5배다(ma_quick 설계 기준). 하드웨어에서는 손마다 kp를 k_θ = K_Q / MA²로 맞춘다. Skeleton 7의 MA는 O와 거의 같다.
+
+seed 2 설계:
+
+![ma convergence seed 2 hands](figures/joint_ma_convergence_seed2_2026-12-08_hands.png)
+![ma convergence seed 2 paths](figures/joint_ma_convergence_seed2_2026-12-08_paths.png)
 
 ## 6. 재현
 
@@ -109,6 +131,7 @@ cd design
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset search --workers 6
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset convergence
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset ma_quick --workers 6
+python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset ma_convergence --workers 6
 ```
 
 코드: `fb2e5d1`(목표). 수렴 런의 출발점 옵션은 그 다음 커밋이다.
