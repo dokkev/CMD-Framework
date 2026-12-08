@@ -82,7 +82,7 @@ goal:
   # 2Rs' MA is 1, the symmetric RCJ's 1/2).
   transmission:
     angle_deg: [30, 150]          # transmission angle gamma at B'
-    ma_min: null                  # MA_wc >= ma_min (null: none; the study compares MA, does not require it)
+    ma_min: 0.4                   # MA_wc >= ma_min, every hand (2026-12-07, user: the servo must still grip; was null)
 
   # The actuators (each mechanism file sets its servo's tilt).
   hardware:
