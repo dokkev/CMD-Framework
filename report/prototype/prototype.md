@@ -86,6 +86,62 @@ Design vector (`variable_names` 순서, mm·deg): `a_x 36.5, b_x 65.3, b_z 0, ap
 - q_req에서 두 pad 사이 간격이 0.1 mm다.
 - bar와 pad의 충돌은 검사하지 않았다(사용자 결정). 그림에서는 굽힐수록 A–B′가 A″ 근처를 지나간다.
 
+## 3b. 수렴 런: pivot 8 mm, pad 4 mm (2026-12-07)
+
+`design/output/linkage/config/convergence/` (`run_001`–`run_006`, `portfolio_001`). `scripts/optimize/prototype/config.yaml` 그대로다: e = 0, 모든 pivot 지름 8 mm, pad 두께 4 mm, MA ≥ 0.4, 목적은 C̄ 하나. GA와 NSGA-II를 seed 0–2로, 개체 200 × 최대 3000세대, 500세대 동안 오르지 않으면 멈춘다.
+
+| run | 최적화 | C̄_pad | MA_wc | q_max | L_f | pads P + D | A–B′ / A′–B 휨 | A–B′–servo 간격 | 멈춘 세대 (최고값 도달) |
+|---|---|---|---|---|---|---|---|---|---|
+| run_001 | GA, seed 0 | 0.665 | 0.401 | 158° | 90.5 | 30.1 + 29.3 | −1 / +3 mm | 0.05 mm | 1005 (505) |
+| run_002 | GA, seed 1 | 0.664 | 0.400 | 152° | 91.0 (상한) | 29.7 + 29.0 | −2 / +3 | 0.11 | 1865 (1365) |
+| run_003 | GA, seed 2 | 0.664 | 0.400 | 152° | 91.0 (상한) | 29.7 + 29.0 | −2 / +3 | 0.11 | 1887 (1387) |
+| run_004 | NSGA-II, seed 0 | **0.666** | 0.400 | 157° | 90.9 | 30.3 + 29.4 | −1 / +3 | 0.01 | 1178 (678) |
+| run_005 | NSGA-II, seed 1 | 0.665 | 0.401 | 153° | 91.0 | 30.0 + 29.1 | −2 / +3 | 0.27 | 952 (452) |
+| run_006 | NSGA-II, seed 2 | 0.664 | 0.401 | 159° | 90.4 | 30.2 + 29.3 | −1 / +3 | 0.20 | 1432 (932) |
+
+- **수렴:** 여섯 run의 차이가 0.002다. 모든 run이 500세대 동안 더 오르지 않아 멈췄다. run_002와 run_003은 같은 설계로 끝났다.
+- **묶는 제약:** 모두 MA 하한 0.4에 붙어 있다. 둘은 L_f 상한(91 mm)에 닿는다.
+- **pivot 6 mm(§3)와 비교:** C̄가 0.672에서 0.666으로 0.006 낮다. pivot을 8 mm로 키운 비용이다.
+
+![prototype convergence history](figures/prototype_convergence_history_2026-12-07.png)
+
+*run마다 세대별로 지금까지의 최고 C̄. 오른쪽은 0.655–0.668 확대.*
+
+**Representative seeds**
+
+| role | run | # | optimizer | C̄_pad | MA_wc | q_max | L_f | pads P + D | pad clr | bounds |
+|---|---|---|---|---|---|---|---|---|---|---|
+| most_coverage; balanced | convergence/run_004 | 1 | nsga2/0 | **0.666** | 0.400 | 157.7° | 90.9 mm | 30.3 + 29.4 mm | 0.07 mm | – |
+
+![CoDe prototype 2026-12-07](figures/prototype_convergence_run004_2026-12-07.png)
+
+*0°부터 30° 간격으로, 마지막 칸은 q_max. `python -m visualize.finger output/linkage/config/convergence/portfolio_001/seeds.csv balanced`.*
+
+| 값 | |
+|---|---|
+| C̄_pad | **0.666** |
+| C_pad at q₂ = 90°, 120°, 150° | 0.691, 0.702, 0.604 |
+| 공통 길이 \|T\| (같은 자세) | 29.1, 29.4, 25.4 mm |
+| L_f(q) (같은 자세) | 84.2, 83.7, 84.3 mm (L_f(0) = 90.9 mm) |
+| pad, proximal + distal | 30.3 + 29.4 mm, 깊이 각 8.0 mm (mount 4 + 두께 4) |
+| MA_wc | 0.400 (≥ 0.4), 116°에서 |
+| γ on [0, q_req] | 41.7°–114.4° |
+| q_max | 157.7°: distal pad와 proximal pad가 만난다 |
+| bar 휨 | A–B′ −1 mm(손바닥 쪽), A′–B +3 mm(손등 쪽) |
+| A–B′와 PIP servo body 간격 | 0.01 mm |
+| PIP servo tilt | 15° |
+| \|OA\|, \|AB\| | 35.8, 29.7 mm |
+
+Design vector (`variable_names` 순서, mm·deg): `a_x 35.8, b_x 65.5, b_z 0, ap_x 38.3, ap_z 13.3, bp_x 58.1, bp_z 7.8, servo_tilt 15, bc 25.4, a_z 0, app_offset 1.5, bpp_offset -3.4, proximal_mount_offset 4, distal_mount_offset 4`.
+
+**MA(q).** 여섯 run 모두 같은 U자 모양이다. 펴진 자세에서 0.45–0.49, 112–128°에서 최저 0.400, 끝 자세에서 0.42–0.49로 다시 오른다. 하한이 걸리는 곳은 끝 자세가 아니라 100–130°다. 자세에 따른 변화는 ±10% 안이다. servo 전류 한계의 여유는 이 구간에서 잡는다.
+
+![MA over flexion](figures/prototype_convergence_ma_vs_q_2026-12-07.png)
+
+**하드웨어로 옮길 때 볼 것**
+- A–B′와 servo body 간격이 0.01 mm다(§3의 0.20 mm보다 작다). 실물 공차를 생각하면 여유 간격을 따로 두고 다시 돌리는 것이 좋다.
+- q_req(150°) 근처에서 두 pad 사이 간격이 0.1 mm 아래다. 157.7°에서 맞닿는다.
+
 ## 4. 계산 속도
 
 휜 bar를 넣자 설계 하나 평가하는 시간이 6.2 ms에서 22.7 ms로 늘었다. 거의 전부 bar가 pad를 얼마나 가리는지 휨 후보마다 다시 계산하는 데서 왔다. 세 가지로 줄였다.
@@ -120,6 +176,7 @@ study CFL에서는 시간의 대부분이 mounting 깊이 탐색이었다. 설�
 
 ```
 cd design
+python scripts/optimize/run.py scripts/optimize/prototype/config.yaml   # §3b, preset convergence
 python scripts/optimize/run.py scripts/optimize/prototype/config.yaml --set solver.optimizer.preset=search \
   --set goal.collision.param.pivot_diameter_mm.a=6 --set goal.collision.param.pivot_diameter_mm.a_prime=6 \
   --set goal.collision.param.pivot_diameter_mm.b=6 --set goal.collision.param.pivot_diameter_mm.b_prime=6 \
