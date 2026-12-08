@@ -32,5 +32,11 @@ presets:
   # until the fronts settle: three times the search's generations, carrying its front on (2026-12-07)
   convergence: {algorithm: nsga2, population: 300, generations: 3000, seeds: [0, 1, 2],
                 warm_front: [output/research/hardware/joint/search/front.csv]}
+  # every hand MA >= 0.4 (base.yaml, 2026-12-07): no design on the unconstrained fronts meets it; they are only starts.
+  # A quick look first, then the long run (own names, so the unconstrained fronts are kept)
+  ma_quick: {algorithm: nsga2, population: 200, generations: 300, seeds: [0],
+             warm_front: [output/research/hardware/joint/search/front.csv, output/research/hardware/joint/convergence/front.csv]}
+  ma_convergence: {algorithm: nsga2, population: 300, generations: 3000, seeds: [0, 1, 2],
+                   warm_front: [output/research/hardware/joint/search/front.csv, output/research/hardware/joint/convergence/front.csv]}
 workers: 8
 output: output/research/hardware/joint

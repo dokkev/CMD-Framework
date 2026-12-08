@@ -81,16 +81,34 @@ seed 2 설계:
 ![seed 2 hands](figures/joint_search_seed2_code_hands_2026-12-07.png)
 ![seed 2 paths](figures/joint_search_seed2_code_paths_2026-12-07.png)
 
-## 4. 다음
+## 4. Convergence 결과 (MA 제약 없음)
 
-**Convergence 런:** prototype convergence가 끝난 뒤 돌린다. NSGA-II, 개체 300 × 3000세대, seed 0–2, search front 54개를 출발점에 넣는다(`warm_front`).
+`design/output/research/hardware/joint/convergence/front.csv`. NSGA-II, 개체 300 × 3000세대, seed 0–2, 각 90만 회 평가, seed당 58–66분. search front 54개를 세 seed 모두의 출발점에 넣었다. front에 104개 설계가 있다.
 
-## 5. 재현
+| seed | 고른 기준 | O C̄ / MA / L_f | CoDe 5 / 7 / 9 mm (합) | Skeleton 5 / 7 / 9 mm (합) | 모든 손의 최소 MA |
+|---|---|---|---|---|---|
+| 0 | CoDe 최고 | 0.584 / 0.45 / 95.6 | 0.34 / 1.24 / 2.04 (3.63) | 0.72 / 1.10 / 2.84 (4.67) | 0.25 |
+| 1 | CoDe 최고 | 0.584 / 0.45 / 95.6 | **0.28 / 1.23 / 2.04 (3.55)** | 0.73 / 0.85 / 2.65 (4.22) | 0.26 |
+| 2 | CoDe 최고 | 0.584 / 0.45 / 95.6 | 0.34 / 1.24 / 2.04 (3.62) | 0.71 / 1.35 / 2.74 (4.80) | 0.25 |
+| 0 | Skeleton 최고 | 0.605 / 0.40 / 90.9 | 0.64 / 0.95 / 2.55 (4.13) | 0.65 / 0.33 / 0.54 (1.52) | 0.33 |
+| 1 | Skeleton 최고 | 0.605 / 0.40 / 90.9 | 0.63 / 0.85 / 2.55 (4.02) | 0.62 / 0.34 / 0.55 (1.51) | 0.34 |
+| 2 | Skeleton 최고 | 0.598 / 0.40 / 90.9 | 0.63 / 0.85 / 2.54 (4.02) | **0.75 / 0.23 / 0.45 (1.43)** | 0.36 |
+
+- **seed 간 일치:** 세 seed가 같은 O로 모였다. CoDe 최고는 search seed 1의 O(L_f 95.6)이고 합이 3.55–3.63 mm다. Skeleton 최고는 L_f 90.9의 O이고 합이 1.43–1.52 mm다. 다만 세 seed가 같은 출발점을 받았으니, 이 일치를 독립적인 수렴의 증거로 보기는 어렵다.
+- **search 대비:** CoDe 합은 3.71에서 3.55 mm로, Skeleton 합은 1.68에서 1.43 mm로 줄었다. 9 mm CoDe는 2.04 mm에서 멈춘다.
+- **MA:** 모든 손이 MA ≥ 0.4인 설계가 search와 convergence front 어디에도 없다. CoDe 5 mm는 front 전체에서 MA가 최대 0.38이다. 가장 낮은 손은 대개 Skeleton 7 mm다. CoDe 최고 설계는 Skeleton 9 mm의 MA가 0.25다.
+
+## 5. 다음: 모든 손 MA ≥ 0.4
+
+`base.yaml`의 `goal.transmission.ma_min: 0.4`(`41701a8`, 사용자). 하나의 servo 명령으로 모든 손이 쥘 힘을 가지게 하려는 제약이다. search와 convergence front는 출발점으로만 쓴다. 먼저 `ma_quick`(200 × 300, seed 0)으로 제약을 만족하는 설계가 나오는지 본 뒤 `ma_convergence`(300 × 3000, seed 0–2)를 돌린다.
+
+## 6. 재현
 
 ```
 cd design
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset search --workers 6
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset convergence
+python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset ma_quick --workers 6
 ```
 
 코드: `fb2e5d1`(목표). 수렴 런의 출발점 옵션은 그 다음 커밋이다.
