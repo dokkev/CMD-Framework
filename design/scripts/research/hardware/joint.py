@@ -246,15 +246,20 @@ def joint_config(settings: Mapping[str, Any], thicknesses: Sequence[float]) -> t
     return base, JointConfig(o, redesigns, float(settings["change_step_mm"]), float(o.resolution_mm))
 
 
-def warm_starts(base: Mechanism, settings: Mapping[str, Any], hands: int) -> list[tuple[float, ...]]:
-    """Each design of ``warm_from`` (an O search's seeds.csv) as every hand (the same finger with thicker pads:
-    its skeleton path kept), beside the random designs."""
+def warm_starts(base: Mechanism, settings: Mapping[str, Any], hands: Sequence[str]) -> list[tuple[float, ...]]:
+    """The runs' starts beside the random designs: each design of ``warm_from`` (an O search's seeds.csv) as every
+    hand (the same finger with thicker pads: its skeleton path kept), and every design of ``warm_front`` (earlier
+    joint runs' front.csv files, made with the same hands), to carry a search on."""
 
-    if not settings.get("warm_from"):
-        return []
-    with (ROOT / settings["warm_from"]).open(encoding="utf-8", newline="") as stream:
-        designs = [tuple(base.read_design(row)) for row in csv.DictReader(stream)]
-    return [x * hands for x in designs]
+    designs = []
+    if settings.get("warm_from"):
+        with (ROOT / settings["warm_from"]).open(encoding="utf-8", newline="") as stream:
+            designs += [tuple(base.read_design(row)) * len(hands) for row in csv.DictReader(stream)]
+    for path in settings.get("warm_front") or ():
+        with (ROOT / path).open(encoding="utf-8", newline="") as stream:
+            designs += [tuple(float(v) for hand in hands for v in row[f"x_{hand}"].split(";"))
+                        for row in csv.DictReader(stream)]
+    return designs
 
 
 def row_of(joint: Joint, x, evaluation: JointEvaluation, head: Mapping[str, Any]) -> dict[str, Any]:
@@ -280,7 +285,7 @@ def main(argv=None) -> int:
     thicknesses = args.thickness or [float(h) for h in settings["thickness_mm"]]
     base, config = joint_config(settings, thicknesses)
     joint = Joint(base, config)
-    warm = warm_starts(base, settings, len(joint.hands))
+    warm = warm_starts(base, {**settings, **{k: preset[k] for k in ("warm_front",) if k in preset}}, joint.hands)
     rows = []
     for seed in preset["seeds"]:
         started = time.time()
