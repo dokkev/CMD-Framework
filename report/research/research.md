@@ -124,7 +124,43 @@ seed 2 설계:
 ![ma convergence seed 2 hands](figures/joint_ma_convergence_seed2_2026-12-08_hands.png)
 ![ma convergence seed 2 paths](figures/joint_ma_convergence_seed2_2026-12-08_paths.png)
 
-## 6. 재현
+## 6. Study 3 과제로 검증 (2026-12-08)
+
+§5의 seed 2 설계(CoDe best이면서 Skeleton도 best)의 O, CoDe 5/7/9, Skeleton 5/7/9를 Study 3의 Drake 과제 다섯 개에 넣었다. 기준 O는 이 research O이고, 판정은 Study 3과 같다. 판정 1은 두께마다 E_CoDe < E_Skeleton인지, 판정 2는 여섯 손에 대한 ρ(E, Δcontact) > 0인지(정확 순열, 단측)이다.
+
+- 손: `design/output/sim/study3/hands/cfl_q120_h3to{3_reso,N_rescode,N_resskel}.yaml`(`study3_hands.py`). 경로 오차는 1e-14 mm이다.
+- 놓는 위치: e17 규칙으로 정했다. O의 두 pad가 원통에 닿고 모든 손의 pad도 닿는 곳만 남겼다(18곳).
+- 각 손의 변화:
+
+| 손 | Δcontact (mm) | Δskel (mm) | MA_wc |
+|---|---|---|---|
+| CoDe 5 / 7 / 9 | 0.65 / 0.75 / 2.35 | 2.55 / 4.29 / 6.47 | 0.40 / 0.55 / 0.43 |
+| Skeleton 5 / 7 / 9 | 2.26 / 4.40 / 7.30 | 0.55 / 0.24 / 0.65 | 0.40 / 0.40 / 0.43 |
+
+| 과제 | E CoDe 5/7/9 | E Skeleton 5/7/9 | 판정 1 | ρ(E, Δcontact), p | ρ(E, Δskel) | noise floor |
+|---|---|---|---|---|---|---|
+| 21 pull-out | 13.7 / 8.8 / 22.7% | 38.2 / 100.0 / 126.7% | 3/3 (Wilcoxon p ≤ 1.9e-5) | 0.89, 0.017 | −0.66 | 0.0% |
+| 23 acquisition | 6.6 / 6.0 / 13.7% | 23.2 / 55.2 / 96.1% | 3/3 | 0.89, 0.017 | −0.66 | 0.3% |
+| 29z fingertip disk | 4.5 / 19.0 / 35.7% | 8.2 / 40.3 / 69.4% | 3/3 | 0.94, 0.008 | −0.20 | 0.7% |
+| 35 box pivot | 3.8 / 1.9 / 10.4% | 2.3 / 15.0 / 29.3% | 2/3 (5 mm 반대) | 0.83, 0.029 | −0.31 | 0.6% |
+| 38 hook | 16.7 / 8.3 / 0.0% | 26.3 / — / — | 1/3 채점 가능 | 4손만 채점 | | 4.0% |
+
+![E per hand](figures/study3_research_hands_E_2026-12-08.png)
+
+- **결과 요약.** 네 과제(21, 23, 29z, 35)에서 판정 2가 성립했다(ρ 0.83–0.94, p < 0.03). 판정 1은 12번 중 11번 성립했다. 반대로 나온 한 번은 35 box pivot의 5 mm이고, E가 3.8%와 2.3%로 둘 다 작다. ρ(E, Δskel)는 모든 과제에서 음수였다. 즉 E를 설명하는 것은 fingertip 경로가 아니라 접촉 경로이다.
+- **38 hook.** 판정 1과 ρ가 성립하지 않은 것은 Skeleton 7과 9가 손잡이를 아예 걸지 못했기 때문이다. Gate 0(놓은 뒤 걸려 있는지)을 통과한 곳이 32곳 중 2곳과 0곳이고, O는 20곳, CoDe는 16–26곳이다. 그래서 E를 계산할 쌍이 없다. 이는 E가 큰 것보다 더 심한 실패이다. CoDe는 세 두께 모두 손잡이를 걸었다. Skeleton 5도 다른 손보다 적은 12곳에서만 걸었고, 8쌍이 과하게 눌렸다. hook의 noise floor(4%)가 다른 과제보다 크므로, CoDe 9의 0%와 CoDe 7의 8%의 차이는 작게 읽어야 한다.
+- 결론: research의 MA ≥ 0.4 설계에서도 Study 3의 판정이 그대로 재현된다. 하드웨어 후보(O, CoDe 7, Skeleton 7)의 7 mm 차이가 가장 크다. pull-out에서 8.8% 대 100%, hook에서는 Skeleton 7이 손잡이를 걸지 못한다.
+
+재현(`sim/drake`):
+
+```
+cd design && python scripts/research/hardware/study3_hands.py --front ma_convergence --seed 2 --pick code
+cd sim/drake && ./run_research.sh 6          # STUDY3_O=h3to3_reso, 21/23/29z/35/38 + O 잡음 런
+uv run python research_e.py --out logs/research_e_pullout.json
+uv run python research_tasks.py --out logs/research_tasks.json
+```
+
+## 7. 재현
 
 ```
 cd design
