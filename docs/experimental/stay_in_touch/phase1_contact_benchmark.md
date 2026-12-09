@@ -127,3 +127,47 @@ the pads or pin housings yet (the rod is free to pass through them; the palmar b
   published strain-fatigue data; bridge_structures_review.md) and a 3 mm bulge into the object's space.
 - Next: contact with the pads and pin housings, wall 0.6 mm, a deeper or supported fold (the review's recessed hinge
   line, or a fold resting on the pin housing).
+
+## 7. Where MuJoCo's penetration comes from: relaxation, pad curvature, contact tuning (2026-12-09)
+
+`sim/isaaclab/scripts/stay_in_touch/mj_contact_sweep.py` (static press and a servo-driven approach, CPU MuJoCo with the
+training solver settings: elliptic, impratio 1000, implicitfast, Newton 100 iterations, dt 1/240), the same press in
+MuJoCo-Warp directly, and the audit rerun with MJWarp's own contacts recorded (`audit_walk.py --contacts`,
+`logs/stay_in_touch/audit_walk_O_s20_contacts_raw.contacts.pkl`, `audit_relaxation_check.json`).
+
+**Steady depth is the soft constraint's relaxation, exactly.** With one contact row, the steady state of MuJoCo's
+constraint model gives
+
+    r = (1 - d(r)) / d(r)^2 * dmax^2 * tc^2 * zeta^2 * A_hat * F
+
+with A_hat MuJoCo's approximate inverse mass of the row (the bodies' `body_invweight0`), not the true one. Every
+single-contact press (profiles, tc, zeta, dmin/dmax, width, mass, dt, impratio) matches it to the third decimal. In
+the hand, A_hat is the light object's 33.3 /kg plus 0.2–9.4 /kg for the finger links: past the solimp width
+(d = dmax = 0.99) a contact gives about 19 N per mm of overlap.
+
+**The audit's overlaps are relaxation under large squeeze forces.** MJWarp's own contacts in the walk audit: active
+object contacts carry 22.7 N median (p90 51 N) on the pads and 9.5 N (p90 40 N) on the link capsules (one servo stalls
+at 1.03 N m). Depth over the force-based prediction: median 1.00 (pads 1.00, links 1.09). Of the contacts deeper than
+1 mm, 82% are within 0.5–2x the prediction, 11% deeper than their force explains (half of those below 5 N: transient
+approach, below).
+
+**Approach speed adds a dynamic part, peak ≈ v · tc.** A force-limited drive (30 N) approaching at 0.05 m/s peaks at
+the static depth; at 0.3 m/s it peaks at 2.6 mm (static 0.74 mm). dmax does not change the peak (2.60 at 0.999); tc
+8.4 ms (the 2 dt floor at 1/240 s) gives 1.78 mm, zeta 0.5 gives 1.69 mm. No setting tested went unstable or bounced.
+
+**Pad curvature does not change the depth in MJWarp.** MJWarp makes one contact per cylinder-pad pair for every
+profile (flat, 1 mm crown, 0.5 and 1 mm domes), with or without multiccd, and the depth equals the single-contact
+prediction. CPU MuJoCo makes 4–5 contacts on a flat face (box or mesh) and sinks 4–5x less: a CPU-only effect.
+Curvature matters only for where the contact sits (edges), not for how deep it goes at a given force.
+
+**Contact-tuning levers (static depth / approach peak):** tc ∝ tc² / ∝ tc, floored at 2 dt (needs substeps);
+zeta ∝ zeta² / reduces it (below 1 is underdamped, no bounce at 0.5); dmin/dmax ∝ (1 - d), free of the timestep,
+no effect on the peak; solimp width sets where d reaches dmax; the object's mass through A_hat (a property, not a
+knob); impratio and multiccd none.
+
+**Consequences for the spec.** (1) eps_pad 1 mm is load-blind: a physical 3 mm pad at 20–50 N compresses by more than
+1 mm (the FEM reference was taken at 1 N), so the audit's "pads over 1 mm in 53% of steps" does not by itself show
+nonphysical pad overlap; a force-aware allowance (FEM compression at the contact's force) is needed. (2) Rigid
+colliders share the pads' soft contact (one solref/solimp for the whole hand), so links sink like pads under the same
+force: the link intrusions are relaxation of a contact that should be rigid. A stiffer solimp on rigid colliders only
+cuts the static part by (1 - d) without touching the timestep; the approach part needs a smaller tc (substeps).

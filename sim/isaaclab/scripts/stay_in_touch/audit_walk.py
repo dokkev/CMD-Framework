@@ -123,6 +123,7 @@ def main() -> int:
     p.add_argument("--eval_seed", type=int, default=94000)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--list_shapes", action="store_true")
+    p.add_argument("--contacts", action="store_true", help="also record MJWarp's own contacts (dist, force, pair)")
     p.add_argument("--online", action="store_true", help="check inside the rollout (slow); default: save raw states")
     add_launcher_args(p)
     p.set_defaults(device=None, visualizer=[])
@@ -175,6 +176,11 @@ def main() -> int:
                 m = NewtonManager._solver.mj_model
                 import mujoco
                 print("mj geoms", m.ngeom)
+                for b in range(m.nbody):  # the regularizer's approximate inverse mass per body (mj_setConst)
+                    nm = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, b) or ""
+                    if b < 40:
+                        print("  body", b, nm, "mass", round(float(m.body_mass[b]), 5), "invweight0",
+                              np.round(m.body_invweight0[b], 3))
                 for g in range(m.ngeom):
                     nm = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, g) or ""
                     if g < 40:
@@ -198,6 +204,7 @@ def main() -> int:
         walked = np.zeros((steps, n), np.float32)
         alive = np.ones(n, bool)
         raw_q, raw_obj = [], []
+        contacts_log = []
         for t in range(steps):
             obs, _, dones, _ = wrapped.step(policy(obs))
             body_q = u.sim.physics_manager.get_state_0().body_q.numpy()
@@ -207,6 +214,24 @@ def main() -> int:
                 else obj.data.root_quat_w.cpu().numpy()
             raw_q.append(body_q.astype(np.float32))
             raw_obj.append(np.concatenate([pos, quat[:, [1, 2, 3, 0]]], 1).astype(np.float32))  # wxyz -> xyzw
+            if args.contacts:
+                from isaaclab_newton.physics import NewtonManager
+                sd_ = NewtonManager._solver.mjw_data
+                if t == 0:
+                    print("mjw_data contact fields:", [f for f in dir(sd_.contact) if not f.startswith("_")])
+                    print("mjw_data efc fields:", [f for f in dir(sd_.efc) if not f.startswith("_")])
+                    print("nacon", sd_.nacon.numpy(), "naconmax", getattr(sd_, "naconmax", None),
+                          "njmax", getattr(sd_, "njmax", None), "nefc shape", sd_.nefc.numpy().shape)
+                nac = int(sd_.nacon.numpy()[0])
+                c = sd_.contact
+                rec = {"dist": c.dist.numpy()[:nac].copy(), "geom": c.geom.numpy()[:nac].copy(),
+                       "world": c.worldid.numpy()[:nac].copy(), "efc": c.efc_address.numpy()[:nac].copy(),
+                       "nefc": sd_.nefc.numpy().copy()}
+                ef = sd_.efc.force.numpy()
+                adr = rec["efc"][:, 0] if rec["efc"].ndim == 2 else rec["efc"]
+                rec["fn"] = np.array([ef[w, a] if ef.ndim == 2 else ef[a] for w, a in zip(rec["world"], adr)]
+                                     if nac else [], np.float32)
+                contacts_log.append(rec)
             if not args.online:
                 ended = dones.bool().cpu().numpy() & alive
                 alive_log[t] = alive
@@ -245,6 +270,10 @@ def main() -> int:
                         shape_index=np.array(hand_shapes), radius=radius, length=length,
                         meta=json.dumps({"task": args.task, "checkpoint": str(args.checkpoint), "num_envs": n,
                                          "eval_seed": args.eval_seed, "step_m": STEP_M}))
+    if args.contacts:
+        import pickle
+        with open(args.output.with_suffix(".contacts.pkl"), "wb") as fh:
+            pickle.dump(contacts_log, fh)
     print(f"wrote {args.output}")
     return 0
 
