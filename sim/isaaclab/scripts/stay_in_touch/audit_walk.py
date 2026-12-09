@@ -164,8 +164,26 @@ def main() -> int:
         hand_shapes = [k for k, lab in enumerate(labels)
                        if lab.startswith("/World/envs/env_0/Robot") and "/visual" not in lab and sbody[k] >= 0]
         if args.list_shapes:
-            for k in hand_shapes:
-                print(k, labels[k], newton.GeoType(int(types[k])).name, np.round(scales[k], 4))
+            grp = model.shape_collision_group.numpy() if hasattr(model, "shape_collision_group") else None
+            flags = model.shape_flags.numpy() if hasattr(model, "shape_flags") else None
+            objs = [k for k, lab in enumerate(labels) if lab.startswith("/World/envs/env_0/") and "Robot" not in lab]
+            for k in hand_shapes + objs:
+                print(k, labels[k], newton.GeoType(int(types[k])).name, np.round(scales[k], 4),
+                      "group", None if grp is None else grp[k], "flags", None if flags is None else flags[k])
+            try:
+                from isaaclab_newton.physics import NewtonManager
+                m = NewtonManager._solver.mj_model
+                import mujoco
+                print("mj geoms", m.ngeom)
+                for g in range(m.ngeom):
+                    nm = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, g) or ""
+                    if g < 40:
+                        print("  mj", g, nm, "contype", m.geom_contype[g], "conaff", m.geom_conaffinity[g],
+                              "solref", m.geom_solref[g], "solimp", m.geom_solimp[g][:3], "margin", m.geom_margin[g])
+            except Exception as ex:  # noqa: BLE001
+                print("mj model not reachable:", ex)
+            fp = getattr(model, "shape_collision_filter_pairs", None)
+            print("filter pairs:", None if fp is None else len(fp))
             return 0
         local = {k: shape_points(newton.GeoType(int(types[k])).name, scales[k], model.shape_source[k]) for k in hand_shapes}
         # env e's copy of shape k: the same label with env_e

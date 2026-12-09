@@ -32,7 +32,7 @@ TRAJ = ROOT / "output" / "stay_in_touch" / "bridge" / "trajectory.json"
 OUT = ROOT / "output" / "stay_in_touch" / "bridge"
 E_MPA = 26.0
 W_MM = 20.0
-N = 41
+N = 25
 Q_END = 150
 
 
@@ -57,14 +57,24 @@ def energy(pts, l0, dth0, lbar, EA, EI):
     return 0.5 * EA * np.sum((l - l0) ** 2 / l0) + 0.5 * EI * np.sum((dth - dth0) ** 2 / lbar), l, dth
 
 
-def grad_fd(f, x, h=1e-6):
-    g = np.zeros_like(x)
-    f0 = f(x)
-    for i in range(len(x)):
-        x[i] += h
-        g[i] = (f(x) - f0) / h
-        x[i] -= h
-    return f0, g
+def energy_grad(pts, l0, dth0, lbar, EA, EI):
+    """U and dU/dpts (analytic; lbar held at rest)."""
+    e = np.diff(pts, axis=0)
+    l = np.linalg.norm(e, axis=1)
+    ang = np.arctan2(e[:, 1], e[:, 0])
+    dth = np.angle(np.exp(1j * (ang[1:] - ang[:-1])))
+    U = 0.5 * EA * np.sum((l - l0) ** 2 / l0) + 0.5 * EI * np.sum((dth - dth0) ** 2 / lbar)
+    gE = (EA * (l - l0) / l0 / l)[:, None] * e  # dU/de from stretch
+    c = EI * (dth - dth0) / lbar  # dU/d(dth_i); dth_i = ang_{i+1} - ang_i
+    dang = np.zeros(len(e))
+    dang[1:] += c
+    dang[:-1] -= c
+    perp = np.stack([-e[:, 1], e[:, 0]], 1) / (l ** 2)[:, None]  # d ang / d e
+    gE += dang[:, None] * perp
+    g = np.zeros_like(pts)
+    g[1:] += gE
+    g[:-1] -= gE
+    return U, g
 
 
 def solve(cand, h_mm, traj):
@@ -83,7 +93,7 @@ def solve(cand, h_mm, traj):
     dist_local = rest[-2:] - B0  # q = 0: distal frame = proximal frame shifted to B
     pts = rest.copy()
     out = []
-    for p in traj["poses"][: Q_END + 1]:
+    for p in traj["poses"][: Q_END + 1 : 2]:
         R = rot(math.radians(p["distal_rot_deg"]))
         B = np.array(p["B"])
         end = dist_local @ R.T + B
@@ -100,9 +110,14 @@ def solve(cand, h_mm, traj):
             return energy(q_, l0, dth0, lbar, EA, EI)[0]
 
         def fg(x):
-            return grad_fd(f, x.copy())
+            q_ = pts.copy()
+            q_[free] = x.reshape(-1, 2)
+            for i, v in fixed.items():
+                q_[i] = v
+            U_, g_ = energy_grad(q_, l0, dth0, lbar, EA, EI)
+            return U_, g_[free].ravel()
 
-        res = minimize(fg, x0, jac=True, method="L-BFGS-B", options={"maxiter": 4000, "ftol": 1e-14, "gtol": 1e-9})
+        res = minimize(fg, x0, jac=True, method="L-BFGS-B", options={"maxiter": 20000, "ftol": 1e-15, "gtol": 1e-7})
         pts[free] = res.x.reshape(-1, 2)
         for i, v in fixed.items():
             pts[i] = v
@@ -129,7 +144,7 @@ def main() -> int:
     cands = [{"id": "P1", "u": 0.0}, {"id": "P3-u3", "u": 3.0}, {"id": "P3-u6", "u": 6.0}]
     summary = {}
     for c in cands:
-        for h in (0.8, 1.2):
+        for h in (0.8,):
             r = solve(c, h, traj)
             key = f"{c['id']}_h{h}"
             smax = max(o["strain"] for o in r)
@@ -137,7 +152,7 @@ def main() -> int:
             bmax = max(o["bulge_mm"] for o in r)
             summary[key] = {"strain_max": smax, "tau_max_Nmm": tmax, "bulge_max_mm": bmax,
                             "q_at_strain_max": r[int(np.argmax([o["strain"] for o in r]))]["q"],
-                            "nonconverged": sum(not o["converged"] for o in r), "frames": r[::10]}
+                            "nonconverged": sum(not o["converged"] for o in r), "frames": r[::5]}
             print(f"{key:10s}: peak strain {100 * smax:5.1f}% at q {summary[key]['q_at_strain_max']:.0f}, "
                   f"peak |tau| {tmax:6.1f} N mm (E {E_MPA:g} MPa; x{10 / E_MPA:.2f}-{50 / E_MPA:.2f} over 10-50 MPa), "
                   f"palmar bulge {bmax:4.1f} mm, non-converged {summary[key]['nonconverged']}")

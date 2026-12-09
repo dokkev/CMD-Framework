@@ -26,6 +26,7 @@ from scipy.spatial.transform import Rotation
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit_walk import cylinder_sdf  # noqa: E402
 
+MAX_POINTS = 3000
 PAD_THICK_MM = 3.0  # the walk hand O's pads (h3to7_h0: 3 mm)
 
 
@@ -48,15 +49,25 @@ def main() -> int:
     for k in range(K):
         Ls = Rotation.from_quat(stf[k, 3:]).apply(local[k]) + stf[k, :3]  # in the body frame
         ext = np.linalg.norm(Ls, axis=1).max()
+        if len(Ls) > MAX_POINTS:  # thin the samples (a face's depth error ~ spacing^2 / 8 R: microns)
+            Ls = Ls[np.random.default_rng(k).choice(len(Ls), MAX_POINTS, replace=False)]
         for e in range(n):
             bq = body_q[:, env_body[e, k]]  # (T, 7)
             near = np.linalg.norm(bq[:, :3] - obj[:, e, :3], axis=1) < ext + radius + length / 2
             near &= alive[:, e]
-            for t in np.nonzero(near)[0]:
-                P = Rotation.from_quat(bq[t, 3:]).apply(Ls) + bq[t, :3]
-                Rc = Rotation.from_quat(obj[t, e, 3:]).as_matrix()
-                sd = cylinder_sdf(P, obj[t, e, :3], Rc, radius, length / 2, axis=1)
-                depth[t, e, k] = max(0.0, -sd.min()) * 1e3
+            ts = np.nonzero(near)[0]
+            for c0 in range(0, len(ts), 64):
+                tt = ts[c0:c0 + 64]
+                # the shape's points in the cylinder's frame, all frames at once: R_c^T (R_b p + t_b - c)
+                Rb = Rotation.from_quat(bq[tt, 3:]).as_matrix()
+                Rc = Rotation.from_quat(obj[tt, e, 3:]).as_matrix()
+                M = np.einsum("mji,mjk->mik", Rc, Rb)
+                off = np.einsum("mji,mj->mi", Rc, bq[tt, :3] - obj[tt, e, :3])
+                Q = np.einsum("mik,nk->mni", M, Ls) + off[:, None]
+                dr = np.linalg.norm(Q[..., [0, 2]], axis=-1) - radius
+                dz = np.abs(Q[..., 1]) - length / 2
+                sd = np.hypot(np.maximum(dr, 0), np.maximum(dz, 0)) + np.minimum(np.maximum(dr, dz), 0)
+                depth[tt, e, k] = np.maximum(0.0, -sd.min(1)) * 1e3
     is_pad = np.array([lab.endswith("_pad") for lab in labels])
     cls = np.zeros((T, n), np.int8)
     worst = depth.max(2)

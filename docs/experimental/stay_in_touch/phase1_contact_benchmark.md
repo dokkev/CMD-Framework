@@ -85,3 +85,26 @@ once the elastica runs finish.
   by up to 17 mm: pure bending cannot take the motion; the bridge must fold. The room between the pad ends below the
   mount lines shrinks from 87 to 8 mm^2 (per unit width) at 120 deg: a face-level membrane would be pinched between the
   pad ends; the fold must go dorsally into the joint, between the pin housings.
+
+## 5. Phase I audit: the Keep in Touch finger-walk policy in its own simulator (Isaac Lab, MuJoCo-Warp)
+
+`sim/isaaclab/scripts/stay_in_touch/audit_walk.py` (raw states, 64 envs, eval seed 94000, deterministic policy, O
+hand, checkpoint `code_finger_walk/2026-11-26_03-30-35_finger_walk_O_s20_walk_seg3/model_597.pt`), then
+`audit_check.py` (spec v1; self-test passed). Every hand collider collides with the cylinder in the MuJoCo model
+(contype/conaffinity checked); contact parameters solref (0.012 s, 1), solimp (0.95, 0.99, 1 mm), margin 0.
+
+| Region (sim collision geometry) | live steps over allowance | p99 overlap |
+|---|---|---|
+| pads (domed convex, 3 mm), > eps_pad 1 mm | 53.2% | 4.8 mm |
+| PIP four-bar links (servo and driver link capsules), > eps_rigid 0.2 mm | 29.2% | 3.3 mm |
+| phalanx and MCP capsules | 4.2% | 0.7 mm |
+| palm | 4.6% | 0.5 mm |
+| PIP servo body | 0.5% | 0.0 mm |
+
+- Every one of the 64 episodes has rigid-intrusion steps (C4: deeper than a pad, or into a rigid collider): median 100
+  of 299 steps. The policy walks the cylinder (median 550 mm per episode): the task succeeds through states no rigid
+  hand allows. Worst frame inspected (ring finger, step 238, env 23): the curled distal pad 7.1 mm and the servo-link
+  bar capsule 6.6 mm inside the cylinder.
+- Not yet separated: how much comes from the soft MuJoCo contact (solref/solimp) under the grip force versus from the
+  geometry (edges, the four-bar bars exposed in the joint region); where on each pad (face vs edge) the overlaps sit;
+  whether the policy depends on them (counterfactual replay with stiffer contact). Next.
