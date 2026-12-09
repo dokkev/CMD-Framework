@@ -158,8 +158,8 @@ CFL은 9개 중 7개에서 가장 작다. 예외 둘(2R-DD 90°/9 mm 3.81 대 4.
 | 다시 설계 탐색 | `design/scripts/study/study2_morphology_adaptation/redesign.py` (`one_finger.yaml`) |
 | 3.2 시작 오프셋 | `design/scripts/study/exploratory/e19_aligned_contact_change.py` → `report/study2/data/e19_aligned_contact_change.csv` (원본 `design/output/study/exploratory/e19_aligned_contact_change/summary.csv`에서 복사) |
 | 3.3 | `report/study2/data/redesign_fronts.csv`에서 계산 |
-| 3.4 미끄럼 하한 | `paper/orchestra/reviews/v23_r3.md`, `v28_r3.md` (스크립트 없음, 수치 최소화) |
-| Spacer 손실 | `paper/orchestra/experimental_log.md` |
+| 3.4 미끄럼 하한 | `paper-rss/orchestra/reviews/v23_r3.md`, `v28_r3.md` (스크립트 없음, 수치 최소화) |
+| Spacer 손실 | `paper-rss/orchestra/experimental_log.md` |
 
 대체된 것:
 - `study2_redesign.md` 표의 괄호 값(탐색 시점의 Study 1 최선, 예: CFL 90°/5 mm 0.757)은 Study 1 재탐색 전 값이다. 기준 손가락(3 mm)은 바뀌지 않았으므로 Δ_contact와 그 coverage는 그대로이다.

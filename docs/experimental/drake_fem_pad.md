@@ -34,7 +34,7 @@ hydro(~2 N)보다 크다. LUMO 재료의 3 mm pad가 그 contact 모델들보다
   - contact normal 타당성: 각 pad에서 접촉면(contact mesh)의 면적 가중 평균 법선이 원통의 반경 방향(접촉점 → 원통 축)과
     15° 이내, 그리고 pad가 원통에 주는 합력이 friction cone 안(|f_t| / f_n ≤ 1.05 μ).
 - **ramp 중:** 10 env step마다와 event 시점에 drift < 0.2 mm, 부피비 > 0을 계속 검사. 실패하면 그 run은 F_limit 없음(event `fem_fail`).
-- **쌍과 E:** `sim/drake/analyze.py::error`(= `paper/figures/table_signed.py::drake`)와 동일. 네 run(O·H × μ 1.3·2.0)이 모두
+- **쌍과 E:** `sim/drake/analyze.py::error`(= `paper-rss/figures/table_signed.py::drake`)와 동일. 네 run(O·H × μ 1.3·2.0)이 모두
   Gate 0(위 FEM gate 포함)을 통과하고 F_limit이 있으며 |D_O| > 0인 (radius, placement, direction) 쌍에서
   E = median |D_H − D_O| / |D_O|, D = F_limit(2.0) − F_limit(1.3). bias = median (D_H − D_O) / D_O.
 - **placement 범위(사전 지정):** q0 ≥ 70° (두 radius). 두 pad 정적 hold 조건 q0 + 5° ≥ 180° − 2 atan μ가 μ 1.3에서 q0 ≥ 70.2°를

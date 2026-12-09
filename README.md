@@ -33,8 +33,8 @@ Studies write figures and reports to the repository-level `report/`. Their run r
 
 **Figures: PNG only, no PDF.** Figure scripts save `.png` (plus `.csv` for the numbers). No script writes a `.pdf`
 to `report/`, `design/output/` or anywhere else, and no PDF is committed. Do not add PDF output to a new script.
-The one exception is the paper: `paper/figures/` writes each figure as a `.pdf` (what Overleaf includes) and a
-`.png` preview into the manuscript repo (paper/SSoT.md §6).
+The one exception is the paper: `paper-rss/figures/` writes each figure as a `.pdf` (what Overleaf includes) and a
+`.png` preview into the manuscript repo (paper-rss/SSoT.md §6).
 
 ## Two optimizations: prototype and study
 

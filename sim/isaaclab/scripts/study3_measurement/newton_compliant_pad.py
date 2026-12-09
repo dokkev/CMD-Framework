@@ -40,7 +40,7 @@ energy at the mounting nodes. Gates (fixed in this file before any Newton run, n
 F_limit, and the material check (shear stiffness of a 7 mm block within 25 % of linear elasticity). Placements with
 q0 < ``--min_q0`` (70 deg) are not run: below q0 + 5 = 180 - 2 atan(1.3) there is no two-contact equilibrium at mu 1.3
 (MuJoCo-Warp passes only q0 >= 85). Writes ``logs/study3/newton_compliant/<run>.json``; ``analyze`` writes
-``report/study3/data/newton_compliant_pad.json`` (Table I pairs and gates of ``paper/figures/table_signed.py``).
+``report/study3/data/newton_compliant_pad.json`` (Table I pairs and gates of ``paper-rss/figures/table_signed.py``).
 """
 
 from __future__ import annotations

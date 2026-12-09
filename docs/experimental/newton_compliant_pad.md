@@ -31,7 +31,7 @@ gate 상수와 재료 검사의 통과 기준은 첫 Newton run 전에 스크립
 - pad: 뒤집힌 사면체 없음(min J > 0), pad가 원통에 0.5 mm 넘게 파고들지 않을 것.
 - 재료 검사(solver 단위): 7 mm pad 블록(41 × 19 mm)을 위아래 고정하고 두께의 2 %만큼 전단했을 때, solver 자신의 element
   energy로 계산한 반력이 선형탄성 G·A/t의 ±25 % 안.
-- 쌍과 E: `paper/figures/table_signed.py`의 `isaac_friction`과 같은 규칙(네 run이 모두 gate를 통과하고 F_limit이 있으며
+- 쌍과 E: `paper-rss/figures/table_signed.py`의 `isaac_friction`과 같은 규칙(네 run이 모두 gate를 통과하고 F_limit이 있으며
   |D_O| > 0인 placement–direction 쌍; E = median |D_H − D_O| / |D_O|; 쌍 < 10이면 †). 해상도는 하중 한 step(손가락 하나당 0.022 N).
 
 ## 설정

@@ -46,7 +46,7 @@ Delta_contact and Delta_skel only after drawing, and runs the same Drake measure
   rho 15 and 20 mm; e21 with `run_batch.sh`'s arguments, e23 with `run_pullin.sh`'s (offsets 3 and 6 mm). Point
   contact under tags `e21` / `e23`; hydroelastic (if time allows) under `e21` / `e23h` with `run_hydro.sh`'s rule.
   The new hands carry new names, so O's existing logs are the pairing partner and nothing existing is overwritten.
-- E per hand exactly as the existing pipeline: `paper/figures/fig4_sync.py` `pull_pairs` / `acquire_pairs`
+- E per hand exactly as the existing pipeline: `paper-rss/figures/fig4_sync.py` `pull_pairs` / `acquire_pairs`
   (= `analyze.error` / `analyze_roll.error`), E = median over kept pairs of |D(H)/D(O) - 1|.
 - A hand enters a task's analysis if its E is defined (at least one kept pair), as in the existing pipeline. Hands
   with E undefined are listed. Sensitivity: the same tests on hands with >= 10 kept pairs.

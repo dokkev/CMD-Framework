@@ -1,6 +1,6 @@
 """Random redesign check (docs/experimental/random_redesign_check.md): E of the randomly drawn 7 mm CFL redesigns
 (design/scripts/study/exploratory/e26_random_redesign.py, hands rnd1_<NN>) for experiment 21 (pull-out) and 23
-(acquisition), point and hydroelastic contact, by the existing pair functions (paper/figures/fig4_sync.py pull_pairs /
+(acquisition), point and hydroelastic contact, by the existing pair functions (paper-rss/figures/fig4_sync.py pull_pairs /
 acquire_pairs, = analyze.error / analyze_roll.error), and the pre-registered tests: Spearman rho of E with Delta_contact
 (one-sided permutation p) and Delta_skel (two-sided), rank partial correlations, 95% bootstrap CIs.
 
@@ -20,7 +20,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "paper" / "figures"))
+sys.path.insert(0, str(ROOT / "paper-rss" / "figures"))
 import fig4_sync as F  # noqa: E402
 
 DESIGNS = ROOT / "design" / "output" / "study" / "exploratory" / "e26_random_redesign"

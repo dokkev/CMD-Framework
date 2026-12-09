@@ -203,6 +203,6 @@ Study 1의 CFL 탐색을 위한 분석이다. SSoT의 R 주장에는 쓰이지 �
 | 단위 테스트 | `design/tests/test_study2_pole_law.py` |
 | Four-bar 닫힘, closure 좌표 | `design/core/geometry/fourbar.py`, `design/core/optimization/analysis/closure_search.py`, `design/core/optimization/analysis/placement.py` |
 | 6절 표본 실험 | `design/scripts/study/exploratory/e12_closure_sampling.py`, `e14_conditional_pads.py`, `e11_placement_ablation.py` |
-| 4.4 pole 영역 (원고 Fig. 2) | `paper/figures/fig_mechanisms.py`; 입력 `report/study0/data/linkage_samples_seeds.csv`(linkage 표본), `report/study0/data/prototype_seeds.csv`와 `prototype_run_003/run.json`(CoDe prototype 손가락), `report/study0/data/fig2_cfl_pad_gap150.json`(150°에서 pad가 0.3 mm로 닫히는 CFL, `paper/figures/fig2_pad_search.py`, `fig2_pad_refine.py`) |
+| 4.4 pole 영역 (원고 Fig. 2) | `paper-rss/figures/fig_mechanisms.py`; 입력 `report/study0/data/linkage_samples_seeds.csv`(linkage 표본), `report/study0/data/prototype_seeds.csv`와 `prototype_run_003/run.json`(CoDe prototype 손가락), `report/study0/data/fig2_cfl_pad_gap150.json`(150°에서 pad가 0.3 mm로 닫히는 CFL, `paper-rss/figures/fig2_pad_search.py`, `fig2_pad_refine.py`) |
 
 대체된 것: `report/study2/pole_law.md`(2026-11-20)의 24개 설계 표, "모서리 식", "pole보다 아래만 다가온다"(순간 속도에 대한 진술로, pole이 움직이는 CFL에서는 성립하지 않음)는 이 문서의 명제 1–2와 51개 대조로 대체했다. 같은 문서의 인접 두께 비교 표와 `derivation.md` 5절의 CFL (9) 대조 값(0.5, 0.65, 1.73 mm)은 Study 2의 정식 결과(`report/study2/study2.md`)로 대체했다.

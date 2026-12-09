@@ -116,7 +116,7 @@ A.6.2의 장착 규칙(바깥 끝에 맞춤, 가장 얕은 깊이, spacer 없음
 | 탐색 | `design/scripts/study/study1_thickness_coverage/run_all.sh`, `run_continuation.sh`, `run_from_study2.sh` → `design/scripts/optimize/run.py`, 구조별 설정 `design/scripts/study/{cfl,2r_dd,2r_remote,rcj,cfl_ideal,rcj_ideal}.yaml` + `base.yaml` |
 | 요약 생성 | `design/scripts/study/study1_thickness_coverage/figure.py` |
 | 3.6 module 평가 | `design/scripts/study/study1_fixed_morphology/run.py`, `modules.yaml`, 기준 `design/scripts/study/study2_morphology_adaptation/references_native.yaml` → `design/output/study/study1_fixed_morphology_native/assembly_results.csv` (4686 assemblies, 추적 안 함) |
-| 6 mm 교차 확인 | `paper/orchestra/experimental_log.md` (데이터는 `report/study1/data`에 없음) |
+| 6 mm 교차 확인 | `paper-rss/orchestra/experimental_log.md` (데이터는 `report/study1/data`에 없음) |
 
 대체된 것:
 - `study1_fixed_morphology_2026-11-19.md`(matched): 한 frozen morphology(`references_nominal15.yaml`)에 모든 구조를 맞춘 비교. A.6.1이 외형 맞추기를 금하므로 쓰지 않는다. 출력 `design/output/legacy/study1_fixed_morphology_tilt_sweep/`.
