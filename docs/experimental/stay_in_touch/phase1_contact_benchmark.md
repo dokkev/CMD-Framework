@@ -108,3 +108,22 @@ hand, checkpoint `code_finger_walk/2026-11-26_03-30-35_finger_walk_O_s20_walk_se
 - Not yet separated: how much comes from the soft MuJoCo contact (solref/solimp) under the grip force versus from the
   geometry (edges, the four-bar bars exposed in the joint region); where on each pad (face vs edge) the overlaps sit;
   whether the policy depends on them (counterfactual replay with stiffer contact). Next.
+
+## 6. Bridge, Level 2: reduced-order elastica under the actual CFL motion (`design/scripts/stay_in_touch/bridge_elastica.py`)
+
+Extensible discrete rod (25 nodes), clamped to both pads' face-end corners and moved by the four-bar every 2 deg to
+150 deg; TPU E 26 MPa (datasheet 95A; torque scales with E over 10–50 MPa), width 20 mm, wall 0.8 mm. No contact with
+the pads or pin housings yet (the rod is free to pass through them; the palmar bulge is reported instead).
+
+| Candidate | peak strain | peak articulation torque | palmar bulge past the face |
+|---|---|---|---|
+| P1 flat strip at the face | 24.6% (q 116) | 24.7 N mm | 3.0 mm |
+| P3 inward fold, 3 mm deep | 18.0% (q 128) | 10.8 N mm | 2.3 mm |
+| P3 inward fold, 6 mm deep | 12.0% (q 126) | 5.2 N mm | 2.0 mm |
+
+- A deeper dorsal pre-fold halves the strain and cuts the torque fivefold. The torque is small against the PIP drive in
+  every case (tens of N mm), so articulation resistance is not the binding constraint; strain and bulge are.
+- The flat membrane fails: about 25% strain (above a roughly 10% working estimate for printed TPU, which has no
+  published strain-fatigue data; bridge_structures_review.md) and a 3 mm bulge into the object's space.
+- Next: contact with the pads and pin housings, wall 0.6 mm, a deeper or supported fold (the review's recessed hinge
+  line, or a fold resting on the pin housing).
