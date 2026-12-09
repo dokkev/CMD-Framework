@@ -124,6 +124,7 @@ def main() -> int:
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--list_shapes", action="store_true")
     p.add_argument("--contacts", action="store_true", help="also record MJWarp's own contacts (dist, force, pair)")
+    p.add_argument("--why", action="store_true", help="print which termination terms fire in the first steps")
     p.add_argument("--online", action="store_true", help="check inside the rollout (slow); default: save raw states")
     add_launcher_args(p)
     p.set_defaults(device=None, visualizer=[])
@@ -207,6 +208,9 @@ def main() -> int:
         contacts_log = []
         for t in range(steps):
             obs, _, dones, _ = wrapped.step(policy(obs))
+            if args.why and t < 3:
+                tm = wrapped.unwrapped.termination_manager
+                print("terminations step", t, {k: int(tm.get_term(k).sum()) for k in tm.active_terms})
             body_q = u.sim.physics_manager.get_state_0().body_q.numpy()
             pos = obj.data.root_pos_w.torch.cpu().numpy() if hasattr(obj.data.root_pos_w, "torch") \
                 else obj.data.root_pos_w.cpu().numpy()

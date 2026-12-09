@@ -1,0 +1,1031 @@
+{
+ "sims": [
+  "hydro",
+  "mjwarp",
+  "newton_mesh",
+  "point"
+ ],
+ "rows": {
+  "discrete": [
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 0.7662161936510107,
+    "sink_range": 0.7152803852436209,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 0.08924761914191902,
+    "sink_range": 92.9306070935477,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 1.7961780409983787,
+    "sink_range": 136.9284186345514,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 4.413209408061313,
+    "sink_range": 0.8394198624237363,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 42.295088034800465,
+    "sink_range": 1.1196558524420872,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 106.3043737780782,
+    "sink_range": 10.286959751626352,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 37.33683234641913,
+    "sink_range": 3.126332632768472,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 58.21873199298231,
+    "sink_range": 2.706334406147809,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 0.0,
+    "sink_range": 0.0001644350452636445,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 0.0,
+    "sink_range": 5.387270399741787,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 0.4438116931591405,
+    "sink_range": 0.33447124643360837,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 0.7385324937824975,
+    "sink_range": 1.4634484528618599,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 0.9242838984288808,
+    "sink_range": 0.33520885391448196,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 38.194976299334215,
+    "sink_range": 4.024824686359016,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 60.37715478693413,
+    "sink_range": 7.471871746394578,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 31.97823988575819,
+    "sink_range": 0.40296939667791576,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 24.37891533728346,
+    "sink_range": 1.066586735170213,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 59.48987795987273,
+    "sink_range": 3.3887063343921935,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 1.3173049728863495,
+    "sink_range": 0.27216974235869523,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 1.1738415612803306,
+    "sink_range": 0.5374925303687169,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 1.4027727484195462,
+    "sink_range": 0.9606476519278562,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 0.0006686755192711566,
+    "sink_range": 82.86770788362453,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 0.0039051414403389858,
+    "sink_range": 1.049475387838858,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 44.52748906492913,
+    "sink_range": 15.719413625655605,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 22.754991109161956,
+    "sink_range": 1.9695114863176064,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 78.9601521820361,
+    "sink_range": 12.730594763751098,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 0.09027764887530765,
+    "sink_range": 1.8891065715403546,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 66.06601046522772,
+    "sink_range": 1.7144259793102923,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 2.554538365729965,
+    "sink_range": 0.29461200718859853,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 1.6996560547812882,
+    "sink_range": 0.12432787120555679,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 0.694743523315287,
+    "sink_range": 0.7389726111931981,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 14.999993956041788,
+    "sink_range": 41.41863806200103,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 1.1515972381605426,
+    "sink_range": 0.7494968292841961,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 56.66282910355574,
+    "sink_range": 10.69977724561519,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 3.0112994572113525,
+    "sink_range": 0.8055253842230112,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 34.637468056684284,
+    "sink_range": 8.277839435464834,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 39.88815549210969,
+    "sink_range": 2.8713543493092715,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 66.97661982080163,
+    "sink_range": 5.218087510989554,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 4.420121604393664,
+    "sink_range": 2.5418779639085183,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "sphere",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 7.029153498011395,
+    "sink_range": 2.164664855583124,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 0.29364142029142926,
+    "sink_range": 0.35316431612562177,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 5.91183094956801,
+    "sink_range": 1.7982290983200073,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 0.07968505816290516,
+    "sink_range": 0.3425826306881265,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 0.41840416493229604,
+    "sink_range": 1.8128678287117395,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 0.4793440144962666,
+    "sink_range": 0.3514022457182728,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 1.8306307187736852,
+    "sink_range": 1.7985347563955019,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 32.00394002406585,
+    "sink_range": 0.4323928693419897,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 51.49746397896877,
+    "sink_range": 5.570180906623021,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 2.9386038927926186,
+    "sink_range": 0.7239841275449033,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cylinder",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 0.48339511377127053,
+    "sink_range": 3.8812671137733705,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 4.363276862362573,
+    "sink_range": 0.9192764273790546,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 16.108816091980728,
+    "sink_range": 16.460303315979694,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 4.362913845216385,
+    "sink_range": 0.9192129571740306,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 63.67069669125,
+    "sink_range": 14.49172483146,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 0.08003329384876423,
+    "sink_range": 1.6886208361010315,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 89.87800766454099,
+    "sink_range": 11.340763302961825,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 0.0735210202067691,
+    "sink_range": 1.7408744225326382,
+    "disagree": false
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 64.56550605978653,
+    "sink_range": 3.6450339022807317,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 1.6996560547812882,
+    "sink_range": 0.12432787120555679,
+    "disagree": true
+   },
+   {
+    "q": 30,
+    "obj": "cube_edge",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 2.554538365729965,
+    "sink_range": 0.29461200718859853,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 0.40186862862402606,
+    "sink_range": 0.9087066664987473,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 79.99484162868697,
+    "sink_range": 14.914652775170918,
+    "disagree": true
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 0.505361818385186,
+    "sink_range": 0.8954185609852099,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 52.24060914695218,
+    "sink_range": 10.016724025245027,
+    "disagree": true
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 39.83050635588216,
+    "sink_range": 8.324872991774308,
+    "disagree": true
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 0.5725717491301445,
+    "sink_range": 0.8952676897471776,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 2.5359572242502217,
+    "sink_range": 0.9662762416586221,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 58.93743165407913,
+    "sink_range": 6.513335505901654,
+    "disagree": true
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 0.019195464975358557,
+    "sink_range": 0.9871904331927115,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "sphere",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 0.5007967013588281,
+    "sink_range": 5.514657648239517,
+    "disagree": true
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 60.94304840267205,
+    "sink_range": 14.185825419653439,
+    "disagree": true
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 64.59126247171213,
+    "sink_range": 14.21426515794149,
+    "disagree": true
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 1.3588390027568629,
+    "sink_range": 0.4283289937416258,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 0.06414720210229419,
+    "sink_range": 2.3254522650684435,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 0.3460629564027009,
+    "sink_range": 0.43983270235605865,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 2.1598184906054527,
+    "sink_range": 2.311581136095296,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 0.7117694300076742,
+    "sink_range": 0.4276230606795849,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 5.344182836565064,
+    "sink_range": 2.0491137464353466,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 0.006212676423235252,
+    "sink_range": 0.21389642297131523,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cylinder",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 0.23141503576622338,
+    "sink_range": 1.305606186389923,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 14.587582295803523,
+    "sink_range": 0.7947383539657245,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 7.088956321629574,
+    "sink_range": 4.578403749703348,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 14.658566294124135,
+    "sink_range": 0.7957290370928898,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 17.51701794517899,
+    "sink_range": 6.209946604703692,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 0.052084486176056544,
+    "sink_range": 1.1671474714668113,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 89.78803698662455,
+    "sink_range": 8.456671885792755,
+    "disagree": true
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 0.05362130516923003,
+    "sink_range": 1.1673434541937555,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 24.782090216211635,
+    "sink_range": 3.762711781591914,
+    "disagree": true
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 4.116048683190802,
+    "sink_range": 0.8597022720413394,
+    "disagree": false
+   },
+   {
+    "q": 60,
+    "obj": "cube_edge",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 6.565984583407045,
+    "sink_range": 1.8726442822449956,
+    "disagree": true
+   }
+  ],
+  "continuous": [
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 0.15168619425569918,
+    "sink_range": 0.7272413610694057,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 2.3872911081018153,
+    "sink_range": 70.83572190403292,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 4.716551345503215,
+    "sink_range": 0.7187234848010723,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 9.299983261044677,
+    "sink_range": 74.56001409500192,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 23.78217421213778,
+    "sink_range": 0.7226937129385732,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 75.9762421658765,
+    "sink_range": 10.301452646894127,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 0.7199131290112685,
+    "sink_range": 0.7035038112875822,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 17.398287306166175,
+    "sink_range": 4.921615601114721,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 0.0670538307964487,
+    "sink_range": 0.7191295414517509,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "sphere",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 0.09404015726277185,
+    "sink_range": 3.7171208887001095,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 0.0032016511705340407,
+    "sink_range": 0.3283524533930944,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 5.007737910894151,
+    "sink_range": 1.710164189338684,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 4.445052523442255,
+    "sink_range": 0.2096233400125831,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "face-2",
+    "force": 5.0,
+    "angle_range": 6.625938567974786,
+    "sink_range": 1.784442812204361,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "end",
+    "force": 1.0,
+    "angle_range": 17.026429113146666,
+    "sink_range": 0.21068828530166822,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "end",
+    "force": 5.0,
+    "angle_range": 11.049014026087713,
+    "sink_range": 1.8549522459506989,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "half-gap",
+    "force": 1.0,
+    "angle_range": 0.8033859009374333,
+    "sink_range": 0.20838539802497252,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "half-gap",
+    "force": 5.0,
+    "angle_range": 0.43302004469844413,
+    "sink_range": 1.8571093380451202,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "middle",
+    "force": 1.0,
+    "angle_range": 0.002359059996990131,
+    "sink_range": 0.27723048999905586,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cylinder",
+    "placement": "middle",
+    "force": 5.0,
+    "angle_range": 0.0008915289507361664,
+    "sink_range": 1.179394245147705,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "face-6",
+    "force": 1.0,
+    "angle_range": 1.2437940893882649,
+    "sink_range": 0.9611647269421897,
+    "disagree": false
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "face-6",
+    "force": 5.0,
+    "angle_range": 0.01564649732605531,
+    "sink_range": 13.442982338704702,
+    "disagree": true
+   },
+   {
+    "q": 0,
+    "obj": "cube_edge",
+    "placement": "face-2",
+    "force": 1.0,
+    "angle_range": 1.8239973102238975,
+    "sink_range": 1.0060249698953203,
+    "disagree": false
+   }
+  ]
+ }
+}

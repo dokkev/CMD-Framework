@@ -213,3 +213,102 @@ Mechanisms of nonphysical penetration in the training simulator, in order of how
 (1) static relaxation, (1 - d)/d² dmax² tc² zeta² A_hat F (82% of the deep contacts); (2) contacts arriving deep,
 approach ≈ v tc and loss-overshoot ≈ (F/m) dt²; (3) geometric access to rigid parts through a gap, shape-dependent
 (sharp features through narrower gaps); (4) rare narrowphase dropouts.
+
+## 9. Removing the relaxation (2026-12-09)
+
+`sim/isaaclab/scripts/stay_in_touch/mjw_hard_contact.py` (MJWarp, single object) and the walk audit with
+`CODE_CONTACT_SOLIMP` (new env override in `contact_model.py`, default unchanged).
+
+| Setting | press 30 N steady | approach peak | traverse (6 N) | hand (walk policy, 64 envs) |
+|---|---|---|---|---|
+| training (tc 12 ms, d 0.95–0.99) | 1.44 mm | 2.86 mm | 3.9–4.7 mm | walks 550 mm |
+| d = 0.9999 (MuJoCo's ceiling) | 0.014 mm | 2.57 mm | cylinder 4.1 mm; cube face on flat pad: **non-finite** | **non-finite in 13–14 of 16 envs at the first step** |
+| tc = 2 dt, d = 0.9999 | 0.007 mm | 1.72 mm | as above | non-finite at the first step (also with 4 substeps, tc 4.2 ms) |
+| + zeta 0.5 | – | 1.13 mm | cube face press: 8.7 mm oscillation, 2 m/s rebound | – |
+| tc = dt or dt/2 (refsafe off) | **non-finite at 0.1 s** | 11–38 m/s rebound | 8–16 mm | – |
+| tc 5 ms + 4 substeps, default d (section 5) | – | – | – | finite; intrusions 2%, walks 0 mm |
+
+- The relaxation cannot be removed. Below tc = 2 dt the integration diverges (MuJoCo's refsafe exists for this); at
+  d -> 1 the regularizer R = (1 - d)/d A_hat vanishes and redundant contacts (a face on a face: 4 rows on one rigid
+  DOF set; the hand's closed chains with many simultaneous contacts) make the solve singular.
+- What d -> 1 removes is the static part only; the approach (v tc) and loss-overshoot ((F/m) dt²) parts remain.
+
+## 10. The Drake FEM reference needs two corrections (2026-12-09)
+
+- **Wall boundary condition.** Drake fixes the vertices with n . (p - Q) < 0 (DeformableModel docstring). The
+  existing call `SetWallBoundaryCondition(Q = (0, 0, -t - 0.05 mm), n = (0, 0, -1))` (contact_press.py,
+  two_pad_fem.py for the proximal pad) therefore fixes every vertex: the pad does not deform. Check: the same press
+  with every vertex fixed explicitly gives the identical sink (0.184 mm); fixing only the mounting layer
+  (n = (0, 0, +1), Q 0.05 mm above the mounting face) gives 0.253 mm. Section 1's FEM column was a non-deforming pad.
+- **A fixed contact layer.** Drake's deformable-rigid contact adds a pressure field of gradient C = 1e8 Pa/m on the
+  deformable side (`deformable_driver.cc`: `const T C = 1e8;`, g = 1/(1/C + 1/g_rigid)), independent of the
+  material: the fully fixed pad sinks 0.184 mm at 1 N and 0.365 at 4 N (∝ sqrt F) for E x1 and x10, any mass or dt.
+- Linear tetrahedra at nu 0.495 lock. Sphere R10 at 1 N, mounting face fixed, 1.5 mm tets (the contact layer's
+  0.184 mm subtracted):
+
+  | body | nu 0.45 | nu 0.495 | Hertz half-space |
+  |---|---|---|---|
+  | 3 mm pad | 0.24 mm (1.0 mm tets) | 0.07 mm | – (a thin bonded layer is stiffer) |
+  | 20 x 20 x 10 mm block | 0.44 mm | 0.29 mm | 0.745 / 0.719 mm |
+
+  The reference uses nu 0.45 and 1.5 mm tets: still about 1.7x stiffer than Hertz on the block (finite size, two
+  elements across the contact radius), so its absolute sinks carry about +-50%; force directions and outcomes (contact
+  with the housing, loss) are the quantities compared.
+
+## 11. Joint region: Rev vs CFL (discrete pads) vs CFL continuous, against the FEM pad (2026-12-09)
+
+Section: `sim/drake/joint_geometry.py`. CFL pad poses come from prototype run_004 (`sim/drake/data/cfl_run004_poses.json`).
+In extension the CFL is almost all gap (21.7 / 14.6 / 8.4 mm at q 0 / 30 / 60). Rev is a fixed axis 8 mm deep
+(27.7 / 22.6 / 16.0 mm) with one bearing housing. CFL continuous bridges the CFL gap with a 2.5 mm Bezier band over
+the same housings and bar. The press covers 90 conditions per design: q 0/30/60 × sphere R10, cylinder R15, cube
+edge 20 × face-6/face-2/end/quarter/middle × 1/5 N. The traverse moves the object along x at 20 mm/s over the joint.
+Simulators: Drake point and hydro, MJWarp with the training contact model, and Newton's pipeline (one mesh per pad
+body). The reference is the Drake FEM pad (silicone 0.29 MPa and TPU 26 MPa, nu 0.45, mounting face fixed, §10).
+Rigid parts (housings, bar) are rigid in every model; in FEM, object–rigid contact is SAP point contact.
+Figure: `report/stay_in_touch/figures/joint_final.png`. Data: `report/stay_in_touch/data/joint_final.json`,
+`joint_press_fem_zone.json`, `joint_traverse_fem.json`.
+
+**Contact with the rigid joint structure** (press, share of the 90 conditions):
+
+| | FEM (TPU) | Drake point | MJWarp | Newton mesh | Drake hydro |
+|---|---|---|---|---|---|
+| Rev | 10% | 14% | 10% | 11% | 27% |
+| CFL | 13% | 16% | 12% | 13% | 33% |
+| CFL continuous | **0** | **0** | **0** | **0** | 27% (push-through, thin-layer artifact) |
+
+- With the object in contact with a rigid part at 5 N, the depth is FEM 0.29 mm, MJWarp 0.47–0.50, and Newton
+  0.54–0.84 (median). The FEM reference's rigid contact is not µm-stiff: the depth is linear in F (0.06 mm at 1 N),
+  an effective stiffness of about 1.7e4 N/m, which matches SAP's near-rigid regularization at dt 2 ms.
+- In the traverse, FEM itself is trapped once: Rev, q 60, sphere, TPU. The sphere wedges between the housing and the
+  distal pad (97 N on the housing, 3.6 mm overlap). The gap catches objects physically, beyond being a modelling
+  problem.
+
+**Error against FEM** (TPU, |force direction − FEM's|, median / p90):
+
+| object position | simulator | Rev | CFL | CFL continuous |
+|---|---|---|---|---|
+| pad face | MJWarp | 0.0 / 0.1° | 0.0 / 0.1° | 0.2 / 4.0° |
+| pad face | Newton mesh | 0.7 / 12.8° | 0.8 / 12.8° | 0.7 / 4.5° |
+| over the joint | Drake point | 30 / 53° | 12 / 45° | **2.4 / 20°** |
+| over the joint | Drake hydro | 9.9 / 46° | 4.9 / 28° | **0.8 / 12°** |
+| over the joint | MJWarp | 0.6 / 32° | 0.2 / 7.5° | **0.4 / 3.0°** |
+| over the joint | Newton mesh | 1.8 / 22° | 2.0 / 13° | 1.8 / **7.5°** |
+
+- On the pad face the designs are alike. Over the joint, the error tail ranks Rev > CFL > CFL continuous in every
+  simulator. The rigid-contact outcome (yes/no) disagrees with FEM over the joint in 2–22% of conditions for Rev and
+  CFL, and 0% for CFL continuous (hydro excepted).
+- Traverse at 5 N, over the joint, TPU:
+  - Path deviation max|z − z_FEM| (median / p90): MJWarp Rev 1.9 / 6.2, CFL 1.35 / 1.9, continuous 1.0 / 1.8 mm.
+    Newton Rev 2.2 / 65 (the object escapes), CFL 1.2 / 2.7, continuous 1.2 / 2.8 mm.
+  - Rigid overlap beyond FEM's: MJWarp Rev up to +3.3 mm, CFL +0.37, continuous 0. Newton +3.6 / +0.6 / 0.
+  - Peak vertical speed of the object (median), FEM: Rev 62, CFL 44, continuous 14 mm/s. Simulators: Rev 81–268 mm/s.
+
+**Conditional and negative results:**
+- **Silicone bridge.** A silicone (0.29 MPa) bridge sags under the object in FEM, and the simulators' rigid-shaped
+  bridge does not. Over the joint, MJWarp and Newton p90 are 13.6 / 16.4° for continuous vs 11.3 / 11.5° for CFL.
+  Sink errors are 0.6–0.8 mm. The continuous advantage needs a bridge stiff enough to keep its shape (TPU here).
+- **Drake hydro** pushes objects through the thin bridge, so it cannot validate the continuous design.
+- **Stiffer rigid contact does not help** (MJWarp traverse, housing solimp d 0.999–0.9999, tc down to 2 dt). Rev
+  rigid overlap grows from 7.9 to 9.3 mm, with velocity spikes of 1.3–1.7 m/s. CFL grows from 0.61 to 2.46 mm
+  (cause not identified; wedging suspected). Continuous stays 0 in every setting.
+  (`mjw_joint_traverse_housing.json`)

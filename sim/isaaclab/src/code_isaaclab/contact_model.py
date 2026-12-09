@@ -37,7 +37,9 @@ CUBE_MU, HAND_MU = 0.5, 0.5
 TORSIONAL_M = 0.003
 CONDIM = 4
 IMPRATIO = 1000.0
-SOLIMP = (0.95, 0.99, 0.001, 0.5, 2.0)
+SOLIMP = tuple(float(v) for v in os.environ.get("CODE_CONTACT_SOLIMP", "0.95,0.99,0.001,0.5,2.0").split(","))
+"""``CODE_CONTACT_SOLIMP`` (``dmin,dmax,width,mid,power``) overrides solimp (Stay in Touch hard-contact test; default
+unchanged)."""
 SOLREF_TIMECONST_S = float(os.environ.get("CODE_CONTACT_SOLREF", "0.012"))
 """``CODE_CONTACT_SOLREF`` overrides the 0.012 s time constant (Stay in Touch counterfactuals; default unchanged)."""
 KD = 2.0 / SOLREF_TIMECONST_S
