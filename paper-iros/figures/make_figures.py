@@ -79,9 +79,22 @@ def fig1():
             "source": "sim/isaaclab/logs/stay_in_touch/audit_walk_O_s20_raw*.npz (spec v1)"}
     (DATA / "fig1_audit.json").write_text(json.dumps(data))
 
-    fig = plt.figure(figsize=(W1, 2.6))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1, 1], width_ratios=[1.35, 1], hspace=0.75, wspace=0.45,
-                          left=0.24, right=0.86, bottom=0.14, top=0.94)
+    stiff = np.load(ISAAC / "audit_walk_O_s20_stiff_raw_check.npz")
+    sraw = np.load(ISAAC / "audit_walk_O_s20_stiff_raw.npz", allow_pickle=True)
+    sal, sd = stiff["alive"], stiff["depth"]
+
+    def summary(dep, alive, wk):
+        pd_ = np.where(is_pad[None, None], dep, 0).max(2)
+        bd_ = np.where(bar[None, None], dep, 0).max(2)
+        w_ = np.array([wk[np.nonzero(alive[:, k])[0].max(), k] for k in range(alive.shape[1])])
+        return {"pad_over": float(((pd_ > 1.0) & alive).sum() / alive.sum()),
+                "link_over": float(((bd_ > 0.2) & alive).sum() / alive.sum()), "walked_median_mm": float(np.median(w_))}
+    data["counterfactual"] = {"baseline": summary(depth, al, walked), "stiff": summary(sd, sal, sraw["walked"] * 1e3),
+                              "stiff_setting": "solref 0.005 s (from 0.012), 4 physics substeps (from 2)"}
+    (DATA / "fig1_audit.json").write_text(json.dumps(data))
+    fig = plt.figure(figsize=(W1, 3.5))
+    gs = fig.add_gridspec(3, 2, height_ratios=[1, 0.9, 0.75], width_ratios=[1.35, 1], hspace=0.95, wspace=0.45,
+                          left=0.24, right=0.86, bottom=0.1, top=0.95)
     ax = fig.add_subplot(gs[0, :])
     ax.plot(t, walked[:, e], color=BLUE, label="distance walked (mm)")
     ax.set_ylabel("walked (mm)", color=BLUE)
@@ -103,6 +116,19 @@ def fig1():
     for i, k in enumerate(names):
         ax.text(100 * share[k] + 1, i, f"{100 * share[k]:.0f}%", va="center", fontsize=6.2)
     tag(ax, "b")
+    cf = data["counterfactual"]
+    ax = fig.add_subplot(gs[2, 0])
+    xs = np.arange(2)
+    ax.bar(xs - 0.2, [100 * cf[k]["pad_over"] for k in ("baseline", "stiff")], 0.38, color=GREY, label="pad")
+    ax.bar(xs + 0.2, [100 * cf[k]["link_over"] for k in ("baseline", "stiff")], 0.38, color=RED, label="PIP link")
+    ax.set_xticks(xs, ["trained", "stiffer"])
+    ax.set_ylabel("steps over (%)")
+    ax.legend(frameon=False, fontsize=5.6)
+    tag(ax, "c")
+    ax = fig.add_subplot(gs[2, 1])
+    ax.bar(xs, [cf[k]["walked_median_mm"] for k in ("baseline", "stiff")], 0.5, color=BLUE)
+    ax.set_xticks(xs, ["trained", "stiffer"])
+    ax.set_ylabel("walked (mm)")
     save_figure(fig, DEST / "fig1.pdf")
     plt.close(fig)
     return data
@@ -174,7 +200,7 @@ def fig3():
     data = {"press": [r for r in press if "sink_mm" in r],
             "traverse": [r for r in cls if not r.get("error") and r.get("dt") == 1e-3]}
     (DATA / "fig3_benchmark.json").write_text(json.dumps(data))
-    fig, axs = plt.subplots(1, 3, figsize=(W2, 1.95), gridspec_kw={"wspace": 0.42})
+    fig, axs = plt.subplots(1, 3, figsize=(W2, 1.95), gridspec_kw={"wspace": 0.45})
     fig.subplots_adjust(left=0.07, right=0.99, bottom=0.24, top=0.88)
     col = {"fem": INK, "point": BLUE, "hydro": ORANGE}
     lab = {"fem": "FEM pad (reference)", "point": "point", "hydro": "hydroelastic"}
@@ -193,6 +219,38 @@ def fig3():
         ax.set_title("sphere on a pad" if j == 0 else "cylinder on a pad", pad=2)
         tag(ax, "ab"[j])
     axs[0].legend(frameon=False, loc="center left", bbox_to_anchor=(0.0, 0.62))
+    mjl = json.loads((ISAAC / "mj_gap_traverse_load.json").read_text())
+    data["mujoco_load"] = mjl
+    (DATA / "fig3_benchmark.json").write_text(json.dumps(data))
+    ax = axs[1]
+    ax.cla()
+    for er, ls, name in ((0.0, "-", "sharp"), (1.5, "--", "1.5 mm round")):
+        for mode, c in (("roll", BLUE), ("slide", TEAL)):
+            rs = sorted((r for r in mjl if r["edge_r"] == er and r["mode"] == mode and r["load"] == 3.0),
+                        key=lambda r: r["gap"])
+            ax.plot([r["gap"] for r in rs], [r["floor_max_mm"] for r in rs], color=c, ls=ls, marker="o", ms=2,
+                    label=f"{mode}, {name}")
+    ax.axhline(0.2, color=GREY, ls=":", lw=0.7)
+    ax.set_xlabel("gap between pads (mm)")
+    ax.set_ylabel("intrusion into the joint (mm)")
+    ax.set_title("training contact model, 3 N", pad=2)
+    ax.legend(frameon=False, fontsize=5.4, loc="upper left")
+    tag(ax, "b")
+    ax = axs[2]
+    for load, c in ((1.0, LIGHT), (3.0, GREY), (6.0, INK)):
+        rs = sorted((r for r in mjl if r["edge_r"] == 1.5 and r["mode"] == "roll" and r["load"] == load),
+                    key=lambda r: r["gap"])
+        ax.plot([r["gap"] for r in rs], [r["pad_max_mm"] for r in rs], color=c, marker="o", ms=2, label=f"{load:g} N")
+    ax.axhline(1.0, color=GREY, ls=":", lw=0.7)
+    ax.axhline(3.0, color=RED, ls=":", lw=0.7)
+    ax.set_xlabel("gap between pads (mm)")
+    ax.set_ylabel("overlap with a pad (mm)")
+    ax.set_title("pad face under load (rounded)", pad=2)
+    ax.legend(frameon=False, fontsize=5.6, loc="center left")
+    tag(ax, "c")
+    save_figure(fig, DEST / "fig3.pdf")
+    plt.close(fig)
+    return data
     ax = axs[2]
     tr = data["traverse"]
     for (shape, er, ls, name) in (("cyl", 0.0, "-", "sharp edges"), ("cyl", 1.5, "--", "1.5 mm round")):
@@ -215,6 +273,34 @@ def fig3():
     return data
 
 
+def fig4():
+    eff = json.loads((ISAAC / "mj_effort.json").read_text())
+    cost = {0.0041667: 1, 0.0020833: 2, 0.0010417: 4}
+    data = {"effort": eff, "cost": "wall time per simulated second relative to the training step (1/240 s); "
+                                  "measured 0.008 / 0.016 / 0.031 s on one scene"}
+    (DATA / "fig4_effort.json").write_text(json.dumps(data))
+    fig, ax = plt.subplots(figsize=(W1, 1.75))
+    fig.subplots_adjust(left=0.15, right=0.98, bottom=0.24, top=0.95)
+    for gap, er, c, ls, name in ((8, 1.5, BLUE, "-", "8 mm gap, rounded"), (12, 0.0, TEAL, "-", "12 mm gap, sharp"),
+                                 (24, 1.5, GREY, "--", "24 mm gap, rounded"), (24, 0.0, RED, "--", "24 mm gap, sharp")):
+        ys = []
+        for dt, k in sorted(cost.items(), key=lambda v: v[1]):
+            # the least violation time reachable at this cost: the best contact stiffness at this step
+            runs = [r for r in eff if r["gap"] == gap and r["edge_r"] == er and abs(r["dt"] - dt) < 1e-6]
+            per_sr = {}
+            for r in runs:
+                per_sr[r["solref"]] = per_sr.get(r["solref"], 0.0) + r["unacceptable_s"]
+            ys.append(1e3 * min(per_sr.values()))
+        ax.plot([1, 2, 4], ys, color=c, ls=ls, marker="o", ms=2.5, label=name)
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([1, 2, 4], ["1x (training)", "2x", "4x"])
+    ax.set_xlabel("computational effort per simulated second")
+    ax.set_ylabel("time beyond allowance (ms)")
+    ax.legend(frameon=False, fontsize=5.6)
+    save_figure(fig, DEST / "fig4.pdf")
+    plt.close(fig)
+
+
 def fig_dummy(name, title, w=W1, h=1.6):
     fig, ax = plt.subplots(figsize=(w, h))
     ax.set_title(title, pad=2)
@@ -231,7 +317,7 @@ def main():
     d1 = fig1()
     fig2()
     fig3()
-    fig_dummy("fig4", "violations vs. computational effort (M0-M3)")
+    fig4()
     fig_dummy("fig5", "task success vs. penetration-valid success (M0-M3)", w=W2, h=1.5)
     print(json.dumps({k: d1[k] for k in ("share_over_allowance", "walked_mm_median", "episodes_with_rigid_intrusion")}))
 

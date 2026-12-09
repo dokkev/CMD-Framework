@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit_walk import cylinder_sdf  # noqa: E402
 
 MAX_POINTS = 3000
+EDGE_MM = 3.0
 PAD_THICK_MM = 3.0  # the walk hand O's pads (h3to7_h0: 3 mm)
 
 
@@ -46,9 +47,12 @@ def main() -> int:
     T, n = obj.shape[0], obj.shape[1]
     K = len(labels)
     depth = np.zeros((T, n, K), np.float32)
+    where = np.zeros((T, n, K, 3), np.float32)
+    body_pts = []
     for k in range(K):
         Ls = Rotation.from_quat(stf[k, 3:]).apply(local[k]) + stf[k, :3]  # in the body frame
         ext = np.linalg.norm(Ls, axis=1).max()
+        body_pts.append(Ls)
         if len(Ls) > MAX_POINTS:  # thin the samples (a face's depth error ~ spacing^2 / 8 R: microns)
             Ls = Ls[np.random.default_rng(k).choice(len(Ls), MAX_POINTS, replace=False)]
         for e in range(n):
@@ -68,6 +72,7 @@ def main() -> int:
                 dz = np.abs(Q[..., 1]) - length / 2
                 sd = np.hypot(np.maximum(dr, 0), np.maximum(dz, 0)) + np.minimum(np.maximum(dr, dz), 0)
                 depth[tt, e, k] = np.maximum(0.0, -sd.min(1)) * 1e3
+                where[tt, e, k] = Ls[sd.argmin(1)]  # the deepest point, in the shape's body frame
     is_pad = np.array([lab.endswith("_pad") for lab in labels])
     cls = np.zeros((T, n), np.int8)
     worst = depth.max(2)
@@ -94,7 +99,26 @@ def main() -> int:
         print(f"    {labels[k]:45s} {pos.size:6d}  {np.median(pos):5.2f} / {np.percentile(pos, 99):5.2f} / {pos.max():5.2f}"
               f"  over {int((dk > eps).sum())}")
     out = args.raw.with_name(args.raw.stem + "_check.npz")
-    np.savez_compressed(out, depth=depth, cls=cls, labels=np.array(labels), alive=al,
+    # pads: is the deepest point within EDGE_MM of the pad's ends along its long axis (the finger), or on the face?
+    edge_share = {}
+    for k in np.nonzero(is_pad)[0]:
+        L = body_pts[k]
+        c0 = L.mean(0)
+        u, sv, vt = np.linalg.svd(L - c0, full_matrices=False)
+        ax = vt[0]
+        lo, hi = ((L - c0) @ ax).min(), ((L - c0) @ ax).max()
+        s_ = (where[:, :, k] - c0) @ ax
+        over = (depth[:, :, k] > args.eps_pad) & al
+        near = np.minimum(s_ - lo, hi - s_) < EDGE_MM * 1e-3
+        edge_share[labels[k]] = (int(over.sum()), int((over & near).sum()), float((hi - lo) * 1e3))
+    print(f"  pad violations (> eps_pad) within {EDGE_MM} mm of a pad end:")
+    tot = [0, 0]
+    for lab, (a_, b_, ln) in edge_share.items():
+        tot[0] += a_
+        tot[1] += b_
+        print(f"    {lab:40s} {b_:6d} / {a_:6d}  (pad length {ln:.1f} mm)")
+    print(f"    all pads: {100 * tot[1] / max(tot[0], 1):.1f}% of pad violations at an end zone")
+    np.savez_compressed(out, depth=depth, cls=cls, where=where, labels=np.array(labels), alive=al,
                         meta=json.dumps({"spec": "v1", "eps_pad": args.eps_pad, "eps_rigid": args.eps_rigid}))
     print(f"  wrote {out}")
     return 0
