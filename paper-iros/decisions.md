@@ -15,3 +15,11 @@
 - **2026-12-09 — Drake first for the benchmark, MJWarp for the audit.** The benchmark's FEM reference exists only in Drake;
   the policies were trained in MJWarp, so the audit runs there. The benchmark is repeated in MJWarp before any claim
   about the training simulator.
+- **2026-12-09 — Story revised to the evidence.** The Drake sharp-edge artifact does not occur in the training contact
+  model (MuJoCo): its pads are crowned and its cylinder-box contact is correct. The paper's mechanism is therefore
+  load-driven pad-face overlap (contact model) plus intrusion where the pad envelope lets the object reach the joint's
+  rigid structure (geometry): the gap near extension and the bars in deep flexion. Edge rounding stays as a
+  contact-model-dependent rule.
+- **2026-12-09 — Counterfactual control added before claiming dependence:** substeps doubled with the contact unchanged.
+- **2026-12-09 — Review loop plateau at v1/v2 (mean 4.67).** All reviewers ask for the per-morphology RL (Fig. 5) and a
+  policy retrained under stiff contact; both need GPU training and morphology assets (next block).
