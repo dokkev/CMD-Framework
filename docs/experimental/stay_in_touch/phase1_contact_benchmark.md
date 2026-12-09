@@ -171,3 +171,45 @@ nonphysical pad overlap; a force-aware allowance (FEM compression at the contact
 colliders share the pads' soft contact (one solref/solimp for the whole hand), so links sink like pads under the same
 force: the link intrusions are relaxation of a contact that should be rigid. A stiffer solimp on rigid colliders only
 cuts the static part by (1 - d) without touching the timestep; the approach part needs a smaller tc (substeps).
+
+## 8. Object shape (2026-12-09): sphere, cylinder, cube (face, edge, vertex down), square pyramid
+
+`sim/isaaclab/scripts/stay_in_touch/mjw_object_sweep.py`, run in MuJoCo-Warp itself with the training contact model;
+geometric overlaps from CPU `mj_geomDistance` on the same states (an independent narrowphase). All objects 30 g,
+translation only. Logs: `mjw_object_sweep.log/json`, `mjw_object_traverse.log/json`, `mjw_traverse_dt.json`.
+
+**Press and approach.** MJWarp's depth equals the geometric overlap in every case (sharp vertices and apices
+included): no narrowphase error while pressing. Contacts per pair: one for the sphere and the cylinder on any pad,
+and for every object on the dome; on the flat pad 4 (cube face), 3 (pyramid face), 2 (cube edge), 1 (vertex, apex).
+More contacts sink less at the same force (cube face 0.065 vs 0.235 mm at 1 N, 0.68 vs 1.44 mm at 30 N): so the pad's
+curvature does change the depth, but only for objects with flat faces or edges; the walk task's cylinder makes one
+contact on any pad (section 7 holds for it). Approach at 0.3 m/s: peak 2.6–2.9 mm for every shape (≈ v · tc).
+
+**Traverse (6 N, 20 mm/s, sliding, gaps 5 / 12 / 24 mm, a rigid floor 6 mm below the faces).**
+
+| Object | flat pads: floor intrusion at G 5 / 12 / 24 | domed pads: floor intrusion at G 5 / 12 / 24 | trapped at G 5 (flat / dome) |
+|---|---|---|---|
+| sphere, cylinder | – / – / 1.1–2.0 mm | – / – / 2.0 mm | no / no |
+| cube face-down | – / – / – | – / – / – | no / no |
+| cube edge-down | – / 2.3 / 2.3 | – / 3.5 / 3.5 | yes / yes |
+| cube vertex-down | – / 2.7 / 2.5 | – / 3.7 / 3.5 | no / yes |
+| pyramid apex-down | 0.5 / 0.7 / 0.7 | 1.4 / 1.2 / 1.2 | yes / yes |
+
+- **Sharp features reach the joint through narrower gaps**: an edge or vertex at 12 mm, an apex already at 5 mm,
+  round objects only at 24 mm; a flat face spans every gap tested. The domed pads' lowered ends make a valley at the
+  gap that catches edges and vertices (trapped at 5 mm on the dome, not on the flat pad for the vertex) and lets them
+  go deeper into the floor (3.5 vs 2.3 mm).
+- **Pad overlaps of 3–4.7 mm with no floor contact come from a one-step contact loss.** At stick-slip release the
+  object separates for one step (no contact) and accelerates freely under the load: F/m dt² = 6 N / 30 g (1/240 s)²
+  = 3.47 mm, then the next step finds it 3.3–3.9 mm deep. Halving dt cuts it to 0.65–1.9 mm; at 1 N it is 0.6 mm.
+  With margin 0 the contact is not active until the shapes overlap, so any momentary separation under a large load
+  over a light object becomes an overshoot of (F/m) dt².
+- **A genuine narrowphase dropout occurred once** (sphere on the flat pad, at one place on its face: 3.9 mm overlap
+  and no contact for a step).
+- In the audit, contacts that are new at a policy step make up 25% of the contacts deeper than 1 mm but 44% of those
+  deeper than their force explains, consistent with contacts arriving deep (approach or loss-overshoot).
+
+Mechanisms of nonphysical penetration in the training simulator, in order of how much of the audit they explain:
+(1) static relaxation, (1 - d)/d² dmax² tc² zeta² A_hat F (82% of the deep contacts); (2) contacts arriving deep,
+approach ≈ v tc and loss-overshoot ≈ (F/m) dt²; (3) geometric access to rigid parts through a gap, shape-dependent
+(sharp features through narrower gaps); (4) rare narrowphase dropouts.
