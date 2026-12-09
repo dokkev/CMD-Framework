@@ -89,8 +89,16 @@ def fig1():
         w_ = np.array([wk[np.nonzero(alive[:, k])[0].max(), k] for k in range(alive.shape[1])])
         return {"pad_over": float(((pd_ > 1.0) & alive).sum() / alive.sum()),
                 "link_over": float(((bd_ > 0.2) & alive).sum() / alive.sum()), "walked_median_mm": float(np.median(w_))}
-    data["counterfactual"] = {"baseline": summary(depth, al, walked), "stiff": summary(sd, sal, sraw["walked"] * 1e3),
+    sub = np.load(ISAAC / "audit_walk_O_s20_sub4_raw_check.npz")
+    subraw = np.load(ISAAC / "audit_walk_O_s20_sub4_raw.npz", allow_pickle=True)
+    data["counterfactual"] = {"baseline": summary(depth, al, walked),
+                              "substeps": summary(sub["depth"], sub["alive"], subraw["walked"] * 1e3),
+                              "stiff": summary(sd, sal, sraw["walked"] * 1e3),
+                              "substeps_setting": "4 physics substeps (from 2), contact unchanged",
                               "stiff_setting": "solref 0.005 s (from 0.012), 4 physics substeps (from 2)"}
+    pdd = np.where(is_pad[None, None], depth, 0).max(2)
+    data["tolerance"] = {"eps_pad": {e: float(((pdd > e) & al).sum() / al.sum()) for e in (0.5, 1.0, 2.0, 3.0)},
+                         "eps_rigid_links": {e: float(((bar_d > e) & al).sum() / al.sum()) for e in (0.1, 0.2, 0.5, 1.0)}}
     (DATA / "fig1_audit.json").write_text(json.dumps(data))
     fig = plt.figure(figsize=(W1, 3.5))
     gs = fig.add_gridspec(3, 2, height_ratios=[1, 0.9, 0.75], width_ratios=[1.35, 1], hspace=0.95, wspace=0.45,
@@ -118,16 +126,17 @@ def fig1():
     tag(ax, "b")
     cf = data["counterfactual"]
     ax = fig.add_subplot(gs[2, 0])
-    xs = np.arange(2)
-    ax.bar(xs - 0.2, [100 * cf[k]["pad_over"] for k in ("baseline", "stiff")], 0.38, color=GREY, label="pad")
-    ax.bar(xs + 0.2, [100 * cf[k]["link_over"] for k in ("baseline", "stiff")], 0.38, color=RED, label="PIP link")
-    ax.set_xticks(xs, ["trained", "stiffer"])
+    xs = np.arange(3)
+    ks = ("baseline", "substeps", "stiff")
+    ax.bar(xs - 0.2, [100 * cf[k]["pad_over"] for k in ks], 0.38, color=GREY, label="pad")
+    ax.bar(xs + 0.2, [100 * cf[k]["link_over"] for k in ks], 0.38, color=RED, label="PIP link")
+    ax.set_xticks(xs, ["trained", "2x steps", "stiffer"])
     ax.set_ylabel("steps over (%)")
     ax.legend(frameon=False, fontsize=5.6)
     tag(ax, "c")
     ax = fig.add_subplot(gs[2, 1])
-    ax.bar(xs, [cf[k]["walked_median_mm"] for k in ("baseline", "stiff")], 0.5, color=BLUE)
-    ax.set_xticks(xs, ["trained", "stiffer"])
+    ax.bar(xs, [cf[k]["walked_median_mm"] for k in ks], 0.5, color=BLUE)
+    ax.set_xticks(xs, ["trained", "2x steps", "stiffer"])
     ax.set_ylabel("walked (mm)")
     save_figure(fig, DEST / "fig1.pdf")
     plt.close(fig)

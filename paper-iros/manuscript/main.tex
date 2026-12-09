@@ -100,7 +100,8 @@ intrusion}, a state no physical hand can reach. We fixed these classes before co
 \caption{\textbf{A successful policy passes through the hand.} (a)~One episode of a finger-walking policy in its training
 simulator: the cylinder advances steadily (blue) while it repeatedly overlaps a pad beyond the compliance allowance
 (grey) and a link of the PIP four-bar (red). (b)~Share of all steps over 64 episodes in which the cylinder overlaps each
-region beyond its allowance. (c)~The same policy under a stiffer contact: fewer violations, and the task fails.}
+region beyond its allowance. (c)~The same policy with twice the physics substeps (contact unchanged) and with a stiffer
+contact: the task survives the first change and fails with the second, which removes the intrusions.}
 \label{fig:audit}
 \end{figure}
 We first ask whether the problem exists in practice. We audit a policy from prior work that walks a cylinder along
@@ -117,10 +118,15 @@ four-bar in 29\% (Fig.~\ref{fig:audit}(b)). The links of the phalanges and the p
 more than 3\,mm from a pad's end, on its face. The deepest intrusions occur when a flexed distal pad wraps the cylinder and
 the bars of the joint, which sit in the gap between the pads, meet the object.
 
-\textbf{The policy depends on the soft contact.} When the same policy runs with a stiffer contact and twice the physics
-substeps, intrusion into the joint links falls from 29\% to 2\% of steps, and the policy no longer walks the cylinder
-(Fig.~\ref{fig:audit}(c)). Its success is therefore tied to states that the stiffer contact does not permit. Task
-success alone does not establish that a trajectory is physically admissible.
+\textbf{The findings do not hinge on the allowances.} With a rigid allowance five times larger, 1\,mm, the cylinder
+still enters the joint links in 17\% of steps and in every episode, and in 11\% of steps it sinks deeper than the whole
+pad.
+
+\textbf{The policy depends on the soft contact.} We run the same policy under two changes (Fig.~\ref{fig:audit}(c)).
+Doubling the physics substeps alone keeps the contact model, keeps the intrusions and keeps the task, with the cylinder
+walked nearly as far. Stiffening the contact as well removes most intrusions, from 29\% to 2\% of steps, and the policy no
+longer walks the cylinder. The policy's success is thus tied to states the stiffer contact does not permit. Task success
+alone does not establish that a trajectory is physically admissible.
 
 \section{Which Contacts Break the Contact Model?}
 \label{sec:bench}
@@ -138,8 +144,9 @@ not with the gap.}
 The audit locates the violations but cannot isolate their cause, since the policy changes load, speed and contact
 location at once. We therefore reproduce the contact in a controlled benchmark. Two pads are separated by a gap with a
 rigid joint structure below it, and a cylinder is pressed onto them and moved across the gap by rolling or sliding. We
-run it in the training contact model (MuJoCo, the solver MuJoCo-Warp ports, with the training contact parameters and
-time step) and, for a physical reference, against a finite-element (FEM) silicone pad in Drake~\cite{drake}.
+run it in the training contact model (CPU MuJoCo, whose solver MuJoCo-Warp ports, with the training contact
+parameters and time step) and, for a physical reference, against a finite-element (FEM) pad in Drake~\cite{drake}
+with the elastic properties of a soft silicone (0.29\,MPa, nearly incompressible) meshed at 1\,mm.
 
 \textbf{Pad-face overlap is a property of the contact model, not of the geometry.} The overlap with a pad grows from
 0.5\,mm at 1\,N to 2.7\,mm at 6\,N, and it is the same at every gap and with sharp or rounded edges
@@ -209,7 +216,8 @@ The open, sharp gap still intrudes at four times the effort.}
 \label{fig:learning}
 \end{figure*}
 A simulator can always be made stricter at a higher cost, so the question is how much effort each geometry needs to stay
-within physical limits.
+within physical limits. We measure effort as the computation per simulated second, raised by shortening the time step,
+and give each time step the stiffest contact it supports.
 
 \textbf{Closing the gap makes the strict simulation affordable.} At the training time step every geometry violates the
 allowance under a 3\,N load, because the pad faces are too soft (Fig.~\ref{fig:effort}). Halving the time step removes
