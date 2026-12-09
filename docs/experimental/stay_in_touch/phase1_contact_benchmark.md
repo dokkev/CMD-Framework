@@ -1,0 +1,87 @@
+# Stay in Touch — contact-level evidence (2026-12-09)
+
+Playground report for `paper-iros/` (Stay in Touch). Spec: `paper-iros/penetration_spec.md` v1. Hypotheses:
+`paper-iros/hypotheses.md`. Nothing here is in the paper yet.
+
+## 1. Static pad: where do the contact models disagree with an FEM pad? (`sim/drake/contact_press.py`)
+
+One 30 x 20 x 3 mm pad (top at z = 0, fixed at its base), a rigid object pressed with 1 N along the true normal, no
+friction, the tangent held by a spring (its force gives the force direction). The object starts touching at positions
+across the face, around the edge and down the side. Models: Drake point (two_pad_drake's 2.5 kN/m), Drake hydroelastic
+(two_pad_drake's 0.1 MPa / 3 mm pad), Drake FEM pad (LUMO-like silicone, 0.294 MPa, nu 0.495, 1 mm tets) as the
+reference.
+
+![contact press](figures/contact_press_2026-12-09.png)
+
+| Object, position | point sink / dir. err | hydro sink / dir. err | FEM sink / dir. err |
+|---|---|---|---|
+| sphere R10, face | 0.40 mm / 0 deg | 1.00 / 0 | 0.18 / 0 |
+| sphere, corner (60 deg) | 0.40 / 0 | 5.25 / 5, pushed through | 0.52 / 1 |
+| sphere, side (mid-thickness) | 0.40 / 0 | 37 / 0, pushed through | 0.19 / 0 |
+| cylinder R15 (line contact), face | 0.40 / 0 | 0.35 / 0 | 0.05 / 0 |
+| cylinder, corner (15 deg) | 0.40 / **35** | 1.11 / 5 | 0.20 / 1 |
+| cylinder, side | 0.40 / 0 | 15, pushed through | 0.05 / 0 |
+| flat face on the pad corner (cube, 0–90 deg) | 0.40 / 0 | 0.15–1.49 / 0 | 0.01–0.22 / 0 |
+
+- **The physical pad is 2.5–5.5x softer at its edge than on its face** (FEM: sphere 0.18 → 0.55 mm, cylinder
+  0.05 → 0.28 mm) and keeps the force along the true normal (<= 4.5 deg).
+- **Point contact** has one stiffness everywhere (no edge softening) and turns the force by up to 35 deg when a smooth
+  cylinder meets the pad's edge (the Drake point-contact query on Cylinder-Box; cf. the 2026-12-02 bug in `pr_mr.md`).
+- **Hydroelastic** over-softens the edge and has almost no stiffness on the pad's side face: the object is pushed
+  through under 1 N where the FEM pad holds 0.2 mm (the compliant box's pressure field is bounded by its half-thickness).
+- Retracted: an earlier flat-face-on-corner error was a sign bug in the test (decisions.md).
+
+## 2. Gap traverse: a cylinder crossing between two pads (`sim/drake/contact_gap_traverse.py`, `sit_analyze.py`)
+
+Two coplanar 20 mm pads (3 mm thick) with a gap G, a rigid floor 6 mm below the faces, a 10 mm-radius cylinder pressed
+with 1 N and pulled at 20 mm/s (rolling free or sliding, mu 0.5), dt 1 ms and 0.25 ms. Overlap from the recorded
+centre against the analytic geometry, classed by the spec (C1 within eps_pad 1 mm, C3 excessive, C4 rigid intrusion:
+deeper than the pad or into the floor, C5 tunneling). Worst class per run (dt 1 ms; 0.25 ms gives the same classes):
+
+| Model, object, pad edge | roll: G 2 / 5 / 8 / 12 / 18 / 24 mm | slide: G 2 / 5 / 8 / 12 / 18 / 24 mm |
+|---|---|---|
+| point, cylinder, sharp | C1 / **C4 / C4 / C4 / C4 / C4** (3.4–3.5 mm) | C1 / C1 / C1 / **C4** / C4 / C4 |
+| point, cylinder, 1.5 mm round | C1 at every G | C1 at every G |
+| point, 128-gon prism, sharp | C1 at every G | C1 / C1 / C1 / C3 / C4 / C4 |
+| hydro, cylinder, sharp | C1 / C1 / C3 / C3 / (solver failure) / C3 | C1 / C1 / C1 / C3 / C4 / C4 |
+| hydro, cylinder, 1.5 mm round | C1 / (fail) / (fail) / C1 / (fail) / (fail) | C1 / C1 / C1 / C1 / C4 / C4 |
+
+- **The dominant violation is a sharp pad edge met by a smooth object under point contact.** Rolling across any gap of
+  5 mm or more drives the cylinder 3.4 mm into the next pad (through its 3 mm thickness) for 0.5–0.9 s; the contact
+  force peaks at 7x the load and the pull at 4–10x the rigid-geometry reference (Table in `logs/sit_stage1_classes.json`).
+- **Rounding the edges by 1.5 mm removes it at every gap** under the same settings; so does a faceted collision shape
+  of the object in rolling. Rounding alone is enough here (the charter's falsification branch: H3 supported).
+- **Gaps of about the object's diameter (G >= 18 mm at rho 10 mm) fail differently:** the cylinder drops onto the
+  floor and is driven into a pad's side (C4 in both models, rounded or not). Part of this is genuine: from the floor a
+  sliding cylinder cannot climb a 6 mm step at mu 0.5 (the wedge condition fails), so trapping is physical; the
+  penetration of the pad's side under the pull is not.
+- **Timestep does not change the classes** (1 ms vs 0.25 ms; H5). Hydro fails to converge (SAP) in several rolling runs
+  with rounded pads (a composite of box, strip and cylinder geometries).
+
+## 3. The gap the CoDe finger presents (`sim/drake` gap table, Keep in Touch Eq. 1)
+
+Object-facing gap between the pad ends (mm) at q = 0 / 30 / 60 / 90 / 120 deg:
+
+| Hand | gap |
+|---|---|
+| Study 3 O (3 mm pads) | 11.4 / 5.7 / 1.7 / 0.1 / 0.9 |
+| Study 3 CoDe (7 mm) | 12.1 / 5.5 / 1.4 / 0.5 / 1.5 |
+| Study 3 Skeleton (7 mm) | 22.8 / 14.3 / 7.3 / 2.4 / 0.2 |
+| Study 3 Coverage (7 mm) | 17.5 / 9.5 / 3.6 / 0.4 / 0.4 |
+| fixed-axis 2R bound, t 7 mm, q_req 120 | 24.2 at q = 0 |
+| prototype (pivot 8 mm, e = 0), face-end corners | 21.7 / 14.6 / 8.4 / 3.7 / 0.9 |
+
+The CFL closes the gap with flexion (the pole near the pads); the gap that matters is the one near extension.
+
+## 4. Continuous contact interface: the prototype's relative pad motion (`design/scripts/stay_in_touch/`)
+
+See `design/output/stay_in_touch/bridge/kinematics.html` (interactive, numerical kinematics) and section 5 of this file
+once the elastica runs finish.
+
+- Reference: `output/linkage/config/convergence/portfolio_001` balanced (run_004), report/prototype §3b (37a6a33).
+  e = 0 means A'' = A + r_A and B'' = B - r_B (each pad ends over its 8 mm pin housing): A'' = 39.8, B'' = 61.5 mm.
+- The face-end corners close from 21.7 mm to 0.9 mm at 120 deg (96% shortening) while the distal pad turns by q; the
+  mount-level corners stay >= 7.3 mm apart. An inextensible circular arc tangent to both faces misses the distal corner
+  by up to 17 mm: pure bending cannot take the motion; the bridge must fold. The room between the pad ends below the
+  mount lines shrinks from 87 to 8 mm^2 (per unit width) at 120 deg: a face-level membrane would be pinched between the
+  pad ends; the fold must go dorsally into the joint, between the pin housings.

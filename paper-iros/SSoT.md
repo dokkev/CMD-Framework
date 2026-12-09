@@ -1,18 +1,44 @@
-# Paper SSoT — IROS 2027
+# Paper SSoT — Stay in Touch (IROS 2027 / arXiv)
 
-What is decided for the IROS paper. It is a separate paper from the RSS 2027 one (`paper-rss/`), with its own
-manuscript and its own claims; nothing here changes `design/SSoT/` or `paper-rss/`.
+What is decided for the second CoDe paper. It is separate from the RSS 2027 paper (*Keep in Touch*, `paper-rss/`), with
+its own manuscript and claims; nothing here changes `design/SSoT/` or `paper-rss/`. Only decisions go here; open
+questions are in `hypotheses.md`, the reasons in `decisions.md`.
 
-## Scope (user, 2026-12-08)
+## Scope (user directives and figure blueprint, 2026-12-09)
 
-- **A design tool, not a redesign principle.** A design GUI that takes a contact interface as a mesh and returns a
-  finger that carries it: pad coverage and range of motion maximized under a mechanical-advantage floor, on the CFL
-  finger of the CoDe Hand prototype.
-- **Split from RSS.** The RSS paper keeps the redesign principle (preserve the contact motion, not the skeleton). The
-  IROS paper keeps the hand prototype and the coverage + range-of-motion design framework, and cites the RSS paper
-  for the contact-motion principle.
+- **Title (working).** *Stay in Touch: Simulation-Aware Contact Morphology Design for Robotic Hands.*
+- **Question.** Can physically realizable contact morphology reduce nonphysical object penetration in simulated
+  dexterous manipulation, without making the manipulation less useful?
+- **Philosophy.** Keep the hand fixed, redesign the contact. Same hand, same simulator, same learning algorithm,
+  different pads. Do not solve difficult contacts in the solver: design them out.
+- **Fixed.** The CoDe CFL finger (linkage, skeleton, actuation, joint limits, control interface), the simulator
+  (MuJoCo-Warp in Isaac Lab primary; Drake optional corroboration), the RL algorithm (rsl_rl PPO as in Keep in Touch).
+- **Varied.** Replaceable pad morphologies on the fixed CFL: M0 segmented (short pads), M1 extended, M2 extended and
+  rounded, M3 extended with a simple compliant gap filler (M4 combined if needed). Refine after Phases I–II.
+- **Primary target.** Nonphysical penetration (excess over a defensible deformation allowance, rigid intrusion,
+  tunneling), measured by an independent geometric checker (`penetration_spec.md`), not the simulator's contacts.
+- **Not in scope.** A new hand, simulator, contact solver, RL algorithm, compliant-mechanism research, filler
+  optimization, hardware campaign. The paper is simulation-only unless hardware data exist; no real-world transfer
+  claim.
+- **Relation to Keep in Touch.** The CFL and the clearance relation (Keep in Touch Eq. 1) are enabling and cited, not
+  contributions. Keep in Touch's contact-motion claims are not repeated.
+- **Format.** About six pages, five primary figures (`figure_blueprint.html`: Fig. 1 problem, 2 design, 3 mechanism,
+  4 numerical effort, 5 learning). The blueprint's plotted curves are hypothetical; final figures use measured data.
 
-## Open
+## Workspace
 
-- The venue's deadline and dual-submission rule (not yet checked).
-- What the RSS Stage 2 manuscript keeps of the joint comparison (its Design III-C), which overlaps this scope.
+| File | Role |
+|---|---|
+| `charter.md` | The research charter (the user's directives, condensed) |
+| `figure_blueprint.html` | The user's figure blueprint (schematic; not results) |
+| `hypotheses.md` | Hypothesis register: status and evidence per hypothesis |
+| `penetration_spec.md` | Violation classes and thresholds, fixed before comparisons |
+| `decisions.md` | Research decision log (dated, with reasons) |
+| `refinement_log.md` | Results and reviewer-perspective notes per iteration |
+| `lit_review/` | Surveys and the literature matrix (`stay_in_touch_matrix.md`) |
+| `docs/experimental/stay_in_touch/` | Experiment reports (playground until a result enters the paper) |
+| `sim/drake/contact_*.py`, `sim/isaaclab/scripts/stay_in_touch/` | Scripts |
+
+## Superseded
+
+- 2026-12-08's scope (a design GUI that takes an interface mesh) is replaced by the above (user, 2026-12-09).
