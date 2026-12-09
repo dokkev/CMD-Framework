@@ -14,11 +14,11 @@
 Simulation-based learning for dexterous hands treats the hand's geometry as given and improves the simulator around it.
 Yet a policy can succeed in simulation through states that no rigid hand allows.
 Auditing a finger-walking policy in its own training simulator with an independent geometric checker, we find that
-every successful episode drives the object into rigid parts of the hand, mostly into the links of the finger joint
-exposed in the gap between the pads, and that the policy stops working once the contact is made stiffer.
+every successful episode drives the object into rigid parts of the hand, above all into the links of the finger
+joint that face the object in deep flexion, and that the policy stops working once the contact is made stiffer.
 A controlled benchmark with the training contact model separates two causes. Pad-face overlap grows with load
-whatever the geometry, while intrusion into the joint occurs only when the gap between the pads lets the object reach
-the joint's structure. Closing the gap removes the intrusion at an affordable numerical effort, whereas an open gap
+whatever the geometry, while intrusion into the joint occurs only when the pad envelope lets the object reach the
+joint's structure. Closing the gap removes the intrusion at an affordable numerical effort, whereas an open gap
 keeps it even at four times the effort.
 We therefore treat contact morphology as a design variable for simulation: on a fixed crossed four-bar finger, whose
 linkage closes the gap during flexion, we design rounded, extended pads and a single-piece compliant bridge for the gap
@@ -105,7 +105,7 @@ contact: the task survives the first change and fails with the second, which rem
 \label{fig:audit}
 \end{figure}
 We first ask whether the problem exists in practice. We audit a policy from prior work that walks a cylinder along
-three fingers by rolling it with the distal pads~\cite{keepintouch2027}, in the simulator and contact model it was
+three fingers by rolling a 15\,mm-radius cylinder with the distal pads~\cite{keepintouch2027}, in the simulator and contact model it was
 trained with (MuJoCo-Warp in Isaac Lab~\cite{isaaclab,newton,todorov2012mujoco}). Every hand collider, the joint links
 included, collides with the object in this model.
 
@@ -116,11 +116,13 @@ four-bar in 29\% (Fig.~\ref{fig:audit}(b)). The links of the phalanges and the p
 
 \textbf{The violations sit on the pad faces and in the joint gap, not at the pad edges.} Of the pad violations, 97\% lie
 more than 3\,mm from a pad's end, on its face. The pads of this hand are already domed by a 1\,mm crown, so their edges
-are rounded. The deepest intrusions occur when a flexed distal pad wraps the cylinder and
-the bars of the joint, which sit in the gap between the pads, meet the object.
+are rounded. The intrusions into the joint links occur at 100--116$^\circ$ of PIP flexion, when the distal pad curls over
+the cylinder, while the median flexion over all steps is below 40$^\circ$. The linkage closes the gap between the pad
+ends in flexion, but its bars then lie on the object-facing side of the joint, outside the pads' envelope.
 
 \textbf{The findings do not hinge on the allowances.} With a rigid allowance five times larger, 1\,mm, the cylinder
-still enters the joint links in 17\% of steps and in every episode, and in 11\% of steps it sinks deeper than the whole
+still enters the joint links in 17\% of steps and in every episode. A pad allowance of 2\,mm, above the FEM pad's edge
+sink at the loads of the benchmark, still leaves 30\% of steps, and in 11\% the cylinder sinks deeper than the whole
 pad.
 
 \textbf{The policy depends on the soft contact.} We run the same policy under two changes (Fig.~\ref{fig:audit}(c)).
@@ -157,8 +159,9 @@ explains the pad-face violations of the audit, and no pad geometry removes it.
 \textbf{Intrusion into the joint requires a gap the object can enter.} With gaps up to 12\,mm the cylinder never touches
 the rigid structure below the gap at 3\,N (Fig.~\ref{fig:bench}(b)). Once the gap approaches the object's diameter, the
 cylinder drops between the pads and is pressed into the joint structure, in rolling and in sliding. Rounding the pad
-edges delays the onset but does not prevent it at the widest gap. This is the mechanism behind the joint-link intrusions
-of the audit, and it is controlled by geometry.
+edges delays the onset but does not prevent it at the widest gap. In the audited
+hand the same access arises in deep flexion, where the bars leave the pads' envelope. In both cases the intrusion is
+controlled by geometry: whether the pad envelope keeps the object away from the joint's rigid structure.
 
 \textbf{Edges matter for some contact models.} Under Drake's point contact, a smooth cylinder meeting a sharp pad edge
 receives a force turned by up to 35$^\circ$ and is driven through the next pad, which a 1.5\,mm edge round prevents. The
@@ -178,8 +181,10 @@ elastic strip moved by the actual linkage motion: a flat membrane reaches about 
 while a strip pre-folded into the joint halves the strain.}
 \label{fig:design}
 \end{figure*}
-The benchmark gives the design rule: keep the gap between the pads well below the size of the objects, so that the
-object cannot reach the joint's structure, and round the pad edges. The gap is where the articulation matters.
+The benchmark and the audit give one design rule: the pads must keep the object away from the joint's rigid
+structure over the whole range of motion. Near extension this means a gap well below the object's size. In deep
+flexion it means covering the linkage that turns toward the object. The articulation decides how much of this the pads
+can achieve on their own.
 
 \textbf{A fixed-axis joint must open a gap the polycentric finger can close.} A fixed-axis joint flexing to 120$^\circ$
 needs a gap of about $2t\tan 60^\circ$ between pads at depth $t$ below its axis, 24\,mm for 7\,mm pads~\cite{keepintouch2027}.
@@ -192,8 +197,8 @@ pads must follow the pads' actual relative motion, not a revolute approximation.
 ends shorten their distance by 96\% while the distal pad turns by the flexion angle, a motion that pure bending of a
 strip cannot follow. A flat membrane is therefore compressed, reaching about 25\% strain and bulging toward the object,
 whereas a strip pre-folded into the space between the pin housings reaches half that strain with negligible articulation
-torque (Fig.~\ref{fig:design}(c)). The bridge's object-facing surface stays smooth, and its fold lies inside the joint,
-away from the object.
+torque (Fig.~\ref{fig:design}(c)). The bridge's object-facing surface stays smooth, and as the finger flexes its fold
+stays between the linkage and the object, the region where the audit found the intrusions.
 
 \textbf{The morphology set.} On the fixed finger we compare four pad sets: short segmented pads (M0), pads extended to
 the joint (M1), extended pads with rounded edges (M2), and rounded pads with the compliant bridge (M3). The linkage,
