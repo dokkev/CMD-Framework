@@ -9,7 +9,6 @@ The SSoT has four files, each with one job. When they disagree, the higher one w
 | `north-star.md` | The paper's story: the problem, what CoDe solves, the contributions claimed |
 | `research-objective.md` (this file) | Experiment design: principles, what each study must show, claim discipline, status and paper plan |
 | `problem_formulation.md` | Mathematics: definitions, variables and their names, each study's formulation |
-| `code_formulation.md` | Implementation: how the formulation is written as code |
 
 ## 1. Purpose
 

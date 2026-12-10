@@ -40,7 +40,7 @@ def shortfall_mm(need: float, have: float) -> float:
 
 def evaluation_report(e: Any) -> dict[str, Any]:
     """The problem formulation's quantities of one evaluation, as reported in
-    ``pareto.csv`` / ``seeds.csv`` (``code_formulation.md`` §7), whatever the
+    ``pareto.csv`` / ``seeds.csv`` (``tests/test_code_rules.py`` holds the columns), whatever the
     mechanism. The evaluation carries the shared fields (``poses``, ``q_max_rad``,
     ``ma_wc``, ``finger_length_mm``, the pads' lengths and rooms, ...)."""
 

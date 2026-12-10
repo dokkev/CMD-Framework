@@ -109,7 +109,7 @@ def resample_between(q_rad: np.ndarray, margins: Mapping[tuple[str, str], np.nda
     ``margins_at(q, pairs)``, for the pairs that could collide in them (a
     pair whose own neighbouring gaps sum to the travel or more cannot); the
     first step that collides inside lowers those pairs' gaps at its end to
-    the least found inside (``code_formulation.md`` §6).
+    the least found inside.
     """
 
     keys = list(margins)

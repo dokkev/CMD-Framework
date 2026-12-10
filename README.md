@@ -8,7 +8,7 @@ goal and claim discipline are in [paper-rss/SSoT/research-objective.md](paper-rs
 ```text
 cmd_framework/
 ├── paper-rss/         Keep in Touch (RSS 2027): its source of truth (SSoT/: north-star, research-objective,
-│                      problem_formulation, code_formulation; SSoT.md: how the manuscript is written), figures, reviews
+│                      problem_formulation; SSoT.md: how the manuscript is written), figures, reviews
 ├── paper-iros/        Stay in Touch (IROS 2027): its source of truth (SSoT.md), hypotheses, decisions, figures
 ├── docs/              decision log (decisions.md), playground (experimental/), legacy archive
 ├── report/            study reports and paper figures (report/figures/)

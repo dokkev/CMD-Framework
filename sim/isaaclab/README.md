@@ -242,7 +242,7 @@ with no convex-hull approximation. The preset then applies unchanged.
 ## Study 3 measurement (2026-11-22)
 
 `scripts/study3_measurement/` holds the simulation measurement behind contribution C2.3. It is defined in
-`paper-rss/SSoT/problem_formulation.md` A.6.4, and its code map is in `paper-rss/SSoT/code_formulation.md`. A cylinder is
+`paper-rss/SSoT/problem_formulation.md` A.6.4. A cylinder is
 held by both pads of each CFL redesign, loaded until the grasp gives way, and the change of that limit load under an
 interface change is compared with the reference hand O.
 

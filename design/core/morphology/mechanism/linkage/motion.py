@@ -43,7 +43,8 @@ from core.morphology.packaging.assembly import margins
 from core.morphology.packaging.hardware import MARGIN_TOLERANCE_MM
 
 TOUCH_MM = MARGIN_TOLERANCE_MM
-"""Gaps above ``-TOUCH_MM`` count as touching, not overlapping (``code_formulation.md`` §2)."""
+"""Gaps above ``-TOUCH_MM`` count as touching, not overlapping: the packaging's one tolerance
+(``tests/test_code_rules.py``)."""
 
 
 @dataclass(frozen=True)

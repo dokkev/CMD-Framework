@@ -140,7 +140,7 @@ class LinkageConfig:
     """The PIP servo's dorsal tilt as an input (the variable is held at it);
     ``None``: optimized within its bounds."""
     flexion_step_rad: float = math.radians(1.0)
-    """The uniform ``q_2`` grid step of the motion (``code_formulation.md`` §6)."""
+    """The uniform ``q_2`` grid step of the motion."""
     verify_step_rad: float = math.radians(0.05)
     """Flexion step the front is verified on."""
     coverage_of_infeasible: bool = True

@@ -54,7 +54,7 @@ MOTION_CONSTRAINTS = ("f_motion_deg", "gamma_range_deg", "ma_min")
 CONSTRAINT_NAMES = STATIC_CONSTRAINTS + MOTION_CONSTRAINTS
 UNSWEPT = 1.0e2
 TOUCH_MM = MARGIN_TOLERANCE_MM
-"""Gaps above ``-TOUCH_MM`` count as touching (``code_formulation.md`` §2)."""
+"""Gaps above ``-TOUCH_MM`` count as touching: the packaging's one tolerance (``tests/test_code_rules.py``)."""
 
 
 def segment_lengths(x: Sequence[float]) -> tuple[float, float]:
