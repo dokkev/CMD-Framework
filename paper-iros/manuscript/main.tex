@@ -116,9 +116,12 @@ The intrusions into the bars occur at 100--116$^\circ$ of PIP flexion, when the 
 while the median flexion over all steps is below 40$^\circ$. The linkage closes the gap between the pad ends in flexion,
 but its bars then lie on the object-facing side of the joint, outside the pads' envelope.
 
-\textbf{The policy depends on the soft contact.} Doubling the physics substeps alone keeps the contact model, the
-intrusions and the task. Stiffening the contact as well removes most intrusions, and the policy no longer walks the
-cylinder (Fig.~\ref{fig:audit}(c)). Task success alone does not establish that a trajectory is physically admissible.
+\textbf{The policy depends on the bars.} Doubling the physics substeps alone keeps the contact model, the intrusions
+and the task. Stiffening the contact as well removes most intrusions, and the policy no longer walks the cylinder
+(Fig.~\ref{fig:audit}(c)). Covering the bars with a thin elastomer sleeve, with the contact unchanged, degrades the same
+policy in proportion to the sleeve's thickness: it walks 516\,mm per episode on the original hand, 362 and 292\,mm with
+0.5 and 1\,mm sleeves, and nothing with 2\,mm, while extending the pads across the gap alone does not hinder it
+(530\,mm). Task success alone does not establish that a trajectory is physically admissible.
 
 \section{Why the Contact Model Gets These Contacts Wrong}
 \label{sec:mechanism}
@@ -184,14 +187,17 @@ discrete CFL and continuous surface in that order in every simulator: 32, 7.5 an
 simulator, and 53, 45 and 20$^\circ$ under Drake's point contact (Fig.~\ref{fig:surfaces}(c)). This holds for a stiff
 bridge. A silicone bridge sags under the object in the FEM reference, which a rigid-shaped bridge cannot represent.
 
-\textbf{Per object, the continuous surface changes the kind of error, not its occurrence.} In scripted tasks the stiff
-reference keeps spheres out of rigid parts in every design and task. In the training simulator, unrealistic contacts
-occur in 46\% of the squeeze and sweep runs for the revolute joint, 75\% for the knuckle and 88\% for the discrete CFL;
-for the continuous surface the share is 46\%, with fewer and shallower events (90th-percentile depth 2.1\,mm against
-2.4--2.9\,mm). Its unrealistic contacts are through-pad: under the pinch of a flexing finger the object sinks through
-the bridge or a pad into the link or bar behind it. Covering the bars with 2\,mm of elastomer halves the events and
-their depth, to 1.3 per run and 1.0\,mm. \dummy{Force-aware split into off-pad and through-pad, onset depth of
-pad-to-rigid handovers, 2\,mm pads (DUMMY until the reruns are analysed).}
+\textbf{Counted per object, continuity removes off-pad contact; through-pad contact remains.} We judge every pad
+contact of the training simulator against the FEM pad's compression at that contact's force, and split rigid contacts
+by whether a pad was over-compressed at the same time (Fig.~\ref{fig:surfaces}(d)). Under squeeze and sweep, the object
+leaves the pads for a rigid part in 75\% of the runs on the knuckle, 46\% on the revolute joint and 75\% on the
+discrete CFL; on the continuous surface in 21\%, and with the bars covered by 2\,mm of elastomer in none. These shares
+match how often the stiff reference's object touches rigid structure at all: off-pad contact is geometric, and only a
+continuous, covering surface removes it. Through-pad contact is not: the object sinks through a pad into the rigid part
+behind it in 46\% of the runs for the continuous surfaces, as for the revolute joint, and in 88\% with 2\,mm pads,
+because the training contact deepens in proportion to the load while a real pad stiffens. Pads are over-compressed in
+most runs of every design. In wrap and hook grasps at 75--90$^\circ$, the bars of the CFL leave the bridge's cover and
+off-pad contact returns for every uncovered design; covering the bars halves it.
 
 \section{Why the Crossed Four-Bar}
 \label{sec:cfl}
