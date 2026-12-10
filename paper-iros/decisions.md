@@ -23,3 +23,11 @@
 - **2026-12-09 — Counterfactual control added before claiming dependence:** substeps doubled with the contact unchanged.
 - **2026-12-09 — Review loop plateau at v1/v2 (mean 4.67).** All reviewers ask for the per-morphology RL (Fig. 5) and a
   policy retrained under stiff contact; both need GPU training and morphology assets (next block).
+- **2026-12-09 — Story stays the charter's (user: "예전에 내가 준 프롬프트").**
+  - The paper keeps the original directives: fixed hand, contact morphology as the lever, RQ1–RQ4, five figures.
+  - It does not become a morphology-plus-contact-calibration paper.
+  - Where the evening's results go:
+    - RQ1 (mechanism): off-pad vs through-pad.
+    - RQ2 (morphology): the joint-surface comparison and the full-hand cover OC (continuous pad = M3, covered bars).
+    - RQ3 (sensitivity to settings): the pad-only stiffening contact calibrated to the FEM pad (E12). It is not a second remedy.
+    - RQ4 (learning): the O vs OC policies.
