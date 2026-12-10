@@ -752,5 +752,46 @@ Two things stand out.
 - **The PIP region is entered in 78% of the episodes** (2.7 events per episode), and its events are the deepest
   (p50 1.62 mm). This is the number the PIP's joint surface should change: V1C and V1R follow.
 
-V1C, V1R, the ball and Baoding runs are queued; this section is completed as they finish.
+**V1C (continuous pad): the trained policy is a different gait, and it is worse.** Walked 306.8, 420.7, 467.6,
+488.9 mm after segments 1 to 4 (plateau at 4). Its own audit:
+
+| | any | off-pad | mcp | pip | palm | through-pad |
+|---|---|---|---|---|---|---|
+| episodes with an event | 100% | 100% | 100% | 100% | 0% | 100% |
+| events per episode | 17.0 | 15.4 | 9.9 | 12.1 | 0 | 13.7 |
+| event depth p50 (mm) | 4.49 | 4.31 | 3.92 | 3.21 | - | 3.86 |
+| event depth p90 (mm) | 7.59 | 7.44 | 7.00 | 7.14 | - | 7.19 |
+| share of steps | 63.4% | 59.0% | 28.6% | 49.0% | 0% | 52.3% |
+
+The cause is the policy, not the pad. V1's policy keeps the cylinder level on the three proximal pads (axis tilt out
+of the pad plane: p50 0.5 deg, p95 8.9 deg). V1C's policy rolls it tilted (p50 10.4 deg, p95 27.8 deg), so one end
+of the cylinder digs 6 to 13 mm into a proximal pad and the bone under it. The reward has no term for penetration or
+tilt, so nothing stops a seed from finding this gait; one seed per hand cannot say whether the hand invites it.
+
+**Same policy, other hand (cross-play).** Each released policy was run on both hands (same 64 reset seeds;
+`logs/stay_in_touch/walk_cross/`, data `report/SiT/data/walk_v1_v1c_cross_regions.json`). Walked distance and tilt
+are from the audit episodes.
+
+| hand | policy | walked (mm) | tilt p95 (deg) | pip: episodes | pip: events/ep | pip: step share | mcp: events/ep | through-pad: events/ep |
+|---|---|---|---|---|---|---|---|---|
+| V1 | V1's | 405 | 8.9 | 78% | 2.7 | 4.1% | 9.2 | 4.2 |
+| V1C | V1's | 400 | 6.9 | 66% | 1.8 | 2.6% | 8.9 | 3.1 |
+| V1 | V1C's | 132 | 23.4 | 100% | 9.3 | 37.8% | 6.4 | 9.6 |
+| V1C | V1C's | 373 | 27.8 | 100% | 12.1 | 49.0% | 9.9 | 13.7 |
+
+- **With V1's policy, the continuous pad lowers the PIP-region events and leaves the MCP alone.** Paired over the 64
+  episodes (bootstrap 95% interval of the per-episode difference, V1C minus V1): PIP events -0.97 [-1.63, -0.30],
+  PIP step share -1.6 points [-3.1, -0.2], through-pad events -1.17 [-2.05, -0.25]; MCP events -0.28 [-1.14, +0.61].
+  The MCP is the same geometry in both hands, so it is the control, and it does not move. The walked distance is the
+  same (405 and 400 mm).
+- **The policy changes the count far more than the hand does.** V1C's tilted gait gives 9 to 12 PIP events per
+  episode on either hand, and on V1 it walks a third of the distance (it leans on the extensions).
+
+What this supports: under one fixed controller, filling the PIP void removes about a third of the PIP-region events
+at no cost in the task. What it does not support: that a policy trained on the continuous hand makes fewer
+unrealistic contacts; here it makes more. Limits: one seed per hand, one policy per comparison, 64 episodes, and
+paired episodes share only the reset.
+
+Next: more seeds per hand (is the tilted gait a seed or the hand?), and the same cross-play for V1R when its run
+finishes. The ball and Baoding runs are queued.
 
