@@ -1143,3 +1143,66 @@ share of episodes by deepest rigid overlap, and through a pad; data
   finger, where the object's end lies: the object's own end edge on a pad (H15), not the hand's rigid parts.
 - Limits: MCP locked (the MCP cover sits on the MCP body and has not been moved against the proximal pad), one
   motion, eight conditions.
+
+## 30. What the object rests on: pads alone, or a pad and a rigid part at once; full-torque squeeze (2026-12-10)
+
+**Steps split by support** (user's question, 2026-12-10). Every live step of §25, the tilted runs, the bars and V1E's
+runs is put in one of three classes by what the object overlaps by more than 0.02 mm: pads only, a pad and a rigid
+part at once, a rigid part only. Data `report/SiT/data/grasp_cycle_support_classes.json` (the run sets differ per
+hand there; the table below uses the seven runs every hand has).
+
+Share of steps on a pad and a rigid part at once; in brackets the median of rigid depth / pad depth in those steps:
+
+| run | V1 | V1C | V1E | V1R |
+|---|---|---|---|---|
+| cylinder R 20 mm | 0% | 1% (0.44) | 0% | 59% (1.23) |
+| tips down, R 10 mm | 1% (0.04) | 0% | 0% | 96% (1.16) |
+| tips down, R 15 mm | 0% | 0% | 0% | 93% (1.31) |
+| tips up, R 10 mm | 81% (0.11) | 80% (0.11) | 0% | 81% (0.12) |
+| tips up, R 15 mm | 94% (0.31) | 94% (0.29) | 0% | 96% (0.30) |
+| bar 10 mm over the joint | 18% (0.53) | 0% | 0% | 27% (1.45) |
+| bar 20 mm over the joint | 1% (0.18) | 0% | 0% | 75% (1.08) |
+
+Over all runs of each hand: pads only / pad and rigid / rigid only = V1 68.5 / 19.6 / 1.9%, V1C 85.9 / 13.6 / 0.2%,
+V1E 99.5 / 0.0 / 0%, V1R 32.0 / 64.5 / 3.1% of the steps (the rest: no contact).
+
+- **The mixed support is a resting state, not a passing one.** Object speed p95 is 6 to 9 mm/s there against 20 to
+  30 mm/s on pads alone; rigid-only steps are the fast ones (p95 100 to 215 mm/s: transits and hits). On V1R the
+  object spends most of its time (59 to 96% of the steps) resting on a pad and the PIP servo housing together.
+- **In that state the simulator loads the rigid part like a pad.** On V1R the object sits 1.1 to 1.5 times as deep
+  in the housing as in the pad (both about 0.2 mm): the two share the load by the same contact stiffness. A real
+  housing does not yield, so it would carry the load and set the object's height, and the friction would be the
+  housing's (0.5 here) where the simulation still has the pad's 1.3 in the pair. The depth is small; what is wrong is
+  which surface carries the load.
+- Pad depth itself is not larger in the mixed state (p95 1.0 to 1.9 mm against 0.8 to 1.8 mm on pads alone).
+- V1E has no mixed state at all in its runs; V1C's is the MCP housing alone (tips up); V1's adds the void.
+
+**Full-torque squeeze** (`press_n=1000 close_max_s=3 hold_s=1 sync=1`: the fingers do not stop at touch; they close
+for 3 s on an object started over the PIP joint and hold 1 s; distal touch forces p95 26 to 77 N). 64 episodes each;
+share of episodes by deepest rigid overlap; data `report/SiT/data/grasp_squeeze_depth.json`. V1E-L is V1E with the
+bridge pads' friction at 0.5 (`CODE_CONTACT_BRIDGE_MU`, hypothesis 2 of §28):
+
+| object | hand | > 0.2 mm | > 0.5 mm | > 1 mm | deepest | through a pad | deepest pad overlap |
+|---|---|---|---|---|---|---|---|
+| bar 10 mm | V1 | 84% | 69% | 50% | 3.71 mm | 12% | 4.95 mm |
+| | V1C | 0% | 0% | 0% | 0.00 mm | 0% | 2.61 mm |
+| | V1E | 0% | 0% | 0% | 0.00 mm | 0% | 2.48 mm |
+| | V1E-L | 0% | 0% | 0% | 0.00 mm | 0% | 2.41 mm |
+| | V1R | 97% | 70% | 5% | 1.40 mm | 0% | 3.59 mm |
+| bar 20 mm | V1 | 5% | 2% | 0% | 0.68 mm | 20% | 6.93 mm |
+| | V1C | 0% | 0% | 0% | 0.00 mm | 2% | 4.08 mm |
+| | V1E | 0% | 0% | 0% | 0.00 mm | 2% | 4.02 mm |
+| | V1E-L | 0% | 0% | 0% | 0.00 mm | 2% | 4.11 mm |
+| | V1R | 100% | 38% | 17% | 3.05 mm | 0% | 3.69 mm |
+| cylinder R 10 mm | V1 | 98% | 81% | 19% | 1.47 mm | 3% | 4.89 mm |
+| | V1C | 0% | 0% | 0% | 0.00 mm | 0% | 2.28 mm |
+| | V1E | 0% | 0% | 0% | 0.00 mm | 0% | 2.47 mm |
+| | V1E-L | 0% | 0% | 0% | 0.00 mm | 0% | 2.96 mm |
+| | V1R | 100% | 50% | 2% | 1.03 mm | 3% (MCP) | 3.85 mm |
+
+- **Under the largest load the continuous pad still has no rigid overlap** (V1C and V1E: 0 of 384 episodes), and
+  through-pad stays at the one marginal case (20 mm bar, 2%, 4.0 to 4.1 mm).
+- **The void is the worst under load**: half the episodes over 1 mm with the 10 mm bar, and through a pad in 12 to
+  20% (up to 6.9 mm), a quarter of the 10 mm bar episodes ending early.
+- **Hypothesis 2 is not supported here**: lowering the crease's friction changes nothing measurable (deepest pad
+  overlap 2.4 to 4.1 mm with or without). The object is held between the two pad faces, not in the crease.
