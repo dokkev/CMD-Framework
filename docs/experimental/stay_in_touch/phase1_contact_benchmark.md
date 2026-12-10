@@ -798,6 +798,24 @@ events are light touches of the MCP servo housing (61% of episodes, 1.2 events p
 0.4% of steps); through-pad in 9% of episodes. With no PIP events in V1 this task cannot show a difference at the
 PIP; it stays as a check that V1C and V1R do not add events.
 
+**Ball rolling, V1C, and cross-play.** V1C walked 105.7, 155.0, 194.6, 216.2, 229.6 mm after segments 1 to 5.
+Data `report/SiT/data/ball_v1_v1c_cross_regions.json`; walked distance from the audit episodes.
+
+| hand | policy | walked (mm) | mcp: episodes | mcp: events/ep | pip: episodes | through-pad: episodes | share of steps with any event |
+|---|---|---|---|---|---|---|---|
+| V1 | V1's | 151 | 61% | 1.2 | 0% | 9% | 0.5% |
+| V1C | V1's | 16 | 19% | 0.2 | 0% | 0% | 0.1% |
+| V1 | V1C's | 6 | 47% | 0.8 | 8% | 27% | 0.4% |
+| V1C | V1C's | 218 | 100% | 6.8 | 3% | 89% | 3.3% |
+
+- The cross-play does not hold here: each policy moves the ball 6 to 16 mm on the other hand, so the off-diagonal
+  rows count events of a ball that barely moves and compare nothing.
+- On its own policy V1C again has more events than V1 (MCP servo touches 6.8 against 1.2 per episode, through-pad
+  in 89% against 9% of episodes), all shallow (depth p50 0.37 mm), while rolling the ball 44% farther. As in the
+  walk, the events follow what the policy does, and the PIP region is nearly untouched in both hands.
+
+The ball task gives no evidence for or against the continuous pad at the PIP.
+
 Next: more seeds per hand for the walk (is the tilted gait a seed or the hand?; seeds 21 and 22 queued), and the
 same cross-play for V1R when its run finishes. Ball V1C, V1R and the Baoding runs are queued.
 
