@@ -1,7 +1,7 @@
 # Outline (Stage 1)
 
 Venue: RSS (≈8 pages + references; check this year's CfP). Scope: Studies 0–2, computational only.
-Inputs: `raw_materials/idea_sparse.md`, `raw_materials/experimental_log.md`, `lit_review/`.
+Inputs: the first idea and experimental log (`raw_materials/`, removed 2026-12-10; in git history), `lit_review/`.
 
 Working title: **Keeping the Contact Faces Still: Joint Architecture and Contact-Centric Kinematics
 for Swappable Finger Contact Interfaces**

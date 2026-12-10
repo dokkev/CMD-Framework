@@ -7,7 +7,7 @@ instead of its Gemini/OpenAI backend; no project material is sent to an external
 
 | Stage | Output | Status |
 |---|---|---|
-| 0. Raw materials | `raw_materials/idea_sparse.md`, `raw_materials/experimental_log.md` | done |
+| 0. Raw materials | `orchestra/idea.md`, `orchestra/experimental_log.md` (the first inputs, `raw_materials/`, were removed 2026-12-10) | done |
 | 1. Outline | `outline.md` | done |
 | 2. Literature review | `lit_review/refs.bib` (copied to the manuscript repo as `references.bib`), `lit_review/related_work_notes.md` (each entry web-verified) | done |
 | 3. Section writing | manuscript repo `dokkev/ContactCentricDesign-RSS2027` (Overleaf GitHub sync) | first draft, all sections |
