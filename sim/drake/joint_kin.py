@@ -16,6 +16,7 @@ planar pose (x, z mm, angle rad) at q. Pure numpy.
 from __future__ import annotations
 
 import math
+import os
 from functools import lru_cache
 
 import numpy as np
@@ -170,7 +171,8 @@ def place(shape_quad, pose):
 
 
 # ----------------------------------------------------------------------------------------- scripted task (shared)
-T_SETTLE, T_CYCLE = 0.3, 2.0
+T_SETTLE = 0.3
+T_CYCLE = float(os.environ.get("JOINT_T_CYCLE", "2.0"))  # s: the flex cycle (speed condition)
 T_END = T_SETTLE + T_CYCLE + 0.3
 Q_MAX = 60.0
 # scripted tasks: q 'cycle' (0 -> qmax -> 0 over T_CYCLE) or 'close' (0 -> qmax over T_CLOSE, then held); the object's

@@ -481,3 +481,28 @@ Drake reference, spheres: 0 for every design and task.
   - It did not learn (walked 1.6 mm after 200 iterations; O's seeds reach 420–480 mm).
   - It is archived as `walk_cover_v1_ridge`.
 - OB and OC are now trained under O's protocol (`scripts/stay_in_touch/run_walk_hand.sh`).
+
+## 16. Through-pad contact is a MuJoCo pinch artifact at the crease, not load and not speed (2026-12-09)
+
+Squeeze and sweep, MJWarp, 4 mm pads, silicone allowance (`joint_task_realism.py`). Tags: `_padtpu` uses the
+pad-only stiffening contact; `_cyc1.0` / `_cyc4.0` use flex cycles of 1 and 4 s (default 2 s, `JOINT_T_CYCLE`).
+
+| design | through-pad runs: training | pad-only TPU contact (E12) | cycle 1 s | cycle 4 s | off-pad (all conditions) |
+|---|---|---|---|---|---|
+| rev | 46% | 42% | 38% | 50% | 42–46% |
+| cfl | 92% | 88% | 62% | 75% | 71–75% |
+| cfl_cont | 46% | 46% | 46% | 42% | 21% |
+| cfl_cover | 46% | 46% | 42% | 42% | 0% |
+
+- **The pad-only stiffening contact changes nothing in the tasks.** It is calibrated to the FEM curve and is stable in static presses (§14, `mj_pad_stiffening.py`). Pad contact forces in the tasks are mostly below 6 N (15–25 N in under 1% of contacts), where the calibrated and training curves coincide.
+- **The flex speed changes nothing either.** Through-pad events are not an approach overshoot (v τ).
+- **Where they occur.** The through-pad samples sit where a pad's end lies directly in front of a rigid part:
+  - cfl_cont: the bar behind the distal pad's proximal end (409 of 748) or the last bridge capsule;
+  - rev: the housing behind the distal pad (263 of 407);
+  - cfl_cover: through the bar's sleeve (182 of 222).
+  - The pad overlap there is 1.6–2.5 mm (median) at only 2–4 N per contact. Relaxation (Eq. 1) gives about 0.4 mm at that force.
+- **The stiff Drake reference never shows it.** With the same pad stiffness (1e4 N/m) its sphere overlaps a pad by at most 0.9 mm in any run, for every design.
+- **Conclusion.**
+  - Through-pad is a training-simulator artifact of pinching at the crease, where a pad end and the rigid part behind it close on the object together. Its mechanism inside MuJoCo is open (E16).
+  - The fix is plausibly geometric: no rigid part directly behind a pad end, or a cover thicker than the artifact's depth. Contact calibration does not help.
+  - Off-pad contact is unchanged by the contact and speed conditions: 21% continuous, 0% covered.

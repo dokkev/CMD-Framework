@@ -82,7 +82,9 @@ Does the morphology effect survive changes of the simulation, and what does the 
 
 | # | Factor | Status |
 |---|---|---|
-| 3.1 | Pad-only contact that stiffens with depth, calibrated to the FEM pad (solimp width ≈ thickness, dmax 0.9999): through-pad and stability in the section tasks | static calibration done (log-RMS 0.24–0.27, no chatter); task runs (E12) running |
+| 3.1 | Pad-only contact that stiffens with depth, calibrated to the FEM pad (solimp width ≈ thickness, dmax 0.9999): through-pad and stability in the section tasks | static calibration matches (log-RMS 0.24–0.27, no chatter); in the tasks no change (§16): pad forces stay below the curves' crossover |
+| 3.1b | Flex speed (cycle 1 / 2 / 4 s) | no change in through-pad or off-pad (§16) |
+| 3.1c | Through-pad mechanism: a MuJoCo pinch at the crease (pad end + rigid behind), absent in the stiff reference | open (E16); geometric remedies to test: gap between pad end and rigid, thicker cover |
 | 3.2 | Rigid-part stiffness (solimp d, τ): no fix (chatter / NaN) | done (§9, §11) |
 | 3.3 | Time step and substeps | audit counterfactual (2× substeps keeps intrusions); section effort sweep (§7 / v3 Fig. 4) |
 | 3.4 | Pad thickness 4 vs 2 mm | done: off-pad unchanged, through-pad 46 → 88% |
