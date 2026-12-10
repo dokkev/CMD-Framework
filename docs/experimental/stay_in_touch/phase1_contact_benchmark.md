@@ -435,3 +435,49 @@ Drake reference, spheres: 0 for every design and task.
 - **Covering the bars halves the events and the depth** (1.3 vs 3.2 events per run; p90 1.0 vs 2.1 mm). It cannot lower the share of runs: any pinch still reaches some rigid part through 2–4 mm of material.
 - **The defensible claim:** a continuous, enveloping pad turns the training simulator's unrealistic contacts from exposed rigid contacts (direct hits, deepest, most frequent with a knuckle) into through-pad overshoots. These are shallower and fewer, and they scale with the elastomer thickness.
 - **What would cure the through-pad overshoots:** thicker cover or MuJoCo contact tuning (stiffer solimp on the cover only, §9). No geometry change alone does it.
+
+## 15. Off-pad vs through-pad with a force-aware pad allowance; the hand cover meets a learned policy (2026-12-09)
+
+**Metric (`sim/drake/joint_task_realism.py`).**
+- MJWarp now logs every object contact's depth, normal force and part class (`mjw_joint_task.py`).
+- A pad, bridge or sleeve contact is unrealistic when it is deeper than the FEM pad compresses at that force, by more than 0.1 mm.
+  - The FEM compression is a·F^b, fitted per material (silicone, TPU) and object on the 4 mm FEM pad's face.
+  - It is scaled with the layer's thickness and capped at 75% of it.
+  - It includes Drake's fixed 0.18 mm contact layer, so it is a generous allowance.
+- A rigid-part contact is unrealistic when it is deeper than 0.1 mm. It is then split by what happened to the pad at the same sample:
+  - **off-pad:** no pad is over-compressed, so the object left the pads' cover;
+  - **through-pad:** a pad is over-compressed, so the object went through it.
+- The Drake stiff reference gives how often the object really touches rigid structure.
+
+**Squeeze and sweep, 4 mm pads, silicone allowance (TPU in brackets).**
+
+| | off-pad rigid contact (runs) | Drake: rigid touched (runs) | through-pad (runs) | unrealistic pad compression (runs) |
+|---|---|---|---|---|
+| pad-rigid-pad (knuckle) | 75% (71%) | 75% | 71% (75%) | 75% (88%) |
+| pad-void-pad (rev) | 46% (42%) | 50% | 46% (54%) | 75% (88%) |
+| pad-void-pad (cfl) | 75% (67%) | 75% | 92% | 100% |
+| pad-pad-pad (cfl_cont) | **21% (12%)** | 21% | 46% | 100% |
+| pad-pad-pad + covered bars | **0%** | 0% | 46% | 100% |
+
+- **Off-pad contact is geometric.** MJWarp's off-pad share follows the reference's rigid-touch share design by design: the object really reaches the rigid part. A continuous surface cuts it to about a fifth, and covering the bars removes it.
+- **Through-pad and pad over-compression are not geometric.** Every design over-compresses pads in most runs; the training contact is linear in F while a real pad stiffens.
+  - Through-pad stays at 46% for the continuous surfaces, the same as the plain revolute.
+  - It rises to 88% with 2 mm pads (off-pad unchanged: 12–25% continuous, 0% covered).
+- **Wrap and hook at 75–90°:**
+  - Off-pad contact is 100% for every discrete surface and 94–100% for `cfl_cont`: the run_004 bar leaves the bridge's cover.
+  - Covering the bars brings it to 50%.
+
+**Zero-shot: hand O's walk policy (seed 20) on the cover variants (MJWarp, 1024 episodes).**
+
+| hand | walked (mm) | dropped |
+|---|---|---|
+| O | 516 | 2.3% |
+| OB (pads extended across the gap, face flush with the domed pad ends) | 530 | 0.6% |
+| OC with 0.5 / 1 / 2 mm bar sleeves | 362 / 292 / −13 | 8.2 / 8.4 / 28% |
+
+- Extending the pads does not hinder the walk; it drops the cylinder less often.
+- Sleeving the bars degrades the policy monotonically with the sleeve's thickness. O's policy uses the bars, consistent with the audit's link intrusions at 100–116° (§12 of the audit notes, H1').
+- The first OC run is void: its bridge sat at the pads' nominal face height and left a 1 mm ridge at the domed pad ends.
+  - It did not learn (walked 1.6 mm after 200 iterations; O's seeds reach 420–480 mm).
+  - It is archived as `walk_cover_v1_ridge`.
+- OB and OC are now trained under O's protocol (`scripts/stay_in_touch/run_walk_hand.sh`).
