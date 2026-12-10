@@ -38,7 +38,8 @@ FINGERS = ("index", "middle", "ring")
 BAR_H, PIN_R = 6.0e-3, 4.0e-3
 DRIVER_Y, DRIVER_T, COUPLER_T = 8.0e-3, 3.0e-3, 4.0e-3
 L_PROX, L_DIST, CROWN = 11.0e-3, 11.0e-3, 1.0e-3
-ARC_SEGMENTS = 6
+ARC_SEGMENTS = 1  # boxes per plate (the chord): 2, 3 and 6 per plate ran out of GPU memory at 4096 environments
+# (MJWarp sizes its narrowphase buffers by geom pairs x worlds); the bow is in the kinematics plot and the exposure analysis
 SEEDS = ROOT / "design/output/linkage/config/convergence/portfolio_001/seeds.csv"
 
 

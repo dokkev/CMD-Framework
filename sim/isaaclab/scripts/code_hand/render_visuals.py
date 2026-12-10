@@ -63,6 +63,7 @@ def main(argv=None) -> int:
     parser.add_argument("--view", choices=("side", "side_driver", "overview", *HAND_VIEWS), default="side")
     parser.add_argument("--size", type=int, nargs=2, default=(960, 800))
     parser.add_argument("--collision", action="store_true", help="also draw the collision shapes (file suffix _col)")
+    parser.add_argument("--collision-only", action="store_true", help="draw only the collision shapes (suffix _colonly)")
     args = parser.parse_args(argv)
 
     import pyglet
@@ -102,7 +103,9 @@ def main(argv=None) -> int:
         model.joint_X_p.assign(x_p)
     viewer = newton.viewer.ViewerGL(width=args.size[0], height=args.size[1], headless=True)
     viewer.set_model(model)
-    viewer.show_collision = bool(args.collision)
+    viewer.show_collision = bool(args.collision or args.collision_only)
+    if args.collision_only:
+        viewer.show_visual = False
     if hand_view is not None:
         roll = hand_view["rpy"][0]
         rot = np.array([[1.0, 0.0, 0.0], [0.0, math.cos(roll), -math.sin(roll)], [0.0, math.sin(roll), math.cos(roll)]])
@@ -142,7 +145,7 @@ def main(argv=None) -> int:
             viewer.end_frame()
         path = out_dir / (f"newton_{stem}_{args.view}.png" if hand_view is not None else
                           f"newton_{stem}_pip{q:g}{'' if args.view == 'overview' else '_' + args.view}"
-                          f"{'_col' if args.collision else ''}.png")
+                          f"{'_colonly' if args.collision_only else '_col' if args.collision else ''}.png")
         Image.fromarray(viewer.get_frame().numpy()).save(path)
         print(path)
     viewer.close()
