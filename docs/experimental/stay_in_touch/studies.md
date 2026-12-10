@@ -24,14 +24,14 @@ The analytic core: each item is an equation or an argument plus the measurement 
 | 0.1 | Soft-constraint relaxation sets the depth, for pads and rigid parts alike | r = (1−d)/d² · d_max² τ² ζ² Â F; approach peak ≈ v τ | single contacts to 1e-3 mm; audit contacts median ratio 1.00 (§7, H13) |
 | 0.2 | A rigid part cannot be both stiff and stable in MuJoCo | τ ≥ 2Δt (refsafe); d → 1 removes the constraint's damping (a1 = (1−d)a0 + d·aref), so the contact rebounds and chatters | tc < 2dt diverges; d 0.9999 NaN in the hand; stiff housing chatters at ±50–100 mm/s (§9, mjw_housing_chatter.py, H21) |
 | 0.3 | An implicit convex solver can hold rigid contact (the reference) | SAP's near-rigid regularization caps stiffness by Δt; off: k acts | 0.20 mm at 5 N regardless of k (default) vs 10 µm at 1e6, 0.1 µm at 1e8 (§11–12) |
-| 0.4 | A pad-to-rigid handover is born deep | a new rigid contact inherits the pad's relaxation depth r_pad(F); a momentary loss adds (F/m)Δt² | loss overshoot 3.3–3.9 vs 3.47 mm predicted (§8, H16); onset-depth analysis (E11, open) |
+| 0.4 | Rigid contacts are born deep, direct (off-pad) hits deepest | a new contact sinks for about one time constant before the constraint acts; a momentary loss adds (F/m)Δt²; a handover from a pad is not deeper (refuted) | onset p50 0.45–0.70 mm direct vs 0.11–0.36 handover vs 0.003–0.017 mm reference (§17); loss overshoot 3.3–3.9 vs 3.47 mm (§8, H16) |
 | 0.5 | Edges flip the normal | EPA/MTV gives the minimum-translation direction, which jumps at a pad end or a box edge; a cylinder parallel to an edge gets a non-separating normal | joint-zone force-direction errors (§11); Drake cylinder–edge overlap independent of k (§14, H22) |
 | 0.6 | Real pads stiffen; the training contact does not | real pad: sink ≈ a F^b with b ≈ 0.5–0.64 (thin bonded layer, bottoming); training: linear beyond the solimp width; they cross at a few newtons | FEM curves (§15); MJWarp 0.59 mm at 5 N vs TPU 0.42, silicone 1.27 |
 | 0.7 | Continuity condition | along any object path over the joint the interface must be C0 (no void or rigid at the surface) and its normal near-continuous (G1); off-pad contact needs a C0 break | crease-approach exposure (§13, §14) |
 | 0.8 | A fixed axis cannot be continuous cheaply; the CFL can | fixed axis: gap ≥ 2t tan(q/2) (Keep in Touch Eq. 1, cited) or a knuckle at the surface; CFL: pole near the pads, gap closes with q | rev 27.7 mm vs CFL 21.7 → 8.4 mm (prototype), hand O 11.4 → 1.5 mm (§11, §13) |
 | 0.9 | A short gap makes a bridge practical | sag δ = F L³ / (192 E I) and the strain of following the CFL's relative pad motion | silicone over 22 mm sags to the bar; TPU 0.4 mm; folded strip halves the strain (§11, design/…/bridge_elastica.py) |
 
-Open: E11 (onset depth of pad-to-rigid handovers vs direct approach), one figure that gathers 0.1/0.2/0.4/0.6.
+Open: one figure that gathers 0.1/0.2/0.4/0.6.
 
 ## SiT Study 1: three joint surfaces (planar section)
 

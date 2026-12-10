@@ -24,7 +24,8 @@ import numpy as np
 import joint_geometry as J
 
 N_CAPS = 12
-COVER = 2.0  # mm: the elastomer sleeve of ``cfl_cover`` on the bar and the pin housings
+COVER = float(os.environ.get("JOINT_COVER_MM", "2.0"))  # mm: the sleeve of ``cfl_cover`` on the bar and the housings
+SETBACK = float(os.environ.get("JOINT_LINK_SETBACK_MM", "0.0"))  # mm: links stop short of the pad's joint end
 BASE = {"cfl_cover": "cfl_cont"}  # cfl_cover = the continuous pad plus the sleeves (hand OC's cover, section 13)
 LINK_T = 6.0  # mm: the phalanx (rigid) under each pad, as long as the pad
 
@@ -99,6 +100,12 @@ def parts(design):
     for sl in S0.slabs:
         if sl.kind == "pad":
             a, b = sl.face[0] + sl.thick[0] * sl.normal[0], sl.face[-1] + sl.thick[-1] * sl.normal[-1]
+            if SETBACK > 0:  # the joint-side end: pad_l's last point, pad_r's first
+                u = (b - a) / np.linalg.norm(b - a)
+                if sl.name == "pad_l":
+                    b = b - SETBACK * u
+                else:
+                    a = a + SETBACK * u
             out.append((sl.name.replace("pad", "link"), "rigid", "world" if sl.name == "pad_l" else "distal",
                         ("quad", J._quad(a, b, sl.normal[0], sl.normal[-1], LINK_T, LINK_T))))
     for name, c, r in S0.circles:

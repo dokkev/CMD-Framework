@@ -506,3 +506,16 @@ pad-only stiffening contact; `_cyc1.0` / `_cyc4.0` use flex cycles of 1 and 4 s 
   - Through-pad is a training-simulator artifact of pinching at the crease, where a pad end and the rigid part behind it close on the object together. Its mechanism inside MuJoCo is open (E16).
   - The fix is plausibly geometric: no rigid part directly behind a pad end, or a cover thicker than the artifact's depth. Contact calibration does not help.
   - Off-pad contact is unchanged by the contact and speed conditions: 21% continuous, 0% covered.
+
+## 17. Onset depth of rigid contacts: direct hits start deepest; every MJWarp rigid contact starts far deeper than the reference (2026-12-09)
+
+`sim/drake/joint_task_onset.py`, MJWarp scripted tasks (per-contact logs). A rigid-contact event's onset depth is its depth at the first sample, about 4 ms after the contact appears. Events are split by whether the object was on a pad in the sample before.
+
+| | handover events (from a pad), onset p50 / p90 | direct events, onset p50 / p90 | Drake stiff reference, onset p50 / p90 |
+|---|---|---|---|
+| squeeze / sweep, 4 mm | 0.11–0.23 / 0.39–0.63 mm | **0.45–0.56 / 0.70–0.82 mm** | 0.003 / 0.020 mm |
+| wrap / hook | 0.24–0.36 / 0.45–0.82 mm | **0.40–0.70 / 0.73–1.38 mm** | 0.017 / 0.19 mm |
+
+- **The "handover is born deep" hypothesis (SiT 0.4) is not supported.** A rigid contact reached from a pad starts shallower than one hit directly. The object comes off a pad slowly and is still partly carried by it.
+- **Direct hits, the off-pad contacts, start deepest.** In the training simulator every rigid contact starts 30–150× deeper than in the stiff reference. The constraint resolves within its time constant, so a contact has already sunk that deep by the first sample after it appears.
+- SiT 0.4 is restated: rigid contacts in the soft-constraint model are born deep at the approach speed. Off-pad direct hits are the worst case.
