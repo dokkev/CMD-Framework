@@ -8,7 +8,7 @@ Hands (``rotate_cube.grasp.HANDS``), every CoDe v1 variant with the same palm pa
 under the heel, x -64..24 mm, y -62..12 mm, palmar face at z -21.5 mm, recessed where the digits' base segments sweep;
 ``scripts/stay_in_touch/palm_clearance.py``): ``V1`` (M0: discrete pads, ``code_v1.json``)
 and ``V1S`` (M3: the pads extended over the joints and pad-class PIP servo colliders, ``code_v1_skin.json``), and ``V1R``
-(pad-rigid-pad: a revolute PIP under a rigid knuckle flush with the pads, ``code_v1_rev.json``). No linkage collision
+(pad-rigid-pad: 2R-DD fingers, a revolute PIP with its servo housing on the joint, ``code_v1_rev.json``). No linkage collision
 in any.
 
 Design choices (kept simple):

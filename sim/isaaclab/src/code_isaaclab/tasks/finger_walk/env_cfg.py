@@ -183,8 +183,8 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
         rot = np.asarray(r).reshape(3, 3)
         sx = 1.0
         if self.hand_key in ("V1", "V1C", "V1R"):  # Stay in Touch: CoDe v1's proximal pad is shorter than O's (44 mm):
-            # the start range and the targets scale with it, so the targets keep their place on the pad (V1, V1C and
-            # V1R alike: V1R's proximal pad is V1's, its distal phalanx 6 mm farther out)
+            # the start range and the targets scale with where it ends, so the targets keep their place relative to
+            # the pad's end (V1 and V1C 39.8 mm: 0.905; V1R, the 2R-DD's pad from 9.5 to 38.9 mm: 0.884)
             sx = float(json.loads(Path(desc_path).read_text())["pads"]["proximal_end_mm"]) / 44.0
         start_x = tuple(v * sx for v in START_X_M)
         targets = tuple(v * sx for v in TARGETS_M)

@@ -94,10 +94,19 @@ prior work's hand: its audit motivates the study, and its M0/M1/M3 results below
   |---|---|---|
   | V1 (M0) | pad-void-pad | CoDe v1 as built: discrete pads on the CFL |
   | V1C / V1S (M3) | pad-pad-pad | pads extended over the joint (V1S: also elastomer on the servo housings) |
-  | V1R | pad-rigid-pad | fixed-axis PIP with a rigid knuckle flush with the pads (SiT 1's `rev_knuckle` rule) |
+  | V1R | pad-rigid-pad | 2R-DD fingers: fixed-axis PIP with its rigid servo housing on the joint, proud of the pad faces; pads as the 2R-DD's native design at 4 mm pad height and 120 deg |
+
+  Pad coverage of the two fingers:
+
+  | Finger | Pads l_p + l_d (mm) | L_f (mm) | (l_p + l_d) / L_f | Design C-bar |
+  |---|---|---|---|---|
+  | CoDe v1 (CFL) | 39.8 + 29.4 | 90.9 | 0.761 | 0.666 |
+  | 2R-DD (V1R) | 29.4 + 30.0 | 90.0 | 0.660 | 0.709 |
+
+  The C-bar values come from different rule sets (prototype and study) and are not a mechanism comparison.
 
   Common to all: no linkage collision; a palm pad with a rectangular void for the thumb; PIP and MCP-flexion servo
-  colliders (V1R: MCP only, its knuckle is the PIP servo's housing).
+  colliders (V1R: the PIP servo housing sits on the joint).
 
 ## SiT Study 3: sensitivity (RQ3)
 

@@ -56,7 +56,7 @@ HANDS["V1"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_
 HANDS["V1C"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_cont.json"
 HANDS["V1R"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_rev.json"
 """CoDe v1 (the prototype, pivot 8 mm, e = 0; driver links both sides, coupler in the middle), its continuous-pad
-variant and V1R (pad-rigid-pad: the PIP a fixed-axis revolute joint under a rigid knuckle flush with the pads), written
+variant and V1R (pad-rigid-pad: 2R-DD fingers, the PIP a fixed-axis revolute joint with its servo housing on it), written
 by ``scripts/stay_in_touch/make_v1_hand.py``."""
 HANDS["V1S"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_skin.json"
 """CoDe v1 with the elastomer skin (palm shell pad, bridge pads, link sleeves, pad-class PIP servo colliders), the
