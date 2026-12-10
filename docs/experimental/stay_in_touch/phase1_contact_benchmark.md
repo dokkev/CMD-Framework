@@ -312,3 +312,52 @@ Figure: `report/stay_in_touch/figures/joint_final.png`. Data: `report/stay_in_to
   rigid overlap grows from 7.9 to 9.3 mm, with velocity spikes of 1.3–1.7 m/s. CFL grows from 0.61 to 2.46 mm
   (cause not identified; wedging suspected). Continuous stays 0 in every setting.
   (`mjw_joint_traverse_housing.json`)
+
+## 12. Unrealistic contact during a scripted task: pad-rigid-pad vs pad-void-pad vs pad-pad-pad (2026-12-09)
+
+**Designs.**
+- **pad-rigid-pad:** `rev_knuckle`, the revolute joint's housing (r 8 mm) flush with the faces.
+- **pad-void-pad:** `rev` (27.7 mm void at q 0) and `cfl` (21.7 mm, closing with flexion).
+- **pad-pad-pad:** `cfl_cont`.
+
+**Scene** (`sim/drake/joint_kin.py`, the run_004 poses interpolated as rigid motions).
+- Every pad sits on a rigid link 6 mm thick, the phalanx.
+- The distal phalanx (pad, link, pin housing B), the bar and the 12 bridge capsules are bodies held at servo
+  stiffness: Isaac Lab's XM335, K_q 5 N m/rad, D_q 0.08, armature 0.0031 kg m², reflected to a 20 mm lever, with the
+  commanded velocity fed forward.
+- The finger flexes 0 → 60 → 0° in 2 s, so a pinched object loads the servo instead of being crushed by a kinematic
+  drive. An earlier kinematic drive crushed pinched objects through everything in both simulators.
+- The frictionless object (sphere R10, cylinder R15, cube edge-down 20) is pressed at 1 or 5 N. It is either held by
+  a spring at end / quarter / middle, or swept across the joint during the flexion. That makes 24 runs per design and
+  simulator.
+
+**Simulators.**
+- **Drake (`joint_task.py`):** point contact with SAP. Pads at 1e4 N/m, the training pads' effective stiffness
+  (0.59 mm at 5 N). Rigid parts and the object at 1e7 N/m with the near-rigid threshold off.
+- **MJWarp (`mjw_joint_task.py`):** the training contact model on every geom.
+- **Checker:** `joint_kin.contact_depths` runs on each simulator's own logged body poses.
+- **Drake rigid parts must be boxes.** A sphere on a `Convex` corner gave 1–2 mm depth at 3–7 N. Rectangles are now
+  boxes in both simulators. §11's rigid parts were already boxes and cylinders.
+
+**Results** (`report/stay_in_touch/data/joint_task.json`, `joint_task_analyze.py`):
+
+| | Drake reference: time with rigid overlap > 0.1 mm | MJWarp: same | MJWarp: rigid exposed at the surface | MJWarp: through a pad or bridge | MJWarp peak object speed p90 (Drake) |
+|---|---|---|---|---|---|
+| pad-rigid-pad (`rev_knuckle`) | 0.6% | **44.8%** | 43.8% | 1.0% | 0.24 m/s (0.07) |
+| pad-void-pad (`rev`) | 0.3% | 20.8% | 20.2% | 0.7% | **0.48** (0.09); 1 run escaped through the joint |
+| pad-void-pad (`cfl`) | 0.5% | 28.5% | 26.5% | 2.0% | 0.32 (0.13) |
+| pad-pad-pad (`cfl_cont`) | 0.3% | **4.9%** | 3.3%* | 1.6% | 0.26 (0.10) |
+
+\* `cfl_cont` exposes no rigid part. These samples go through the 2.5 mm bridge (capsules, radius 1.25 mm, below the
+1.9 mm through-pad threshold).
+
+- **The reference stays out of rigid parts** in about 99.5% of samples for every design: rigid overlap p90 ≤ 0.09 mm.
+- **MJWarp is in nonphysical rigid overlap 4–9× more often with a discrete joint than with the continuous pad.** The
+  pad-rigid-pad knuckle is worst: the object rides on a rigid surface that the training contact makes as soft as a
+  pad.
+- **The worst cases are alike** (p90 of the per-run maximum 2.2–3.0 mm; the checker saturates at a part's half
+  thickness, 2 mm for pads and 3 mm for the bar). With a pinch at full flexion, MJWarp's pad relaxation lets the
+  object reach the rigid parts behind a pad in every design, the continuous one included. A continuous surface
+  removes exposed rigid parts. It does not remove the relaxation through a pad under high load (H1'').
+- **Path deviation from Drake** (median / p90 of the per-run maximum) does not favour the continuous pad:
+  knuckle 1.3 / 3.8, rev 2.3 / 8.2, cfl 3.6 / 4.5, cfl_cont 3.4 / 4.0 mm. Pad overlap under the pinch dominates it.

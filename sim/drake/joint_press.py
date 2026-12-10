@@ -27,6 +27,7 @@ import argparse
 import itertools
 import json
 import math
+import os
 import time
 from multiprocessing import Pool
 from pathlib import Path
@@ -44,6 +45,10 @@ D_N, D_T = 20.0, 40.0
 MASS = 0.03
 FEM_RES_MM = 1.5  # two cells through the 3 mm pad
 FEM_TIME_STEP = 2.0e-3  # two_pad_fem.py: within 4 % of 1 ms
+# rigid parts (housings, bar, object): point stiffness, and SAP's near-rigid threshold (Drake default 1.0 caps the
+# effective stiffness by dt: 0.20 mm at 5 N whatever the stiffness; 0 lets the stiffness act, 10 um at 1e6)
+RIGID_K = float(os.environ.get("JOINT_RIGID_K", "1e6"))
+NEAR_RIGID = float(os.environ.get("JOINT_NEAR_RIGID", "1.0"))
 NU_FEM = 0.45  # linear tetrahedra lock near incompressibility; 0.45 (see the validation in the report)
 MATERIALS = {"silicone": (2.94e5, NU_FEM), "tpu": (26.0e6, NU_FEM)}  # E (Pa), nu: LUMO-like silicone; printed TPU 95A  # the prototype's face-end separation at q (mm; section 3)
 
@@ -92,10 +97,11 @@ def run(task) -> dict:
     b = DiagramBuilder()
     plant, sg = AddMultibodyPlantSceneGraph(b, FEM_TIME_STEP if model == "fem" else TIME_STEP)
     plant.set_discrete_contact_approximation(DiscreteContactApproximation.kSap)
+    plant.set_sap_near_rigid_threshold(NEAR_RIGID)
     plant.set_contact_model(ContactModel.kHydroelasticWithFallback if model in ("hydro", "fem") else ContactModel.kPoint)
     nofric = CoulombFriction(0.0, 0.0)
 
-    def rigid_props(stiff=1e6):
+    def rigid_props(stiff=RIGID_K):
         pr = ProximityProperties()
         if model in ("hydro", "fem"):
             AddRigidHydroelasticProperties(resolution_hint=0.5 * MM, properties=pr)

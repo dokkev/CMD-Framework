@@ -169,12 +169,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path("logs/stay_in_touch/mjw_joint_press.json"))
     ap.add_argument("--traverse", action="store_true")
+    ap.add_argument("--variants", nargs="+", default=list(J.DESIGNS))
     ap.add_argument("--housing_stiff", action="store_true", help="traverse with a stiffer contact on the housing only")
     args = ap.parse_args()
     wp.init()
     if args.housing_stiff:
         rows = []
-        for variant, q, obj, force, hous in itertools.product(J.DESIGNS, (0, 30, 60),
+        for variant, q, obj, force, hous in itertools.product(args.variants, (0, 30, 60),
                                                               ("sphere", "cylinder", "cube_edge"), (1.0, 5.0),
                                                               ("soft", "d0.999", "d0.9999", "d0.9999_tc2dt")):
             h = {"soft": None, "d0.999": (0.012, 0.999, 0.999), "d0.9999": (0.012, 0.9999, 0.9999),
@@ -184,20 +185,20 @@ def main() -> int:
             rows.append(r)
             print(json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items() if k != "traj"}),
                   flush=True)
-        Path("logs/stay_in_touch/mjw_joint_traverse_housing.json").write_text(json.dumps(rows))
+        (args.out if args.out.name != "mjw_joint_press.json" else Path("logs/stay_in_touch/mjw_joint_traverse_housing.json")).write_text(json.dumps(rows))
         return 0
     if args.traverse:
         rows = []
-        for variant, q, obj, force in itertools.product(J.DESIGNS, (0, 30, 60),
+        for variant, q, obj, force in itertools.product(args.variants, (0, 30, 60),
                                                         ("sphere", "cylinder", "cube_edge"), (1.0, 5.0)):
             r = run_traverse(variant, q, obj, force)
             rows.append(r)
             print(json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items() if k != "traj"}),
                   flush=True)
-        Path("logs/stay_in_touch/mjw_joint_traverse.json").write_text(json.dumps(rows))
+        (args.out if args.out.name != "mjw_joint_press.json" else Path("logs/stay_in_touch/mjw_joint_traverse.json")).write_text(json.dumps(rows))
         return 0
     rows = []
-    for variant, q, obj, pname, force in itertools.product(J.DESIGNS, (0, 30, 60),
+    for variant, q, obj, pname, force in itertools.product(args.variants, (0, 30, 60),
                                                            ("sphere", "cylinder", "cube_edge"),
                                                            ("face-6", "face-2", "end", "quarter", "middle"), (1.0, 5.0)):
         r = run(variant, q, obj, pname, force)

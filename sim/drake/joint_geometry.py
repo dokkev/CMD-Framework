@@ -11,6 +11,8 @@ the width W), the proximal pad's face at z = 0:
   (21.7 / 14.6 / 8.4 mm at q = 0 / 30 / 60 deg).
 - ``cfl_cont`` (a continuous pad on the CFL): the same, plus an elastomer bridge from the proximal face end to the
   distal one, a cubic tangent to both faces, T_BRIDGE thick, free over the joint structure.
+- ``rev_knuckle`` (pad-rigid-pad): ``rev`` with the joint housing grown to the axis depth, its top flush with the
+  faces (a servo or bearing knuckle on the palmar side); the gap becomes void-rigid-void (5.9 mm voids at q = 0).
 - ``rev`` (discrete pads on a fixed-axis revolute joint): the same pads; the distal pad turns by q about a fixed axis
   at the depth of the CFL's pin housings, under one housing; the extension gap G0 = 2 h tan(q_req / 2) is the
   smallest that keeps the face ends apart to q_req (Keep in Touch Eq. 1).
@@ -36,6 +38,7 @@ BAR_W = 6.0  # mm, the prototype's bars
 REV_Q_REQ = 120.0
 QS = (0, 30, 60)
 DESIGNS = ("rev", "cfl", "cfl_cont")
+KNUCKLE = "rev_knuckle"  # pad-rigid-pad: the revolute joint's housing fills the gap up to the face (section())
 _POSES = Path(__file__).resolve().parent / "data" / "cfl_run004_poses.json"
 
 
@@ -240,8 +243,12 @@ def _bezier(p0, t0, p1, t1, n=60):
 
 @lru_cache(maxsize=64)
 def section(design: str, q: int) -> Section:
-    ref, poses = _poses()
-    p = poses[int(q)]
+    return section_from_pose(design, q, _poses()[1][int(q)])
+
+
+def section_from_pose(design: str, q, p) -> Section:
+    """The section from a pose record (the tabulated run_004 poses, or joint_kin's interpolated ones)."""
+    ref = _poses()[0]
     thick = float(ref["pad_height_mm"])
     pr = float(ref["pivot_radius_mm"])
     P_face = _sec(p["P_face"])
@@ -263,18 +270,19 @@ def section(design: str, q: int) -> Section:
                      Slab("bridge", "all", "bridge", pts, nrm, np.full(len(pts), T_BRIDGE)),
                      Slab("pad_r", "all", "pad", right.face, right.normal, right.thick)]
         return Section(design, q, slabs, circles, boxes, P_face, D_face, float(np.linalg.norm(D_face - P_face)))
-    if design != "rev":
+    if design not in ("rev", KNUCKLE):
         raise ValueError(design)
     h = -float(_sec(p["A"])[1])  # axis depth below the faces (8 mm: the CFL's pin housings)
     g0 = 2 * h * math.tan(math.radians(REV_Q_REQ) / 2)
     axis = P_face + np.array([g0 / 2, -h])
     dp = np.array(p["dist_pad"])
     L_d = float(np.linalg.norm(dp[2] - dp[3]))
-    R = _rot(math.radians(q))
+    R = _rot(math.radians(float(q)))
     D_face = axis + R @ (P_face + np.array([g0, 0.0]) - axis)
     D_far = axis + R @ (P_face + np.array([g0 + L_d, 0.0]) - axis)
     right = _pad_slab("pad_r", "pad_r", D_face, D_far, R @ np.array([0.0, -1.0]), thick)
-    return Section(design, q, [left, right], [("housing", axis, pr)], [], P_face, D_face,
+    r_h = h if design == KNUCKLE else pr
+    return Section(design, q, [left, right], [("housing", axis, r_h)], [], P_face, D_face,
                    float(np.linalg.norm(D_face - P_face)), {"g0": g0, "axis": axis.tolist()})
 
 

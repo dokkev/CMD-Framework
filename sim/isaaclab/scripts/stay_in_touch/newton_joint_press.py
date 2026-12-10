@@ -219,7 +219,7 @@ def main() -> int:
             rows.append(r)
             print(json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items() if k != "traj"}),
                   flush=True)
-            Path(f"logs/stay_in_touch/newton_joint_traverse_{args.rep}.json").write_text(json.dumps(rows))
+            (args.out or Path(f"logs/stay_in_touch/newton_joint_traverse_{args.rep}.json")).write_text(json.dumps(rows))
         return 0
     out = args.out or Path(f"logs/stay_in_touch/newton_joint_press_{args.rep}.json")
     rows = []
