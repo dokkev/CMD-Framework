@@ -115,6 +115,46 @@ def free_cells(d, x, y, z_top, t):
     return free, xs, ys
 
 
+def palm_pad_rect_cut(d, x, y, z_top, t, name="palm_pad", min_cells=20, round_to=0.002):
+    """The pad as its footprint minus one rectangle per sizeable swept region (user, 2026-12-10: cut plain, generous
+    rectangles): the bounding box of each connected blocked region of at least ``min_cells`` cells, rounded outward to
+    ``round_to``. Smaller regions are ignored (here: the thumb CMC servo passing within the 2 mm margin, 0.5 mm clear of
+    the pad's face). Returns boxes, the cut rectangles [(x0, x1, y0, y1)] and the covered fraction."""
+    from scipy import ndimage
+    free, xs, ys = free_cells(d, x, y, z_top, t)
+    lab, n = ndimage.label(~free)
+    cuts = []
+    for k in range(1, n + 1):
+        ii, jj = np.nonzero(lab == k)
+        if len(ii) < min_cells:
+            continue
+        r = lambda v, f: f(v / round_to) * round_to  # noqa: E731
+        cuts.append((max(x[0], r(xs[ii.min()] - CELL / 2, np.floor)), min(x[1], r(xs[ii.max()] + CELL / 2, np.ceil)),
+                     max(y[0], r(ys[jj.min()] - CELL / 2, np.floor)), min(y[1], r(ys[jj.max()] + CELL / 2, np.ceil))))
+    # rectangles of the footprint outside the cuts: split along x at the cuts' x edges, then along y within each slab
+    xe = sorted({x[0], x[1], *[c[0] for c in cuts], *[c[1] for c in cuts]})
+    rects = []
+    for x0, x1 in zip(xe[:-1], xe[1:]):
+        inside = sorted((c[2], c[3]) for c in cuts if c[0] < (x0 + x1) / 2 < c[1])
+        y0 = y[0]
+        for c0, c1 in inside + [(y[1], y[1])]:
+            if c0 - y0 > 1e-6:
+                rects.append([x0, x1, y0, c0])
+            y0 = max(y0, c1)
+    merged = []  # merge slabs with the same y span
+    for rc in rects:
+        for m in merged:
+            if abs(m[1] - rc[0]) < 1e-9 and abs(m[2] - rc[2]) < 1e-9 and abs(m[3] - rc[3]) < 1e-9:
+                m[1] = rc[1]; break
+        else:
+            merged.append(list(rc))
+    boxes = [{"name": f"{name}{i}_pad", "center": [(a + b) / 2, (c + e) / 2, z_top - t / 2],
+              "quat_wxyz": [0.707106781, -0.707106781, 0.0, 0.0], "half_extents": [(b - a) / 2, t / 2, (e - c) / 2]}
+             for i, (a, b, c, e) in enumerate(merged)]
+    area = sum((b - a) * (e - c) for a, b, c, e in merged) / ((x[1] - x[0]) * (y[1] - y[0]))
+    return boxes, cuts, area
+
+
 def palm_pad_boxes(d, x, y, z_top, t, name="palm_pad"):
     """Kept cells merged into boxes: per x row runs in y, then identical runs merged along x."""
     free, xs, ys = free_cells(d, x, y, z_top, t)

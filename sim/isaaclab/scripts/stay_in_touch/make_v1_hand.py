@@ -173,9 +173,8 @@ def palm_pad(d):
     """The palm pad every CoDe v1 variant has (user, 2026-12-10): PALM_T of elastomer under the heel's palmar face over
     the footprint PALM_X x PALM_Y, with a void wherever the digits' base segments sweep (MCP bodies and proximal
     phalanges with their servos over MCP abduction/flexion and PIP; the thumb's CMC and metacarpal over their limits;
-    2 mm clear, ``palm_clearance.py``), as the Atlas hand's palm is recessed for its digits. The distal phalanges and
+    2 mm clear, ``palm_clearance.py``), cut as plain rectangles (user), as the Atlas hand's palm is recessed for its digits. The distal phalanges and
     the thumb's outer segments may still meet it (a fist), as on a real hand."""
-    from palm_clearance import palm_pad_boxes
     d = copy.deepcopy(d)
     palm = next(b for b in d["bodies"] if b["name"] == "palm")
     heel = next(h for h in palm["housing"] if h["name"] == "palm_heel")
@@ -189,13 +188,14 @@ def palm_pad(d):
         return np.zeros((0, 3)), np.zeros(0)
     pc.body_points = base_only
     try:
-        boxes, free, xs, ys = palm_pad_boxes(d, PALM_X, PALM_Y, z_face, PALM_T)
+        boxes, cuts, covered = pc.palm_pad_rect_cut(d, PALM_X, PALM_Y, z_face, PALM_T)
     finally:
         pc.body_points = full
     palm.setdefault("boxes", []).extend(boxes)
     d["code_v1"]["palm_pad"] = {"x_mm": [v * 1e3 for v in PALM_X], "y_mm": [v * 1e3 for v in PALM_Y],
                                 "t_mm": PALM_T * 1e3, "face_z_mm": (z_face - PALM_T) * 1e3, "boxes": len(boxes),
-                                "covered": float(free.mean()), "clear_mm": pc.CLEAR * 1e3}
+                                "cuts_mm": [[round(v * 1e3, 1) for v in c] for c in cuts], "covered": float(covered),
+                                "clear_mm": pc.CLEAR * 1e3}
     return d
 
 
