@@ -85,15 +85,19 @@ prior work's hand: its audit motivates the study, and its M0/M1/M3 results below
   (`CoDe-Finger-Ball-{V1,V1C}`): a ball sinks into gaps more than a cylinder and also meets the fingers' sides
   (CoDe v1's driver links are outboard). Queued after the walk.
 - **2f Baoding (user, 2026-12-10, after the Atlas hand).** The whole hand, palm up, turns two balls (R 17.5 mm,
-  30 g) about each other on the palm (`CoDe-Baoding-{V1P,V1S}`; `tasks/baoding`). CoDe v1 gets an Atlas-like skin:
-  - a palm shell pad;
-  - pads crowned 2 mm across their width only, so the surface stays level along the finger and over the joint;
-  - pad-class PIP servo colliders, an elastomer skin on the exposed servo.
+  30 g) about each other on the palm pad (`CoDe-Baoding-{V1,V1S,V1R}`; `tasks/baoding`). The fingers' pads are
+  crowned 2 mm across their width only (level along the finger and over the joint); the palm pad stays flat.
+  600 iterations each, queued after the walk and ball runs.
+- **The hand set (user, 2026-12-10;** `phase1_contact_benchmark.md` §22**).** Three joint surfaces on one hand:
 
-  M0 = V1P (discrete pads + palm shell), M3 = V1S (pads extended over the joints + servo skin). Without a palm (V1)
-  the balls roll off. 600 iterations each, queued after the walk and ball runs.
-- **Linkage collision is off in every CoDe v1 variant** (user, 2026-12-10). Rigid exposure is then the PIP servo,
-  the phalanx bones and the palm housing.
+  | Hand | Joint surface | What differs |
+  |---|---|---|
+  | V1 (M0) | pad-void-pad | CoDe v1 as built: discrete pads on the CFL |
+  | V1C / V1S (M3) | pad-pad-pad | pads extended over the joint (V1S: also elastomer on the servo housings) |
+  | V1R | pad-rigid-pad | fixed-axis PIP with a rigid knuckle flush with the pads (SiT 1's `rev_knuckle` rule) |
+
+  Common to all: no linkage collision; a palm pad with a rectangular void for the thumb; PIP and MCP-flexion servo
+  colliders (V1R: MCP only, its knuckle is the PIP servo's housing).
 
 ## SiT Study 3: sensitivity (RQ3)
 

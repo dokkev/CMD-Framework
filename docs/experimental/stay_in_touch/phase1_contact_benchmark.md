@@ -638,3 +638,46 @@ Metrics as in §15 (silicone allowance; MJWarp training contact).
 - In deep wraps the two are equal.
 - With the bars sleeved, the flat extensions reach the bending bridge's result: no off-pad contact in any task, and the same through-pad shares.
 - So the full hand needs no bending bridge. V1C = flat extensions plus sleeves on the coupler and the driver plates (`make_v1_hand.py`; one sleeve box per plate around its bowed extent).
+
+## 22. The hand set for SiT 2: CoDe v1 with a palm, and a revolute pad-rigid-pad baseline (2026-12-10)
+
+The user's decisions of 2026-12-10, and what each hand is in simulation (`scripts/stay_in_touch/make_v1_hand.py`,
+descriptions in `sim/isaaclab/logs/stay_in_touch/hands/`; renders `report/SiT/figures/code_v1_collision.png`,
+`code_v1_palm_pad.png`, `code_v1_rev_collision.png`). Earlier runs of V1 and V1C (linkage colliding, no palm pad) are
+archived (`walk_V1_linkcol`, `_nopalm`, `_stairpalm`, `_nofe`) and are not compared with the runs below.
+
+**Common to every hand.**
+
+- **No linkage collision.** The driver and coupler links do not collide (0.2 mm placeholders). Rigid exposure is
+  then the servo housings, the phalanx bones and the palm housing.
+- **Palm pad.** 4 mm of elastomer under the heel's palmar face, x -64..24 mm (6 mm short of the MCP axes),
+  y -62..12 mm, with one rectangular void for the thumb (x -38..-10, y -14..12 mm: the bounding box of the thumb's
+  CMC and metacarpal sweep over their joint limits plus 2 mm, `palm_clearance.py`). It covers 89% of the footprint.
+  The fingers' MCP bodies and proximal phalanges (servos included) clear it over abduction +-30 deg, MCP -10..100 deg
+  and PIP 0..120 deg. The distal phalanges and the thumb's outer segments can still reach it (a fist); palm-finger
+  pairs are filtered, so that contact is not simulated.
+- **Servo colliders.** The PIP and the MCP flexion servo housings are convex colliders. Neighbouring MCP servos do
+  not overlap at rest; they meet only near +30 deg abduction of both.
+
+**The three joint surfaces.**
+
+| Hand | Joint surface | Geometry |
+|---|---|---|
+| V1 (M0) | pad-void-pad | CoDe v1's discrete pads; the gap between the pad faces is 21.7 mm at q = 0 |
+| V1C (M3) | pad-pad-pad | flat 11 mm extensions on both pads, sliding over each other (§21) |
+| V1S (M3, Baoding) | pad-pad-pad | V1C with full-height extensions and elastomer on the servo housings |
+| V1R | pad-rigid-pad | PIP a fixed axis 8 mm under the faces; gap g0 = 2 h tan(60 deg) = 27.7 mm at q = 0, closing to 22.6 / 16.0 / 8.3 / 0 mm at 30 / 60 / 90 / 120 deg; a rigid knuckle of radius 8 mm, 19 mm wide, flush with the faces and 6.4 mm clear of the distal pad at every angle |
+
+V1R's finger is 6.0 mm longer than CoDe v1's (the larger gap); its proximal pad is the same, so the walk and ball
+start and targets are V1's. Its distal mass is V1's 10 g (the two dropped 3 g links are not redistributed), and its
+palm pad reuses V1's void.
+
+**Checks.** Baoding at zero action for 2 s: both balls rest on the palm pad at 17.4 mm (radius 17.5 mm), no motion,
+on V1, V1S and V1R. A 2 mm crown across the palm pad's 74 mm width made it a dome the balls rolled off within 0.5 s,
+so only the fingers' pads are crowned. V1C at 4096 environments fits the GPU with the added colliders.
+
+**First result.** Walk on V1, seed 20, segment 1 (200 iterations): 256.5 mm walked (mean of evaluation seeds 94000
+and 95000). The same task on the earlier V1 with unscaled targets gave -20 mm.
+
+**Queue (seed 20).** Walk V1, walk V1C, ball V1, ball V1C, Baoding V1, Baoding V1S, then walk, ball and Baoding on
+V1R; each walk and ball run is followed by its penetration audit.
