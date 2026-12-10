@@ -165,11 +165,15 @@ PALM_X, PALM_Y, PALM_T = (-0.064, 0.030), (-0.062, 0.012), 4.0e-3  # m: the palm
 
 
 def skin(d):
-    """CoDe v1 skin (Atlas-like; the tasks give every pad a 2 mm crown across its width only, so the surface stays
+    """CoDe v1 skin (Atlas-like; the linkage (driver and coupler) does not collide; the tasks give every pad a 2 mm crown across its width only, so the surface stays
     level along the finger and over the joint): V1C with full-height bridges plus a palm shell (one pad over the palmar side of the palm housing, heel to the
     MCPs, the fingers' full width including the driver links, PALM_T thick under the heel's palmar face) and an
     elastomer skin on the PIP servo housings (their colliders take the pad contact class)."""
     d = copy.deepcopy(d)
+    for body in d["bodies"]:  # the linkage does not collide (user, 2026-12-10): no plates, no sleeves; the links'
+        # capsules stay 0.2 mm placeholders
+        if body["name"].endswith(("_servo_link", "_driver_link")):
+            body["boxes"] = []
     palm = next(b for b in d["bodies"] if b["name"] == "palm")
     heel = next(h for h in palm["housing"] if h["name"] == "palm_heel")
     z_face = heel["center"][2] - heel["half_extents"][2]  # the heel's palmar face (hand -z)
@@ -180,7 +184,7 @@ def skin(d):
     d["servo_collider_pad"] = True
     d["code_v1"]["skin"] = {"palm_shell_mm": {"x": [v * 1e3 for v in PALM_X], "y": [v * 1e3 for v in PALM_Y],
                                               "t": PALM_T * 1e3, "face_z": (z_face - PALM_T) * 1e3},
-                            "servo_skin": True}
+                            "servo_skin": True, "linkage_collision": False}
     return d
 
 
