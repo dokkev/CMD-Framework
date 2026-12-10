@@ -792,6 +792,12 @@ at no cost in the task. What it does not support: that a policy trained on the c
 unrealistic contacts; here it makes more. Limits: one seed per hand, one policy per comparison, 64 episodes, and
 paired episodes share only the reset.
 
-Next: more seeds per hand (is the tilted gait a seed or the hand?), and the same cross-play for V1R when its run
-finishes. The ball and Baoding runs are queued.
+**Ball rolling, V1.** Walked 68.4, 100.2, 137.5, 170.8, 204.7 mm after segments 1 to 5 (still rising at the
+5-segment cap). The ball does not reach the PIP region: 0% of the 64 episodes have a PIP event. The only off-pad
+events are light touches of the MCP servo housing (61% of episodes, 1.2 events per episode, depth p50 0.25 mm,
+0.4% of steps); through-pad in 9% of episodes. With no PIP events in V1 this task cannot show a difference at the
+PIP; it stays as a check that V1C and V1R do not add events.
+
+Next: more seeds per hand for the walk (is the tilted gait a seed or the hand?; seeds 21 and 22 queued), and the
+same cross-play for V1R when its run finishes. Ball V1C, V1R and the Baoding runs are queued.
 
