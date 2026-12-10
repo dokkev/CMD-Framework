@@ -56,6 +56,10 @@ HANDS["V1"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_
 HANDS["V1C"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_cont.json"
 """CoDe v1 (the prototype, pivot 8 mm, e = 0; driver links both sides, coupler in the middle) and its continuous-pad
 variant, written by ``scripts/stay_in_touch/make_v1_hand.py``."""
+HANDS["V1S"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_skin.json"
+HANDS["V1P"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_palm.json"
+"""CoDe v1 with the elastomer skin (palm shell pad, bridge pads, link sleeves, pad-class PIP servo colliders), the
+Baoding task's hand (``tasks/baoding``)."""
 """Stay in Touch: O with a continuous pad over each PIP (bridge boxes and bar sleeves), written by
 ``scripts/stay_in_touch/make_cover_hand.py``; its original six pads keep the task's pad profile. OB: the pads extended
 across the gap only, no sleeves (``--no-sleeve``)."""

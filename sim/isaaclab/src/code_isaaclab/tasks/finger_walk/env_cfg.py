@@ -181,10 +181,16 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
             profile = PadProfile("dome1x1", crown_mm=1.0, crown_wid_mm=1.0, pads=tuple(meta["original_pads"]))
         o, r = face_frame(desc, 0.0)
         rot = np.asarray(r).reshape(3, 3)
+        sx = 1.0
+        if self.hand_key in ("V1", "V1C"):  # Stay in Touch: CoDe v1's proximal pad is shorter than O's (44 mm): the
+            # start range and the targets scale with it, so the targets keep their place on the pad (V1 and V1C alike)
+            sx = float(json.loads(Path(desc_path).read_text())["pads"]["proximal_end_mm"]) / 44.0
+        start_x = tuple(v * sx for v in START_X_M)
+        targets = tuple(v * sx for v in TARGETS_M)
         ball = self.object_shape == "sphere"
         z0 = (BALL_RADIUS_M if ball else RADIUS_M) + 0.0015  # dropped onto the domed pads
         y0 = BALL_Y_M if ball else 0.0
-        start = np.asarray(o) + rot @ np.array([sum(START_X_M) / 2, y0, z0])
+        start = np.asarray(o) + rot @ np.array([sum(start_x) / 2, y0, z0])
         common = dict(rigid_props=sim_utils.UsdPhysicsRigidBodyCfg(), mass_props=sim_utils.MassCfg(mass=MASS_KG),
                       collision_props=sim_utils.UsdPhysicsCollisionCfg(), activate_contact_sensors=True,
                       visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.3, 0.6, 0.8)))
@@ -212,10 +218,10 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
             filter_prim_paths_expr=[f"{{ENV_REGEX_NS}}/Robot/{f}_{self.touch_body}" for f in FINGERS],
         )
         face = {"face_origin": tuple(float(v) for v in o), "face_rot": tuple(float(v) for v in rot.reshape(-1))}
-        self.rewards.walk_goal.params = {**face, "targets_m": TARGETS_M, "success_m": SUCCESS_M,
+        self.rewards.walk_goal.params = {**face, "targets_m": targets, "success_m": SUCCESS_M,
                                          "hold_steps": HOLD_STEPS}  # fmt: skip
         self.events.reset.params = {
-            "robot_cfg": SceneEntityCfg("robot"), **face, "x_range_m": START_X_M, "z_m": z0, "y_m": y0,
+            "robot_cfg": SceneEntityCfg("robot"), **face, "x_range_m": start_x, "z_m": z0, "y_m": y0,
             "start_poses": {
                 f: {"joints": [f"{f}_pip_servo", f"{f}_a", f"{f}_b"],
                     "rad": [[math.radians(desc.closed_pose(f, float(q))[j]) for j in (f"{f}_pip_servo", f"{f}_a", f"{f}_b")]

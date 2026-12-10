@@ -16,6 +16,7 @@ arc, extended by the pins' radius at both ends. The links' capsules shrink to a 
 
 Variants (hand keys):
 - V1  (M0): as built;
+- V1P (Baoding's M0): V1 with the palm shell only (the task needs a palm); V1S (Baoding's M3): skin(V1C).
 - V1C (M3): the pads extended across the 21.7 mm gap by L_PROX + L_DIST, face flush with the domed pad ends; the
   proximal and distal bodies stop colliding with each other (the extensions slide past each other); and every link
   plate (driver and coupler) sleeved in SLEEVE of elastomer (pad boxes around the plate's boxes): in the planar section
@@ -168,7 +169,7 @@ def cover(d, crown=CROWN):
 PALM_X, PALM_Y, PALM_T = (-0.064, 0.030), (-0.062, 0.012), 4.0e-3  # m: the palm shell's extent and thickness
 
 
-def skin(d):
+def skin(d, servo=True):
     """CoDe v1 skin (Atlas-like; the linkage (driver and coupler) does not collide; the tasks give every pad a 2 mm crown across its width only, so the surface stays
     level along the finger and over the joint): V1C with full-height bridges plus a palm shell (one pad over the palmar side of the palm housing, heel to the
     MCPs, the fingers' full width including the driver links, PALM_T thick under the heel's palmar face) and an
@@ -181,21 +182,23 @@ def skin(d):
     palm = next(b for b in d["bodies"] if b["name"] == "palm")
     heel = next(h for h in palm["housing"] if h["name"] == "palm_heel")
     z_face = heel["center"][2] - heel["half_extents"][2]  # the heel's palmar face (hand -z)
+    # the pads' convention: local x along, local y the thickness (turned to hand -z: the face), local z across
     palm.setdefault("boxes", []).append({
         "name": "palm_shell_pad", "center": [sum(PALM_X) / 2, sum(PALM_Y) / 2, z_face - PALM_T / 2],
-        "quat_wxyz": [1.0, 0.0, 0.0, 0.0],
-        "half_extents": [(PALM_X[1] - PALM_X[0]) / 2, (PALM_Y[1] - PALM_Y[0]) / 2, PALM_T / 2]})
-    d["servo_collider_pad"] = True
+        "quat_wxyz": [0.707106781, -0.707106781, 0.0, 0.0],
+        "half_extents": [(PALM_X[1] - PALM_X[0]) / 2, PALM_T / 2, (PALM_Y[1] - PALM_Y[0]) / 2]})
+    d["servo_collider_pad"] = bool(servo)
     d["code_v1"]["skin"] = {"palm_shell_mm": {"x": [v * 1e3 for v in PALM_X], "y": [v * 1e3 for v in PALM_Y],
                                               "t": PALM_T * 1e3, "face_z": (z_face - PALM_T) * 1e3},
-                            "servo_skin": True, "linkage_collision": False}
+                            "servo_skin": bool(servo), "linkage_collision": False}
     return d
 
 
 def main() -> int:
     base = v1(json.loads(SRC.read_text()))
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_skin.json", skin(cover(base, crown=0.0)))):
+    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_skin.json", skin(cover(base, crown=0.0))),
+                    ("code_v1_palm.json", skin(base, servo=False))):
         (OUT / name).write_text(json.dumps(d, indent=1))
         print(OUT / name)
     return 0
