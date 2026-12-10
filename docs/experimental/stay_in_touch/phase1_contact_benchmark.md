@@ -948,3 +948,52 @@ What this supports: under one hand-independent motion, the continuous pad is the
 meets pad faces alone, for every object tried; the void fails for small objects and changes the grasp for the
 others; the rigid joint is in the contact path for all. Limits: one motion, MCP locked, palm up, five objects, one
 simulator, no hardware yet.
+
+## 26. Grasp cycle under other contact parameters: which results depend on the simulator's settings (2026-12-10)
+
+A stand-in for the sim-to-real question that needs no hardware: a result that changes when the contact parameters
+change is a result the simulator's settings decide, and the real pad's friction and stiffness are not known to that
+accuracy. The grasp cycle of §25 (cylinders R 15 and 10 mm, 64 episodes, same initial states) is rerun with the pad
+friction at 0.8 and 1.8 (nominal 1.3), the contact time constant at 0.006 s (stiff) and 0.024 s (soft; nominal
+0.012 s), and once unchanged (`repeat`: the GPU solver's run-to-run floor). Data:
+`report/SiT/data/grasp_cycle_contact_sensitivity.json`; runs in `logs/stay_in_touch/grasp_sens/`.
+
+Episodes with PIP-region rigid contact:
+
+| cylinder | hand | nominal | repeat | mu 0.8 | mu 1.8 | stiff | soft |
+|---|---|---|---|---|---|---|---|
+| R 15 mm | V1 | 0% | 2% | 2% | 0% | 2% | 2% |
+| R 15 mm | V1C | 0% | 0% | 0% | 0% | 0% | 0% |
+| R 15 mm | V1R | 94% | 89% | 88% | 97% | 97% | 92% |
+| R 10 mm | V1 | 89% | 88% | 89% | 91% | 53% | 100% |
+| R 10 mm | V1C | 0% | 0% | 0% | 0% | 0% | 0% |
+| R 10 mm | V1R | 100% | 100% | 100% | 100% | 100% | 98% |
+
+Mean distance of the cylinder from its place in the nominal run, same episode and step (along the finger; mm):
+
+| cylinder | hand | repeat | mu 0.8 | mu 1.8 | stiff | soft |
+|---|---|---|---|---|---|---|
+| R 15 mm | V1 | 0.31 | 22.6 | 2.16 | 0.48 | 0.61 |
+| R 15 mm | V1C | 1.83 | 18.4 | 6.55 | 2.60 | 2.09 |
+| R 15 mm | V1R | 0.04 | 19.7 | 0.08 | 0.07 | 0.16 |
+| R 10 mm | V1 | 0.15 | 2.05 | 0.19 | 0.51 | 0.35 |
+| R 10 mm | V1C | 1.74 | 7.76 | 3.32 | 2.40 | 2.21 |
+| R 10 mm | V1R | 0.01 | 1.58 | 0.02 | 0.03 | 0.10 |
+
+- **V1C's contact class does not depend on the parameters**: no PIP-region rigid contact and no through-pad event
+  in any of the 10 runs here (640 episodes), as in §25.
+- **V1's does, for the small cylinder**: whether it reaches the rigid shapes in the void goes from 53% (stiff) to
+  100% (soft) of the episodes, and its lowest height from -2.8 to -5.2 mm. The simulator's stiffness decides how
+  far the object sinks into the void.
+- **V1R keeps the PIP servo housing in the contact path** in 88 to 100% of the episodes whatever the parameters.
+- **The trajectory is not more repeatable on V1C; it is less.** The cylinder's place moves least on V1R (0.01 to
+  0.16 mm, friction 0.8 aside), where it rests against the rigid housing, and on V1 where it sits in the void. On
+  V1C it lies free on a flat pad: 1.7 to 1.8 mm between two identical runs, 2 to 7 mm across parameters. Its height
+  moves little (0.05 to 0.5 mm).
+- Friction 0.8 changes the task on every hand: the cylinder is squeezed out toward the MCP (x about 10 mm), the
+  fingers close to 120 deg, and it ends on an MCP servo housing in 17 to 23% of V1 and V1C episodes (67% on V1R).
+
+What this supports: on the continuous pad, which surfaces carry the contact is the same under every parameter set
+tried, so a simulation of V1C does not rely on the rigid-shape contacts and the void depth that the parameters move.
+What it does not support: that the object's motion on V1C is less sensitive to the contact model. A rigid stop
+fixes the object's place better than a pad does. Whether either carries over to hardware is not shown here.
