@@ -68,9 +68,12 @@ def main() -> int:
                 M = np.einsum("mji,mjk->mik", Rc, Rb)
                 off = np.einsum("mji,mj->mi", Rc, bq[tt, :3] - obj[tt, e, :3])
                 Q = np.einsum("mik,nk->mni", M, Ls) + off[:, None]
-                dr = np.linalg.norm(Q[..., [0, 2]], axis=-1) - radius
-                dz = np.abs(Q[..., 1]) - length / 2
-                sd = np.hypot(np.maximum(dr, 0), np.maximum(dz, 0)) + np.minimum(np.maximum(dr, dz), 0)
+                if length > 0:
+                    dr = np.linalg.norm(Q[..., [0, 2]], axis=-1) - radius
+                    dz = np.abs(Q[..., 1]) - length / 2
+                    sd = np.hypot(np.maximum(dr, 0), np.maximum(dz, 0)) + np.minimum(np.maximum(dr, dz), 0)
+                else:  # a ball (Stay in Touch ball rolling): length 0
+                    sd = np.linalg.norm(Q, axis=-1) - radius
                 depth[tt, e, k] = np.maximum(0.0, -sd.min(1)) * 1e3
                 where[tt, e, k] = Ls[sd.argmin(1)]  # the deepest point, in the shape's body frame
     is_pad = np.array([lab.endswith("_pad") for lab in labels])

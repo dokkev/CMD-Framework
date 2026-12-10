@@ -81,7 +81,10 @@ prior work's hand: its audit motivates the study, and its M0/M1/M3 results below
   - Then the same audit on each.
   - Metrics: walked distance, drops, episodes with off-pad and through-pad contacts, events per episode, and S_valid.
   - Status: OB training, OC queued.
-- **2e (optional) A second task with both pads.** Rotate-Cube on O vs OC.
+- **2e Ball rolling (user, 2026-12-10).** The walk's reward and protocol with a ball (R 15 mm) between two fingers
+  (`CoDe-Finger-Ball-{V1,V1C}`): a ball sinks into gaps more than a cylinder and also meets the fingers' sides
+  (CoDe v1's driver links are outboard). Queued after the walk.
+- **2f (optional) A third task with both pads.** Rotate-Cube on V1 vs V1C.
 
 ## SiT Study 3: sensitivity (RQ3)
 

@@ -161,7 +161,7 @@ def main() -> int:
         labels = list(model.shape_label)
         n = u.num_envs
         obj = u.scene["object"]
-        radius, length = float(obj.cfg.spawn.radius), float(obj.cfg.spawn.height)
+        radius, length = float(obj.cfg.spawn.radius), float(getattr(obj.cfg.spawn, "height", 0.0) or 0.0)  # 0: a ball
         # the collision shapes of env 0's hand (every env is a copy: their shapes repeat with an offset in body index)
         hand_shapes = [k for k, lab in enumerate(labels)
                        if lab.startswith("/World/envs/env_0/Robot") and "/visual" not in lab and sbody[k] >= 0]

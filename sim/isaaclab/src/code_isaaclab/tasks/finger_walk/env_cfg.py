@@ -55,6 +55,7 @@ from .grid import GRID, TOUCH_BODY
 FINGERS = ("index", "middle", "ring")
 ACTING = tuple(f"{f}_pip_servo" for f in FINGERS)
 RADIUS_M, LENGTH_M, MASS_KG = 0.015, 0.070, 0.030
+BALL_RADIUS_M, BALL_Y_M = 0.015, 0.0125  # Stay in Touch ball rolling: a ball across two fingers (25 mm pitch)
 START_X_M = (0.028, 0.042)
 TARGETS_M = (0.020, 0.045)
 SUCCESS_M, HOLD_STEPS = 0.004, 3
@@ -153,6 +154,8 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
     """With ``object_observed`` False: the actor also sees the sign of the target error (+1 / -1), nothing more."""
     evaluation: bool = False
     contact_model: dict | None = None
+    object_shape: str = "cylinder"
+    """Stay in Touch's ball rolling: ``"sphere"`` (radius BALL_RADIUS_M, between two fingers at face y BALL_Y_M)."""
     touch_body: str = "distal"
     """The body carrying each finger's distal pad, which the touch sensor filters (the fixed-axis hands: servo_link)."""
 
@@ -178,18 +181,21 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
             profile = PadProfile("dome1x1", crown_mm=1.0, crown_wid_mm=1.0, pads=tuple(meta["original_pads"]))
         o, r = face_frame(desc, 0.0)
         rot = np.asarray(r).reshape(3, 3)
-        z0 = RADIUS_M + 0.0015  # dropped onto the domed pads
-        start = np.asarray(o) + rot @ np.array([sum(START_X_M) / 2, 0.0, z0])
+        ball = self.object_shape == "sphere"
+        z0 = (BALL_RADIUS_M if ball else RADIUS_M) + 0.0015  # dropped onto the domed pads
+        y0 = BALL_Y_M if ball else 0.0
+        start = np.asarray(o) + rot @ np.array([sum(START_X_M) / 2, y0, z0])
+        common = dict(rigid_props=sim_utils.UsdPhysicsRigidBodyCfg(), mass_props=sim_utils.MassCfg(mass=MASS_KG),
+                      collision_props=sim_utils.UsdPhysicsCollisionCfg(), activate_contact_sensors=True,
+                      visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.3, 0.6, 0.8)))
         obj = RigidObjectCfg(
             prim_path="{ENV_REGEX_NS}/object",
-            spawn=sim_utils.CylinderCfg(
-                radius=RADIUS_M, height=LENGTH_M, axis="Y", rigid_props=sim_utils.UsdPhysicsRigidBodyCfg(),
-                mass_props=sim_utils.MassCfg(mass=MASS_KG), collision_props=sim_utils.UsdPhysicsCollisionCfg(),
-                activate_contact_sensors=True, visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.3, 0.6, 0.8)),
-            ),
+            spawn=(sim_utils.SphereCfg(radius=BALL_RADIUS_M, **common) if ball else
+                   sim_utils.CylinderCfg(radius=RADIUS_M, height=LENGTH_M, axis="Y", **common)),
             init_state=RigidObjectCfg.InitialStateCfg(pos=tuple(float(v) for v in start), rot=_matrix_to_quat_xyzw(rot)),
         )  # fmt: skip
-        name = register_description_hand(f"finger_walk_{self.hand_key}_{profile.key()}" + ("_vis" if VIDEO_VISUALS else ""), desc_path, obj,
+        name = register_description_hand(f"finger_walk_{self.hand_key}_{profile.key()}" + ("_ball" if ball else "")
+                                         + ("_vis" if VIDEO_VISUALS else ""), desc_path, obj,
                                          servo_saturation=(True, True), profile=profile, thumb_pad=True,
                                          visuals=VIDEO_VISUALS, servo_colliders=("pip",))  # fmt: skip
         spec = get_hand(name)
@@ -209,7 +215,7 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
         self.rewards.walk_goal.params = {**face, "targets_m": TARGETS_M, "success_m": SUCCESS_M,
                                          "hold_steps": HOLD_STEPS}  # fmt: skip
         self.events.reset.params = {
-            "robot_cfg": SceneEntityCfg("robot"), **face, "x_range_m": START_X_M, "z_m": z0,
+            "robot_cfg": SceneEntityCfg("robot"), **face, "x_range_m": START_X_M, "z_m": z0, "y_m": y0,
             "start_poses": {
                 f: {"joints": [f"{f}_pip_servo", f"{f}_a", f"{f}_b"],
                     "rad": [[math.radians(desc.closed_pose(f, float(q))[j]) for j in (f"{f}_pip_servo", f"{f}_a", f"{f}_b")]
@@ -273,6 +279,12 @@ FingerWalkOCEnvCfg = configclass(type("FingerWalkOCEnvCfg", (FingerWalkEnvCfg,),
 FingerWalkOBEnvCfg = configclass(type("FingerWalkOBEnvCfg", (FingerWalkEnvCfg,), {"hand_key": "OB"}))
 FingerWalkV1EnvCfg = configclass(type("FingerWalkV1EnvCfg", (FingerWalkEnvCfg,), {"hand_key": "V1"}))
 FingerWalkV1CEnvCfg = configclass(type("FingerWalkV1CEnvCfg", (FingerWalkEnvCfg,), {"hand_key": "V1C"}))
+for _key in ("V1", "V1C"):  # Stay in Touch: ball rolling (the walk with a ball between two fingers)
+    globals()[f"FingerBall{_key}EnvCfg"] = configclass(type(f"FingerBall{_key}EnvCfg", (FingerWalkEnvCfg,),
+                                                           {"hand_key": _key, "object_shape": "sphere"}))
+    globals()[f"FingerBall{_key}EvalEnvCfg"] = configclass(type(f"FingerBall{_key}EvalEnvCfg", (FingerWalkEnvCfg,),
+                                                               {"hand_key": _key, "object_shape": "sphere",
+                                                                "evaluation": True}))
 for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC", "OB", "V1", "V1C"):
     for _v, _obs, _dir in (("", True, False), ("Touch", False, False), ("TouchDir", False, True)):
         _n = f"FingerWalk{_key}{_v}EvalEnvCfg"

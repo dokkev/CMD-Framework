@@ -41,6 +41,19 @@ for _key in ("OC", "OB", "V1", "V1C"):  # Stay in Touch: O with the joint cover 
         },
     )
 
+for _key in ("V1", "V1C"):  # Stay in Touch: ball rolling across two fingers (the walk's reward and protocol)
+    for _sfx in ("", "-Eval"):
+        gym.register(
+            id=f"CoDe-Finger-Ball-{_key}{_sfx}",
+            entry_point="isaaclab.envs:ManagerBasedRLEnv",
+            disable_env_checker=True,
+            kwargs={
+                "env_cfg_entry_point": f"{__name__}.env_cfg:FingerBall{_key}{_sfx.lstrip('-')}EnvCfg",
+                "rsl_rl_cfg_entry_point": f"{__name__}.agents:FingerWalkPPORunnerCfg",
+                "default_agent": "rsl_rl",
+            },
+        )
+
 from .grid import GRID  # noqa: E402
 
 for _key in GRID:  # attempt 9: the Study 3 hand grid (closed loop)
