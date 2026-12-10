@@ -133,7 +133,11 @@ def main() -> int:
 
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--task", required=True)
-    p.add_argument("--checkpoint", type=Path, required=True)
+    p.add_argument("--checkpoint", type=Path, default=None)
+    p.add_argument("--scripted", action="store_true", help="run scripted_walk.py's controller in place of a policy")
+    p.add_argument("--set", nargs="*", default=[], help="scripted controller parameters, name=value")
+    p.add_argument("--targets_mm", nargs="+", type=float, default=None,
+                   help="with --scripted: the walk's alternating targets, face x [mm] (default: the task's)")
     p.add_argument("--num_envs", type=int, default=64)
     p.add_argument("--eval_seed", type=int, default=94000)
     p.add_argument("--output", type=Path, required=True)
@@ -168,10 +172,19 @@ def main() -> int:
         env = gym.make(args.task, cfg=cfg)
         u = env.unwrapped
         wrapped = RslRlVecEnvWrapper(env)
-        runner = create_rsl_rl_runner(wrapped, agent)
-        runner.load(str(args.checkpoint), load_cfg={"actor": True}, map_location=wrapped.device)
-        policy = runner.get_inference_policy(device=wrapped.device)
-        env.reset(seed=args.eval_seed)
+        if args.scripted:
+            from scripted_walk import ScriptedWalk
+            env.reset(seed=args.eval_seed)
+            policy = ScriptedWalk(u, **{k: float(v) for k, v in (kv.split("=") for kv in args.set)})
+            if args.targets_mm:
+                goal = walk_goal(u)
+                goal.targets = torch.tensor(args.targets_mm, device=u.device) * 1e-3
+                goal.reset()
+        else:
+            runner = create_rsl_rl_runner(wrapped, agent)
+            runner.load(str(args.checkpoint), load_cfg={"actor": True}, map_location=wrapped.device)
+            policy = runner.get_inference_policy(device=wrapped.device)
+            env.reset(seed=args.eval_seed)
         obs = wrapped.get_observations()
         model = u.sim.physics_manager.get_model()
         types, scales = model.shape_type.numpy(), model.shape_scale.numpy()
@@ -290,6 +303,9 @@ def main() -> int:
             alive_log[t] = alive
             walked[t] = g.walked.cpu().numpy() if g is not None else 0.0
             alive &= ~ended
+        if args.scripted:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            np.save(args.output.with_suffix(".ctrl.npy"), np.array(policy.log))
         env.close()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     outputs = [(args.output, np.array(raw_obj))]

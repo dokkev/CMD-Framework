@@ -859,3 +859,44 @@ curriculum) before it can compare hands.
 Next: more seeds per hand for the walk (is the tilted gait a seed or the hand?; seeds 21 and 22 queued), and the
 same cross-play for V1R when its run finishes. Ball V1C, V1R and the Baoding runs are queued.
 
+## 24. Finger walk without learning: a scripted controller on the hand set (2026-12-10)
+
+RL paused (user). The question: can one hand-independent feedback law replace the policy, so the hands are compared
+under the same controller. Code: `scripts/stay_in_touch/scripted_walk.py`, run by `audit_walk.py --scripted`
+(Isaac Lab, Newton MuJoCo-Warp, the walk's Eval environments). Data `report/SiT/data/scripted_walk_regions.json`.
+
+**What the trained policy does (V1, one episode unrolled).** It is not a quasi-static roll. Two fingers strike the
+cylinder toward the MCP (it leaves the pads by up to 7 mm), it runs to x = 5 mm and meets the MCP servo housing,
+comes back with the fingers open, and is struck again. The MCP events of §23 are this turn-around.
+
+**The pads are domed (1 mm).** The proximal pads are level (0.09 deg), but on the joint-side half of the dome a
+free cylinder rolls toward the PIP joint by itself (37 to 48 mm in 0.2 s).
+
+**Two quasi-static laws that did not work.** (1) Closing the wedge between the two pad faces to push the cylinder
+toward the MCP, and (2) strokes ended by touch force (approach until 1 N, turn, lift): on every hand the cylinder
+stops at x = 32 to 34 mm with the touch force rising to 5 to 11 N, and the lifting fingers carry it back 2 mm. The
+task's MCP-side target (18 mm) is not reached without striking the cylinder.
+
+**The same slow command on the three hands** (close to 50 deg at 30 deg/s, open to 0 at 6 deg/s; 16 episodes):
+
+| hand | where the cylinder comes to rest | height | distal touch force | rigid overlap > 0.2 mm |
+|---|---|---|---|---|
+| V1 | x = 47 to 50 mm, in the void at the PIP, held between the two pads' ends | 4.5 mm lower | 39 N per finger, the fingers stopped at 19 deg | none (pad ends only, up to 1.75 mm) |
+| V1C | x = 41 mm on the pads; closing to 50 deg moves it from 46 to 40 mm | unchanged | 0 N | none (pads only, up to 0.8 mm) |
+| V1R | x = 36.5 mm, against the PIP servo housing; does not move | unchanged | 0 N | PIP housing, 81% of episodes |
+
+- V1's void catches the cylinder and the fingers cannot get it out: opening leaves it there, closing squeezes it
+  with the servos' full torque. The contact stays on the pads' ends, so this is a function loss, not a rigid
+  contact.
+- V1R's housing stops the cylinder before the joint; the distal pads never reach it.
+- V1C is the only hand on which the cylinder stays on pad faces and answers the flexion.
+
+**Position feedback (integrator on the target error, targets 38 and 44 mm, 64 episodes) fails on all three.** V1:
+caught in the void at 49 mm, command saturated at 120 deg. V1R: fixed at 36.5 mm. V1C: with these gains the
+cylinder is not held; it crosses the dome's top and ends at the MCP (x = -1 mm). Rigid events: V1 PIP 3% and MCP
+23% of episodes, V1C MCP 55% (the cylinder resting on the MCP housing), V1R PIP 84%.
+
+Where this stands: the slow sweep separates the three joint interfaces with one command and no policy, and is the
+clearest statement so far of what the continuous pad changes (the object stays on pad faces and can be moved by the
+flexion). A closed-loop walk without learning is not there yet: the task as defined needs a strike, and the
+integrator is not tuned for V1C.
