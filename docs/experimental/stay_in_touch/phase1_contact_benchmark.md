@@ -1206,3 +1206,34 @@ bridge pads' friction at 0.5 (`CODE_CONTACT_BRIDGE_MU`, hypothesis 2 of §28):
   20% (up to 6.9 mm), a quarter of the 10 mm bar episodes ending early.
 - **Hypothesis 2 is not supported here**: lowering the crease's friction changes nothing measurable (deepest pad
   overlap 2.4 to 4.1 mm with or without). The object is held between the two pad faces, not in the crease.
+
+## 31. The learned policies recounted by depth: every hand is deep in impossible states on the walk (2026-12-10)
+
+§23's audits (seed 20, 64 episodes) recounted with §28's depths and §30's support classes; data
+`report/SiT/data/rl_walk_ball_depth_recount.json`. Share of episodes by deepest overlap, and share of steps:
+
+| task | hand (policy) | rigid > 1 mm (episodes) | deepest rigid | through a pad (episodes) | deepest pad | steps rigid > 1 mm | steps through a pad |
+|---|---|---|---|---|---|---|---|
+| walk | V1 (own) | 91% | 9.8 mm | 94% | 12.6 mm | 8.0% | 5.6% |
+| walk | V1C (own) | 100% | 10.4 mm | 100% | 14.9 mm | 51.7% | 53.7% |
+| walk | V1R (own) | 100% | 12.1 mm | 100% | 14.8 mm | 6.4% | 7.2% |
+| walk | V1C (V1's policy) | 84% | 10.1 mm | 94% | 13.8 mm | 5.9% | 3.7% |
+| ball | V1 (own) | 2% | 1.8 mm | 12% | 6.2 mm | 0.0% | 0.0% |
+| ball | V1C (own) | 11% | 5.7 mm | 95% | 11.9 mm | 0.0% | 2.2% |
+| ball | V1R (own) | 2% | 1.1 mm | 100% | 6.2 mm | 0.0% | 6.5% |
+| ball | V1C (V1's policy) | 0% | 0.3 mm | 2% | 4.0 mm | 0.0% | 0.0% |
+
+- **On the learned walk no hand is free of impossible states, and the continuous pad is not better.** Every policy
+  drives the cylinder through a pad (12 to 15 mm, the cylinder's radius) and more than 1 mm into the rigid shapes
+  behind the pads in 84 to 100% of the episodes. V1C's own policy spends half of every episode there.
+- **It is the policy, not the surface**: V1's policy on V1C gives 5.9% of the steps against V1C's own 51.7%.
+- **Why the scripted results and these differ.** The scripted tests load the object against the hand's surface
+  from one side; the walk's mechanics is a pinch: the distal pad presses the cylinder onto the proximal pad to roll
+  it. Both closing faces are pads already, so continuity has nothing to remove; the depth is the soft constraint's
+  response to the load (H13, H16, H25) and passes the pad's thickness.
+- Ball rolling is milder (rigid over 1 mm in 2 to 11% of the episodes) but through-pad reaches 95 to 100% of the
+  episodes on V1C and V1R with their own policies, 12% on V1.
+
+So two kinds of impossible state have to be kept apart. (A) Geometric access: the object reaches a rigid part that
+is exposed. Continuity removes it (§28 to §30). (B) Load through a pad: the object is closed between two surfaces
+and pushed through a pad into what is behind it. Continuity does not touch it, and learned policies find it.
