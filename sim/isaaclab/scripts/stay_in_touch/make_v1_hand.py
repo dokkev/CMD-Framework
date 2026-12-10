@@ -38,8 +38,11 @@ FINGERS = ("index", "middle", "ring")
 BAR_H, PIN_R = 6.0e-3, 4.0e-3
 DRIVER_Y, DRIVER_T, COUPLER_T = 12.0e-3, 1.5e-3, 4.0e-3  # drivers outside the PIP servo (body +-11 mm along its shaft), as the CAD; 25 mm finger pitch
 L_PROX, L_DIST, CROWN = 11.0e-3, 11.0e-3, 1.0e-3
-ARC_SEGMENTS = 1  # boxes per plate (the chord): 2, 3 and 6 per plate ran out of GPU memory at 4096 environments
-# (MJWarp sizes its narrowphase buffers by geom pairs x worlds); the bow is in the kinematics plot and the exposure analysis
+ARC_SEGMENTS = 3  # boxes per bowed plate
+LINKS = ("proximal", "distal", "servo_link", "driver_link")  # the fingers' segments and links: with the MCP joints
+# held (the walk), different fingers move in parallel planes and never meet, so their pairs are filtered, in V1 and V1C
+# alike (otherwise MJWarp's narrowphase buffers, sized by geom pairs x worlds, ran out of GPU memory at 4096 environments
+# with bowed plates and the bridge pads). Object contacts are unchanged.
 SEEDS = ROOT / "design/output/linkage/config/convergence/portfolio_001/seeds.csv"
 
 
@@ -103,6 +106,11 @@ def v1(d):
             for nm, y, t in plates:
                 b["boxes"] += plate(f"{f}_{nm}", s, e, y, t, sag)
             cap["radius"] = 2.0e-4  # placeholder: the plates collide
+    for i, f1 in enumerate(FINGERS):
+        for f2 in FINGERS[i + 1:]:
+            for l1 in LINKS:
+                for l2 in LINKS:
+                    d["collision"]["filtered_pairs"].append([f"{f1}_{l1}", f"{f2}_{l2}"])
     d["code_v1"] = {"from": str(SRC.relative_to(ROOT)), "driver_links": "both sides (export servo_link, A'-B)",
                     "coupler": "middle (export driver_link, A-B')", "bar_h_mm": BAR_H * 1e3,
                     "driver_y_mm": DRIVER_Y * 1e3,
