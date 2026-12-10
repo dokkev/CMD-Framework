@@ -4,7 +4,7 @@ These rules apply to any paper we write, not only the RSS 2027 manuscript. What 
 words, figures, numbers and build live in that paper's SSoT (`paper-rss/SSoT.md` for RSS 2027). Where the two
 differ, the paper's SSoT wins.
 
-Sources: the user's rules from the RSS 2027 revisions (2026-11-24 to 2026-12-03) and Mingyo's comments on
+Sources: Animesh Garg's "HowTo Research Paper" outline (§2.1), the user's rules from the RSS 2027 revisions (2026-11-24 to 2026-12-03) and Mingyo's comments on
 the draft (2026-11-24 to 2026-12-02), marked (Mingyo).
 
 ## 1. Principles
@@ -92,6 +92,37 @@ the draft (2026-11-24 to 2026-12-02), marked (Mingyo).
     (the mechanism) -> where it stops holding -> what it means for the contribution.
   - Never write "Fig. N shows ..." as a subject. Never restate a table: the table holds the numbers, the
     text interprets them.
+
+### 2.1 Outline checklist (Animesh Garg, "HowTo Research Paper")
+
+The order a paper's content is planned in; the same outline works for project planning and presentations.
+
+- **Problem Statement**
+  - This needs to clearly answer "What". Should be easy to understand for a broad audience in the area.
+  - Clearly outline input/output.
+  - In the paper you will need one figure to clarify this. This would be the "Money Figure" aka Fig 1.
+- **Motivation and Impact**
+  - This should answer the "Why"? Why do this. Is there a need or a potential paradigm shift.
+  - And more importantly the "So What"? What changes if your proposed solution actually works.
+- **Prior Work and State of the Art**
+  - List key technical challenges of the problem, with how previous work addresses them.
+  - Any other line of work that serves as inspiration for your solution.
+  - Explicitly state what the SoTA does not do, and what key technical gap remains.
+- **Our Intuition**
+  - This should answer the "How" question?
+  - Sometimes this can be included in the Fig 1.
+- **Our Key Contributions**
+  - This is a punchline summary. If this requires you to explain in nuances, rather than crisp outcome, then it needs work!
+- **Technical Details**
+  - Describe the approach in detail for comprehension.
+  - Should mainly try to focus the key technical innovation, while presenting other material for completeness/comprehension.
+  - In the paper you will need 1–2 figures to clarify this. This would be the "method" aka Fig 2 and Fig 3.
+- **Experimental Setup & Metrics**
+  - What is a good setup to evaluate your hypothesis, and what is an independent metric.
+  - What data, other code, simulation will you use.
+  - In empirical papers this would require figures to illustrate setup. If constrained for space put this figure in appendix but don't omit it.
+- **Experiments**
+  - Your super cool results. With both qualitative and quantitative results.
 
 ## 3. Sentences
 

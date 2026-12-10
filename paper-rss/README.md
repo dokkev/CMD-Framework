@@ -52,4 +52,4 @@ and the discussion.
 
 ## References for writing
 
-- [docs/howto_research_paper_guidelines_garg.md](docs/howto_research_paper_guidelines_garg.md): structure checklist (problem → why/so-what → prior work → intuition → contributions → technical details → setup & metrics → experiments; Fig. 1 = "money figure").
+- [general-paper-guideline.md](general-paper-guideline.md) §2.1: structure checklist (Animesh Garg's HowTo Research Paper outline)
