@@ -722,3 +722,35 @@ and 95000). The same task on the earlier V1 with unscaled targets gave -20 mm.
 
 **Queue (seed 20).** Walk V1, walk V1C, ball V1, ball V1C, Baoding V1, Baoding V1S, then walk, ball and Baoding on
 V1R; each walk and ball run is followed by its penetration audit.
+
+## 23. Finger walk on the hand set, by region of the hand (2026-12-10, in progress)
+
+Each run: seed 20, 200-iteration segments until the walked distance gains less than 5%, then the penetration audit
+of the released policy (64 deterministic episodes, one cylinder each; `audit_walk.py`, `audit_check.py`). The audit
+is read per object and per region (`scripts/stay_in_touch/audit_regions.py`, data `report/SiT/data/walk_*_regions.json`):
+an event is a run of contiguous steps in which the cylinder overlaps a rigid shape by more than 0.2 mm (off-pad) or a
+pad by more than its 4 mm thickness (through-pad). Rigid shapes are grouped as `mcp` (the MCP bone and the MCP
+flexion servo housing, at the proximal pad's start), `pip` (the phalanges' bones and the PIP servo housing, at and
+around the PIP joint) and `palm`. The linkage does not collide and is left out.
+
+**V1 (pad-void-pad).** Walked 256.5, 349.7, 386.7, 400.4 mm after segments 1 to 4 (plateau at 4).
+
+| | any | off-pad | mcp | pip | palm | through-pad |
+|---|---|---|---|---|---|---|
+| episodes with an event | 100% | 100% | 100% | 78% | 0% | 92% |
+| events per episode | 12.7 | 11.1 | 9.2 | 2.7 | 0 | 4.2 |
+| event depth p50 (mm) | 0.63 | 0.66 | 0.54 | 1.62 | - | 1.25 |
+| event depth p90 (mm) | 3.60 | 3.51 | 2.95 | 4.16 | - | 4.62 |
+| share of steps | 19.6% | 18.6% | 15.8% | 4.1% | 0% | 5.0% |
+
+Two things stand out.
+
+- **Most off-pad events are at the MCP, not the PIP.** The cylinder meets the MCP flexion servo housing where the
+  proximal pad starts, in every episode (9.2 events per episode). The MCP is a fixed-axis joint with its servo on the
+  axis in every hand of the set, so this is a pad-rigid-pad junction (palm pad, servo housing, proximal pad) that the
+  PIP's morphology cannot change. It has to be reported separately, or it hides the PIP comparison.
+- **The PIP region is entered in 78% of the episodes** (2.7 events per episode), and its events are the deepest
+  (p50 1.62 mm). This is the number the PIP's joint surface should change: V1C and V1R follow.
+
+V1C, V1R, the ball and Baoding runs are queued; this section is completed as they finish.
+
