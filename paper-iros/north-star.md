@@ -20,6 +20,18 @@ For sim-to-real, a hand should not present the shapes that produce unrealistic c
 
 Can a physically realizable contact morphology remove the contacts a simulator gets wrong, without changing the hand's kinematics, the simulator or the learning algorithm, and without making the manipulation less useful?
 
+## The criterion (2026-12-10)
+
+What "good for sim-to-real" means here, and what counts as evidence for it:
+
+- **The goal is to find, inside the simulation, the states that cannot happen in reality, and the morphology that produces them.** A hand is better for sim-to-real when a policy trained on it meets fewer such states.
+- **It is not shown by the simulated and the real state being similar.** Trajectory repeatability, sensitivity of the object's motion to contact parameters, and a state error against hardware are not the criterion. The evidence can be complete in simulation.
+- **Two things are kept apart in every result:**
+  - a contact that is non-ideal but real: the object touches a rigid housing, or drops into a gap wide enough for it;
+  - a state that is impossible: the object overlaps a rigid part beyond a contact tolerance, passes through a pad's thickness, or sits in a space narrower than itself.
+- **The continuous pad is the hypothesis:** it was proposed because it should remove the places where the impossible states start. Whether it does is what the studies test; it is compared against the void (pad-void-pad) and the rigid joint (pad-rigid-pad).
+- **Working view:** one finger's section in place of the whole hand, and angular objects (bars, edges) in addition to cylinders and balls, since edges reach the places round objects roll over.
+
 ## The philosophy
 
 - Keep the hand fixed and redesign the contact: same hand, same simulator, same learning algorithm, different contact surface.
