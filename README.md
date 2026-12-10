@@ -1,17 +1,18 @@
 # CoDe Hand
 
 A research platform for Contact Morphology Design: a robotic hand designed around its contact interfaces. The project
-goal is in [paper-rss/SSoT/north-star.md](paper-rss/SSoT/north-star.md); the claim discipline is in
+goal is in [paper-rss/north-star.md](paper-rss/north-star.md); the claim discipline is in
 [report/KiT/legacy/ssot_2026-12-10/research-objective.md](report/KiT/legacy/ssot_2026-12-10/research-objective.md) §7.
 
 ## Layout
 
 ```text
 cmd_framework/
-├── paper-rss/         Keep in Touch (RSS 2027): its source of truth (SSoT/north-star.md: the direction;
-│                      SSoT/research-objective.md: the mathematics and what is verified; SSoT.md: how the
-│                      manuscript is written), figures, reviews. An SSoT holds only what is in the paper
-├── paper-iros/        Stay in Touch (IROS 2027): its source of truth (SSoT.md), hypotheses, decisions, figures
+├── paper-rss/         Keep in Touch (RSS 2027). north-star.md: where the paper is going; SSoT.md: what the paper
+│                      says (its mathematics and what is verified; only what is in the manuscript);
+│                      writing-rules.md: how this manuscript is written; general-paper-guideline.md: how any
+│                      paper is written; figures/, lit_review/, orchestra/ (reviews). See paper-rss/README.md
+├── paper-iros/        Stay in Touch (IROS 2027), the same layout
 ├── docs/              decision log (decisions.md), playground (experimental/), legacy archive
 ├── report/            what is not in a paper: KiT/ (Studies 0-4 with their formulations, PI report), SiT/,
 │                      prototype/ and research/ (the hardware design track, shared by both)
@@ -39,7 +40,7 @@ Studies write figures and reports to the repository-level `report/`. Their run r
 **Figures: PNG only, no PDF.** Figure scripts save `.png` (plus `.csv` for the numbers). No script writes a `.pdf`
 to `report/`, `design/output/` or anywhere else, and no PDF is committed. Do not add PDF output to a new script.
 The one exception is the paper: `paper-rss/figures/` writes each figure as a `.pdf` (what Overleaf includes) and a
-`.png` preview into the manuscript repo (paper-rss/SSoT.md §6).
+`.png` preview into the manuscript repo (paper-rss/writing-rules.md §6).
 
 ## Two optimizations: prototype and study
 
@@ -48,7 +49,7 @@ separate packaging assumptions and separate outputs. **Never mix them.**
 
 | | Prototype optimization | Study optimization |
 |---|---|---|
-| Purpose | Design the CoDe finger that gets built (hardware workstream, `report/KiT/legacy/prototype_hardware.md`) | Answer the research objective's questions (`paper-rss/SSoT/research-objective.md`): mechanism comparison, Studies 1-2 (`report/KiT/legacy/kinematic_study_freeze.md`) |
+| Purpose | Design the CoDe finger that gets built (hardware workstream, `report/KiT/legacy/prototype_hardware.md`) | Answer the research objective's questions (`paper-rss/SSoT.md`): mechanism comparison, Studies 1-2 (`report/KiT/legacy/kinematic_study_freeze.md`) |
 | Configs | `design/scripts/optimize/prototype/config.yaml` and any file extending it | `design/scripts/study/base.yaml` (the study's whole goal and solver, its own since 6ccab53), one file per mechanism (`cfl`, `cfl_ideal`, `2r_dd`, `2r_remote`, `rcj`, `rcj_ideal`) and tilt variants on them |
 | Packaging | Follows the hardware as it is chosen (pivots A, A', B, B' 8 mm, 4 mm pads, since 2026-11-19); `profile: prototype` defaults `include_linkage_occlusion: true` | Fixed and shared by every mechanism: pivots A 6, A' 10, B 6, B' 6 mm, idealized planar envelopes; `profile: study` defaults `include_linkage_occlusion: false` |
 | Outputs | `design/output/linkage/<config>/...`, hand variants such as `core/morphology/code_hand/pivot8_balanced.yaml`, sim exports | `design/output/study/...`, `report/` study reports |

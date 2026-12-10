@@ -5,7 +5,7 @@ Overleaf (../ContactCentricDesign-RSS2027, synced via GitHub) owns LaTeX prose
 (main.tex, sections/0*.tex) and Overleaf BibTeX additions.
 cmd_framework/paper/ owns generated figures, generated LaTeX tables
 (sections/table_*.tex), verified literature metadata (lit_review/refs.bib),
-and SSoT consistency (paper-rss/SSoT.md, paper-rss/SSoT/).
+and SSoT consistency (paper-rss/writing-rules.md, paper-rss/).
 
 Commands:
     python paper-rss/scripts/sync_paper.py status [--fetch]

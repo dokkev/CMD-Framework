@@ -224,7 +224,7 @@ Isaac 행은 GPU 대기열에 있다.
 
 ## 5. 논문에 넣을 결과
 
-논문은 "Study N", CFL을 쓰지 않는다(`paper-rss/SSoT.md`). 아래가 논문이 쓰는 주장과 숫자 전부다.
+논문은 "Study N", CFL을 쓰지 않는다(`paper-rss/writing-rules.md`). 아래가 논문이 쓰는 주장과 숫자 전부다.
 
 1. **재사용 setpoint에서 E는 Δ_contact를 따르고 다른 후보는 아니다 (Isaac).** 마찰 0.83(15), 강성 0.80(14), 격자 0.86(45), torque 0.75(16); 모든 setpoint p ≤ 0.0005, Holm 통과; partial 0.86–0.91; coverage·두께·전달 |ρ| ≤ 0.26. CoDe 3, 21, 41%(5, 7, 9 mm), Conventional 124–173%(7 mm, 마찰·강성). 고정축 95–228%. Δ_contact ≲ 1 mm면 E 약 20%.
 2. **다섯 과제, 두 접촉 모델 (Fig. 4).** 모든 과제·모델에서 CoDe < Conventional, E가 Δ_contact를 따름. point / hydro의 E_R / E_U: pull-out 19 / 72%, 17 / 254%; 획득 21 / 74%, 16 / 66%; hook 29 / 150%, 42% / —; 손끝 원판 17 / 48%, 4 / 12%; 상자 세우기 5 / 20%, 5 / 18%(원판과 상자는 같은 32개 시작). 한 줄 단서: hook의 hydro에서는 point에서 옮긴 힘 gate가 Conventional의 모든 쌍을 걸러내지만, 실패를 가장 큰 오차로 두면 순서가 남는다(ρ 0.76).

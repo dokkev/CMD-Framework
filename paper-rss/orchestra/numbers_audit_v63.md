@@ -1,6 +1,6 @@
 # Numbers audit: RSS 2027 manuscript vs repository data (2026-12-03)
 
-Manuscript: `/home/dk/workspace/ContactCentricDesign-RSS2027/sections/`. Abbreviations: S3 = `/home/dk/workspace/cmd_framework/report/KiT/study3/data/`, RO = `paper-rss/SSoT/research-objective.md`. Hand keys: C = CoDe (MO-Pad, `mrmid_free`/`MRM`), S = Skeleton (`conv_e25`/`SK`), U = Coverage.
+Manuscript: `/home/dk/workspace/ContactCentricDesign-RSS2027/sections/`. Abbreviations: S3 = `/home/dk/workspace/cmd_framework/report/KiT/study3/data/`, RO = `paper-rss/SSoT.md`. Hand keys: C = CoDe (MO-Pad, `mrmid_free`/`MRM`), S = Skeleton (`conv_e25`/`SK`), U = Coverage.
 Table I was rebuilt from the JSON with the same code as `fig_paper.py:table()`, and every cell matches `table_robust.tex`. The Fig. 4 ρ values were recomputed with the `fig4()` code, the Study 1/2 values from the CSVs `fig3()` reads, and the Fig. 5 values from `rl_transfer.json`, `rl_drake_transfer.json` and `rl_task_rho.json`.
 
 ## Table
@@ -87,7 +87,7 @@ Table I was rebuilt from the JSON with the same code as `fig_paper.py:table()`, 
 1. **"Δ_prox from 0.4 to 5.5 mm"** (04:17-18). No member of the correlation set reaches 5.5 mm.
    - The largest Δ_prox is 5.40 mm (`d5p5_s0`, in fig4_sync acquire/dial/pivot and isaac_dose_E_all), or 5.08 mm in the 15-hand MJWarp friction set (isaac_dose_A_all).
    - The value 5.5 seems to come from the hand's name (`d5p5` = target 5.5), not its measured Δ_prox.
-   - Correct range: **0.4 to 5.4 mm**, or 0.4–5.1 mm if the set means the 15 MJWarp hands. paper-rss/SSoT.md:209 records the same 5.5 and needs the same fix.
+   - Correct range: **0.4 to 5.4 mm**, or 0.4–5.1 mm if the set means the 15 MJWarp hands. paper-rss/writing-rules.md:209 records the same 5.5 and needs the same fix.
 2. **Fig. 4 caption: "every 7 mm redesign" / "the correlation set's 7 mm members"** (04:52-53). `fig_paper.py:fig4` plots and correlates every hand in `fig4_sync.json`, and these include the 5 mm (`h3to5_*`) and 9 mm (`h3to9_*`) members: 8 of the 16–18 grey points.
    - The plotted ρ values (pull 0.67/0.86, acquire 0.87/0.85, dial 0.69/0.44, pivot 0.44/0.42) are therefore over 5–9 mm members.
    - Restricted to the 7 mm members (n = 8–10), the values become: pull 0.74 (p 0.037) / 0.81, acquire 0.92 / 0.84, dial 0.68 / −0.02, pivot −0.04 / −0.05.

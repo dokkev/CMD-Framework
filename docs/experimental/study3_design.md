@@ -1,6 +1,6 @@
 # Playground: Study 3 설계와, SSoT에서 옮긴 미확정 내용
 
-2026-11-21에 `paper-rss/SSoT/`에서 옮겼다. 확정되지 않은 가설과 진행 중인 설계라서 SSoT에 두지 않는다. 결과가 검증되고 합의되면 다시 SSoT로 제안한다. 아래는 옮긴 원문 그대로이며, 그 뒤의 변경(예: friction 실험, 조건 A/B)은 `report/KiT/study3/study3.md`에 있다.
+2026-11-21에 `paper-rss/`에서 옮겼다. 확정되지 않은 가설과 진행 중인 설계라서 SSoT에 두지 않는다. 결과가 검증되고 합의되면 다시 SSoT로 제안한다. 아래는 옮긴 원문 그대로이며, 그 뒤의 변경(예: friction 실험, 조건 A/B)은 `report/KiT/study3/study3.md`에 있다.
 
 ## research-objective.md, Section 8.1-8.3 (Study 3 design)
 

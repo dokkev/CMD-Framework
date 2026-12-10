@@ -36,7 +36,7 @@ OUT = ROOT / "design" / "output" / "study"
 S3 = ROOT / "report" / "KiT" / "study3" / "data"
 W = 7.16
 INK, INK2, LIGHT = "#111111", "#55534f", "#d9d9d6"
-# figures4papers house palette: method blue, comparator warm red, reference grey (paper-rss/SSoT.md §6.1)
+# figures4papers house palette: method blue, comparator warm red, reference grey (paper-rss/writing-rules.md §6.1)
 BLUE, AMBER, GREY, TEAL, PURPLE = "#0F4D92", "#B64342", "#767676", "#42949E", "#9A4D8E"
 # display names without acronyms (v42 editing pass): servo at the joint, servo remote, rolling contact joint
 ARCH = {"2r_dd": ("At-joint", GREY, "^"), "2r_remote": ("Remote", AMBER, "s"), "rcj": ("RCJ", TEAL, "D"),
@@ -797,7 +797,7 @@ FIG4_BIAS = os.environ.get("FIG4_BIAS", "1") == "1"  # the paper uses the effect
 
 
 def fig4():
-    """Study 3: four Drake tasks under O's reused command (the hook pull, 38, is in the text: paper-rss/SSoT.md 6.1). Per task: three frames; R and U's object response minus O's
+    """Study 3: four Drake tasks under O's reused command (the hook pull, 38, is in the text: paper-rss/writing-rules.md 6.1). Per task: three frames; R and U's object response minus O's
     over E's pairs (median, quartiles; friction 1.3 circles, 2.0 diamonds); each redesign's friction effect minus O's;
     and under the bottom panel each task's error E (median |bias| over placements) for CoDe, Skeleton and Coverage with point
     and hydroelastic contact. Data: report/KiT/study3/data/fig4_sync.json (fig4_sync.py)."""

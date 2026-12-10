@@ -1,7 +1,7 @@
 # General paper guideline
 
 These rules apply to any paper we write, not only the RSS 2027 manuscript. What one manuscript claims, its
-words, figures, numbers and build live in that paper's SSoT (`paper-rss/SSoT.md` for RSS 2027). Where the two
+words, figures, numbers and build live in that paper's SSoT (`paper-rss/writing-rules.md` for RSS 2027). Where the two
 differ, the paper's SSoT wins.
 
 Sources: Animesh Garg's "HowTo Research Paper" outline (§2.1), the user's rules from the RSS 2027 revisions (2026-11-24 to 2026-12-03) and Mingyo's comments on

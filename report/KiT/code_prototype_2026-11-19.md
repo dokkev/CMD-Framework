@@ -9,7 +9,7 @@ with the studies' (repository README, "Two optimizations: prototype and study").
 
 | Item | Value |
 |---|---|
-| Formulation | `paper-rss/SSoT/problem_formulation.md` A.5 (CoDe), one objective $\bar C_{\mathrm{pad}}$ |
+| Formulation | `report/KiT/study0/formulation.md` A.5 (the problem: `report/prototype/formulation.md` A.5.4) (CoDe), one objective $\bar C_{\mathrm{pad}}$ |
 | Config | `design/scripts/optimize/linkage/config.yaml` (now `prototype/`), preset `paper` (now `convergence`) |
 | Goal | $L_f\in[90,100]$ mm, $q_{\mathrm{req}}=150^\circ$, $\gamma\in[30^\circ,150^\circ]$, $MA_{\min}=0.2$, PIP servo tilt $[15^\circ,15^\circ]$ |
 | Optimizers | GA and NSGA-II, seeds 0, 1, 2; population 200, 3000 generations (600 000 evaluations per run) |

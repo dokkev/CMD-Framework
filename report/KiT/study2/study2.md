@@ -101,7 +101,7 @@ CFL은 9개 중 7개에서 가장 작다. 예외 둘(2R-DD 90°/9 mm 3.81 대 4.
 
 ### 3.5 A와 B의 높이를 풀 때: 접촉면의 자리와 운동 (탐색, 2026-11-27)
 
-**SSoT:** report/KiT/legacy/ssot_2026-12-10/research-objective.md R0.3, R2.1, problem_formulation A.6.3 "face의 자리". 기록과 사전 등록은 `docs/experimental/pr_mr.md`에 있다.
+**SSoT:** report/KiT/legacy/ssot_2026-12-10/research-objective.md R0.3, R2.1, report/KiT/study2/formulation.md A.6.3 "face의 자리". 기록과 사전 등록은 `docs/experimental/pr_mr.md`에 있다.
 
 **무엇이 문제였나.**
 - 논문 설계는 pin A가 링크 선 위에 있다. 그래서 proximal pad가 링크 선 아래 3 mm에서 시작하고, 7 mm pad의 면은 10 mm 깊이에 온다.

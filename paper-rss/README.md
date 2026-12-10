@@ -1,55 +1,45 @@
-# Paper workspace (RSS 2027)
+# paper-rss — Keep in Touch (RSS 2027)
 
-**How the manuscript is written (format, words, figures, review loop) is fixed in [SSoT.md](SSoT.md), which takes precedence over this README.** The notes below on stages and scope are historical.
+The workspace of the Keep in Touch paper. The manuscript itself is in its own repository (below); this folder
+holds what the paper says, how it is written, and what builds its figures.
 
-Written by following the PaperOrchestra stages (google-research/paper-orchestra) with Claude
-instead of its Gemini/OpenAI backend; no project material is sent to an external LLM API.
+## What each file is for
 
-| Stage | Output | Status |
-|---|---|---|
-| 0. Raw materials | `orchestra/idea.md`, `orchestra/experimental_log.md` (the first inputs, `raw_materials/`, were removed 2026-12-10) | done |
-| 1. Outline | `outline.md` | done |
-| 2. Literature review | `lit_review/refs.bib` (copied to the manuscript repo as `references.bib`), `lit_review/related_work_notes.md` (each entry web-verified) | done |
-| 3. Section writing | manuscript repo `dokkev/ContactCentricDesign-RSS2027` (Overleaf GitHub sync) | first draft, all sections |
-| 4. Content refinement | review pass against SSoT and reports, numbers re-checked | first pass |
-| 5. Plotting | paper-style figures | TODO (figures are read from `report/*/figures`) |
+Read top-down: an earlier row decides, a later row follows it.
 
-Scope (RSS 2027 Stage 1): hypotheses H1–H4. Studies 0–2 are the computational validation of H1–H2; Study 3C (H3) and the prototype interface exchange (H4) are specified as Stage-2 experiments, without results.
+| File | Answers | Holds | Does not hold |
+|---|---|---|---|
+| [north-star.md](north-star.md) | Where is the paper going? | The problem, the question, what CoDe does, the contributions, the limits the paper states | Equations, numbers beyond the headline result |
+| [SSoT.md](SSoT.md) | What does the paper say? | The mathematics the manuscript uses (pole, gap relation, contact and skeleton motion, coverage, the three Delta, the design problem, effect distortion) and what each experiment verifies, with the manuscript's numbers and where they appear | Anything that is not in the manuscript (that goes to `report/KiT/`) |
+| [writing-rules.md](writing-rules.md) | How is this manuscript written? | Terms and words never used, symbols, the order each section tells its part, this paper's figures and table, build and submission checks, the review procedure | Claims and results (they are in SSoT.md) |
+| [general-paper-guideline.md](general-paper-guideline.md) | How is any paper of ours written? | Rules that hold for every paper: principles, sections, sentences, figures, review | Anything specific to one manuscript |
+
+When a result or a claim changes, change `SSoT.md` (and `north-star.md` if the direction moved), then the manuscript.
+When only the wording or the format changes, change `writing-rules.md`.
+
+## The rest of the folder
+
+| Path | Role |
+|---|---|
+| `figures/` | Scripts that draw the paper's figures and Table I from committed data in `report/KiT/study*/data`; they write PDF and PNG into the manuscript repository |
+| `lit_review/` | `refs.bib` (verified entries with URLs; the manuscript's `references.bib` is copied from it) and `related_work_notes.md` |
+| `orchestra/` | The review loop: reviewer prompts, each round's reviews, `refinement_log.md` (scores and common critiques), the number audit, the inputs `idea.md` and `experimental_log.md` |
+| `scripts/`, `sync.sh` | Synchronisation with the manuscript repository and Overleaf |
+| `outline.md` | The first outline (Stage 1, 2026-11-21); historical |
 
 ## Manuscript
 
-The LaTeX lives in the private repo `dokkev/ContactCentricDesign-RSS2027`, synced with Overleaf, cloned at
-`../ContactCentricDesign-RSS2027` (sibling of this repo). Prose (`main.tex`, `sections/0*.tex`) may be edited either
-on Overleaf or locally, while generated figures (`figures/`), generated tables (`sections/table_*.tex`), and verified
-bibliography metadata (`lit_review/refs.bib`) are synchronized bidirectionally via [`sync.sh`](sync.sh) (backed by `scripts/sync_paper.py`):
+The LaTeX lives in the private repository `dokkev/ContactCentricDesign-RSS2027`, synced with Overleaf and cloned at
+`../ContactCentricDesign-RSS2027`. It is the only LaTeX copy: pull before editing. Figures, generated tables and
+the bibliography are synchronised by [`sync.sh`](sync.sh) (`scripts/sync_paper.py`):
 
 ```bash
-bash paper-rss/sync.sh                  # pull Overleaf + 1-way figure/table build + bib sync + audit + push Overleaf
-bash paper-rss/sync.sh fig1 fig4        # rebuild/push only selected targets (fig1, fig2, fig3, fig4, rl, table)
-bash paper-rss/sync.sh --pull-only      # pull Overleaf + reverse-sync references.bib + audit only
-bash paper-rss/sync.sh --no-build       # bidirectional Overleaf sync only (skip rebuilding figures)
-bash paper-rss/sync.sh --no-push        # pull + build + audit locally without committing/pushing Overleaf
+bash paper-rss/sync.sh                  # pull Overleaf, build figures and tables, sync the bibliography, audit, push
+bash paper-rss/sync.sh fig1 fig4        # rebuild and push only the named targets (fig1, fig2, fig3, fig4, rl, table)
+bash paper-rss/sync.sh --pull-only      # pull Overleaf, reverse-sync references.bib, audit
+bash paper-rss/sync.sh --no-build       # sync without rebuilding figures
+bash paper-rss/sync.sh --no-push        # pull, build and audit locally without pushing
 ```
-Target: RSS 2027 extended abstract, **6 pages = 5 pages of content + 1 page of references**. As of
-2026-11-21 the content ends on page 5 (≈3,700 words) and the references on page 6, so any addition must
-be paid for by a cut. The manuscript `references.bib` has no URL/DOI fields (page limit); the verified
-URLs stay in `lit_review/refs.bib`.
 
-Build locally (no sudo): `conda run -n tex tectonic -X compile main.tex --outdir <scratch dir>` in the
-manuscript repo. Do not commit the PDF.
-
-Section files: `03_design.tex` holds the formulation and Study 0; `04_experiments.tex` holds Studies 1–2
-and the discussion.
-
-## Before submission
-
-- Re-check every number against `design/output/study/` (the log copies the reports).
-- Numbers from the 2026-11-20 partial pole-law run (`report/KiT/study2/study2.md`): the fixed-finger
-  first-contact angles (65° vs 92°) and the adjacent-thickness contact/skeleton changes (0.84 / 3.54 mm).
-  Re-run `pole_law.py` on the final Study 1 designs and update.
-- Redraw the four figures for the paper (they are cropped report figures now).
-- Search `\todo{` in the manuscript repo.
-
-## References for writing
-
-- [general-paper-guideline.md](general-paper-guideline.md) §2.1: structure checklist (Animesh Garg's HowTo Research Paper outline)
+Build locally: `conda run -n tex tectonic -X compile main.tex --outdir <scratch dir>` in the manuscript repository
+(details and the font caveat in `writing-rules.md`). Do not commit the PDF.

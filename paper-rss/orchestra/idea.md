@@ -1,6 +1,6 @@
 # idea.md — CoDe Hand: designing a finger around its contact interfaces
 
-Sources (synced 2026-11-22 with the SSoT after the Study 3 update): `paper-rss/SSoT/north-star.md`,
+Sources (synced 2026-11-22 with the SSoT after the Study 3 update): `paper-rss/north-star.md`,
 `report/KiT/legacy/ssot_2026-12-10/research-objective.md` (§6 claims, §8 Study 3, §9 status), `report/KiT/study0/formulation.md`
 A.3–A.6, `report/KiT/study0/study0.md`, and for Study 3 `report/KiT/study3/study3.md` (experiments 3–8,
 pre-registered gates and amendments) with the logs in `sim/isaaclab/logs/study3/two_pad/`.

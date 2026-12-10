@@ -763,7 +763,7 @@ Verified against the manuscript: rho = 0.94 is in the abstract only; Table I ora
 point-contact retargeting, not in Table I.
 Correction: the page overrun is a local-build artifact. Tectonic ignored \usepackage{times} and set the paper in Latin
 Modern; with Nimbus Roman (Times metrics, as Overleaf's pdfLaTeX) it is 6 pages with the references on page 6. The
-format flags of r1 and r2 do not apply; review PDFs from now on use the Nimbus Roman build (paper-rss/SSoT.md section 2).
+format flags of r1 and r2 do not apply; review PDFs from now on use the Nimbus Roman build (paper-rss/writing-rules.md section 2).
 Revised (user, 2026-12-03): Q1 restores the 27-redesign confirmation (rho = 0.94, R4), so the abstract's number has a
 body; Drake dial and pivot "not significantly"; Q2 states the matched-force row as an oracle that would need force
 sensing and highly accurate torque control, and retargeting "reduces, but does not eliminate" (Drake point e27:

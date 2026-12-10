@@ -1,9 +1,9 @@
 # Keep in Touch — North Star
 
-These files follow the manuscript (`../ContactCentricDesign-RSS2027`, commit `3d2d82c`) and hold only what it says; how the manuscript is written is in `paper-rss/SSoT.md`.
+These files follow the manuscript (`../ContactCentricDesign-RSS2027`, commit `3d2d82c`) and hold only what it says; how the manuscript is written is in `paper-rss/writing-rules.md`.
 Content that is not in the paper lives in `report/KiT/` (formulations in `report/KiT/study*/formulation.md`, the previous SSoT in `report/KiT/legacy/ssot_2026-12-10/`).
 
-This file gives the direction the paper pursues. The mathematics and what each experiment verifies are in [research-objective.md](research-objective.md).
+This file gives the direction the paper pursues. The mathematics and what each experiment verifies are in [SSoT.md](SSoT.md).
 
 ## In one sentence
 
@@ -66,4 +66,4 @@ As the manuscript states them (Sec. I):
 
 - Next goal (Sec. V): build the CoDe and Skeleton fingers for the CoDe Hand, measure the effects of contact interfaces on them and on the original fingers under the original control, and transfer policies learned in simulation to them.
 - A larger distortion on CoDe than on Skeleton would challenge the principle (Sec. V).
-- The manuscript's Hardware subsection and Fig. 6 are placeholders until measured; see research-objective.md §8.
+- The manuscript's Hardware subsection and Fig. 6 are placeholders until measured; see SSoT.md §8.

@@ -1,4 +1,4 @@
-"""Fig. 6 of the Stage 2 paper: the hardware results (paper-rss/SSoT.md §6.1, user 2026-12-08).
+"""Fig. 6 of the Stage 2 paper: the hardware results (paper-rss/writing-rules.md §6.1, user 2026-12-08).
 
 DUMMY until measured: every hardware value below is a placeholder, and each panel carries a DUMMY mark. Replace the
 values in HW with the bench and hand measurements and drop the marks; the simulated pull-out values (SIM) are the
