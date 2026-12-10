@@ -559,3 +559,26 @@ Metrics as in §15 (silicone allowance; MJWarp training contact).
 **Findings.**
 - **Off-pad contact is fully geometric and fully removable.** A continuous surface that also covers the bar, the housings and the fingertip leaves no rigid part for the object to reach, in every task including 90° wraps and hooks. The training simulator's shares track the stiff reference's for every other design.
 - **Through-pad contact is removable by elastomer thickness under moderate pinch** (squeeze and sweep, 4 mm). It is not removable under deep-flexion pinch (wraps, hooks: 56% even with 4 mm). That remainder belongs to the contact model.
+
+## 19. Learned policies on the full hand (SiT 2d), interim: M0 (O) vs M1 (OB) (2026-12-09)
+
+**Protocol.** Each finger-walk policy was trained like O's seed 20 (`scripts/stay_in_touch/run_walk_hand.sh`): 200-iteration segments, stopped at a plateau.
+
+**Audit.** The audit is the same for every policy:
+- 64 deterministic episodes, eval seed 94000, in the training simulator;
+- checked with `audit_check.py`, then compared per episode with `audit_compare.py`;
+- an episode counts as unrealistic if the cylinder overlaps a rigid shape by more than 0.2 mm, or a pad by more than its thickness.
+
+**Results** (`report/stay_in_touch/data/walk_audit_compare.json`):
+
+| hand | walked (eval, mm) | episodes with unrealistic rigid contact | events / episode | depth p50 / p90 | bar contact (episodes, events) |
+|---|---|---|---|---|---|
+| M0 = O (seed 20, 3 segments) | 516 | 100% | 19.3 | 2.16 / 3.35 mm | 100%, 15.2 |
+| M1 = OB (pads extended, seed 20, plateau at segment 3) | 538 | 100% | 14.4 | 1.84 / 2.40 mm | 100%, 14.0 |
+
+**Findings.**
+- Extending the pads across the gap keeps the task, with slightly more walk distance.
+- It lowers events and depth, but the bars are still entered in every episode.
+- This is what the planar analysis of hand O predicts (§13): the extension closes the gap at extension, and the bars come out of the pads' envelope past 90°, where the walk uses them (H24).
+- The same holds at thresholds of 0.1, 0.5 and 1.0 mm.
+- M3 = OC (bridge plus bar sleeves) is training under the same protocol.
