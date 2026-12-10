@@ -109,6 +109,21 @@ def selftest() -> int:
     return 0 if ok else 1
 
 
+def _save(path, obj_arr, raw_q, sbody, hand_shapes, stf, types, scales, copies, n, local, depth, which, where,
+          alive_log, walked, labels, radius, length, args, newton):
+    np.savez_compressed(path, body_q=np.array(raw_q), obj_pose=obj_arr,
+                        shape_body=sbody[hand_shapes], shape_tf=stf[hand_shapes],
+                        shape_type=np.array([newton.GeoType(int(types[k])).name for k in hand_shapes]),
+                        shape_scale=scales[hand_shapes],
+                        env_shape_body=np.array([[sbody[copies[k][e]] for k in hand_shapes] for e in range(n)]),
+                        local_points=np.array([local[k] for k in hand_shapes], dtype=object), depth=depth, which=which,
+                        where=where, alive=alive_log, walked=walked,
+                        shape_labels=np.array([labels[k] for k in hand_shapes] if hand_shapes else []),
+                        shape_index=np.array(hand_shapes), radius=radius, length=length,
+                        meta=json.dumps({"task": args.task, "checkpoint": str(args.checkpoint), "num_envs": n,
+                                         "eval_seed": args.eval_seed, "step_m": STEP_M}))
+
+
 def main() -> int:
     if "--selftest" in sys.argv:
         return selftest()
@@ -126,6 +141,9 @@ def main() -> int:
     p.add_argument("--contacts", action="store_true", help="also record MJWarp's own contacts (dist, force, pair)")
     p.add_argument("--why", action="store_true", help="print which termination terms fire in the first steps")
     p.add_argument("--online", action="store_true", help="check inside the rollout (slow); default: save raw states")
+    p.add_argument("--objects", nargs="+", default=["object"],
+                   help="scene objects to record (e.g. object_a object_b for the Baoding task): one raw file each, "
+                        "<output>_<name>.npz, when more than one")
     add_launcher_args(p)
     p.set_defaults(device=None, visualizer=[])
     args, hydra = setup_preset_cli(p, None)
@@ -160,7 +178,8 @@ def main() -> int:
         sbody, stf = model.shape_body.numpy(), model.shape_transform.numpy()
         labels = list(model.shape_label)
         n = u.num_envs
-        obj = u.scene["object"]
+        objs = [u.scene[k] for k in args.objects]
+        obj = objs[0]
         radius, length = float(obj.cfg.spawn.radius), float(getattr(obj.cfg.spawn, "height", 0.0) or 0.0)  # 0: a ball
         # the collision shapes of env 0's hand (every env is a copy: their shapes repeat with an offset in body index)
         hand_shapes = [k for k, lab in enumerate(labels)
@@ -196,7 +215,10 @@ def main() -> int:
         # env e's copy of shape k: the same label with env_e
         index = {lab: k for k, lab in enumerate(labels)}
         copies = {k: [index[labels[k].replace("env_0", f"env_{e}", 1)] for e in range(n)] for k in hand_shapes}
-        g = walk_goal(u)
+        try:
+            g = walk_goal(u)
+        except Exception:  # noqa: BLE001  (tasks without the walk's goal term, e.g. Baoding)
+            g = None
         steps = int(wrapped.max_episode_length) - 1
         depth = np.zeros((steps, n), np.float32)
         which = np.full((steps, n), -1, np.int32)
@@ -205,6 +227,7 @@ def main() -> int:
         walked = np.zeros((steps, n), np.float32)
         alive = np.ones(n, bool)
         raw_q, raw_obj = [], []
+        raw_more = {}
         contacts_log = []
         for t in range(steps):
             obs, _, dones, _ = wrapped.step(policy(obs))
@@ -218,6 +241,10 @@ def main() -> int:
                 else obj.data.root_quat_w.cpu().numpy()
             raw_q.append(body_q.astype(np.float32))
             raw_obj.append(np.concatenate([pos, quat[:, [1, 2, 3, 0]]], 1).astype(np.float32))  # wxyz -> xyzw
+            for k_, o_ in enumerate(objs[1:], start=1):
+                p_ = o_.data.root_pos_w.torch.cpu().numpy() if hasattr(o_.data.root_pos_w, "torch") else o_.data.root_pos_w.cpu().numpy()
+                q_ = o_.data.root_quat_w.torch.cpu().numpy() if hasattr(o_.data.root_quat_w, "torch") else o_.data.root_quat_w.cpu().numpy()
+                raw_more.setdefault(k_, []).append(np.concatenate([p_, q_[:, [1, 2, 3, 0]]], 1).astype(np.float32))
             if args.contacts:
                 from isaaclab_newton.physics import NewtonManager
                 sd_ = NewtonManager._solver.mjw_data
@@ -239,7 +266,7 @@ def main() -> int:
             if not args.online:
                 ended = dones.bool().cpu().numpy() & alive
                 alive_log[t] = alive
-                walked[t] = g.walked.cpu().numpy()
+                walked[t] = g.walked.cpu().numpy() if g is not None else 0.0
                 alive &= ~ended
                 continue
             for e in range(n):
@@ -261,24 +288,22 @@ def main() -> int:
                 depth[t, e], which[t, e], where[t, e] = best, bk, bp
             ended = dones.bool().cpu().numpy() & alive
             alive_log[t] = alive
-            walked[t] = g.walked.cpu().numpy()
+            walked[t] = g.walked.cpu().numpy() if g is not None else 0.0
             alive &= ~ended
         env.close()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(args.output, body_q=np.array(raw_q), obj_pose=np.array(raw_obj),
-                        shape_body=sbody[hand_shapes], shape_tf=stf[hand_shapes],
-                        shape_type=np.array([newton.GeoType(int(types[k])).name for k in hand_shapes]),
-                        shape_scale=scales[hand_shapes], env_shape_body=np.array([[sbody[copies[k][e]] for k in hand_shapes] for e in range(n)]),
-                        local_points=np.array([local[k] for k in hand_shapes], dtype=object), depth=depth, which=which, where=where, alive=alive_log, walked=walked,
-                        shape_labels=np.array([labels[k] for k in hand_shapes] if hand_shapes else []),
-                        shape_index=np.array(hand_shapes), radius=radius, length=length,
-                        meta=json.dumps({"task": args.task, "checkpoint": str(args.checkpoint), "num_envs": n,
-                                         "eval_seed": args.eval_seed, "step_m": STEP_M}))
+    outputs = [(args.output, np.array(raw_obj))]
+    if len(args.objects) > 1:  # one raw file per object, the same hand states (audit_check.py reads one object)
+        outputs = [(args.output.with_name(f"{args.output.stem}_{name}.npz"),
+                    np.array(raw_obj) if k == 0 else np.array(raw_more[k])) for k, name in enumerate(args.objects)]
+    for out_path, obj_arr in outputs:
+        _save(out_path, obj_arr, raw_q, sbody, hand_shapes, stf, types, scales, copies, n, local, depth, which, where,
+              alive_log, walked, labels, radius, length, args, newton)
     if args.contacts:
         import pickle
         with open(args.output.with_suffix(".contacts.pkl"), "wb") as fh:
             pickle.dump(contacts_log, fh)
-    print(f"wrote {args.output}")
+    print("wrote", ", ".join(str(o) for o, _ in outputs))
     return 0
 
 
