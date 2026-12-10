@@ -194,10 +194,14 @@ leaves the pads for a rigid part in 75\% of the runs on the knuckle, 46\% on the
 discrete CFL; on the continuous surface in 21\%, and with the bars covered by 2\,mm of elastomer in none. These shares
 match how often the stiff reference's object touches rigid structure at all: off-pad contact is geometric, and only a
 continuous, covering surface removes it. Through-pad contact is not: the object sinks through a pad into the rigid part
-behind it in 46\% of the runs for the continuous surfaces, as for the revolute joint, and in 88\% with 2\,mm pads,
-because the training contact deepens in proportion to the load while a real pad stiffens. Pads are over-compressed in
-most runs of every design. In wrap and hook grasps at 75--90$^\circ$, the bars of the CFL leave the bridge's cover and
-off-pad contact returns for every uncovered design; covering the bars halves it.
+behind it in 46\% of the runs for the continuous surfaces, as for the revolute joint, and in 88\% with 2\,mm pads.
+Pads are over-compressed in most runs of every design. In wrap and hook grasps at 75--90$^\circ$ the object leaves the
+pads in 100\% of the runs on the knuckle, 94\% on the discrete CFL, 75\% on the revolute joint and 56\% on the plain
+continuous surface, again matching the reference; with the bars, housings and fingertip covered, in none. Through-pad
+contact is not explained by the load or the speed: calibrating the pads' contact to the FEM curve or quadrupling the
+flexion time leaves it unchanged, and it occurs where a pad's end lies in front of a rigid part that closes on the
+object with it, a pinch that the stiff reference never shows. A thicker cover removes it under moderate pinch (4\,mm of
+elastomer: none in squeeze and sweep) but not in deep wraps (56\%).
 
 \section{Why the Crossed Four-Bar}
 \label{sec:cfl}
