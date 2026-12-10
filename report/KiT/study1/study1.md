@@ -1,6 +1,6 @@
 # Study 1: pad 두께와 요구 flexion마다 최적화한 손가락의 coverage
 
-정리: 2026-11-24. `study1_thickness_coverage.md`(2026-11-21)를 기준으로, `study1_fixed_morphology_native_2026-11-20.md`의 설정과 보조 결과를 합쳤다. 정의는 `paper-rss/SSoT/problem_formulation.md` A.6.1–A.6.2, 주장은 `paper-rss/SSoT/research-objective.md` §6.
+정리: 2026-11-24. `study1_thickness_coverage.md`(2026-11-21)를 기준으로, `study1_fixed_morphology_native_2026-11-20.md`의 설정과 보조 결과를 합쳤다. 정의는 `paper-rss/SSoT/problem_formulation.md` A.6.1–A.6.2, 주장은 `report/KiT/legacy/ssot_2026-12-10/research-objective.md` §6.
 
 ## 1. 질문과 SSoT의 주장
 

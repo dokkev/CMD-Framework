@@ -28,7 +28,7 @@ $$
 $$
 이다. $q=0$에서 두 distal face는 같은 방향(축이 일직선)이므로 $\Delta\mathbf x(0)$은 평행이동이고 face 위의 모든 점에 같다. 따라서 이 차이는 점에 따르지 않는다. 두 설계의 pole 경로와 $q=0$의 위치가 같으면, 접촉점이 distal face의 어디에 있든 그 점의 PIP 열이 같다. $\mathbf c$는 그 대표점이고, 점(과 $\mathcal F_p$ 원점)을 고르는 규칙은 시작 오프셋 $\Delta\mathbf c(0)$에만 들어간다. Pole은 한 점이 아니라 flexion마다 하나인 경로이며, 고정 축에서만 한 점이다.
 
-MCP 열은 지렛대에 proximal contact face의 깊이가 들어간다. pin이 링크 선 위에 있으면 이 깊이가 interface 두께만큼 바뀌고, pin을 링크 선 밖으로 옮겨 pad를 더 깊이 달면 일정 두께까지 지킬 수 있다(아래의 "face의 자리", research-objective §8.3). Servo 각에서 $q$로 가는 전달(속도와 MA)은 포함하지 않는다. 그것은 mechanism마다 다르며 재설계로 바뀔 수 있고, 따로 기록하고 제어로 보상한다. 반대로 $\mathbf c(q)$의 변화는 관절 명령으로 보상할 수 없다. 모든 설계에서 $\varphi=q$이므로 두 face가 주어진 상대 각도에 이르는 굽힘은 설계와 관계없이 같고, 그 굽힘에서 남는 위치 차이가 $\Delta\mathbf c$이다.
+MCP 열은 지렛대에 proximal contact face의 깊이가 들어간다. pin이 링크 선 위에 있으면 이 깊이가 interface 두께만큼 바뀌고, pin을 링크 선 밖으로 옮겨 pad를 더 깊이 달면 일정 두께까지 지킬 수 있다(아래의 "face의 자리", report/KiT/legacy/ssot_2026-12-10/research-objective.md §8.3). Servo 각에서 $q$로 가는 전달(속도와 MA)은 포함하지 않는다. 그것은 mechanism마다 다르며 재설계로 바뀔 수 있고, 따로 기록하고 제어로 보상한다. 반대로 $\mathbf c(q)$의 변화는 관절 명령으로 보상할 수 없다. 모든 설계에서 $\varphi=q$이므로 두 face가 주어진 상대 각도에 이르는 굽힘은 설계와 관계없이 같고, 그 굽힘에서 남는 위치 차이가 $\Delta\mathbf c$이다.
 
 **그 변화.**
 
@@ -63,7 +63,7 @@ $$
 
 장착 규칙상 pin A가 링크 선 위에 있으면 proximal pad는 링크 선 아래 3 mm(pin 하우징)에서 시작하므로 $d_p=3+h$이고 $\Delta d_p=h-h_0$이다. A의 높이 $a_z$와 B의 높이 $b_z$를 탐색 변수로 풀면(관절축 정렬 제약을 끈다) 하우징이 링크 선 위로 가서 장착을 0까지 줄일 수 있고, $\Delta d_p\ge\max(0,\,h-(3+h_0))$이다. 이것은 spacer가 아니다. pad는 자기 두께의 가장 얕은 깊이에 달리고, 비켜나는 것은 pin이다. CFL에서는 distal phalanx가 도는 점이 링크 전체로 정해지고 pin에 묶이지 않으므로 pin을 옮겨도 접촉점 경로를 다시 맞출 수 있다. 고정 축은 pin이 곧 회전 중심이라 같은 방법을 쓰면 축이 face에서 멀어진다.
 
-**자리와 운동을 함께 지키는 재설계(탐색 단계, 2026-11-27).** $a_z,b_z$를 풀고 같은 study goal 아래에서 $(\Delta_{\mathrm{MCP}},\Delta_{\mathrm{contact}},-\bar C_{\mathrm{pad}})$의 front를 구한 뒤, $\bar C_{\mathrm{pad}}\ge0.70$인 설계 중 $\max(\Delta_{\mathrm{contact}},\Delta_{\mathrm{MCP}})$가 가장 작은 것을 고른다. 결과와 이 정식화를 Study 2 파이프라인에 넣는 일의 상태는 research-objective R2.1에 있다.
+**자리와 운동을 함께 지키는 재설계(탐색 단계, 2026-11-27).** $a_z,b_z$를 풀고 같은 study goal 아래에서 $(\Delta_{\mathrm{MCP}},\Delta_{\mathrm{contact}},-\bar C_{\mathrm{pad}})$의 front를 구한 뒤, $\bar C_{\mathrm{pad}}\ge0.70$인 설계 중 $\max(\Delta_{\mathrm{contact}},\Delta_{\mathrm{MCP}})$가 가장 작은 것을 고른다. 결과와 이 정식화를 Study 2 파이프라인에 넣는 일의 상태는 report/KiT/legacy/ssot_2026-12-10/research-objective.md R2.1에 있다.
 
 **다시 설계.** 두께 $h$에서 두 목적을 함께 최적화한다.
 

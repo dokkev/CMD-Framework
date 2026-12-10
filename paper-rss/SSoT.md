@@ -47,7 +47,7 @@ manuscript, and it wins where the two differ.
 
 ## 3. Where the story goes
 
-The story is north-star's "How the paper tells it". The manuscript places it as follows.
+The story is the previous north-star's "How the paper tells it" (`report/KiT/legacy/ssot_2026-12-10/north-star.md`). The manuscript places it as follows.
 
 | Manuscript | North-star |
 |---|---|
@@ -141,7 +141,7 @@ General writing rules (principles, sections, sentences, register, figures, revie
   preserving the contact motion, not the skeleton motion) and what follows from it (the fixed-axis bound, the
   CFL finger, the simulated test) are the contributions. Pole kinematics and the clearance relations are
   classical: cite them and state the final result, never list them as a contribution or an "analysis" of ours.
-- Respect north-star's Not claimed, for example: interfaces gather at the fingertip is an observation, not a
+- Respect the previous north-star's Not claimed (`report/KiT/legacy/ssot_2026-12-10/north-star.md`), for example: interfaces gather at the fingertip is an observation, not a
   consequence of the lack of room; interface design exists and is not denied.
 
 ## 6. Figures

@@ -1,6 +1,6 @@
 # Study 2: 더 두꺼운 interface로 다시 설계할 때 접촉면에서 본 운동을 지킬 수 있는가
 
-정리: 2026-11-24. `study2_redesign.md`(2026-11-21)를 기준으로, `pole_law.md`의 Study 2 관련 부분과 그 뒤의 확인(e19, 미끄럼 하한, spacer)을 합쳤다. 정의는 `paper-rss/SSoT/problem_formulation.md` A.6.3, 주장은 `paper-rss/SSoT/research-objective.md` §6. 수학은 `report/KiT/study0/study0.md`.
+정리: 2026-11-24. `study2_redesign.md`(2026-11-21)를 기준으로, `pole_law.md`의 Study 2 관련 부분과 그 뒤의 확인(e19, 미끄럼 하한, spacer)을 합쳤다. 정의는 `paper-rss/SSoT/problem_formulation.md` A.6.3, 주장은 `report/KiT/legacy/ssot_2026-12-10/research-objective.md` §6. 수학은 `report/KiT/study0/study0.md`.
 
 ## 1. 질문과 SSoT의 주장
 
@@ -101,7 +101,7 @@ CFL은 9개 중 7개에서 가장 작다. 예외 둘(2R-DD 90°/9 mm 3.81 대 4.
 
 ### 3.5 A와 B의 높이를 풀 때: 접촉면의 자리와 운동 (탐색, 2026-11-27)
 
-**SSoT:** research-objective R0.3, R2.1, problem_formulation A.6.3 "face의 자리". 기록과 사전 등록은 `docs/experimental/pr_mr.md`에 있다.
+**SSoT:** report/KiT/legacy/ssot_2026-12-10/research-objective.md R0.3, R2.1, problem_formulation A.6.3 "face의 자리". 기록과 사전 등록은 `docs/experimental/pr_mr.md`에 있다.
 
 **무엇이 문제였나.**
 - 논문 설계는 pin A가 링크 선 위에 있다. 그래서 proximal pad가 링크 선 아래 3 mm에서 시작하고, 7 mm pad의 면은 10 mm 깊이에 온다.

@@ -37,7 +37,7 @@
 
 ### 2.1 재설계한 손으로의 zero-shot 이전 (H5/R5, 2026-11-27)
 
-**SSoT:** research-objective H5, R5. 사전 등록과 원자료는 `docs/experimental/pr_mr.md`에 있다.
+**SSoT:** report/KiT/legacy/ssot_2026-12-10/research-objective.md H5, R5. 사전 등록과 원자료는 `docs/experimental/pr_mr.md`에 있다.
 
 **설정.**
 - O 정책(`model_1497`)을 다시 학습하지 않고 재설계한 손에서 돌렸다.

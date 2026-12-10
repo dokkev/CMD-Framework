@@ -359,9 +359,9 @@ $q_{\max}$는 제약에 직접 쓰이지 않는다. $\mathcal F_{\mathrm{motion}
 
 ## A.6. Study 정식화
 
-이 절은 해석 하나, 그것을 확인하는 최적화 실험 둘, 그리고 시뮬레이션 측정 둘로 이루어진다. 해석(Study 0)이 관계식과 예측을 주고, Study 1과 Study 2가 최적화 결과로 그 예측을 확인한다. 각 Study의 가설(H)과 안전한 주장(R)은 `research-objective.md` 6절에 있고, 대응은 다음과 같다. Study 3(시뮬레이션 측정)은 A.6.4가 정의하고, 그 결과와 범위는 research-objective 8절에 있다.
+이 절은 해석 하나, 그것을 확인하는 최적화 실험 둘, 그리고 시뮬레이션 측정 둘로 이루어진다. 해석(Study 0)이 관계식과 예측을 주고, Study 1과 Study 2가 최적화 결과로 그 예측을 확인한다. 각 Study의 가설(H)과 안전한 주장(R)은 `report/KiT/legacy/ssot_2026-12-10/research-objective.md` 6절에 있고, 대응은 다음과 같다. Study 3(시뮬레이션 측정)은 A.6.4가 정의하고, 그 결과와 범위는 report/KiT/legacy/ssot_2026-12-10/research-objective.md 8절에 있다.
 
-| 기여 | 가설과 주장 (research-objective 6절) | Study | 절 |
+| 기여 | 가설과 주장 (report/KiT/legacy/ssot_2026-12-10/research-objective.md 6절) | Study | 절 |
 |---|---|---|---|
 | C1, C2.1 | R0.1, R0.2 (유도); H0.1–H0.4 (예측) | Study 0 (해석) | A.6.0 |
 | C1 | H1, R1: 두께와 요구 flexion마다 구조가 확보하는 coverage | Study 1 | A.6.1, A.6.2 |
@@ -425,7 +425,7 @@ $$
 - 구름 접촉: $t\ge r\sin(q_{\mathrm{req}}/2)$이면 $q^\ast=q_{\mathrm{req}}$이고, 아니면 최대가 구간 안쪽 $q^\ast=2\arcsin(t/r)$에서 생긴다.
 - Crossed four-bar 일반에 대한 주장은 없다. Study의 최적화가 찾은 CFL 설계에서는 $z(q)$가 굽힐수록 커지고 $q^\ast<q_{\mathrm{req}}$이며, $P_x(q)$가 움직이는 설계가 있다(관찰).
 
-**가설과 예측.** 명제 1–4와 따름정리는 기하의 정리이며 Study 0의 안전한 주장(R0.1, R0.2; research-objective §6)이다. 아래 H0.1–H0.4는 최적화 결과에 대한 가설이며 Study 1과 Study 2가 확인한다.
+**가설과 예측.** 명제 1–4와 따름정리는 기하의 정리이며 Study 0의 안전한 주장(R0.1, R0.2; report/KiT/legacy/ssot_2026-12-10/research-objective.md §6)이다. 아래 H0.1–H0.4는 최적화 결과에 대한 가설이며 Study 1과 Study 2가 확인한다.
 - H0.1 (경험적 가설). Coverage를 최대화한 설계에서는 pad끼리의 접촉이 자주 활성 제약이다: 설계의 pad로 계산한 $\min_q m(q)$가 0에 가깝다. 정리가 아니다. Actuator의 자리, pad 길이의 하한, 다른 제약이 먼저 걸리면 틈이 남는다. 성립한 설계의 수와 벗어난 설계를 보고한다. 대칭 법칙은 그 설계의 $G$에 대한 추정으로 함께 보고한다.
 - H0.2 (계산의 일치). 최적 설계의 $\bar C_{\mathrm{pad}}$는 pole의 경로, pad의 치수, phalanx 구조의 끝, 기준 자세의 distal link 선으로 직접 계산한 값과 같다(명제 3).
 - H0.3. 고정 축에서 두 pad가 고르게 놓인 설계는 $G=2(d+h)\tan(q_{\mathrm{req}}/2)$를 따른다. 요구 flexion과 두께가 커지면 pad 길이가 이 식대로 줄어든다. $q^\ast<q_{\mathrm{req}}$인 설계에서는 $G_{\mathrm{sym}}$이 $q_{\mathrm{req}}$에 따라 커지지 않는다.

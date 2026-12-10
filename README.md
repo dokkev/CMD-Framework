@@ -1,7 +1,8 @@
 # CoDe Hand
 
 A research platform for Contact Morphology Design: a robotic hand designed around its contact interfaces. The project
-goal and claim discipline are in [paper-rss/SSoT/research-objective.md](paper-rss/SSoT/research-objective.md).
+goal is in [paper-rss/SSoT/north-star.md](paper-rss/SSoT/north-star.md); the claim discipline is in
+[report/KiT/legacy/ssot_2026-12-10/research-objective.md](report/KiT/legacy/ssot_2026-12-10/research-objective.md) §7.
 
 ## Layout
 

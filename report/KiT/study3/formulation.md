@@ -4,7 +4,7 @@ Study 3's simulated experiments. The model and shared definitions are in `report
 
 ### A.6.4. Study 3: 재설계한 손에서도 interface 효과가 같게 측정되는가 (시뮬레이션)
 
-Study 3의 질문은 하나이다(H3, research-objective §6, §8). 기준 손가락을 더 두꺼운 pad에 맞춰 다시 설계한 손들에서 같은 interface 변화를 재면, 측정의 오차는 어느 설계 변화를 따르는가. 사전 기록과 그 수정은 `report/KiT/study3/study3.md`(3–14차)에 있다.
+Study 3의 질문은 하나이다(H3, report/KiT/legacy/ssot_2026-12-10/research-objective.md §6, §8). 기준 손가락을 더 두꺼운 pad에 맞춰 다시 설계한 손들에서 같은 interface 변화를 재면, 측정의 오차는 어느 설계 변화를 따르는가. 사전 기록과 그 수정은 `report/KiT/study3/study3.md`(3–14차)에 있다.
 
 **손.** CoDe hand 모델(MCP 고정, $q_{\mathrm{req}}=120^\circ$)의 세 손가락이 같은 설계를 쓰고 같은 원기둥을 잡는다.
 - 기준 $O$: Study 1의 3 mm 설계 $M_0$.
@@ -53,13 +53,13 @@ $\mathcal V(H)$는 $O$와 $H$가 두 interface 값 모두에서 Gate 0을 통과
 - $\Delta_{\mathrm{skel}}$을 고정한 $\Delta_{\mathrm{contact}}$의 partial 상관과 그 반대. 순위의 잔차에 대한 Pearson 상관으로 구한다.
 - $\rho(E,\Delta_{\mathrm{contact}})-|\rho(E,X)|$의 손 bootstrap 구간. 모든 후보를 같은 표본으로 다시 뽑는다.
 
-검정 20개(후보 5 × 설정 4)는 Holm으로 보정한다. 한 p값이 $0.05/20=0.0025$보다 작으면 다른 p값과 관계없이 Holm(과 Bonferroni)을 통과한다. 판정 기준은 H3(research-objective §6)이다.
+검정 20개(후보 5 × 설정 4)는 Holm으로 보정한다. 한 p값이 $0.05/20=0.0025$보다 작으면 다른 p값과 관계없이 Holm(과 Bonferroni)을 통과한다. 판정 기준은 H3(report/KiT/legacy/ssot_2026-12-10/research-objective.md §6)이다.
 
-**해석과 범위.** 같은 두께에서 $\Delta_{\mathrm{contact}}$와 $\Delta_{\mathrm{skel}}$은 합 하한(A.6.3) 때문에 서로 맞바뀐다. 그래서 둘 중 무엇이 오차를 예측하는지는 partial 상관과, $\Delta_{\mathrm{skel}}=0$인 fixed-axis 계열로 가른다. 결과는 시뮬레이션(강체 손, MuJoCo-Warp 접촉), CFL 한 구조와 fixed-axis 대조 계열, $q_{\mathrm{req}}=120^\circ$ 하나, 두 pad grasp 하나, interface 성질 셋 안에서의 진술이다(research-objective §8.3).
+**해석과 범위.** 같은 두께에서 $\Delta_{\mathrm{contact}}$와 $\Delta_{\mathrm{skel}}$은 합 하한(A.6.3) 때문에 서로 맞바뀐다. 그래서 둘 중 무엇이 오차를 예측하는지는 partial 상관과, $\Delta_{\mathrm{skel}}=0$인 fixed-axis 계열로 가른다. 결과는 시뮬레이션(강체 손, MuJoCo-Warp 접촉), CFL 한 구조와 fixed-axis 대조 계열, $q_{\mathrm{req}}=120^\circ$ 하나, 두 pad grasp 하나, interface 성질 셋 안에서의 진술이다(report/KiT/legacy/ssot_2026-12-10/research-objective.md §8.3).
 
 ### A.6.5. Study 3 (계속): 재설계가 interface 연구의 결론을 바꾸는가 (시뮬레이션)
 
-A.6.4가 측정 오차를 무엇이 예측하는지 묻는다면, 이 절은 그 오차가 연구의 결론을 바꾸는지 묻는다(H4, research-objective §6). 장치와 절차는 A.6.4(조건 A)와 같다.
+A.6.4가 측정 오차를 무엇이 예측하는지 묻는다면, 이 절은 그 오차가 연구의 결론을 바꾸는지 묻는다(H4, report/KiT/legacy/ssot_2026-12-10/research-objective.md §6). 장치와 절차는 A.6.4(조건 A)와 같다.
 
 **Interface 변화.** O의 3 mm pad를 두께 $h$의 pad로 바꾼다. 두꺼운 pad는 더 부드럽다: 접촉 강성 $k(h)=2.5\ \mathrm{kN/m}\times3\ \mathrm{mm}/h$ (직렬 스프링).
 

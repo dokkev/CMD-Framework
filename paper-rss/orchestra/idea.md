@@ -1,14 +1,14 @@
 # idea.md — CoDe Hand: designing a finger around its contact interfaces
 
 Sources (synced 2026-11-22 with the SSoT after the Study 3 update): `paper-rss/SSoT/north-star.md`,
-`paper-rss/SSoT/research-objective.md` (§6 claims, §8 Study 3, §9 status), `report/KiT/study0/formulation.md`
+`report/KiT/legacy/ssot_2026-12-10/research-objective.md` (§6 claims, §8 Study 3, §9 status), `report/KiT/study0/formulation.md`
 A.3–A.6, `report/KiT/study0/study0.md`, and for Study 3 `report/KiT/study3/study3.md` (experiments 3–8,
 pre-registered gates and amendments) with the logs in `sim/isaaclab/logs/study3/two_pad/`.
 Study 3 is now a simulation result (C2.3), with its scope stated: reused joint-position (impedance) commands,
 CFL, q_req 120°, 3→5/7/9 mm, a free cylinder held by two pads, rigid contact (MuJoCo-Warp).
 
 Story and contributions (north-star, rewritten 2026-11-22; the north star fixes the paper's story). Naming: P
-problems, C contributions, H a study's hypotheses, R its safe claims (research-objective §6).
+problems, C contributions, H a study's hypotheses, R its safe claims (report/KiT/legacy/ssot_2026-12-10/research-objective.md §6).
 - P1 No room beyond the fingertip: research hands are mostly chains of servos at the joints (easy to build,
   model, simulate; tendon/linkage hands free the joints but pay in modelling). A proximal pad beside a servo
   must be thin or cost range of motion; each new interface is a redesign; interfaces and manipulation gather
@@ -162,7 +162,7 @@ occupy): (ℓ_1 + ℓ_2)/L_f = 1 − (x_0 + G)/L_f.
 
 ## 7. Studies 1–2 (computational validation)
 
-- **Study 1** (claims 1–2 of research-objective §6): for each architecture, h ∈ {3,5,7,9} mm, q_req ∈
+- **Study 1** (claims 1–2 of report/KiT/legacy/ssot_2026-12-10/research-objective.md §6): for each architecture, h ∈ {3,5,7,9} mm, q_req ∈
   {90,120,150}°, maximize C̄_pad (pad lengths and positions are design variables). GA + NSGA-II, 3 seeds,
   CFL re-searched from neighbouring thicknesses and Study 2 designs; best of runs.
 - **No spacers (decided 2026-11-21, excluded by requirement).** Every interface sits at its own shallowest
@@ -178,7 +178,7 @@ occupy): (ℓ_1 + ℓ_2)/L_f = 1 − (x_0 + G)/L_f.
 ## 8. Hypotheses for the paper (RSS Stage 1: hypotheses + methods complete, experiments may be preliminary)
 
 Naming (SSoT 2026-11-22): P problems and C contributions (north star); per study, H hypotheses and R safe claims
-(research-objective §6). Study 0: R0.1 room laws, R0.2 motion laws, H0.1–H0.4 predictions. H1/R1 (Study 1) → C1;
+(report/KiT/legacy/ssot_2026-12-10/research-objective.md §6). Study 0: R0.1 room laws, R0.2 motion laws, H0.1–H0.4 predictions. H1/R1 (Study 1) → C1;
 H2/R2 (Study 2) → C2.2; H3/R3 (Study 3) → C2.3. The v2-era H1–H4 framing is superseded.
 - C2.3 (Study 3, simulation): with reused position commands, the error in a measured interface effect follows
   the change in contact-surface motion, not the skeleton's change. Effect Δ(H) = F(H, c₁) − F(H, c₀) of an
@@ -188,7 +188,7 @@ H2/R2 (Study 2) → C2.2; H3/R3 (Study 3) → C2.3. The v2-era H1–H4 framing i
   contact force, an upper bound on compensation), joint-torque reuse (C), flexion-space impedance sweep (D).
   The test meets (i)–(v): transmission compensated, MCP declared; one evaluator, no re-tuning; raw between-hand
   differences reported; the friction effect on O is 1.2–2.7 N. Numbers in experimental_log.md (Study 3).
-- Stage 2 (hardware, for C1 and C2; criterion 4 of research-objective §5.7): interfaces can be exchanged on one physical
+- Stage 2 (hardware, for C1 and C2; criterion 4 of report/KiT/legacy/ssot_2026-12-10/research-objective.md §5.7): interfaces can be exchanged on one physical
   CoDe hand with the same actuation and procedure, keeping the predicted motion. Planned measures: what an
   exchange touches (parts, time, whether the articulation is disassembled); reached flexion vs. model;
   contact-face motion tracked on the pads vs. model D_c; a common grasp protocol run on every interface;
@@ -205,5 +205,5 @@ is about the search. Planar feasibility is not buildability. Matched morphology 
 does not establish perfect causal isolation. Never claim universal superiority of CFL. Results are within
 the 2D model, equal-thickness rigid pads, fixed L_f and the stated coverage definition. Occlusion and an MA
 floor were not imposed. No learning results exist. H3 is a simulation result with a scope: reused joint-position (impedance) commands; with reused joint torque the error shrinks 4–5× (still ordered by D_c); with oracle force feedback it is 3–7 %. Do not claim that keeping the contact surfaces' motion preserves policy performance, that it matters under every control protocol, or that more skeleton change is better (only that skeleton change does not predict the error). Rigid contact; the plateau of the impedance sweep is set by contact stiffness. Exploratory vs confirmatory: report the post-hoc amendments (impratio 1000, hand reselection, two added hands, symmetric metric) as such.
-Limitation (north-star Not claimed): the MCP level is not kept — a revolute MCP is a fixed axis, so the proximal
+Limitation (`report/KiT/legacy/ssot_2026-12-10/north-star.md` Not claimed): the MCP level is not kept — a revolute MCP is a fixed axis, so the proximal
 face's path relative to the palm changes with pad thickness on every redesign (the fixed-axis bound, C2.1, applies there).

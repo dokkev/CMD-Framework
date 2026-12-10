@@ -1,6 +1,6 @@
 # Study 3: 손가락 형태가 바뀔 때 interface 효과 측정은 무엇을 지켜야 하는가 (시뮬레이션)
 
-이 파일 하나가 Study 3의 압축 보고다(2026-11-24에 `experiments.md`, `regrasp_geometry.md`, `study3_pilot.md`를 합침; 2026-11-26에 과제를 point·hydro 둘 다에서 성립하는 다섯 개로 줄이고 분석 → 논문 결과 순으로 다시 짬). 주장과 범위의 SSoT는 `paper-rss/SSoT/research-objective.md` §6(H3/R3, H4/R4)과 §8, 정의는 `problem_formulation.md` A.6.4–A.6.5다. 숫자가 이 파일과 SSoT에서 다르면 SSoT가 맞다. Study 3에서 뺀 과제와 시도(동전 30b, 33/33b, 36, 39–42, 긴 손가락, RL 전이)는 `report/KiT/experimental/study3_excluded.md`와 `findings.md`에 있다.
+이 파일 하나가 Study 3의 압축 보고다(2026-11-24에 `experiments.md`, `regrasp_geometry.md`, `study3_pilot.md`를 합침; 2026-11-26에 과제를 point·hydro 둘 다에서 성립하는 다섯 개로 줄이고 분석 → 논문 결과 순으로 다시 짬). 주장과 범위의 SSoT는 `report/KiT/legacy/ssot_2026-12-10/research-objective.md` §6(H3/R3, H4/R4)과 §8, 정의는 `problem_formulation.md` A.6.4–A.6.5다. 숫자가 이 파일과 SSoT에서 다르면 SSoT가 맞다. Study 3에서 뺀 과제와 시도(동전 30b, 33/33b, 36, 39–42, 긴 손가락, RL 전이)는 `report/KiT/experimental/study3_excluded.md`와 `findings.md`에 있다.
 
 ## 1. 질문과 주장
 
@@ -131,7 +131,7 @@ distal face의 부호 있는 법선 오프셋이 방향을 정한다(측정 − 
 
 ### 3.6 물체를 어디에 두었나, 그리고 proximal 면의 자리 (R3.1, 2026-11-27)
 
-**SSoT:** research-objective R3.1. 사전 등록과 원자료는 `docs/experimental/pr_mr.md`에 있다. Drake, point contact, 조건 A.
+**SSoT:** report/KiT/legacy/ssot_2026-12-10/research-objective.md R3.1. 사전 등록과 원자료는 `docs/experimental/pr_mr.md`에 있다. Drake, point contact, 조건 A.
 
 **측정이 놓친 것.**
 - 다섯 과제는 물체를 각 손의 proximal 면 좌표에 둔다.
@@ -156,7 +156,7 @@ distal face의 부호 있는 법선 오프셋이 방향을 정한다(측정 − 
 
 **아직 하지 않은 것.**
 - 나머지 과제를 MO-Pad로 돌리지 않았다: acquisition(23), hook(38), 손끝 disk(28z/29z), Isaac friction/stiffness, R4 확인 실험.
-- MO-Pad가 대표 재설계로 바뀔지는 research-objective §9 미결정 3에 있다.
+- MO-Pad가 대표 재설계로 바뀔지는 report/KiT/legacy/ssot_2026-12-10/research-objective.md §9 미결정 3에 있다.
 
 ### 3.7 Skeleton: 골격 변화를 최소화한 재설계 (2026-11-27)
 
