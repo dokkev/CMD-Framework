@@ -26,6 +26,9 @@ import joint_geometry as J
 N_CAPS = 12
 COVER = float(os.environ.get("JOINT_COVER_MM", "2.0"))  # mm: the sleeve of ``cfl_cover`` on the bar and the housings
 SETBACK = float(os.environ.get("JOINT_LINK_SETBACK_MM", "0.0"))  # mm: links stop short of the pad's joint end
+ENDCAP = bool(int(os.environ.get("JOINT_ENDCAP", "0")))
+TIPCAP = bool(int(os.environ.get("JOINT_TIPCAP", "0")))  # every design: the fingertip end of the distal pad and link
+# covered by 3 mm of pad, as a real fingertip (the section's distal link otherwise ends bare at the pad's tip)  # cfl_cover: elastomer on the links' joint-side end faces too
 BASE = {"cfl_cover": "cfl_cont"}  # cfl_cover = the continuous pad plus the sleeves (hand OC's cover, section 13)
 LINK_T = 6.0  # mm: the phalanx (rigid) under each pad, as long as the pad
 
@@ -108,6 +111,19 @@ def parts(design):
                     a = a + SETBACK * u
             out.append((sl.name.replace("pad", "link"), "rigid", "world" if sl.name == "pad_l" else "distal",
                         ("quad", J._quad(a, b, sl.normal[0], sl.normal[-1], LINK_T, LINK_T))))
+            if TIPCAP and sl.name == "pad_r":  # the fingertip end face of pad and link
+                u = (b - a) / np.linalg.norm(b - a)
+                p0, p1 = sl.face[-1], b + LINK_T * sl.normal[-1]
+                out.append(("tip_cap", "pad", "distal", ("quad", np.array([p0, p1, p1 + 3.0 * u, p0 + 3.0 * u]))))
+            if design == "cfl_cover" and ENDCAP:  # a cap COVER thick over the joint-side end face (pad + link)
+                u = (b - a) / np.linalg.norm(b - a)
+                e0 = (b if sl.name == "pad_l" else a)  # the link's joint-side corner at the pad's mounting face
+                f0 = (sl.face[-1] if sl.name == "pad_l" else sl.face[0])  # the pad's joint-side face corner
+                out_dir = u if sl.name == "pad_l" else -u
+                n_in = sl.normal[0]
+                p0, p1 = f0 + 0.3 * n_in, e0 + LINK_T * n_in  # from just under the pad face to the link's far corner
+                out.append((sl.name.replace("pad", "cap_end"), "pad", "world" if sl.name == "pad_l" else "distal",
+                            ("quad", np.array([p0, p1, p1 + COVER * out_dir, p0 + COVER * out_dir]))))
     for name, c, r in S0.circles:
         out.append((name, "rigid", "distal" if name == "housing_b" else "world", ("circle", r, np.array(c))))
     if design == "rev":  # the clevis under the housing closes the void below the links (a 2-D section has no sides)

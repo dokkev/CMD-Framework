@@ -53,7 +53,11 @@ Open: one figure that gathers 0.1/0.2/0.4/0.6.
 - **Metrics.**
   - Per object: runs with an off-pad rigid contact, runs with a through-pad contact, events per run, and event depth.
   - Force direction against the FEM pad, on the pad face and over the joint.
-- **Result.** Off-pad contact is geometric and removed by continuity plus covered bars (§15: 75/46/75 → 21 → 0%). Through-pad remains (46–92%). Fixed-axis surfaces are worst over the joint (§11).
+- **Result.** Off-pad contact is geometric and removed by continuity plus covered bars, housings and fingertip:
+  - squeeze/sweep (§15): 75/46/75 → 21 → 0%;
+  - wraps and hooks at 75–90° (§18): 100/75/94 → 56 → 0%.
+  - Through-pad remains under the contact model. 4 mm sleeves remove it in squeeze/sweep, but 56% remains in deep wraps.
+  - Fixed-axis surfaces are worst over the joint (§11).
 - **Open.** The final figure (Fig. 3).
 
 ## SiT Study 2: the full hand and learned policies
@@ -84,7 +88,7 @@ Does the morphology effect survive changes of the simulation, and what does the 
 |---|---|---|
 | 3.1 | Pad-only contact that stiffens with depth, calibrated to the FEM pad (solimp width ≈ thickness, dmax 0.9999): through-pad and stability in the section tasks | static calibration matches (log-RMS 0.24–0.27, no chatter); in the tasks no change (§16): pad forces stay below the curves' crossover |
 | 3.1b | Flex speed (cycle 1 / 2 / 4 s) | no change in through-pad or off-pad (§16) |
-| 3.1c | Through-pad mechanism: a MuJoCo pinch at the crease (pad end + rigid behind), absent in the stiff reference | open (E16); geometric remedies to test: gap between pad end and rigid, thicker cover |
+| 3.1c | Through-pad mechanism: a MuJoCo pinch at the crease (pad end + rigid behind), absent in the stiff reference | mechanism open; geometric remedy: 4 mm sleeves remove it in squeeze/sweep, not in 75–90° wraps/hooks (56%); link setback does nothing (§18) |
 | 3.2 | Rigid-part stiffness (solimp d, τ): no fix (chatter / NaN) | done (§9, §11) |
 | 3.3 | Time step and substeps | audit counterfactual (2× substeps keeps intrusions); section effort sweep (§7 / v3 Fig. 4) |
 | 3.4 | Pad thickness 4 vs 2 mm | done: off-pad unchanged, through-pad 46 → 88% |

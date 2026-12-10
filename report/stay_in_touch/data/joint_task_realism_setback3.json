@@ -1,0 +1,176 @@
+{
+ "threshold_mm": 0.1,
+ "pad_mm": 4.0,
+ "fem_curves": {
+  "silicone|sphere": [
+   0.45470124409430385,
+   0.638455277514371
+  ],
+  "silicone|cylinder": [
+   0.14948521883815027,
+   0.7650293495471697
+  ],
+  "silicone|cube_edge": [
+   0.3888005771045325,
+   0.7245304153851833
+  ],
+  "silicone|bar": [
+   0.14948521883815027,
+   0.7650293495471697
+  ],
+  "tpu|sphere": [
+   0.1871450232008142,
+   0.5013498866984143
+  ],
+  "tpu|cylinder": [
+   0.04987737310341994,
+   0.6625987330603215
+  ],
+  "tpu|cube_edge": [
+   0.268161555868493,
+   0.5068811678668201
+  ],
+  "tpu|bar": [
+   0.04987737310341994,
+   0.6625987330603215
+  ]
+ },
+ "summary": {
+  "silicone|rev": {
+   "runs": 24,
+   "share": 0.75,
+   "off_pad_runs": 0.4583333333333333,
+   "through_pad_runs": 0.4583333333333333,
+   "off_pad_events": 3.2916666666666665,
+   "events": 6.916666666666667,
+   "rigid_events": 3.375,
+   "p50": 0.9003207736569654,
+   "p90": 3.0415100275811944,
+   "by_object": {
+    "sphere": 0.75,
+    "cylinder": 0.75,
+    "cube_edge": 0.75
+   },
+   "drake_rigid_touch_runs": 0.5
+  },
+  "silicone|cfl": {
+   "runs": 24,
+   "share": 1.0,
+   "off_pad_runs": 0.75,
+   "through_pad_runs": 0.9166666666666666,
+   "off_pad_events": 7.083333333333333,
+   "events": 13.458333333333334,
+   "rigid_events": 6.5,
+   "p50": 0.7039948656446233,
+   "p90": 2.63078,
+   "by_object": {
+    "sphere": 1.0,
+    "cylinder": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.75
+  },
+  "silicone|cfl_cont": {
+   "runs": 24,
+   "share": 1.0,
+   "off_pad_runs": 0.25,
+   "through_pad_runs": 0.4583333333333333,
+   "off_pad_events": 0.875,
+   "events": 15.75,
+   "rigid_events": 3.0833333333333335,
+   "p50": 0.5042786260921646,
+   "p90": 2.04290940628068,
+   "by_object": {
+    "sphere": 1.0,
+    "cylinder": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.20833333333333334
+  },
+  "silicone|cfl_cover": {
+   "runs": 24,
+   "share": 1.0,
+   "off_pad_runs": 0.0,
+   "through_pad_runs": 0.4583333333333333,
+   "off_pad_events": 0.0,
+   "events": 15.208333333333334,
+   "rigid_events": 1.2916666666666667,
+   "p50": 0.4637199740512352,
+   "p90": 2.1568688275730072,
+   "by_object": {
+    "sphere": 1.0,
+    "cylinder": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.0
+  },
+  "tpu|rev": {
+   "runs": 24,
+   "share": 0.875,
+   "off_pad_runs": 0.4166666666666667,
+   "through_pad_runs": 0.5416666666666666,
+   "off_pad_events": 3.5,
+   "events": 6.958333333333333,
+   "rigid_events": 3.375,
+   "p50": 0.9591752297817752,
+   "p90": 3.702650272184504,
+   "by_object": {
+    "sphere": 0.875,
+    "cylinder": 1.0,
+    "cube_edge": 0.75
+   },
+   "drake_rigid_touch_runs": 0.5
+  },
+  "tpu|cfl": {
+   "runs": 24,
+   "share": 1.0,
+   "off_pad_runs": 0.6666666666666666,
+   "through_pad_runs": 0.9166666666666666,
+   "off_pad_events": 7.333333333333333,
+   "events": 13.5,
+   "rigid_events": 6.5,
+   "p50": 1.0527603232644256,
+   "p90": 2.7837011296734495,
+   "by_object": {
+    "sphere": 1.0,
+    "cylinder": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.75
+  },
+  "tpu|cfl_cont": {
+   "runs": 24,
+   "share": 1.0,
+   "off_pad_runs": 0.16666666666666666,
+   "through_pad_runs": 0.4583333333333333,
+   "off_pad_events": 0.4583333333333333,
+   "events": 13.875,
+   "rigid_events": 3.0833333333333335,
+   "p50": 0.813526834228254,
+   "p90": 2.319099148815192,
+   "by_object": {
+    "sphere": 1.0,
+    "cylinder": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.20833333333333334
+  },
+  "tpu|cfl_cover": {
+   "runs": 24,
+   "share": 1.0,
+   "off_pad_runs": 0.0,
+   "through_pad_runs": 0.4583333333333333,
+   "off_pad_events": 0.0,
+   "events": 13.166666666666666,
+   "rigid_events": 1.2916666666666667,
+   "p50": 0.6840189084503114,
+   "p90": 2.3413385005378258,
+   "by_object": {
+    "sphere": 1.0,
+    "cylinder": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.0
+  }
+ }
+}

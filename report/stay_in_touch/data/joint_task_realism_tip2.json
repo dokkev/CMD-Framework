@@ -1,0 +1,220 @@
+{
+ "threshold_mm": 0.1,
+ "pad_mm": 4.0,
+ "fem_curves": {
+  "silicone|sphere": [
+   0.45470124409430385,
+   0.638455277514371
+  ],
+  "silicone|cylinder": [
+   0.14948521883815027,
+   0.7650293495471697
+  ],
+  "silicone|cube_edge": [
+   0.3888005771045325,
+   0.7245304153851833
+  ],
+  "silicone|bar": [
+   0.14948521883815027,
+   0.7650293495471697
+  ],
+  "tpu|sphere": [
+   0.1871450232008142,
+   0.5013498866984143
+  ],
+  "tpu|cylinder": [
+   0.04987737310341994,
+   0.6625987330603215
+  ],
+  "tpu|cube_edge": [
+   0.268161555868493,
+   0.5068811678668201
+  ],
+  "tpu|bar": [
+   0.04987737310341994,
+   0.6625987330603215
+  ]
+ },
+ "summary": {
+  "silicone|rev": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 0.75,
+   "through_pad_runs": 0.5,
+   "off_pad_events": 7.3125,
+   "events": 17.25,
+   "rigid_events": 10.25,
+   "p50": 1.4005032335443275,
+   "p90": 3.179671777090945,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.6875
+  },
+  "silicone|rev_knuckle": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 1.0,
+   "through_pad_runs": 0.8125,
+   "off_pad_events": 9.9375,
+   "events": 13.75,
+   "rigid_events": 10.0625,
+   "p50": 1.3481626283704684,
+   "p90": 3.1299226099736783,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 1.0
+  },
+  "silicone|cfl": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 0.9375,
+   "through_pad_runs": 0.8125,
+   "off_pad_events": 18.5625,
+   "events": 24.4375,
+   "rigid_events": 15.75,
+   "p50": 1.4322611775677914,
+   "p90": 3.616,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.9375
+  },
+  "silicone|cfl_cont": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 0.5625,
+   "through_pad_runs": 0.6875,
+   "off_pad_events": 14.6875,
+   "events": 28.0,
+   "rigid_events": 14.9375,
+   "p50": 1.2389999999999999,
+   "p90": 3.4538599999999997,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.5
+  },
+  "silicone|cfl_cover": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 0.0,
+   "through_pad_runs": 0.625,
+   "off_pad_events": 0.0,
+   "events": 29.0,
+   "rigid_events": 6.5,
+   "p50": 1.026193713182191,
+   "p90": 3.194018393796973,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": null
+  },
+  "tpu|rev": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 0.6875,
+   "through_pad_runs": 0.6875,
+   "off_pad_events": 3.6875,
+   "events": 17.5,
+   "rigid_events": 10.25,
+   "p50": 1.8801392930962373,
+   "p90": 4.057474914273761,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.6875
+  },
+  "tpu|rev_knuckle": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 1.0,
+   "through_pad_runs": 1.0,
+   "off_pad_events": 6.9375,
+   "events": 14.25,
+   "rigid_events": 10.0625,
+   "p50": 1.8745493322768834,
+   "p90": 4.13311708189126,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 1.0
+  },
+  "tpu|cfl": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 0.9375,
+   "through_pad_runs": 0.875,
+   "off_pad_events": 16.5625,
+   "events": 23.875,
+   "rigid_events": 15.75,
+   "p50": 2.162199207078931,
+   "p90": 4.102802059643524,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.9375
+  },
+  "tpu|cfl_cont": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 0.5625,
+   "through_pad_runs": 0.6875,
+   "off_pad_events": 11.75,
+   "events": 26.125,
+   "rigid_events": 14.9375,
+   "p50": 1.8497998129982456,
+   "p90": 4.182132559983074,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": 0.5
+  },
+  "tpu|cfl_cover": {
+   "runs": 16,
+   "share": 1.0,
+   "off_pad_runs": 0.0,
+   "through_pad_runs": 0.625,
+   "off_pad_events": 0.0,
+   "events": 26.1875,
+   "rigid_events": 6.5,
+   "p50": 1.628222509490074,
+   "p90": 3.8165810531389908,
+   "by_object": {
+    "bar": 1.0,
+    "cylinder": 1.0,
+    "sphere": 1.0,
+    "cube_edge": 1.0
+   },
+   "drake_rigid_touch_runs": null
+  }
+ }
+}

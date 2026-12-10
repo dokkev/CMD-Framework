@@ -519,3 +519,43 @@ pad-only stiffening contact; `_cyc1.0` / `_cyc4.0` use flex cycles of 1 and 4 s 
 - **The "handover is born deep" hypothesis (SiT 0.4) is not supported.** A rigid contact reached from a pad starts shallower than one hit directly. The object comes off a pad slowly and is still partly carried by it.
 - **Direct hits, the off-pad contacts, start deepest.** In the training simulator every rigid contact starts 30–150× deeper than in the stiff reference. The constraint resolves within its time constant, so a contact has already sunk that deep by the first sample after it appears.
 - SiT 0.4 is restated: rigid contacts in the soft-constraint model are born deep at the approach speed. Off-pad direct hits are the worst case.
+
+## 18. Geometric remedies for through-pad; the fingertip; wrap and hook with every rigid end covered (2026-12-09)
+
+Conditions in `joint_kin.py` (environment flags):
+- `JOINT_COVER_MM`: the sleeve thickness of `cfl_cover`;
+- `JOINT_LINK_SETBACK_MM`: links stop short of the pads' joint ends;
+- `JOINT_ENDCAP`: elastomer on the links' joint-side end faces (a what-if; it may intersect the bar near extension);
+- `JOINT_TIPCAP`: every design's fingertip end covered by 3 mm of pad, as a real fingertip.
+
+Metrics as in §15 (silicone allowance; MJWarp training contact).
+
+**Squeeze and sweep.**
+
+| | off-pad | through-pad |
+|---|---|---|
+| cfl_cover, 2 mm sleeves | 0% | 46% |
+| + link setback 3 mm | 0% | 46% |
+| **4 mm sleeves** | **0%** | **0%** |
+| 6 mm sleeves | 0% | 0% |
+| 4 mm sleeves + setback 3 mm | 0% | 0% |
+
+- With 4 mm of elastomer over the bar and housings, the object never reaches a rigid part in the training simulator. The pinch artifact of §16 (1.6–2.5 mm) no longer gets through the cover.
+- A setback of the links does nothing: the artifact is at the bar and housings, not the links.
+
+**Wrap and hook (75–90°).**
+- **Without a fingertip cover**, the remaining rigid contacts of `cfl_cover` (50%, with any sleeve) are at the bare fingertip end of the distal link. That end is not part of the joint; it is a simplification of the section. The joint-end caps change nothing.
+- **With the fingertip covered in every design:**
+
+| | off-pad (MJWarp) | Drake reference: rigid touched | through-pad |
+|---|---|---|---|
+| pad-rigid-pad (knuckle) | 100% | 100% | 81% |
+| pad-void-pad (cfl) | 94% | 94% | 81% |
+| pad-void-pad (rev) | 75% | 69% | 50% |
+| pad-pad-pad (cfl_cont) | 56% | 50% | 69% |
+| **pad-pad-pad + 2 mm sleeves** | **0%** | – | 62% |
+| **pad-pad-pad + 4 mm sleeves** | **0%** | – | 56% |
+
+**Findings.**
+- **Off-pad contact is fully geometric and fully removable.** A continuous surface that also covers the bar, the housings and the fingertip leaves no rigid part for the object to reach, in every task including 90° wraps and hooks. The training simulator's shares track the stiff reference's for every other design.
+- **Through-pad contact is removable by elastomer thickness under moderate pinch** (squeeze and sweep, 4 mm). It is not removable under deep-flexion pinch (wraps, hooks: 56% even with 4 mm). That remainder belongs to the contact model.
