@@ -997,3 +997,29 @@ What this supports: on the continuous pad, which surfaces carry the contact is t
 tried, so a simulation of V1C does not rely on the rigid-shape contacts and the void depth that the parameters move.
 What it does not support: that the object's motion on V1C is less sensitive to the contact model. A rigid stop
 fixes the object's place better than a pad does. Whether either carries over to hardware is not shown here.
+
+## 27. First grasp of the cycle: what the simulation predicts for a hardware check (2026-12-10)
+
+From the runs of §25 and §26: the state 0.4 s into the first hold (cylinder placed at x about 32 mm, fingers closing
+at 60 deg/s until each distal pad reads 1 N). Median over 64 episodes, the interquartile range over the initial
+placements in brackets, and the range of the median over the parameter sets without friction 0.8 (which changes the
+task, §26). Data: `report/SiT/data/grasp_cycle_first_grasp_predictions.json`.
+
+| cylinder | hand | PIP flexion at touch [deg] | over parameters | cylinder x [mm] | over parameters | height [mm] | over parameters |
+|---|---|---|---|---|---|---|---|
+| R 15 mm | V1 | 72.0 (2.6) | 37.1 to 72.9 | 33.8 (0.8) | 33.8 to 42.7 | 14.1 (0.1) | 13.4 to 14.2 |
+| R 15 mm | V1C | 72.3 (3.3) | 57.3 to 72.4 | 33.7 (0.9) | 33.6 to 37.9 | 14.1 (0.1) | 13.7 to 14.2 |
+| R 15 mm | V1R | 68.8 (0.5) | 68.0 to 70.1 | 35.7 (0.1) | 35.5 to 36.0 | 14.0 (0.1) | 13.8 to 14.1 |
+| R 10 mm | V1 | 32.5 (8.1) | 32.1 to 33.0 | 45.5 (1.5) | 45.4 to 45.8 | 6.4 (1.3) | 5.7 to 6.7 |
+| R 10 mm | V1C | 69.6 (2.7) | 64.2 to 72.6 | 38.1 (0.4) | 37.7 to 39.3 | 8.8 (0.1) | 8.5 to 8.9 |
+| R 10 mm | V1R | 77.9 (0.5) | 77.6 to 79.7 | 37.4 (0.1) | 37.2 to 37.5 | 8.7 (0.1) | 8.5 to 8.8 |
+
+- The clearest prediction to test on the CoDe v1 prototype with and without the TPU bridge: with the 10 mm cylinder
+  the void hand closes on it at about 33 deg with the cylinder at x 45 mm and 2.4 mm lower; the bridged hand closes
+  at about 70 deg with the cylinder at 38 mm on the pad face.
+- On V1 that grasp also depends most on where the cylinder was placed (flexion spread 8 deg, height 1.3 mm), on
+  V1C less (2.7 deg, 0.1 mm), on V1R least (0.5 deg, 0.1 mm).
+- High friction (1.8) moves the touch earlier on the two CFL hands with the 15 mm cylinder (V1 37 deg, V1C 57 deg),
+  not on V1R. As in §26, the pad hands' object motion is the more parameter-dependent one; the rigid stop's is not.
+
+These are predictions, not a sim-to-real result: no hardware number is in this table.
