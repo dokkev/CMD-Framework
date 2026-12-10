@@ -1,4 +1,4 @@
-# Study 2: the morphology-change landscape (design/SSoT/problem_formulation.md A.6.3).
+# Study 2: the morphology-change landscape (paper-rss/SSoT/problem_formulation.md A.6.3).
 #
 #   python scripts/study/study2_morphology_adaptation/landscape.py [landscape.yaml] [--resume]
 #   python scripts/study/study2_morphology_adaptation/figure_landscape.py <output>

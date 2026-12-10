@@ -5,7 +5,7 @@
 
 A policy that commands and observes flexion q is independent of the hand's transmission: each hand turns
 q into its own servo target theta_H(q) and reads q back from the servo through theta_H^-1 (Study 3,
-``design/SSoT/research-objective.md`` Section 8). The transmission ratio dtheta/dq (the mechanical advantage
+``paper-rss/SSoT/research-objective.md`` Section 8). The transmission ratio dtheta/dq (the mechanical advantage
 tau_pip / tau_servo by virtual work) sets how stiff the finger is in q under a servo position gain:
 K_q = K_theta (dtheta/dq)^2, so a gain scheduled as K_theta(q) = K_q* / (dtheta/dq)^2 gives every hand the same
 flexion stiffness K_q*.

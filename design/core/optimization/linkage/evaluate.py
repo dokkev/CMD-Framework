@@ -1,5 +1,5 @@
 """Evaluate one CFL (linkage) design: the prototype formulation's constraints
-and objective (``design/SSoT/problem_formulation.md`` A.4-A.5,
+and objective (``paper-rss/SSoT/problem_formulation.md`` A.4-A.5,
 ``code_formulation.md`` §5).
 
 The geometry is the morphology's (``core.morphology.mechanism.linkage``);

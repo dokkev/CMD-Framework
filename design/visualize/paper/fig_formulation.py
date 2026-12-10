@@ -1,5 +1,5 @@
 """Paper figures: the prototype and the study formulations as typeset equations
-(``design/SSoT/problem_formulation.md`` A.5.4 and A.6), rendered with
+(``paper-rss/SSoT/problem_formulation.md`` A.5.4 and A.6), rendered with
 Matplotlib's mathtext in Computer Modern (no LaTeX installation needed).
 
     python -m visualize.paper.fig_formulation [out_dir]

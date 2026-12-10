@@ -2,7 +2,7 @@
 
 This file fixes how the RSS 2027 manuscript is written: its format, its words, its figures and how it is
 revised. It does not decide what the paper claims. The problem, the contributions, what is not claimed and
-the evidence are in `design/SSoT/` and are not repeated here. Writing rules that hold for any paper are in
+the evidence are in `paper-rss/SSoT/` and are not repeated here. Writing rules that hold for any paper are in
 `paper-rss/general-paper-guideline.md` (split out 2026-12-03). This file keeps only what is specific to this
 manuscript, and it wins where the two differ.
 
@@ -10,15 +10,15 @@ manuscript, and it wins where the two differ.
 
 | Order | Source | Decides |
 |---|---|---|
-| 1 | `design/SSoT/north-star.md` | the story, the contributions, what is not claimed |
-| 2 | `design/SSoT/research-objective.md`, `problem_formulation.md` | the evidence each claim needs, the mathematics, the results' status |
+| 1 | `paper-rss/SSoT/north-star.md` | the story, the contributions, what is not claimed |
+| 2 | `paper-rss/SSoT/research-objective.md`, `problem_formulation.md` | the evidence each claim needs, the mathematics, the results' status |
 | 3 | this file, then `paper-rss/general-paper-guideline.md` | how the manuscript says it |
 | 4 | the manuscript (`../ContactCentricDesign-RSS2027`) | — |
 | 5 | `paper-rss/orchestra/` inputs (`idea.md`, `experimental_log.md`) | — |
 
 - When a higher source changes, the lower ones are fixed to match, in this order. The manuscript always
-  follows `design/SSoT`.
-- If `design/SSoT` contradicts itself, flag it; do not pick one reading silently.
+  follows `paper-rss/SSoT`.
+- If `paper-rss/SSoT` contradicts itself, flag it; do not pick one reading silently.
 - A rule in this file overrides any note, memory or session that says otherwise. Change this file first,
   then the manuscript.
 

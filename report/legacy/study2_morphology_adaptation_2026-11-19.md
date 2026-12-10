@@ -1,6 +1,6 @@
 # Study 2: morphology adaptation, rerun under the SSoT (2026-11-19)
 
-**Track: study** (`design/scripts/study/`). Formulation: `design/SSoT/problem_formulation.md` A.6.3.
+**Track: study** (`design/scripts/study/`). Formulation: `paper-rss/SSoT/problem_formulation.md` A.6.3.
 
 ## Setup
 

@@ -1,6 +1,6 @@
 # Numbers audit: RSS 2027 manuscript vs repository data (2026-12-03)
 
-Manuscript: `/home/dk/workspace/ContactCentricDesign-RSS2027/sections/`. Abbreviations: S3 = `/home/dk/workspace/cmd_framework/report/study3/data/`, RO = `design/SSoT/research-objective.md`. Hand keys: C = CoDe (MO-Pad, `mrmid_free`/`MRM`), S = Skeleton (`conv_e25`/`SK`), U = Coverage.
+Manuscript: `/home/dk/workspace/ContactCentricDesign-RSS2027/sections/`. Abbreviations: S3 = `/home/dk/workspace/cmd_framework/report/study3/data/`, RO = `paper-rss/SSoT/research-objective.md`. Hand keys: C = CoDe (MO-Pad, `mrmid_free`/`MRM`), S = Skeleton (`conv_e25`/`SK`), U = Coverage.
 Table I was rebuilt from the JSON with the same code as `fig_paper.py:table()`, and every cell matches `table_robust.tex`. The Fig. 4 ρ values were recomputed with the `fig4()` code, the Study 1/2 values from the CSVs `fig3()` reads, and the Fig. 5 values from `rl_transfer.json`, `rl_drake_transfer.json` and `rl_task_rho.json`.
 
 ## Table

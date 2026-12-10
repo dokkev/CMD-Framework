@@ -1,6 +1,6 @@
 # Experimental idea: Study 3 as a contact-interface platform study
 
-Archived 2026-11-21 from `design/SSoT/research-objective.md` Section 8, when Study 3 was narrowed to one question (the current Section 8 there). Not part of the SSoT and not a plan for the current paper; kept as a source of later experiments.
+Archived 2026-11-21 from `paper-rss/SSoT/research-objective.md` Section 8, when Study 3 was narrowed to one question (the current Section 8 there). Not part of the SSoT and not a plan for the current paper; kept as a source of later experiments.
 
 What it was: a programme of learning-based experiments on one CoDe hand — an interface A/B test with a policy-by-contact transfer matrix (3A), contact-model sensitivity (3B), embodiment-dependent confounding (3C, which became the current Study 3) and architecture-dependent accessibility (3D).
 

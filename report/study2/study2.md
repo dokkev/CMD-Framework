@@ -1,6 +1,6 @@
 # Study 2: 더 두꺼운 interface로 다시 설계할 때 접촉면에서 본 운동을 지킬 수 있는가
 
-정리: 2026-11-24. `study2_redesign.md`(2026-11-21)를 기준으로, `pole_law.md`의 Study 2 관련 부분과 그 뒤의 확인(e19, 미끄럼 하한, spacer)을 합쳤다. 정의는 `design/SSoT/problem_formulation.md` A.6.3, 주장은 `design/SSoT/research-objective.md` §6. 수학은 `report/study0/study0.md`.
+정리: 2026-11-24. `study2_redesign.md`(2026-11-21)를 기준으로, `pole_law.md`의 Study 2 관련 부분과 그 뒤의 확인(e19, 미끄럼 하한, spacer)을 합쳤다. 정의는 `paper-rss/SSoT/problem_formulation.md` A.6.3, 주장은 `paper-rss/SSoT/research-objective.md` §6. 수학은 `report/study0/study0.md`.
 
 ## 1. 질문과 SSoT의 주장
 

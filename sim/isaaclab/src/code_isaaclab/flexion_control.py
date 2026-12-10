@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 """Flexion-space control of the CoDe hand: a policy commands and observes PIP flexion q, each hand turns it into
-its own servo joint angle theta_H(q) (Study 3, ``design/SSoT/research-objective.md`` Section 8).
+its own servo joint angle theta_H(q) (Study 3, ``paper-rss/SSoT/research-objective.md`` Section 8).
 
 - :class:`FlexionTables`: the exported four-bar tables (``four_bar[digit]``: ``pip_deg``, ``ap_deg``) as torch lookups
   for q -> theta, theta -> q and the transmission ratio dtheta/dq (the same tables and rules as

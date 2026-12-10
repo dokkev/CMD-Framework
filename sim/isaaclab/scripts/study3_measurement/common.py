@@ -1,7 +1,7 @@
 # Copyright (c) 2026, CoDe Hand.
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Shared pieces of the Study 3 measurement (design/SSoT/problem_formulation.md A.6.4).
+"""Shared pieces of the Study 3 measurement (paper-rss/SSoT/problem_formulation.md A.6.4).
 
 Run records (a unique run id, the git state and versions, immutable result files), the hand's body order, and where
 the hand and its middle finger sit in the scene. The archived learning programme keeps its own helpers in

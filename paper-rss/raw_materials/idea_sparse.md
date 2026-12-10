@@ -1,6 +1,6 @@
 # Idea (sparse)
 
-Source of truth: `design/SSoT/research-objective.md`, `design/SSoT/problem_formulation.md` (A.6),
+Source of truth: `paper-rss/SSoT/research-objective.md`, `paper-rss/SSoT/problem_formulation.md` (A.6),
 `report/study0/study0.md`. Scope of this paper: Studies 0–2 only (no learning results).
 
 ## Problem

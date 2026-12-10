@@ -2,7 +2,7 @@
 
 Its problem is the ``goal`` / ``solver`` file (``scripts/optimize/prototype/config.yaml``,
 :func:`~core.optimization.linkage.goal.config_from_goal`): the prototype
-formulation (``design/SSoT/problem_formulation.md`` A.5), whose one objective
+formulation (``paper-rss/SSoT/problem_formulation.md`` A.5), whose one objective
 is the mean contact pad coverage ``c_pad_mean``.
 """
 
@@ -128,7 +128,7 @@ def icr0_share_of(p: FourBar, finger_length_mm: float) -> float:
 class LinkageMechanism(Mechanism):
     name = "linkage"
     formulation = "cfl-pf1"
-    """The problem formulation (2026-11-18, ``design/SSoT/problem_formulation.md``):
+    """The problem formulation (2026-11-18, ``paper-rss/SSoT/problem_formulation.md``):
     the flexion sampled on a uniform ``q_2`` grid, ``F_static`` / ``F_motion``,
     the transmission angle range and ``MA_wc >= ma_min`` as constraints, the
     mean cylinder-based coverage as the one objective. Earlier formulations

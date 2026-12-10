@@ -1,6 +1,6 @@
 # Study 0: 관절이 pad에서 빼앗는 길이 (해석)
 
-정리: 2026-11-24. `derivation.md`(2026-11-20, 2026-11-21 고침), `feasible_space.md`(2026-11-21), `report/study2/pole_law.md`(2026-11-20 작업 기록)를 하나로 줄였다. 정의는 `design/SSoT/problem_formulation.md` A.6.0, 주장은 `design/SSoT/research-objective.md` §6. 이 문서가 Study 0의 수학과 증명의 기준이다.
+정리: 2026-11-24. `derivation.md`(2026-11-20, 2026-11-21 고침), `feasible_space.md`(2026-11-21), `report/study2/pole_law.md`(2026-11-20 작업 기록)를 하나로 줄였다. 정의는 `paper-rss/SSoT/problem_formulation.md` A.6.0, 주장은 `paper-rss/SSoT/research-objective.md` §6. 이 문서가 Study 0의 수학과 증명의 기준이다.
 
 ## 1. 질문과 SSoT의 주장
 

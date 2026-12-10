@@ -1,6 +1,6 @@
 # Study 3: 손가락 형태가 바뀔 때 interface 효과 측정은 무엇을 지켜야 하는가 (시뮬레이션)
 
-이 파일 하나가 Study 3의 압축 보고다(2026-11-24에 `experiments.md`, `regrasp_geometry.md`, `study3_pilot.md`를 합침; 2026-11-26에 과제를 point·hydro 둘 다에서 성립하는 다섯 개로 줄이고 분석 → 논문 결과 순으로 다시 짬). 주장과 범위의 SSoT는 `design/SSoT/research-objective.md` §6(H3/R3, H4/R4)과 §8, 정의는 `problem_formulation.md` A.6.4–A.6.5다. 숫자가 이 파일과 SSoT에서 다르면 SSoT가 맞다. Study 3에서 뺀 과제와 시도(동전 30b, 33/33b, 36, 39–42, 긴 손가락, RL 전이)는 `report/experimental/study3_excluded.md`와 `findings.md`에 있다.
+이 파일 하나가 Study 3의 압축 보고다(2026-11-24에 `experiments.md`, `regrasp_geometry.md`, `study3_pilot.md`를 합침; 2026-11-26에 과제를 point·hydro 둘 다에서 성립하는 다섯 개로 줄이고 분석 → 논문 결과 순으로 다시 짬). 주장과 범위의 SSoT는 `paper-rss/SSoT/research-objective.md` §6(H3/R3, H4/R4)과 §8, 정의는 `problem_formulation.md` A.6.4–A.6.5다. 숫자가 이 파일과 SSoT에서 다르면 SSoT가 맞다. Study 3에서 뺀 과제와 시도(동전 30b, 33/33b, 36, 39–42, 긴 손가락, RL 전이)는 `report/experimental/study3_excluded.md`와 `findings.md`에 있다.
 
 ## 1. 질문과 주장
 

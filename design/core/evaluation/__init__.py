@@ -1,5 +1,5 @@
 """The problem formulation's evaluation quantities, shared by every mechanism
-(``design/SSoT/problem_formulation.md`` A.4-A.5, ``code_formulation.md`` §4).
+(``paper-rss/SSoT/problem_formulation.md`` A.4-A.5, ``code_formulation.md`` §4).
 
 - ``coverage``: cylinder-based common pad length, posed finger length, contact pad coverage
 - ``motion``: reach of the valid motion, ``F_motion``, ``q_max``, transmission angle range

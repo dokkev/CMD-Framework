@@ -1,17 +1,17 @@
 # Mathematical Source of Truth (SSoT) & Implementation Alignment Report
 
 **Date:** 2026-11-17  
-**Scope:** Governing mathematical formulation (`design/SSoT/math_formulation.md`) and shared `design/core/` implementation across both **Study** (`profile: study`) and **Prototype** (`profile: prototype`) tracks (numbers from the two optimization tracks are kept strictly separated).
+**Scope:** Governing mathematical formulation (`paper-rss/SSoT/math_formulation.md`) and shared `design/core/` implementation across both **Study** (`profile: study`) and **Prototype** (`profile: prototype`) tracks (numbers from the two optimization tracks are kept strictly separated).
 
 ---
 
 ## 1. What Was Changed
 
-1. **Authoritative Mathematical SSoT Established (`design/SSoT/math_formulation.md`):**
+1. **Authoritative Mathematical SSoT Established (`paper-rss/SSoT/math_formulation.md`):**
    - Formalized the five-layer architecture separating **Layer 1 (Canonical Morphology)**, **Layer 2 (Parameter Dependencies & Admissible Space $\mathcal{M}(m)$)**, **Layer 3 (Derived Properties)**, **Layer 4 (Study / Prototype Requirements & Policies)**, and **Layer 5 (Numerical Implementation & Encodings)**.
    - Defined planar $SE(2)$ conventions (`+X` distal, `+Z` dorsal, `-Z` palmar; active CCW rotation $R(\alpha)$; palmar flexion $R_{\mathrm{flex}}(\vartheta) = R(-\vartheta)$) and the rigid-body hierarchy $\{W\} \to \{P\} \to \{D\}$.
    - Unified all four architectures $m \in \{\mathrm{CoDe}, \mathrm{2R}, \mathrm{2R\text{-}remote}, \mathrm{RCJ}\}$ (plus idealized upper-bound ablations $G_2 = \varnothing$) under $M = (\mathbf{p}_{\mathrm{mech}}, \mathbf{p}_{\mathrm{act}}, \mathbf{p}_{\mathrm{struct}}, \mathbf{p}_{\mathrm{contact}}) \in \mathcal{M}(m)$.
-   - Consolidated `docs/formulation.md` into a pointer to `design/SSoT/math_formulation.md` so no competing definitions remain.
+   - Consolidated `docs/formulation.md` into a pointer to `paper-rss/SSoT/math_formulation.md` so no competing definitions remain.
 2. **Planar $SE(2)$ & Canonical Morphology Layer Implemented (`design/core/`):**
    - Added `design/core/geometry/planar.py` (`Transform2D`) implementing exact $SE(2)$ composition, inversion, matrix isomorphism, and `flexion(phi)`.
    - Added `design/core/morphology/mechanism/rcj/model.py` (`RollingJoint`, `RollingPose`, `RollingSweep`) and `revolute_parallel/model.py` so `Finger.kinematics()` operates uniformly across `CoDe`, `2R`, `2R-remote`, and `RCJ`.
@@ -59,7 +59,7 @@
 | `goal.loss.links_block_face` (YAML configs, evaluators, study scripts, tests) | **Migrated $\to$ `include_linkage_occlusion` + `profile`** | Active configs and scripts updated; `config_from_json` retains backward-compatible deserialization of `"links_block_face"` so all archived `design/output/**/run.json` files load cleanly |
 | `probe_blocked` inside `link_kept_lengths` and `belt_kept_lengths` | **Replaced by exact `IntervalSet` projection** | Eliminates $0.5\text{ mm}$ discretization error; `probe_blocked` retained only in `contact/loss.py` for legacy `integrity_depth_mm` / `access_depth_mm` diagnostics |
 | `DISTAL_DROP_MIN_MM` (`core/optimization/revolute/config.py`) | **Removed** | Unused dead constant superseded by `mount_offset_mm` / `shallowest_supported` |
-| Informal draft `docs/formulation.md` | **Consolidated into pointer** | Eliminates contradictory `(l_i, h_i, o_i)` and *"RCJ 미정"* text; canonical definition lives solely in `design/SSoT/math_formulation.md` |
+| Informal draft `docs/formulation.md` | **Consolidated into pointer** | Eliminates contradictory `(l_i, h_i, o_i)` and *"RCJ 미정"* text; canonical definition lives solely in `paper-rss/SSoT/math_formulation.md` |
 | `DEPRECATED_VARIABLES` (`pip_Stopper`, carrier heights, chamfers) in `config_from_json` | **Retained at JSON boundary only** | Required to deserialize historical October–November 2026 `run.json` portfolios without mutating archived outputs |
 
 ---

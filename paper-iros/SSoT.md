@@ -1,7 +1,7 @@
 # Paper SSoT — Stay in Touch (IROS 2027 / arXiv)
 
 What is decided for the second CoDe paper. It is separate from the RSS 2027 paper (*Keep in Touch*, `paper-rss/`), with
-its own manuscript and claims; nothing here changes `design/SSoT/` or `paper-rss/`. Only decisions go here; open
+its own manuscript and claims; nothing here changes `paper-rss/SSoT/` or `paper-rss/`. Only decisions go here; open
 questions are in `hypotheses.md`, the reasons in `decisions.md`.
 
 ## Scope (user directives and figure blueprint, 2026-12-09)
