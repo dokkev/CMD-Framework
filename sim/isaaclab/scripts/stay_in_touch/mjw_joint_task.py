@@ -37,13 +37,16 @@ KP_T, KD_T, KP_R, KD_R = KQ / LEVER ** 2, DQ / LEVER ** 2, KQ, DQ
 SR = 'solref="{tc} 1" solimp="{d0} {d1} 0.001 0.5 2"'
 
 
-def mjcf(design, obj, dt=1 / 240, tc=0.012, d0=0.95, d1=0.99, rigid=None):
+def mjcf(design, obj, dt=1 / 240, tc=0.012, d0=0.95, d1=0.99, rigid=None, pad=None):
+    """``pad``: (dmin, dmax, width m, mid, power) for the pads, bridge and sleeves only (solmix 1000 so the pair takes
+    it): a contact that stiffens with depth (mj_pad_stiffening.py's calibration to the FEM pad)."""
     sr = SR.format(tc=tc, d0=d0, d1=d1)
     rsr = sr if rigid is None else SR.format(tc=rigid[0], d0=rigid[1], d1=rigid[2])
+    psr = sr if pad is None else (f'solref="{tc} 1" solimp="{" ".join(str(v) for v in pad)}" solmix="1000"')
     assets, geoms = [], {}
     hand = 'contype="2" conaffinity="1" condim="1"'
     for name, kind, bn, shape in K.parts(design):
-        p = rsr + ' solmix="1000"' if kind == "rigid" else sr
+        p = rsr + ' solmix="1000"' if kind == "rigid" else psr
         if shape[0] == "quad" and _rect(shape[1]) is not None:  # rectangles as boxes, as in joint_task.py
             c, hx, hz, ang = _rect(shape[1])
             g = (f'<geom name="{name}" type="box" pos="{c[0] * MM} 0 {c[1] * MM}" euler="0 {-math.degrees(ang)} 0" '
@@ -116,7 +119,10 @@ def run(design, obj, scen, force, **kw):
     mm, dd = mjw.put_model(m), mjw.put_data(m, d, nconmax=128, njmax=512)
     rid = {m.geom(n).id for n, k, _, _ in K.parts(design) if k == "rigid"}
     dt = m.opt.timestep
-    traj = []
+    traj, cons = [], []
+    oid = m.geom("obj").id
+    gcls = {m.geom(n).id: (1 if k == "rigid" else 2 if (k == "bridge" or n.endswith("_sleeve")) else 0)
+            for n, k, _, _ in K.parts(design)}
     every = max(1, int(round(0.005 / dt)))
     ctrl = np.zeros((1, m.nu), np.float32)
     frc = np.zeros((1, m.nv), np.float32)
@@ -140,12 +146,20 @@ def run(design, obj, scen, force, **kw):
             nac = int(dd.nacon.numpy()[0])
             geoms, dist = dd.contact.geom.numpy()[:nac], dd.contact.dist.numpy()[:nac]
             hd = max([-x for (g1, g2), x in zip(geoms, dist) if g1 in rid or g2 in rid] + [0.0])
+            eadr = dd.contact.efc_address.numpy()[:nac]
+            eadr = eadr[:, 0] if eadr.ndim == 2 else eadr
+            ef = dd.efc.force.numpy()
+            ef = ef[0] if ef.ndim == 2 else ef
+            # every object contact: (depth mm, normal force N, part class: 0 pad, 1 rigid, 2 bridge or sleeve)
+            cons.append([(round(float(-x) / MM, 4), round(float(ef[a_]) if a_ >= 0 else 0.0, 4),
+                          gcls.get(g2 if g1 == oid else g1, 0)) for (g1, g2), x, a_ in zip(geoms, dist, eadr)
+                         if oid in (g1, g2)])
             vo = max(abs(qv[dox]), abs(qv[doz]))
             bp = [v_ for n in names for v_ in (qp[adr[n][0]] / MM, qp[adr[n][1]] / MM, -qp[adr[n][2]])]
             traj.append((t, K.q_of_t(t, scen)[0], r, qp[ox] / MM, qp[oz] / MM, -K_T * (qp[ox] - r * MM), hd / MM,
                          float(vo), nac, *bp))
     return {"model": "mjwarp", "design": design, "obj": obj, "scenario": scen, "force": force,
-            "traj": np.round(np.array(traj), 5).tolist(), "bodies": names, "sec": time.time() - t0}
+            "traj": np.round(np.array(traj), 5).tolist(), "bodies": names, "contacts": cons, "sec": time.time() - t0}
 
 
 def main() -> int:
@@ -155,14 +169,17 @@ def main() -> int:
     ap.add_argument("--objects", nargs="+", default=list(K.TASK_OBJECTS))
     ap.add_argument("--forces", type=float, nargs="+", default=list(K.TASK_FORCES))
     ap.add_argument("--rigid", default=None, help="tc,dmin,dmax for the rigid parts (default: the training contact)")
+    ap.add_argument("--pad", default=None, help="dmin,dmax,width,mid,power for pads, bridge and sleeves")
     ap.add_argument("--out", type=Path, default=Path("logs/stay_in_touch/mjw_joint_task.json"))
     args = ap.parse_args()
     wp.init()
     rigid = tuple(float(v) for v in args.rigid.split(",")) if args.rigid else None
     rows = []
     for design, obj, scen, force in itertools.product(args.designs, args.objects, args.scenarios, args.forces):
-        r = run(design, obj, scen, force, rigid=rigid)
+        r = run(design, obj, scen, force, rigid=rigid,
+                pad=tuple(float(v) for v in args.pad.split(",")) if args.pad else None)
         r["rigid_contact"] = args.rigid or "training"
+        r["pad_contact"] = args.pad or "training"
         rows.append(r)
         print(json.dumps({k: v for k, v in r.items() if k != "traj"}), flush=True)
         args.out.write_text(json.dumps(rows))

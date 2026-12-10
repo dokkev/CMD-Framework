@@ -12,19 +12,17 @@
 
 \begin{abstract}
 Simulation-based learning for dexterous hands treats the hand's geometry as given and improves the simulator around it.
-Yet a policy can succeed in simulation through states that no rigid hand allows.
-Auditing a finger-walking policy in its own training simulator with an independent geometric checker, we find that
-every successful episode drives the object into rigid parts of the hand, above all into the links of the finger
-joint that face the object in deep flexion, and that the policy stops working once the contact is made stiffer.
-A controlled benchmark with the training contact model separates two causes. Pad-face overlap grows with load
-whatever the geometry, while intrusion into the joint occurs only when the pad envelope lets the object reach the
-joint's structure. Closing the gap removes the intrusion at an affordable numerical effort, whereas an open gap
-keeps it even at four times the effort.
-We therefore treat contact morphology as a design variable for simulation: on a fixed crossed four-bar finger, whose
-linkage closes the gap during flexion, we design rounded, extended pads and a single-piece compliant bridge for the gap
-that remains near extension.
-The contact geometry of a hand can be designed to be easier to simulate, without changing its kinematics, the
-simulator or the learning algorithm.
+Yet a policy can succeed in simulation through states that no rigid hand allows. Auditing a finger-walking policy in
+its own training simulator with an independent geometric checker, we find that every episode drives the object into
+rigid parts of the hand, mostly into the bars of the finger's joint. We trace these contacts to two failure modes of
+the soft-constraint contact model. An object that leaves the pads meets a rigid part that the simulator cannot make
+both stiff and stable. An object pressed onto a pad sinks in proportion to the load, through the elastomer and into the
+rigid part behind it. The first is a property of the hand's geometry and the second of its contact model. Comparing
+three joint surfaces in four simulators against a finite-element and a stiff-contact reference, we show that only a
+continuous surface over the joint removes the first mode, that it turns the simulator's errors into shallower
+through-pad overshoots, and that covering the joint's bars halves those as well. We apply the result to a full hand
+with a continuous cover over each joint. The contact geometry of a hand can be designed to be easier to simulate,
+without changing its kinematics, the simulator or the learning algorithm.
 \end{abstract}
 
 \section{Introduction}
@@ -32,40 +30,45 @@ Reinforcement learning in simulation has become a standard route to dexterous ma
 usually closed from the simulator side: better contact models, finer time steps, randomization of uncertain
 parameters, or filtering of training episodes whose objects interpenetrate the robot~\cite{tang2023industreal,aljalbout2026realitygap}.
 The hand itself enters this pipeline as a fixed input. Its collision geometry is whatever the mechanism leaves exposed:
-pads attached to links, a gap between them that the joint needs to flex, and the edges and links around that gap.
+pads attached to links, a gap between them that the joint needs to flex, and the housings and bars around that gap.
 
-A simulator must handle every contact geometry it is given, but a robot designer chooses the geometry.
-We ask whether some of the contacts that simulators handle poorly can be designed out of the hand. Some violations
-come from the contact model itself and can only be reduced by numerical effort. Others arise because the hand's
-geometry lets the object reach parts that should never touch it, and those can be removed by design.
-The question matters because a policy trained in simulation is judged by its task success, and task success does not
-check whether the trajectory was physically admissible. A policy that rolls an object through the edge of a pad, or
-squeezes it into the bars of a finger joint, can earn the same reward as one that does not.
+A simulator must handle every contact geometry it is given, but a robot designer chooses the geometry. We ask which
+contacts a simulator gets wrong, why, and which of them can be designed out of the hand. The question matters because
+a policy trained in simulation is judged by its task success, and task success does not check whether a trajectory was
+physically admissible. A policy that squeezes an object into the bars of a finger joint can earn the same reward as one
+that does not.
 
-We study this question on a finger whose mechanism we keep fixed. The finger uses a crossed four-bar linkage at the
-proximal interphalangeal (PIP) joint, which places the joint's pole near the contact surfaces and lets the pads close
-the gap between them as the finger flexes~\cite{keepintouch2027,bai2016crossfourbar}. Only the contact morphology
-changes: the pads' length, their edges, and a compliant bridge across the gap that remains near extension.
-Our approach can be summarized as \emph{same hand, same simulator, same learning algorithm, different pads}.
+The answer depends on the contact model. Soft-constraint models, used by the simulators most common in learning,
+resolve every contact with a regularized constraint whose steady depth grows with the load~\cite{todorov2012mujoco}.
+For a compliant pad this relaxation resembles the pad's own compression. For a rigid part it is an error, and it cannot
+be removed: making the constraint stiff enough to hold a rigid part destabilizes the integration. Where the object
+meets rigid structure, and how much elastomer lies in front of it, is decided by the hand's morphology.
+
+We study this on a finger whose mechanism we keep fixed: a crossed four-bar linkage at the proximal interphalangeal
+(PIP) joint, whose pads approach each other as the finger flexes~\cite{keepintouch2027,bai2016crossfourbar}. Only the
+contact surface over the joint changes. Our approach can be summarized as \emph{same hand, same simulator, same learning
+algorithm, different contact surface}.
 
 Our main contributions are:
 \begin{itemize}
-\item an audit of a learned dexterous policy with a simulator-independent geometric checker, showing that successful
-episodes pass through rigid hand parts, locating them on the hand, and showing that the policy fails once the contact
-is made stiffer (Sec.~\ref{sec:audit});
-\item a controlled contact benchmark in the training contact model, with a finite-element reference, that separates
-load-driven pad overlap from geometry-driven intrusion and measures the numerical effort each design needs to stay
-within physical limits (Sec.~\ref{sec:bench});
-\item a contact morphology design for a fixed polycentric finger, including a single-piece compliant bridge whose
-shape is derived from the finger's actual relative pad motion (Sec.~\ref{sec:design}).
+\item an audit of a learned dexterous policy with a simulator-independent checker, showing that every episode passes
+through rigid hand parts, located mostly on the joint's bars (Sec.~\ref{sec:audit});
+\item an analysis of the soft-constraint contact model that separates two failure modes, an object leaving the pads
+(off-pad) and an object sinking through them (through-pad), and shows why neither can be tuned away
+(Sec.~\ref{sec:mechanism});
+\item a comparison of three joint surfaces, pad-rigid-pad, pad-void-pad and pad-pad-pad, in four simulators against
+finite-element and stiff-contact references, under press, traverse and scripted manipulation tasks
+(Sec.~\ref{sec:surfaces});
+\item a continuous joint cover for a full hand derived from these results, evaluated with independently trained policies
+(Sec.~\ref{sec:hand}).
 \end{itemize}
 
 \section{Related Work}
 \textbf{Contact models and solvers.} Rigid-body simulators resolve contact with point contacts, soft constraints or
-pressure fields~\cite{todorov2012mujoco,elandt2019pressure,masterjohn2022velocity}, and comparative studies show that
-common relaxations change the physical outcome of contact-rich tasks~\cite{lelidec2024contact}. Intersection-free
-formulations remove interpenetration at a higher computational cost~\cite{kim2022ipcgraspsim,du2024zema}. These works
-improve how a given geometry is simulated. We change the geometry that the simulator receives.
+pressure fields~\cite{todorov2012mujoco,elandt2019pressure,masterjohn2022velocity,castro2023sap}, and comparative studies
+show that common relaxations change the physical outcome of contact-rich tasks~\cite{lelidec2024contact}.
+Intersection-free formulations remove interpenetration at a higher computational cost~\cite{kim2022ipcgraspsim,du2024zema}.
+These works improve how a given geometry is simulated. We change the geometry that the simulator receives.
 
 \textbf{Artifacts in learning and transfer.} Policies trained in simulation are known to exploit inaccurate contact
 dynamics, and transfer methods penalize or filter such behavior, for example by discarding episodes with
@@ -79,18 +82,20 @@ skins~\cite{egli2024skin}, and rolling-contact hands have been trained in simula
 These designs achieve physical contact continuity for grasping. We ask which contact geometry a simulator can resolve,
 and use continuity as one of the means.
 
-\section{Measuring Nonphysical Penetration}
+\section{Measuring Unrealistic Contact}
 \label{sec:spec}
 A simulator reports penetration through its own contact list, which is exactly the component under question. We
 therefore measure overlap independently. Every collision shape of the hand is sampled on its surface in its simulated
 pose and tested against the object's analytic signed distance. The deepest hand point inside the object gives the
-overlap $d$ and its location on the hand. The checker reproduces known face and edge overlaps to within 5\,$\mu$m.
+overlap and its location on the hand.
 
-Not every overlap is an error. The pads are soft silicone and do compress, so we allow an overlap with a pad of up to
-$\varepsilon_{\mathrm{pad}}=1$\,mm, twice the deepest sink of a finite-element silicone pad under a 1\,N load.
-Overlap beyond the allowance is \emph{excessive}. Overlap deeper than the pad itself, or any overlap with a rigid part
-(links, palm, servo bodies) beyond $\varepsilon_{\mathrm{rigid}}=0.2$\,mm of contact regularization, is \emph{rigid
-intrusion}, a state no physical hand can reach. We fixed these classes before comparing any morphologies.
+Not every overlap is an error. A real pad compresses, by an amount that depends on the load, the object and the
+elastomer. We take that amount from a finite-element (FEM) pad pressed by the same objects, for a soft silicone and a
+stiffer thermoplastic, and judge each simulated pad contact against the compression the real pad would show at that
+contact's force. A contact is \emph{unrealistic} if it overlaps a rigid part, or a pad by more than the pad would
+compress. We count per object rather than per time step: whether an episode contains an unrealistic contact at all,
+how many separate events, and how deep each one is. A time share would reward brief, deep intrusions and penalize long,
+shallow ones.
 
 \section{Successful Policies Pass Through Rigid Parts}
 \label{sec:audit}
@@ -98,153 +103,142 @@ intrusion}, a state no physical hand can reach. We fixed these classes before co
 \centering
 \includegraphics[width=\columnwidth]{figures/fig1.pdf}
 \caption{\textbf{A successful policy passes through the hand.} (a)~One episode of a finger-walking policy in its training
-simulator: the cylinder advances steadily (blue) while it repeatedly overlaps a pad beyond the compliance allowance
-(grey) and a link of the PIP four-bar (red). (b)~Share of all steps over 64 episodes in which the cylinder overlaps each
-region beyond its allowance. (c)~The same policy with twice the physics substeps (contact unchanged) and with a stiffer
-contact: the task survives the first change and fails with the second, which removes the intrusions.}
+simulator: the cylinder advances steadily (blue) while it repeatedly overlaps a pad beyond its compression (grey) and a
+bar of the PIP four-bar (red). (b)~Where the overlaps occur over 64 episodes. (c)~The same policy with twice the physics
+substeps (contact unchanged) and with a stiffer contact: the task survives the first change and fails with the second.}
 \label{fig:audit}
 \end{figure}
-We first ask whether the problem exists in practice. We audit a policy from prior work that walks a cylinder along
-three fingers by rolling a 15\,mm-radius cylinder with the distal pads~\cite{keepintouch2027}, in the simulator and contact model it was
-trained with (MuJoCo-Warp in Isaac Lab~\cite{isaaclab,newton,todorov2012mujoco}). Every hand collider, the joint links
-included, collides with the object in this model.
+We first ask whether the problem exists in practice. We audit a policy from prior work that walks a 15\,mm-radius
+cylinder along three fingers~\cite{keepintouch2027}, in the simulator and contact model it was trained with (MuJoCo-Warp
+in Isaac Lab~\cite{isaaclab,newton,todorov2012mujoco}).
 
-\textbf{Every successful episode contains rigid intrusion.} The policy walks the cylinder about half a meter per episode,
-yet all 64 evaluated episodes contain steps in which the cylinder is inside a rigid part of the hand
-(Fig.~\ref{fig:audit}(a)). The cylinder exceeds the pad allowance in 53\% of all steps and enters the links of the PIP
-four-bar in 29\% (Fig.~\ref{fig:audit}(b)). The links of the phalanges and the palm account for under 5\% each.
+\textbf{Every episode contains rigid intrusion.} All 64 evaluated episodes contain unrealistic contacts with rigid
+parts, about 19 separate events per episode, 2.2\,mm deep at the median and 3.4\,mm at the 90th percentile
+(Fig.~\ref{fig:audit}). The bars of the PIP four-bar account for almost all of them: they are entered in every episode.
+The intrusions into the bars occur at 100--116$^\circ$ of PIP flexion, when the distal pad curls over the cylinder,
+while the median flexion over all steps is below 40$^\circ$. The linkage closes the gap between the pad ends in flexion,
+but its bars then lie on the object-facing side of the joint, outside the pads' envelope.
 
-\textbf{The violations sit on the pad faces and in the joint gap, not at the pad edges.} Of the pad violations, 97\% lie
-more than 3\,mm from a pad's end, on its face. The pads of this hand are already domed by a 1\,mm crown, so their edges
-are rounded. The intrusions into the joint links occur at 100--116$^\circ$ of PIP flexion, when the distal pad curls over
-the cylinder, while the median flexion over all steps is below 40$^\circ$. The linkage closes the gap between the pad
-ends in flexion, but its bars then lie on the object-facing side of the joint, outside the pads' envelope.
+\textbf{The policy depends on the soft contact.} Doubling the physics substeps alone keeps the contact model, the
+intrusions and the task. Stiffening the contact as well removes most intrusions, and the policy no longer walks the
+cylinder (Fig.~\ref{fig:audit}(c)). Task success alone does not establish that a trajectory is physically admissible.
 
-\textbf{The findings do not hinge on the allowances.} With a rigid allowance five times larger, 1\,mm, the cylinder
-still enters the joint links in 17\% of steps and in every episode. A pad allowance of 2\,mm, above the FEM pad's edge
-sink at the loads of the benchmark, still leaves 30\% of steps, and in 11\% the cylinder sinks deeper than the whole
-pad.
+\section{Why the Contact Model Gets These Contacts Wrong}
+\label{sec:mechanism}
+\textbf{Relaxation sets the depth.} A soft-constraint contact settles where the constraint's reference acceleration
+balances the load. For a single contact the steady depth is
+\begin{equation}
+r = \frac{1-d}{d^{2}}\, d_{\max}^{2}\,\tau^{2}\zeta^{2}\,\hat{A}\,F,
+\label{eq:relax}
+\end{equation}
+with impedance $d$, time constant $\tau$, damping ratio $\zeta$ and the approximate inverse mass $\hat{A}$ of the
+constraint. The prediction matches single-contact presses in the training model to within a micrometer, and the
+audit's contacts to a median ratio of 1.00 at forces of 23\,N (median) to 51\,N (90th percentile). At those forces the
+training contact sinks 2--6\,mm, on a pad or on a rigid part alike. Pad curvature does not change it, because the
+simulator keeps one contact per pair for round objects.
 
-\textbf{The policy depends on the soft contact.} We run the same policy under two changes (Fig.~\ref{fig:audit}(c)).
-Doubling the physics substeps alone keeps the contact model, keeps the intrusions and keeps the task, with the cylinder
-walked nearly as far. Stiffening the contact as well removes most intrusions, from 29\% to 2\% of steps, and the policy no
-longer walks the cylinder. The policy's success is thus tied to states the stiffer contact does not permit. Task success
-alone does not establish that a trajectory is physically admissible.
+\textbf{Rigid parts cannot be made both stiff and stable.} Removing the relaxation requires $d\to1$ or a smaller
+$\tau$. The time constant is floored at two time steps, and below it the integration diverges. With $d\to1$ the
+constraint loses its damping: an object pressed onto a stiffened rigid part keeps rebounding, losing contact and
+re-arriving deep, instead of settling, and the whole hand diverges at $d=0.9999$. The same parts are held to
+micrometers by an implicit convex contact solver~\cite{castro2023sap}, which we use as the reference. In the training
+simulator a rigid part is necessarily either too soft or unstable.
 
-\section{Which Contacts Break the Contact Model?}
-\label{sec:bench}
+\textbf{Two failure modes follow.} An object that leaves the pads' cover meets a rigid part (\emph{off-pad}), and the
+contact is wrong by construction. An object pressed onto a pad sinks by Eq.~\eqref{eq:relax} and, past the pad's
+thickness, reaches the rigid part behind it (\emph{through-pad}). A contact that moves from a pad onto a rigid part
+inherits the pad's depth: it is born deep, and a momentary contact loss during the handover adds an overshoot of about
+$(F/m)\,\Delta t^{2}$. The first mode depends on where the morphology exposes rigid structure, the second on how much
+elastomer lies in front of it and on the pad's contact parameters.
+
+\section{Three Joint Surfaces}
+\label{sec:surfaces}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3.pdf}
-\caption{\textbf{Load drives pad overlap, the gap drives intrusion.} (a)~Sink of a sphere pressed at 1\,N across a pad's
-face, edge (grey band) and side. A finite-element pad (black) is softer at its edge than on its face, the point model
-(blue) is equally stiff everywhere, and the hydroelastic model (orange) lets the sphere through ($\times$). (b)~A cylinder
-rolled or slid at 3\,N across the gap between two pads, in the training contact model: it enters the rigid joint
-structure below the gap only once the gap approaches the object's size. (c)~Overlap with a pad grows with the load and
-not with the gap.}
-\label{fig:bench}
+\caption{\dummy{DUMMY (to be regenerated). Three joint surfaces in a planar finger section: pad-rigid-pad (a revolute
+knuckle flush with the pads), pad-void-pad (a revolute joint; the CFL with discrete pads) and pad-pad-pad (the CFL with a
+continuous bridge). (a)~Geometry at 0, 30, 60$^\circ$. (b)~Press: share of conditions ending in rigid structure per
+simulator. (c)~Error of the contact-force direction against the FEM pad, on the pad face and over the joint. (d)~Scripted
+tasks in the training simulator: runs with an off-pad or a through-pad contact, and event depth.}}
+\label{fig:surfaces}
 \end{figure*}
 The audit locates the violations but cannot isolate their cause, since the policy changes load, speed and contact
-location at once. We therefore reproduce the contact in a controlled benchmark. Two pads are separated by a gap with a
-rigid joint structure below it, and a cylinder is pressed onto them and moved across the gap by rolling or sliding. We
-run it in the training contact model (CPU MuJoCo, whose solver MuJoCo-Warp ports, with the training contact
-parameters and time step) and, for a physical reference, against a finite-element (FEM) pad in Drake~\cite{drake}
-with the elastic properties of a soft silicone (0.29\,MPa, nearly incompressible) meshed at 1\,mm.
+location at once. We therefore compare joint surfaces in a planar section of the joint
+(Fig.~\ref{fig:surfaces}(a)). \emph{Pad-rigid-pad} is a revolute joint whose knuckle fills the gap flush with the pads.
+\emph{Pad-void-pad} is a revolute joint with the gap its range requires, and the crossed four-bar (CFL) with discrete
+pads, whose gap closes from 22\,mm at extension to 8\,mm at 60$^\circ$. \emph{Pad-pad-pad} is the CFL with a continuous
+2.5\,mm bridge between its pads, following the linkage's actual relative pad motion. A sphere, a cylinder and a
+cube on its edge are pressed at 1 and 5\,N, moved across the joint, squeezed while the finger flexes to 60$^\circ$,
+wrapped at 90$^\circ$ and hooked at 75$^\circ$. We run four simulators, Drake point and hydroelastic
+contact~\cite{drake,elandt2019pressure}, MuJoCo-Warp with the training contact model and Newton's own collision
+pipeline~\cite{newton}, against an FEM pad and a stiff-contact Drake reference.
 
-\textbf{Pad-face overlap is a property of the contact model, not of the geometry.} The overlap with a pad grows from
-0.5\,mm at 1\,N to 2.7\,mm at 6\,N, and it is the same at every gap and with sharp or rounded edges
-(Fig.~\ref{fig:bench}(c)). A FEM pad sinks a fraction of that on its face (Fig.~\ref{fig:bench}(a)). This component
-explains the pad-face violations of the audit, and no pad geometry removes it.
+\textbf{Only a continuous surface removes off-pad contact.} In the press, the object ends in rigid structure in
+10--16\% of the conditions for every discrete surface and in every simulator, the FEM reference included, and never
+for the continuous one (Fig.~\ref{fig:surfaces}(b)). The exception is the hydroelastic model, which pushes objects
+through the thin bridge. Approaching the crease along the pads' bisector, a disk meets rigid structure first in 27--41\%
+of the approach lines for the revolute surfaces at extension, in 12\% for the discrete CFL, and in none for the
+continuous surface at any flexion.
 
-\textbf{Intrusion into the joint requires a gap the object can enter.} With gaps up to 12\,mm the cylinder never touches
-the rigid structure below the gap at 3\,N (Fig.~\ref{fig:bench}(b)). Once the gap approaches the object's diameter, the
-cylinder drops between the pads and is pressed into the joint structure, in rolling and in sliding. Rounding the pad
-edges delays the onset but does not prevent it at the widest gap. In the audited
-hand the same access arises in deep flexion, where the bars leave the pads' envelope. In both cases the intrusion is
-controlled by geometry: whether the pad envelope keeps the object away from the joint's rigid structure.
+\textbf{Where the object meets the joint, the simulators disagree with the reference.} On the pad face all designs and
+simulators agree with the FEM pad. Over the joint the 90th percentile of the force-direction error ranks revolute,
+discrete CFL and continuous surface in that order in every simulator: 32, 7.5 and 3.0$^\circ$ in the training
+simulator, and 53, 45 and 20$^\circ$ under Drake's point contact (Fig.~\ref{fig:surfaces}(c)). This holds for a stiff
+bridge. A silicone bridge sags under the object in the FEM reference, which a rigid-shaped bridge cannot represent.
 
-\textbf{Edges matter for some contact models.} Under Drake's point contact, a smooth cylinder meeting a sharp pad edge
-receives a force turned by up to 35$^\circ$ and is driven through the next pad, which a 1.5\,mm edge round prevents. The
-hydroelastic model over-softens edges and sides (Fig.~\ref{fig:bench}(a)). The FEM pad shows the physical behavior: the
-edge is about three times softer than the face, and the force stays normal to the surface.
+\textbf{Per object, the continuous surface changes the kind of error, not its occurrence.} In scripted tasks the stiff
+reference keeps spheres out of rigid parts in every design and task. In the training simulator, unrealistic contacts
+occur in 46\% of the squeeze and sweep runs for the revolute joint, 75\% for the knuckle and 88\% for the discrete CFL;
+for the continuous surface the share is 46\%, with fewer and shallower events (90th-percentile depth 2.1\,mm against
+2.4--2.9\,mm). Its unrealistic contacts are through-pad: under the pinch of a flexing finger the object sinks through
+the bridge or a pad into the link or bar behind it. Covering the bars with 2\,mm of elastomer halves the events and
+their depth, to 1.3 per run and 1.0\,mm. \dummy{Force-aware split into off-pad and through-pad, onset depth of
+pad-to-rigid handovers, 2\,mm pads (DUMMY until the reruns are analysed).}
 
-\section{Designing the Contact, Not the Joint}
-\label{sec:design}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig2.pdf}
-\caption{\textbf{The polycentric finger closes its own gap, and a folded bridge fills what remains.} (a)~The prototype
-finger at 0$^\circ$, 60$^\circ$ and 120$^\circ$ in the proximal pad's frame: the crossed four-bar brings the distal pad's
-end (red path) to the proximal pad's end. (b)~Object-facing gap between the pad ends over flexion, against the gap a
-fixed-axis joint needs for 120$^\circ$ with 3\,mm and 7\,mm pads. (c)~A compliant bridge across the gap, modeled as an
-elastic strip moved by the actual linkage motion: a flat membrane reaches about 25\% strain and bulges toward the object,
-while a strip pre-folded into the joint halves the strain.}
-\label{fig:design}
-\end{figure*}
-The benchmark and the audit give one design rule: the pads must keep the object away from the joint's rigid
-structure over the whole range of motion. Near extension this means a gap well below the object's size. In deep
-flexion it means covering the linkage that turns toward the object. The articulation decides how much of this the pads
-can achieve on their own.
-
-\textbf{A fixed-axis joint must open a gap the polycentric finger can close.} A fixed-axis joint flexing to 120$^\circ$
-needs a gap of about $2t\tan 60^\circ$ between pads at depth $t$ below its axis, 24\,mm for 7\,mm pads~\cite{keepintouch2027}.
-The crossed four-bar places its pole near the pads, so the pads' ends approach each other as the finger flexes. On the
-prototype the gap between the pad ends closes from 22\,mm at extension to under 1\,mm at 120$^\circ$
-(Fig.~\ref{fig:design}(a,b)). The object-facing gap that remains is thus confined to the extended finger.
-
-\textbf{The remaining gap is filled by a bridge that folds into the joint.} A single-piece compliant bridge between the
-pads must follow the pads' actual relative motion, not a revolute approximation. From the linkage kinematics, the pad
-ends shorten their distance by 96\% while the distal pad turns by the flexion angle, a motion that pure bending of a
-strip cannot follow. A flat membrane is therefore compressed, reaching about 25\% strain and bulging toward the object,
-whereas a strip pre-folded into the space between the pin housings reaches half that strain with negligible articulation
-torque (Fig.~\ref{fig:design}(c)). The bridge's object-facing surface stays smooth, and as the finger flexes its fold
-stays between the linkage and the object, the region where the audit found the intrusions.
-
-\textbf{The morphology set.} On the fixed finger we compare four pad sets: short segmented pads (M0), pads extended to
-the joint (M1), extended pads with rounded edges (M2), and rounded pads with the compliant bridge (M3). The linkage,
-skeleton, actuation and joint limits are identical across the set.
-
-\section{Design or Numerical Effort?}
-\label{sec:learning}
+\section{A Continuous Joint Cover for a Full Hand}
+\label{sec:hand}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig4.pdf}
-\caption{\textbf{A closed gap needs less numerical effort.} Time spent beyond the allowance while a cylinder crosses the
-gap at 3\,N, rolling and sliding together, against the computation per simulated second (shorter time steps, each
-with its best contact stiffness). Closed gaps with rounded edges are violation-free from twice the training effort.
-The open, sharp gap still intrudes at four times the effort.}
-\label{fig:effort}
+\includegraphics[width=\columnwidth]{figures/fig2.pdf}
+\caption{\dummy{DUMMY (to be regenerated). The audited hand and its cover. (a)~Index finger at 0, 90, 120$^\circ$: where a
+disk approaching the crease meets rigid structure first. (b)~The cover: the pads extended across the gap and sleeves on
+the four-bar's bars.}}
+\label{fig:hand}
 \end{figure}
+The audited hand exposes its four-bar in two places (Fig.~\ref{fig:hand}(a)). At extension, objects with a radius of
+3--5\,mm pass through the 11\,mm gap between the pads to the bars below; from 90$^\circ$ of flexion, the bars come out of
+the pads' envelope at the fold: a disk approaching the crease meets them first on up to 28\% of the approach lines at
+120$^\circ$. A bridge in the pads' plane closes the first but not the second, so the cover has two parts: the pads are
+extended across the gap, and the bars are sleeved in 2\,mm of elastomer. With both, no disk of 5\,mm radius or more meets
+rigid structure first at any flexion. In a rigid-body simulator the extensions are two pieces, one on each phalanx,
+that slide past each other under the pad faces as the finger flexes; the kinematics, actuation and joint limits are
+unchanged.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5.pdf}
-\caption{\dummy{DUMMY. Task success and penetration-valid success of policies trained separately on M0--M3.}}
+\caption{\dummy{DUMMY. Finger-walk policies trained on the original hand and on the covered hand with the same
+algorithm, reward and budget: task performance, and episodes with off-pad and through-pad contacts.}}
 \label{fig:learning}
 \end{figure*}
-A simulator can always be made stricter at a higher cost, so the question is how much effort each geometry needs to stay
-within physical limits. We measure effort as the computation per simulated second, raised by shortening the time step,
-and give each time step the stiffest contact it supports.
-
-\textbf{Closing the gap makes the strict simulation affordable.} At the training time step every geometry violates the
-allowance under a 3\,N load, because the pad faces are too soft (Fig.~\ref{fig:effort}). Halving the time step removes
-every violation for gaps up to 12\,mm with rounded edges, and all but a few milliseconds with sharp ones. A gap of the size a fixed-axis joint needs keeps intruding into the joint at twice
-the effort and still at four times the effort with the stiffest contact. Geometry thus decides whether a physically
-admissible simulation is affordable, while the contact model decides its baseline.
-
-\dummy{Placeholder: policies trained separately on M0--M3 with an unchanged algorithm and reward, evaluated by task
-success and by penetration-valid success, the share of successful episodes without rigid intrusion
+\dummy{Placeholder: a policy trained on the covered hand with the original algorithm, reward and training budget,
+compared with the original hand's policy by task performance and by the audit of Sec.~\ref{sec:audit}
 (Fig.~\ref{fig:learning}).}
 
 \section{Conclusion}
-We showed that a successful dexterous policy passes through rigid parts of the hand in its own simulator and stops
-working once the contact is made stiffer. A controlled benchmark in the training contact model separates two causes:
-pad-face overlap that grows with load in any geometry, and intrusion into the joint that requires a gap the object can
-enter. Closing that gap lets a modestly stricter simulation remove all violations, while an open gap does not. A
-polycentric finger confines the gap to the extended pose, where a bridge folded into the joint fills it. These results
-are in simulation, with a finite-element pad as the physical reference. The audit covers one policy and one task, the
-benchmark covers planar contact with cylinders and spheres, and the bridge's deformation is predicted by a reduced-order
-model. Physical contact continuity is not new. Our point is that the contact geometry a hand presents decides what a
-simulator must resolve, and can be designed for it.
+A successful dexterous policy passes through rigid parts of the hand in its own simulator. The soft-constraint contact
+model produces two failure modes: an object that leaves the pads meets a rigid part that the simulator cannot make both
+stiff and stable, and an object pressed onto a pad sinks in proportion to the load into the rigid part behind it.
+Across four simulators, only a continuous surface over the joint removes the first mode. It does not remove the second:
+counted per object, the continuous surface is no less often in unrealistic contact than a plain revolute joint, but its
+errors are fewer and shallower, and an elastomer cover on the joint's bars halves them again. The second mode belongs to
+the contact model and grows with load and with thinner elastomer, so it calls for the pad's contact parameters to be
+matched to the pad. Our evidence is in simulation, with finite-element and stiff-contact references; the references
+themselves fail for some edge contacts (a cylinder parallel to a box edge), the planar section abstracts the
+three-dimensional joint, and a silicone bridge only works if it keeps its shape. Physical contact continuity is not
+new. Our point is that the contact geometry a hand presents decides which contacts a simulator must resolve, and can
+be designed for it.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
