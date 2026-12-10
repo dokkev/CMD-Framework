@@ -30,22 +30,31 @@ with a continuous bridge, plus covered bars).
 | E7 | Hand O exposure and the OC cover design | O exposes bars in extension and past 90 deg; OC (bridge + sleeves) ≈ 0 | §13 |
 | E8 | Drake reference limits | Convex corners and cylinder-on-box-edge normals are wrong; spheres exact | §12, §14, H22 |
 
+## Done since (evening of 2026-12-09)
+
+| ID | Experiment | Result | Where |
+|---|---|---|---|
+| E9 | Force-aware realism; off-pad vs through-pad | off-pad geometric (matches reference), removed by continuity + cover; through-pad remains | §15, H23 |
+| E11 | Onset depth of rigid contacts | direct off-pad hits start deepest; handover not deeper (H26 refuted) | §17 |
+| E12 | Pad-only stiffening contact calibrated to FEM | static match; no effect in tasks | §14, §16 |
+| E16 | Through-pad mechanism and remedies | not load, not speed; a pinch artifact at pad end + rigid; 4 mm cover removes it in squeeze/sweep, not in deep wraps | §16, §18, H25, H27 |
+| — | Zero-shot O policy on OB / OC | pads extended: 530 mm (O 516); bar sleeves degrade it (the policy uses the bars) | §15, H24 |
+| — | Wraps and hooks with the fingertip covered | covered continuous surface: 0% off-pad; others 56–100% | §18 |
+
 ## Running
 
 | ID | Experiment | Status |
 |---|---|---|
-| E9 | Force-aware realism: pad contacts judged against the FEM compression at their own force; off-pad vs through-pad rigid contact; all section tasks, 4 / 2 mm pads | MJWarp reruns with per-contact force (chain11) |
-| E10 | Finger walk RL on hand OC (seed 20, O's protocol) and the same audit as O | training segment 1 |
+| E10/E13 | Finger walk RL on OB (M1) then OC (M3), O's seed-20 protocol, then the audit of each | OB segment 3 (513 mm after segment 2) |
 
-## Next (in order of cost)
+## Next
 
-| ID | Experiment | Why | Cost |
-|---|---|---|---|
-| E11 | Onset depth of rigid contacts: off-pad transitions (pad then rigid) vs direct approach, MJWarp vs Drake | tests whether pad-to-rigid handover is born deep (H16 mechanism) | analysis only |
-| E12 | Pad-only depth-stiffening contact (solimp width ≈ pad thickness, dmax 0.999–0.9999), calibrated to the FEM curve | can through-pad be removed in the simulator without destabilising it? | minutes (section tasks) |
-| E13 | O vs OC walk audit, object level (episodes with off-pad / through-pad contact, events, depth), plus the walk distance | the full-hand, learned-policy version of E6 | after E10 (≈ 2–3 h) |
-| E14 | E12's contact on the OC hand: retrain or replay the OC policy | the combined fix (morphology + pad contact) on a learned policy | ≈ 1–2 h |
-| E15 | A second task using both pads (Rotate-Cube on OC vs O) | generality beyond the walk | ≈ 1.5 h per hand |
+| ID | Experiment | Why |
+|---|---|---|
+| E13 | O vs OB vs OC audit, object level (`audit_compare.py`): episodes with off-pad / through-pad rigid contact, events, depth; walked distance | SiT 2, Fig. 5 |
+| E14 | OC with 4 mm sleeves (OC4) | the section says 4 mm removes through-pad under moderate pinch |
+| E15 | Rotate-Cube on O vs OC | a second task with both pads |
+| E17 | Figure for SiT 0 (relaxation, chatter, onset, pad curves) | paper |
 
 Paper: the draft (`paper-iros/manuscript/main.tex`) is rewritten to this story (v4); the RL figure stays DUMMY until
 E13.
