@@ -666,47 +666,48 @@ archived (`walk_V1_linkcol`, `_nopalm`, `_stairpalm`, `_nofe`) and are not compa
 | V1 (M0) | pad-void-pad | CoDe v1's discrete pads; the gap between the pad faces is 21.7 mm at q = 0 |
 | V1C (M3) | pad-pad-pad | flat 11 mm extensions on both pads, sliding over each other (§21) |
 | V1S (M3, Baoding) | pad-pad-pad | V1C with full-height extensions and elastomer on the servo housings |
-| V1R | pad-rigid-pad | 2R-DD fingers: a fixed-axis PIP with its servo housing on the joint, standing 1.2 mm proud of the proximal pad face and 5.5 mm proud of the distal one; pads 29.4 and 30.0 mm; the gap between the pad face ends is 21.5 mm at q = 0 |
+| V1R | pad-rigid-pad | 2R-DD fingers: a fixed-axis PIP with its servo housing on the joint, standing 3.1 mm proud of the two pad faces, which are coplanar; pads 29.1 and 29.2 mm; the gap between the pad face ends is 22.2 mm at q = 0 |
 
 V1R's finger is the 2R-DD, the serial 2R with the PIP servo on the joint, as the study's native search finds it at
-CoDe v1's pad height (4 mm), required flexion 120 deg and finger length 90 mm (`scripts/study/2r_dd.yaml`; run
-`design/output/stay_in_touch/2r_dd/revolute/2r_dd_sit_q120_h4`, all six runs reach the same design; exported by
+CoDe v1's pad height (4 mm), required flexion 120 deg, finger length 90 mm and, as CoDe v1, the two contact faces
+in one plane (`scripts/study/2r_dd.yaml` with `goal.alignment.contact_faces=true`; run
+`design/output/stay_in_touch/2r_dd/revolute/2r_dd_sit_q120_h4_aligned`; exported by
 `design/scripts/stay_in_touch/make_2r_dd_finger.py` to `design/output/stay_in_touch/hand/2r_dd_q120_h4.json`, which
 `rev()` reads). The simulated finger takes the design code's solids, not hand-made numbers:
 
-- **Links.** PIP axis 48.1 mm from the MCP flexion axis on the link line, distal phalanx 41.9 mm (finger 90.0 mm;
+- **Links.** PIP axis 49.7 mm from the MCP flexion axis on the link line, distal phalanx 40.3 mm (finger 90.0 mm;
   CoDe v1 is 90.9 mm).
-- **Pads.** Proximal pad from 9.5 to 38.9 mm (29.4 mm), mounted 4.3 mm below the link line, face 8.3 mm below it.
-  Distal pad from 11.9 to 41.9 mm past the axis (30.0 mm), mounted on the link line, face 4.0 mm below it. Width
-  19 mm and thickness 4 mm as CoDe v1. The two faces are not coplanar: the proximal one is 4.3 mm lower.
+- **Pads.** Proximal pad from 9.5 to 38.6 mm (29.1 mm); distal pad from 11.1 to 40.3 mm past the axis (29.2 mm).
+  Both are mounted 2.4 mm below the link line, their faces 6.4 mm below it, in one plane. Width 19 mm and thickness
+  4 mm as CoDe v1.
 - **Servo housing.** The XM335 body (D-shaped section, radius 9.5 mm, 25.5 mm long behind the shaft, 22 mm deep)
   is fixed to the proximal phalanx with its shaft on the PIP axis and its body laid back 45 deg dorsally. It is a
-  rigid convex collider. Its round front reaches 9.5 mm below the link line, so it stands 1.2 mm proud of the
-  proximal face and 5.5 mm proud of the distal face at q = 0: the joint surface is pad-rigid-pad with a protruding
-  rigid housing, neither flush nor recessed.
-- **Bones and masses.** 4 mm capsules along each phalanx; the distal one is moved 4 mm dorsally so that it lies on
-  the back of its pad as CoDe v1's does (the pad mounts on the link line). Masses are CoDe v1's proximal 39 g and
-  distal 10 g; the two dropped 3 g links are not redistributed.
+  rigid convex collider. Its round front reaches 9.5 mm below the link line, so it stands 3.1 mm proud of both
+  faces at q = 0: the joint surface is pad-rigid-pad with a protruding rigid housing, neither flush nor recessed.
+- **Bones and masses.** 4 mm capsules along each phalanx, moved 1.6 mm dorsally so that each lies on the back of
+  its pad as CoDe v1's do. Masses are CoDe v1's proximal 39 g and distal 10 g; the two dropped 3 g links are not
+  redistributed.
 
 | q_pip (deg) | 0 | 30 | 60 | 90 | 120 |
 |---|---|---|---|---|---|
-| gap between the pad face ends (mm) | 21.5 | 17.5 | 12.4 | 6.3 | 0.2 |
-| pad to pad, least clearance (mm) | 21.1 | 17.5 | 12.4 | 6.3 | 0.01 |
-| distal pad to servo housing (mm) | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 |
+| gap between the pad face ends (mm) | 22.2 | 18.1 | 12.8 | 6.6 | 0.01 |
+| distal pad to servo housing (mm) | 1.9 | 1.9 | 1.9 | 1.9 | 1.9 |
 
-The design's q_max is 120.0 deg: the pads meet at 120.05 deg, and the distal pad never meets the housing. The
-simulated description reproduces this table from its own boxes and servo hull. The palm pad keeps V1's void: the
+The design's q_max is 120.0 deg: the pads meet at 120.1 deg, and the distal pad stays clear of the housing over that range. The
+The palm pad keeps V1's void: the
 clearance rule run on V1R's own MCP bodies and proximal phalanges gives the same rectangle. The walk and ball start
-range and targets scale with where the proximal pad ends, 38.9 / 44 = 0.884 (V1: 0.905), so the far target stays
+range and targets scale with where the proximal pad ends, 38.6 / 44 = 0.877 (V1: 0.905), so the far target stays
 just past the pad's end as on V1.
 
+A first 2R-DD design, searched with the study's default of independent pad depths, had its proximal face 4.3 mm
+lower than its distal one; it was replaced by the aligned design above so that both hands have coplanar faces.
 The first V1R (CoDe v1's pads on a fixed axis 8 mm under the faces, with a rigid knuckle flush with the pads) was
 replaced because it gave the revolute finger the CFL's pad coverage.
 
 | Finger | Pads l_p + l_d (mm) | L_f (mm) | (l_p + l_d) / L_f | Design C-bar |
 |---|---|---|---|---|
 | CoDe v1 (CFL) | 39.8 + 29.4 | 90.9 | 0.761 | 0.666 |
-| 2R-DD (V1R) | 29.4 + 30.0 | 90.0 | 0.660 | 0.709 |
+| 2R-DD (V1R) | 29.1 + 29.2 | 90.0 | 0.648 | 0.717 |
 
 The two C-bar values come from different rule sets (CoDe v1 from the prototype optimization, the 2R-DD from the
 study's) and are not a comparison of the mechanisms; the pad length over finger length is what the simulated

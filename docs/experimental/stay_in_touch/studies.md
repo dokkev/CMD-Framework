@@ -94,14 +94,14 @@ prior work's hand: its audit motivates the study, and its M0/M1/M3 results below
   |---|---|---|
   | V1 (M0) | pad-void-pad | CoDe v1 as built: discrete pads on the CFL |
   | V1C / V1S (M3) | pad-pad-pad | pads extended over the joint (V1S: also elastomer on the servo housings) |
-  | V1R | pad-rigid-pad | 2R-DD fingers: fixed-axis PIP with its rigid servo housing on the joint, proud of the pad faces; pads as the 2R-DD's native design at 4 mm pad height and 120 deg |
+  | V1R | pad-rigid-pad | 2R-DD fingers: fixed-axis PIP with its rigid servo housing on the joint, 3.1 mm proud of the coplanar pad faces; pads as the 2R-DD's native design at 4 mm pad height, 120 deg and aligned faces |
 
   Pad coverage of the two fingers:
 
   | Finger | Pads l_p + l_d (mm) | L_f (mm) | (l_p + l_d) / L_f | Design C-bar |
   |---|---|---|---|---|
   | CoDe v1 (CFL) | 39.8 + 29.4 | 90.9 | 0.761 | 0.666 |
-  | 2R-DD (V1R) | 29.4 + 30.0 | 90.0 | 0.660 | 0.709 |
+  | 2R-DD (V1R) | 29.1 + 29.2 | 90.0 | 0.648 | 0.717 |
 
   The C-bar values come from different rule sets (prototype and study) and are not a mechanism comparison.
 

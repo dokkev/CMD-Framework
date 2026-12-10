@@ -4,7 +4,7 @@ study's native search finds it at CoDe v1's pad (pad height 4 mm, required flexi
 
     OPTIMIZE_WORKERS=4 python scripts/optimize/run.py scripts/study/2r_dd.yaml \
         --set goal.motion.required_flexion_deg=120 --set goal.pads.proximal.height_mm=4 \
-        --set goal.pads.distal.height_mm=4 --set output=output/stay_in_touch/2r_dd --tag sit_q120_h4
+        --set goal.pads.distal.height_mm=4 --set goal.alignment.contact_faces=true --set output=output/stay_in_touch/2r_dd --tag sit_q120_h4_aligned
     conda run -n cmd python scripts/stay_in_touch/make_2r_dd_finger.py
 
 Reads the portfolio's balanced seed (the best C_pad), re-evaluates it under the run's own config and writes the
@@ -34,7 +34,7 @@ from core.optimization.linkage.mechanism import resolve_preset  # noqa: E402
 from core.optimization.mechanism import mechanism, read_config_file  # noqa: E402
 from core.optimization.revolute.evaluate import evaluate, geometry, joint_checks  # noqa: E402
 
-RUN = ROOT / "output" / "stay_in_touch" / "2r_dd" / "revolute" / "2r_dd_sit_q120_h4"
+RUN = ROOT / "output" / "stay_in_touch" / "2r_dd" / "revolute" / "2r_dd_sit_q120_h4_aligned"  # contact faces aligned, as CoDe v1 (goal.alignment.contact_faces=true)
 OUT = ROOT / "output" / "stay_in_touch" / "hand" / "2r_dd_q120_h4.json"
 ROLE = "balanced"
 TABLE_DEG = (0.0, 30.0, 60.0, 90.0, 120.0)
