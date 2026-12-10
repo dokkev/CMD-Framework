@@ -158,12 +158,14 @@ micrometers by an implicit convex contact solver~\cite{castro2023sap}, which we 
 simulator a rigid part is necessarily either too soft or unstable.
 
 \textbf{Two failure modes follow.} An object that leaves the pads' cover meets a rigid part (\emph{off-pad}), and the
-contact is wrong by construction. An object pressed onto a pad sinks by Eq.~\eqref{eq:relax} and, past the pad's
-thickness, reaches the rigid part behind it (\emph{through-pad}). Every rigid contact is born deep: before the constraint acts, the object moves on for about one time constant,
+contact is wrong by construction. An object on a pad can also end inside the rigid part behind it
+(\emph{through-pad}). In our tasks this is not the load-driven sink of Eq.~\eqref{eq:relax}, which stays below a
+millimeter at the forces involved, but a pinch: where a pad's end and the rigid part behind it close on the object
+together, the training simulator lets it sink 1.6--2.5\,mm at 2--4\,N, which the stiff reference never shows. Every rigid contact is born deep: before the constraint acts, the object moves on for about one time constant,
 and a rigid contact starts 0.45--0.56\,mm deep when the object hits it directly, against micrometers in the stiff
 reference (Fig.~\ref{fig:mechanism}(c)). A contact reached from a pad starts shallower; the hit from outside the pads is
 the worst case. A momentary contact loss adds an overshoot of about $(F/m)\,\Delta t^{2}$. The first mode depends on where the morphology exposes rigid structure, the second on how much
-elastomer lies in front of it and on the pad's contact parameters.
+elastomer lies between a pad's end and the rigid part behind it.
 
 \section{Three Joint Surfaces}
 \label{sec:surfaces}
