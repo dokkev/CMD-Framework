@@ -62,6 +62,9 @@ Open: one figure that gathers 0.1/0.2/0.4/0.6.
 
 ## SiT Study 2: the full hand and learned policies
 
+**The SiT hand is CoDe v1** (the prototype, pivot 8 mm, e = 0; §20): M0 = V1, M3 = V1C. Hand O (Keep in Touch) is the
+prior work's hand: its audit motivates the study, and its M0/M1/M3 results below stay as a second hand.
+
 - **2a Exposure.** Hand O's index finger posed from the four-bar table (`hand_section.py`).
   - Rigid exposure appears in extension (11.4 mm gap) and past 90° (the bars).
   - OC = bridge 6 + 6 mm + 2 mm bar sleeves gives ≈ 0 (§13).

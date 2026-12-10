@@ -16,6 +16,8 @@ questions are in `hypotheses.md`, the reasons in `decisions.md`.
   relation stay cited enablers (Keep in Touch), not contributions.
 - **Philosophy.** Keep the hand fixed, redesign the contact. Same hand, same simulator, same learning algorithm,
   different pads. Do not solve difficult contacts in the solver: design them out.
+- **Hand (user, 2026-12-09).** CoDe v1: the prototype (pivot 8 mm, pad extension 0, convergence run_004); driver links
+  on both sides, coupler in the middle. Simulation (SiT 1–3) and hardware (SiT 4–5) use it.
 - **Fixed.** The CoDe CFL finger (linkage, skeleton, actuation, joint limits, control interface), the simulator
   (MuJoCo-Warp in Isaac Lab primary; Drake optional corroboration), the RL algorithm (rsl_rl PPO as in Keep in Touch).
 - **Varied.** Replaceable pad morphologies on the fixed CFL: M0 segmented (short pads), M1 extended, M2 extended and

@@ -582,3 +582,35 @@ Metrics as in §15 (silicone allowance; MJWarp training contact).
 - This is what the planar analysis of hand O predicts (§13): the extension closes the gap at extension, and the bars come out of the pads' envelope past 90°, where the walk uses them (H24).
 - The same holds at thresholds of 0.1, 0.5 and 1.0 mm.
 - M3 = OC (bridge plus bar sleeves) is training under the same protocol.
+
+## 20. The SiT hand is CoDe v1 (user, 2026-12-09)
+
+**Source.**
+- CoDe v1 is the current prototype: pivots 8 mm, pad extension e = 0, pads 4 mm. It is convergence run_004, balanced = most_coverage: C̄ 0.666, MA_wc 0.40, L_f 90.9 mm (report/prototype/prototype.md §3b).
+- `design/scripts/stay_in_touch/make_sit_hand.py` turns the seed into hand parameters with the prototype track's mapping, left unchanged. It checks the fingertip against the finger's own sweep (3.5e-14 mm) and exports `design/output/stay_in_touch/hand/sit_hand_p8e0.json`.
+- `sim/isaaclab/scripts/stay_in_touch/make_v1_hand.py` builds the Isaac Lab description, laid out as in Onshape v1:
+  - the driver links (export `servo_link`, A′–B, turned by the PIP servo) are plates on both sides (y = ±8 mm, 3 mm thick);
+  - the coupler (export `driver_link`, A–B′, kept clear of the servo body by the optimization) is one plate in the middle (4 mm thick);
+  - all plates are 6 mm high and unbowed.
+- Hand keys:
+  - V1 (M0);
+  - V1C (M3): the pads extended across the 21.7 mm gap, 11 + 11 mm, face flush with the domed ends.
+- Renders: `report/stay_in_touch/figures/code_v1_render.png`.
+
+**Exposure, crease approach (`hand_section.py` on the v1 export).**
+
+| q | r 3 mm | r 5 mm | r 10 mm |
+|---|---|---|---|
+| 0 | 38% | 28% | 4% |
+| 30 | 21% | 11% | 0 |
+| 60 | 6% | 0 | 0 |
+| 90–105 | 0 | 0 | 0 |
+| 120 | 6% (distal bone) | 6% | 5% |
+
+- Unlike hand O, CoDe v1 exposes its bars only through the wide extension gap. They do not come out past 90° (pivot 8 mm, e = 0).
+- Extending the pads across the gap (V1C) brings every q to 0 except the distal bone at 120° (5–6%). Bar sleeves add nothing here.
+- So for CoDe v1 the continuous pad alone is the cover (M1 = M3).
+
+**Status and earlier results.**
+- Walk policies for V1 and V1C are training under O's seed-20 protocol, each followed by the audit.
+- Hand O's results (§13, §15, §19) stay as the audit of the prior work's hand.
