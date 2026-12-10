@@ -62,7 +62,7 @@ def run_excess(r, curves, mat, pad_t):
             if cls == 1:
                 e = max(e, depth)
             else:
-                t = pad_t if cls == 0 else (T_BRIDGE if r["design"] != "cfl_cover" else T_SLEEVE)
+                t = pad_t if cls == 0 else (T_SLEEVE if r["design"] in ("cfl_cover", "cfl_slide_cover") else T_BRIDGE)
                 e = max(e, depth - allowance(curves, mat, r["obj"], f, t, pad_t))
         out.append(e)
     return np.array(out)
@@ -112,7 +112,7 @@ def main() -> int:
     for mat in MATS:
         print(f"\n== allowance from the {mat} pad; pads {pad_t:g} mm | runs with an unrealistic contact | "
               f"events per run | excess p50 / p90 (mm) | of which rigid-part events | by object")
-        for des in ("rev", "rev_knuckle", "cfl", "cfl_cont", "cfl_cover"):
+        for des in ("rev", "rev_knuckle", "cfl", "cfl_cont", "cfl_cover", "cfl_slide", "cfl_slide_cover"):
             R = [r for r in rows if r["design"] == des]
             if not R:
                 continue
@@ -123,7 +123,7 @@ def main() -> int:
                 for cs in r["contacts"]:
                     rd = max([d for d, f, c in cs if c == 1] + [0.0])
                     over = any(c != 1 and d - allowance(curves, mat, r["obj"], f, pad_t if c == 0 else
-                               (T_BRIDGE if r["design"] != "cfl_cover" else T_SLEEVE), pad_t) > THR for d, f, c in cs)
+                               (T_SLEEVE if r["design"] in ("cfl_cover", "cfl_slide_cover") else T_BRIDGE), pad_t) > THR for d, f, c in cs)
                     off.append(rd if (rd > 0 and not over) else 0.0)
                     thr_.append(rd if (rd > 0 and over) else 0.0)
                 per.append({"obj": r["obj"], "ev": events(ex), "rig_ev": events(np.array(off) + np.array(thr_)),

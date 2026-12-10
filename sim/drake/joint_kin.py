@@ -29,7 +29,10 @@ SETBACK = float(os.environ.get("JOINT_LINK_SETBACK_MM", "0.0"))  # mm: links sto
 ENDCAP = bool(int(os.environ.get("JOINT_ENDCAP", "0")))
 TIPCAP = bool(int(os.environ.get("JOINT_TIPCAP", "0")))  # every design: the fingertip end of the distal pad and link
 # covered by 3 mm of pad, as a real fingertip (the section's distal link otherwise ends bare at the pad's tip)  # cfl_cover: elastomer on the links' joint-side end faces too
-BASE = {"cfl_cover": "cfl_cont"}  # cfl_cover = the continuous pad plus the sleeves (hand OC's cover, section 13)
+BASE = {"cfl_cover": "cfl_cont", "cfl_slide": "cfl", "cfl_slide_cover": "cfl"}  # cfl_cover = the continuous pad plus the sleeves (hand OC's
+# cover, section 13); cfl_slide = the CFL's pads each extended flat across the gap (the full hand's V1C): two rigid
+# extensions that overlap and slide past each other instead of a bridge that bends
+SLIDE_EXT = float(os.environ.get("JOINT_SLIDE_EXT_MM", "11.0"))  # mm each (21.7 mm gap at extension)
 LINK_T = 6.0  # mm: the phalanx (rigid) under each pad, as long as the pad
 
 
@@ -100,6 +103,18 @@ def parts(design):
     for name, quad, kind, _ in S0.pieces():
         if kind == "pad":
             out.append((name, "pad", "world" if name == "pad_l" else "distal", ("quad", quad)))
+    if design in ("cfl_slide", "cfl_slide_cover"):  # flat extensions of the pads' faces into the gap, 1 mm thinner (flush with the crowned
+        # ends of the full hand's pads is not modelled here: the section's pads are flat)
+        for sl in S0.slabs:
+            if sl.kind != "pad":
+                continue
+            u = (sl.face[-1] - sl.face[0]) / np.linalg.norm(sl.face[-1] - sl.face[0])
+            n = sl.normal[0]
+            f0 = sl.face[-1] if sl.name == "pad_l" else sl.face[0]
+            d_ = u if sl.name == "pad_l" else -u
+            t = float(sl.thick[0])
+            q4 = np.array([f0, f0 + SLIDE_EXT * d_, f0 + SLIDE_EXT * d_ + t * n, f0 + t * n])
+            out.append((sl.name.replace("pad", "ext"), "pad", "world" if sl.name == "pad_l" else "distal", ("quad", q4)))
     for sl in S0.slabs:
         if sl.kind == "pad":
             a, b = sl.face[0] + sl.thick[0] * sl.normal[0], sl.face[-1] + sl.thick[-1] * sl.normal[-1]
@@ -133,7 +148,7 @@ def parts(design):
                                                                    [x1, ax[1] - 4], [x0, ax[1] - 4]]))))
     for name, _, h, _ in S0.boxes:
         out.append((name, "rigid", name, ("box", h, np.zeros(2), 0.0)))
-    if design == "cfl_cover":
+    if design in ("cfl_cover", "cfl_slide_cover"):
         for name, c, r in S0.circles:
             out.append((name + "_sleeve", "pad", "distal" if name == "housing_b" else "world",
                         ("circle", r + COVER, np.array(c))))

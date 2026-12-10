@@ -17,7 +17,10 @@ arc, extended by the pins' radius at both ends. The links' capsules shrink to a 
 Variants (hand keys):
 - V1  (M0): as built;
 - V1C (M3): the pads extended across the 21.7 mm gap by L_PROX + L_DIST, face flush with the domed pad ends; the
-  proximal and distal bodies stop colliding with each other (the extensions slide past each other).
+  proximal and distal bodies stop colliding with each other (the extensions slide past each other); and every link
+  plate (driver and coupler) sleeved in SLEEVE of elastomer (pad boxes around the plate's boxes): in the planar section
+  the flat extensions alone leave the coupler exposed at 55-60 deg (off-pad 42% of squeeze/sweep runs), and with the
+  sleeves no run reaches rigid structure off the pads (section 21).
 
     uv run python scripts/stay_in_touch/make_v1_hand.py
 """
@@ -39,6 +42,7 @@ BAR_H, PIN_R = 6.0e-3, 4.0e-3
 DRIVER_Y, DRIVER_T, COUPLER_T = 12.0e-3, 1.5e-3, 4.0e-3  # drivers outside the PIP servo (body +-11 mm along its shaft), as the CAD; 25 mm finger pitch
 L_PROX, L_DIST, CROWN = 11.0e-3, 11.0e-3, 1.0e-3
 ARC_SEGMENTS = 3  # boxes per bowed plate
+SLEEVE = 2.0e-3
 LINKS = ("proximal", "distal", "servo_link", "driver_link")  # the fingers' segments and links: with the MCP joints
 # held (the walk), different fingers move in parallel planes and never meet, so their pairs are filtered, in V1 and V1C
 # alike (otherwise MJWarp's narrowphase buffers, sized by geom pairs x worlds, ran out of GPU memory at 4096 environments
@@ -132,7 +136,26 @@ def cover(d):
             b["boxes"].append({"name": f"{f}_{seg}_bridge_pad", "center": c.tolist(), "quat_wxyz": pad["quat_wxyz"],
                                "half_extents": [L / 2, pad["half_extents"][1] - CROWN / 2, pad["half_extents"][2]]})
         d["collision"]["filtered_pairs"].append([f"{f}_proximal", f"{f}_distal"])
+        sag_coupler, sag_driver = sagittas()
+        for seg, sag, plates in (("servo_link", sag_driver, (("driver_plate_l", +DRIVER_Y, DRIVER_T),
+                                                             ("driver_plate_r", -DRIVER_Y, DRIVER_T))),
+                                 ("driver_link", sag_coupler, (("coupler_plate", 0.0, COUPLER_T),))):
+            b = bodies[f"{f}_{seg}"]
+            cap = b["capsule"]
+            s_, e_ = np.array(cap["start"], float), np.array(cap["end"], float)
+            u = e_ - s_
+            L = float(np.linalg.norm(u))
+            th = math.atan2(-u[2], u[0])
+            left = np.array([-u[2], 0.0, u[0]]) / L  # the bow's side in x-z (the design's left of start -> end)
+            for nm, y, t in plates:  # one box per plate around its whole bowed extent (fewer geoms)
+                c = (s_ + e_) / 2 + left * sag / 2
+                c[1] += y
+                b["boxes"].append({"name": f"{f}_{nm}_sleeve_pad", "center": c.tolist(),
+                                   "quat_wxyz": [math.cos(th / 2), 0.0, math.sin(th / 2), 0.0],
+                                   "half_extents": [L / 2 + PIN_R + SLEEVE, t / 2 + SLEEVE,
+                                                    BAR_H / 2 + abs(sag) / 2 + SLEEVE]})
     d["code_v1"]["bridge_mm"] = [L_PROX * 1e3, L_DIST * 1e3]
+    d["code_v1"]["sleeve_mm"] = SLEEVE * 1e3
     return d
 
 

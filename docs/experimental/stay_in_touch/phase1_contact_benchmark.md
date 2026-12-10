@@ -614,3 +614,27 @@ Metrics as in §15 (silicone allowance; MJWarp training contact).
 **Status and earlier results.**
 - Walk policies for V1 and V1C are training under O's seed-20 protocol, each followed by the audit.
 - Hand O's results (§13, §15, §19) stay as the audit of the prior work's hand.
+
+## 21. Does the bridge have to bend? Flat sliding extensions vs a curved bridge (2026-12-10)
+
+**Why the full hand uses flat extensions.** A rigid-body simulator cannot change a collider's shape.
+- The full hand's continuous pad (V1C) is therefore two flat extensions, one on each phalanx (`cfl_slide` in `joint_kin.py`, 11 + 11 mm across the 21.7 mm gap).
+- They overlap and slide past each other as the finger flexes.
+- The section's `cfl_cont` is a bridge that bends: 12 capsules driven to the Bezier at every q.
+- A bending bridge on the full hand would need extra driven joints per finger.
+- MJWarp, scripted tasks, silicone allowance (§15).
+
+| | squeeze / sweep: off-pad (reference) | through-pad | wrap / hook, fingertip covered: off-pad | through-pad |
+|---|---|---|---|---|
+| cfl (discrete) | 75% (75%) | 92% | 94% (94%) | 81% |
+| **cfl_slide** (flat extensions) | 42% (38%) | 58% | 56% (56%) | 69% |
+| cfl_cont (curved bridge) | 21% (21%) | 46% | 56% (50%) | 69% |
+| cfl_cover (curved bridge + 2 mm sleeves) | 0 | 46% | 0 | 62% |
+| **cfl_slide_cover** (flat + 2 mm sleeves) | **0** | 46% | **0** | 69% |
+
+**Findings.**
+- With flat extensions, the off-pad contacts are the bar at 55–60° flexion (1,290 samples, all on `bar_ab`). There the two extensions open a V, and the bar shows through it.
+- The bending bridge covers that V, which halves off-pad contact in squeeze and sweep.
+- In deep wraps the two are equal.
+- With the bars sleeved, the flat extensions reach the bending bridge's result: no off-pad contact in any task, and the same through-pad shares.
+- So the full hand needs no bending bridge. V1C = flat extensions plus sleeves on the coupler and the driver plates (`make_v1_hand.py`; one sleeve box per plate around its bowed extent).
