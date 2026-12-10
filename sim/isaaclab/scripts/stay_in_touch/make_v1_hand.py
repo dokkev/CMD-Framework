@@ -41,6 +41,8 @@ FINGERS = ("index", "middle", "ring")
 BAR_H, PIN_R = 6.0e-3, 4.0e-3
 DRIVER_Y, DRIVER_T, COUPLER_T = 12.0e-3, 1.5e-3, 4.0e-3  # drivers outside the PIP servo (body +-11 mm along its shaft), as the CAD; 25 mm finger pitch
 L_PROX, L_DIST, CROWN = 11.0e-3, 11.0e-3, 1.0e-3
+LINKAGE_COLLISION = False  # user, 2026-12-10: the linkage (driver and coupler) does not collide in any CoDe v1 variant;
+# the plate and sleeve code below stays for reference (LINKAGE_COLLISION = True rebuilds the bowed plates)
 ARC_SEGMENTS = 3  # boxes per bowed plate
 SLEEVE = 2.0e-3
 LINKS = ("proximal", "distal", "servo_link", "driver_link")  # the fingers' segments and links: with the MCP joints
@@ -107,8 +109,9 @@ def v1(d):
             cap = b["capsule"]
             s, e = np.array(cap["start"], float), np.array(cap["end"], float)
             b.setdefault("boxes", [])
-            for nm, y, t in plates:
-                b["boxes"] += plate(f"{f}_{nm}", s, e, y, t, sag)
+            if LINKAGE_COLLISION:
+                for nm, y, t in plates:
+                    b["boxes"] += plate(f"{f}_{nm}", s, e, y, t, sag)
             cap["radius"] = 2.0e-4  # placeholder: the plates collide
     for i, f1 in enumerate(FINGERS):
         for f2 in FINGERS[i + 1:]:
@@ -118,7 +121,8 @@ def v1(d):
     d["code_v1"] = {"from": str(SRC.relative_to(ROOT)), "driver_links": "both sides (export servo_link, A'-B)",
                     "coupler": "middle (export driver_link, A-B')", "bar_h_mm": BAR_H * 1e3,
                     "driver_y_mm": DRIVER_Y * 1e3,
-                    "sagitta_mm": {"coupler_a_bp": sag_coupler * 1e3, "driver_ap_b": sag_driver * 1e3}, "original_pads": [f"{f}_{s}_pad" for f in FINGERS
+                    "sagitta_mm": {"coupler_a_bp": sag_coupler * 1e3, "driver_ap_b": sag_driver * 1e3},
+                    "linkage_collision": LINKAGE_COLLISION, "original_pads": [f"{f}_{s}_pad" for f in FINGERS
                                                                    for s in ("proximal", "distal")]}
     return d
 
@@ -139,7 +143,7 @@ def cover(d, crown=CROWN):
                                "half_extents": [L / 2, pad["half_extents"][1] - crown / 2, pad["half_extents"][2]]})
         d["collision"]["filtered_pairs"].append([f"{f}_proximal", f"{f}_distal"])
         sag_coupler, sag_driver = sagittas()
-        for seg, sag, plates in (("servo_link", sag_driver, (("driver_plate_l", +DRIVER_Y, DRIVER_T),
+        for seg, sag, plates in () if not LINKAGE_COLLISION else (("servo_link", sag_driver, (("driver_plate_l", +DRIVER_Y, DRIVER_T),
                                                              ("driver_plate_r", -DRIVER_Y, DRIVER_T))),
                                  ("driver_link", sag_coupler, (("coupler_plate", 0.0, COUPLER_T),))):
             b = bodies[f"{f}_{seg}"]
