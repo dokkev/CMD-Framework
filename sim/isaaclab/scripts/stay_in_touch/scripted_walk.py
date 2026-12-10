@@ -17,9 +17,10 @@ stays quasi-static. Nothing in it is specific to a hand: it needs the cylinder's
 
 ``cycle=1`` replaces it by a grasp cycle, the same on every hand and with no target: every finger flexes at
 ``close_deg_s`` until its own distal touch force passes ``press_n`` (touch ends the closing, so the three pads load
-the object whatever the hand's shape), the grasp is held ``hold_s``, the fingers open to 0 at ``open_deg_s`` and
-wait ``rest_s``. The object is enclosed by the proximal and distal pads and released again, a few times per episode;
-what is read from it is the contacts, not a success.
+the object whatever the hand's shape), the grasp is held ``hold_s``, the fingers open to ``open_to_deg`` (0) at
+``open_deg_s`` and wait ``rest_s``. The object is enclosed by the proximal and distal pads and released again, a few times per episode;
+what is read from it is the contacts, not a success. ``sync=1`` moves the three fingers as one (the first
+touch ends the closing for all): with an object lying across them it is one finger's section, three times.
 
 ``sweep=1`` replaces the feedback by a slow ramp (close to ``sweep_hi_deg``, then open to 0 at ``sweep_deg_s``): the
 cylinder's place and height along the wedge's whole travel, across the PIP joint.
@@ -34,7 +35,7 @@ import torch
 Q_MAX = math.radians(120.0)
 DEFAULTS = {"ki_deg_mm_s": 6.0, "kp_deg_mm": 1.0, "rate_deg_s": 40.0, "sweep": 0.0, "sweep_hi_deg": 50.0,
             "sweep_deg_s": 6.0, "close_deg_s": 30.0, "cycle": 0.0, "press_n": 1.0, "hold_s": 0.5, "open_deg_s": 60.0, "rest_s": 0.3,
-            "close_max_s": 3.0}
+            "close_max_s": 3.0, "open_to_deg": 0.0, "sync": 0.0}
 
 
 def _t(x):
@@ -79,15 +80,17 @@ class ScriptedWalk:
         e = g.target() - g.x
         if p["cycle"]:
             f = self.force()
+            if p["sync"]:  # one finger section: the three fingers move as one, on the largest touch force
+                f = f.max(dim=1, keepdim=True).values.expand(-1, 3)
             self.q3 = torch.where(fresh[:, None], q_meas, self.q3)
             self.phase[fresh] = 0
             self.clock = torch.where(fresh, torch.zeros_like(self.clock), self.clock + dt)
             closing, opening = (self.phase == 0)[:, None], (self.phase == 2)[:, None]
             self.q3 = torch.where(closing & (f < p["press_n"]), self.q3 + rad(p["close_deg_s"]) * dt, self.q3)
-            self.q3 = torch.where(opening, self.q3 - rad(p["open_deg_s"]) * dt, self.q3).clamp(0.0, Q_MAX)
+            self.q3 = torch.where(opening & (self.q3 > rad(p["open_to_deg"])), self.q3 - rad(p["open_deg_s"]) * dt, self.q3).clamp(0.0, Q_MAX)
             done = torch.stack((
                 (f >= p["press_n"]).all(dim=1) | (self.clock >= p["close_max_s"]) | (self.q3 >= Q_MAX).all(dim=1),
-                self.clock >= p["hold_s"], (self.q3 <= 0.0).all(dim=1), self.clock >= p["rest_s"]), dim=1)
+                self.clock >= p["hold_s"], (self.q3 <= rad(p["open_to_deg"])).all(dim=1), self.clock >= p["rest_s"]), dim=1)
             nxt = done.gather(1, self.phase[:, None])[:, 0]
             self.phase = torch.where(nxt, (self.phase + 1) % 4, self.phase)
             self.clock = torch.where(nxt, torch.zeros_like(self.clock), self.clock)

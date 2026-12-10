@@ -1023,3 +1023,94 @@ task, §26). Data: `report/SiT/data/grasp_cycle_first_grasp_predictions.json`.
   not on V1R. As in §26, the pad hands' object motion is the more parameter-dependent one; the rigid stop's is not.
 
 These are predictions, not a sim-to-real result: no hardware number is in this table.
+
+## 28. Impossible states, not non-ideal contacts: recount by depth, tilted hand, square bars over the joint (2026-12-10)
+
+The criterion changed (user, 2026-12-10; `paper-iros/north-star.md`, "The criterion"): what is looked for is the
+state that cannot happen in reality, kept apart from a contact that is non-ideal but real. Touching a rigid housing
+is real; overlapping it by more than a contact tolerance is not. §23 to §27 counted both at 0.2 mm; from here the
+overlap with rigid parts is reported at 0.2, 0.5 and 1 mm, and the pad overlap against the pad's thickness (4 mm).
+§26's trajectory spread and §27's predictions are not the criterion.
+
+**Recount of §25 and §26** (share of episodes whose deepest rigid overlap passes the depth):
+
+| hand | runs | episodes | > 0.2 mm | > 0.5 mm | > 1 mm | deepest | through a pad |
+|---|---|---|---|---|---|---|---|
+| V1 | §25 | 320 | 18% | 11% | 4% | 2.87 mm | 1% |
+| V1 | §26 | 640 | 44% | 29% | 12% | 2.91 mm | 3% |
+| V1C | §25 | 320 | 2% | 0% | 0% | 0.50 mm | 0% |
+| V1C | §26 | 640 | 2% | 0% | 0% | 0.97 mm | 0% |
+| V1R | §25 | 320 | 67% | 5% | 0% | 0.77 mm | 0% |
+| V1R | §26 | 640 | 97% | 16% | 1% | 1.23 mm | 0% |
+
+V1R's contact with the PIP servo housing is frequent and shallow (mostly 0.2 to 0.5 mm): a real contact at the
+simulator's relaxation depth. The void's are the deep ones.
+
+**Tilted hand** (`audit_walk.py --tilt_deg`: gravity pitched 10 deg about the face's y; tips down with the fingers
+opening to 30 deg only, `open_to_deg=30`, so the distal pads catch the cylinder and it crosses the PIP joint both
+ways every cycle; tips up with full opening). Episodes with rigid overlap > 0.5 mm; data
+`report/SiT/data/grasp_cycle_tilt_depth.json`:
+
+| tilt | cylinder | V1 | V1C | V1R | where |
+|---|---|---|---|---|---|
+| tips down | R 10 mm | 0% | 3% | 16% | PIP region (V1C: the distal bone at the fingertip) |
+| tips down | R 15 mm | 0% | 2% | 11% | PIP region |
+| tips up | R 10 mm | 6% | 14% | 20% | MCP servo housing |
+| tips up | R 15 mm | 3% | 2% | 12% | MCP servo housing |
+
+No rigid overlap passes 1 mm on any hand. Tips up, the cylinder rolls onto the MCP servo housing on every hand
+(69 to 100% of episodes at 0.2 mm): what is done at the PIP does not change it. Tips down with R 15 mm, 3% of the
+episodes pass through a pad on V1 and on V1C (5.97 and 4.09 mm).
+
+**Square bars over the joint** (`--shape box|diamond`, a bar of side 2 x radius, 70 mm long, across the three
+fingers, which move as one, `sync=1`; started over the PIP joint, `--start_mm 36 50`; `audit_check.py` measures the
+hand's surface points against the bar itself). Share of episodes by deepest rigid overlap; data
+`report/SiT/data/grasp_cycle_bar_depth.json`:
+
+| object | hand | > 0.2 mm | > 0.5 mm | > 1 mm | deepest | through a pad | lowest height (median) |
+|---|---|---|---|---|---|---|---|
+| bar 10 mm, face down | V1 | 78% | 58% | 34% | 2.31 mm | 2% | -7.6 mm |
+| | V1C | 0% | 0% | 0% | 0.00 mm | 0% | 3.6 mm |
+| | V1R | 94% | 36% | 0% | 0.75 mm | 0% | 3.9 mm |
+| bar 10 mm, edge down | V1 | 59% | 38% | 17% | 4.94 mm | 0% | -7.3 mm |
+| | V1C | 0% | 0% | 0% | 0.00 mm | 0% | 3.9 mm |
+| | V1R | 89% | 53% | 11% | 1.44 mm | 0% | 3.9 mm |
+| bar 20 mm, face down | V1 | 2% | 2% | 2% | 1.31 mm | 6% | 2.1 mm |
+| | V1C | 0% | 0% | 0% | 0.10 mm | 2% | 9.2 mm |
+| | V1R | 100% | 42% | 23% | 2.85 mm | 0% | 10.0 mm |
+| cylinder R 5 mm | V1 | 3% | 0% | 0% | 0.45 mm | 0% | -9.9 mm (falls through the void: every episode ends) |
+| | V1C | 0% | 0% | 0% | 0.00 mm | 0% | 3.6 mm |
+| | V1R | 100% | 19% | 0% | 0.62 mm | 0% | 3.6 mm |
+
+- **With an angular object at the joint the three surfaces separate far more than with cylinders.** V1C: no rigid
+  overlap in 256 episodes (deepest 0.10 mm). V1: the 10 mm bar goes into the void and overlaps the rigid shapes there
+  by more than 1 mm in 17 to 34% of the episodes, up to 4.9 mm. V1R: the bar is pressed on the PIP servo housing,
+  more than 1 mm deep in 11 to 23% of the episodes with the edge-down and the 20 mm bar.
+- A 10 mm cylinder falls through V1's void (a real event if the opening is that wide: non-ideal, not impossible).
+- V1C's one remaining event is the 20 mm bar through a pad in 2% of the episodes (4.10 mm against 4 mm).
+- Limit of the measure: a bar's edge pressing into a large flat rigid face is seen only through that face's sample
+  points, so edge overlaps are understated rather than overstated.
+
+**Where V1C still reaches an impossible state** (§25, §26, tilt; rigid overlap > 0.3 mm or through a pad):
+
+| where | episodes | deepest | when |
+|---|---|---|---|
+| MCP servo housing (the proximal pad's start) | 29 | 0.97 mm | PIP flexion 117 to 118 deg; the 20 mm cylinder, and friction 0.8 |
+| distal bone capsule (the fingertip end) | 3 | 0.86 mm | tips down, flexion 24 to 36 deg |
+| through the distal pad | 2 | 4.09 mm | tips down, flexion 20 to 23 deg |
+
+None is at the PIP. All are at the two ends of the pad chain: the object is closed in between the fully flexed
+distal pad and the MCP housing, or it passes the distal pad's end.
+
+**Hypotheses for a morphology better than the continuous pad** (from contact mechanics; to test, not results):
+
+1. *Continuity over the whole loaded envelope.* An impossible state starts where the compliant surface ends while
+   the object can still be loaded there, at a joint or not. The pad has to continue over the MCP servo housing and
+   around the fingertip. Predicts: the 34 events above vanish, the PIP result is unchanged.
+2. *A closing wedge that does not lock.* Two faces closing on an object hold it when tan(half angle) < mu; then the
+   servo torque goes into the contact and the soft constraint's depth grows with it (H13). With pad friction 1.3 every
+   included angle under about 105 deg locks. Predicts: a low-friction flexion crease (the bridge) lets the object be
+   pushed out, removing the deep pad overlaps there, while the pad faces keep the grasp's friction.
+3. *A floor on the closing clearance.* At full flexion the clearance between the distal face and the MCP side falls
+   below the object's size and forces an overlap. Predicts: a flexion limit or a shape that keeps the clearance
+   removes the events at 117 deg, at the cost of range.

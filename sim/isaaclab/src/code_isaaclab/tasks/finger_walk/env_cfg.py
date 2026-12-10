@@ -154,11 +154,16 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
     """With ``object_observed`` False: the actor also sees the sign of the target error (+1 / -1), nothing more."""
     evaluation: bool = False
     contact_model: dict | None = None
-    object_shape: str = "cylinder"
-    """Stay in Touch's ball rolling: ``"sphere"`` (radius BALL_RADIUS_M, between two fingers at face y BALL_Y_M)."""
+    object_shape: str = os.environ.get("CODE_WALK_SHAPE", "cylinder")
+    """Stay in Touch's ball rolling: ``"sphere"`` (radius BALL_RADIUS_M, between two fingers at face y BALL_Y_M).
+    ``"box"``: a square bar of side 2 x radius lying across the fingers, a face down; ``"diamond"``: the same bar
+    started on an edge (turned 45 deg about its axis). ``CODE_WALK_SHAPE``, ``audit_walk.py --shape``."""
     object_radius_m: float | None = float(os.environ["CODE_WALK_RADIUS_MM"]) * 1e-3 if os.environ.get("CODE_WALK_RADIUS_MM") else None
     """The object's radius; None: the task's (RADIUS_M, BALL_RADIUS_M). Stay in Touch's joint sweep sets it with
     ``CODE_WALK_RADIUS_MM`` (read when the task is imported; ``audit_walk.py --radius_mm``)."""
+    tilt_deg: float = float(os.environ.get("CODE_WALK_TILT_DEG", 0.0))
+    """Gravity turned about the face's y by this angle, as if the hand were pitched tips-down (positive) or tips-up
+    (``CODE_WALK_TILT_DEG``, ``audit_walk.py --tilt_deg``): the object rolls toward the tips or the MCP when free."""
     touch_body: str = "distal"
     """The body carrying each finger's distal pad, which the touch sensor filters (the fixed-axis hands: servo_link)."""
 
@@ -190,22 +195,28 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
             # the pad's end (V1 and V1C 39.8 mm: 0.905; V1R, the 2R-DD's pad from 9.5 to 38.9 mm: 0.884)
             sx = float(json.loads(Path(desc_path).read_text())["pads"]["proximal_end_mm"]) / 44.0
         start_x = tuple(v * sx for v in START_X_M)
+        if os.environ.get("CODE_WALK_START_MM"):  # Stay in Touch: the object started elsewhere, e.g. over the PIP joint
+            start_x = tuple(1e-3 * float(v) for v in os.environ["CODE_WALK_START_MM"].split(","))
         targets = tuple(v * sx for v in TARGETS_M)
         ball = self.object_shape == "sphere"
         radius = self.object_radius_m or (BALL_RADIUS_M if ball else RADIUS_M)
-        z0 = radius + 0.0015  # dropped onto the domed pads
+        bar = self.object_shape in ("box", "diamond")
+        z0 = radius * (math.sqrt(2.0) if self.object_shape == "diamond" else 1.0) + 0.0015  # dropped onto the domed pads
         y0 = BALL_Y_M if ball else 0.0
         start = np.asarray(o) + rot @ np.array([sum(start_x) / 2, y0, z0])
+        c45 = math.sqrt(0.5)
+        turn = np.array([[c45, 0, c45], [0, 1, 0], [-c45, 0, c45]]) if self.object_shape == "diamond" else np.eye(3)
         common = dict(rigid_props=sim_utils.UsdPhysicsRigidBodyCfg(), mass_props=sim_utils.MassCfg(mass=MASS_KG),
                       collision_props=sim_utils.UsdPhysicsCollisionCfg(), activate_contact_sensors=True,
                       visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.3, 0.6, 0.8)))
         obj = RigidObjectCfg(
             prim_path="{ENV_REGEX_NS}/object",
             spawn=(sim_utils.SphereCfg(radius=radius, **common) if ball else
+                   sim_utils.CuboidCfg(size=(2 * radius, LENGTH_M, 2 * radius), **common) if bar else
                    sim_utils.CylinderCfg(radius=radius, height=LENGTH_M, axis="Y", **common)),
-            init_state=RigidObjectCfg.InitialStateCfg(pos=tuple(float(v) for v in start), rot=_matrix_to_quat_xyzw(rot)),
+            init_state=RigidObjectCfg.InitialStateCfg(pos=tuple(float(v) for v in start), rot=_matrix_to_quat_xyzw(rot @ turn)),
         )  # fmt: skip
-        name = register_description_hand(f"finger_walk_{self.hand_key}_{profile.key()}" + ("_ball" if ball else "")
+        name = register_description_hand(f"finger_walk_{self.hand_key}_{profile.key()}" + ("_ball" if ball else "") + (f"_{self.object_shape}" if bar else "")
                                          + (f"_r{1e3 * radius:g}" if self.object_radius_m else "")
                                          + ("_vis" if VIDEO_VISUALS else ""), desc_path, obj,
                                          servo_saturation=(True, True), profile=profile, thumb_pad=True,
@@ -249,6 +260,9 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
             self.observations.policy.direction = ObsTerm(func=mdp.walk_direction)
         self.decimation = spec.decimation
         self.sim.render_interval = self.decimation
+        if self.tilt_deg:
+            t = np.radians(self.tilt_deg)
+            self.sim.gravity = tuple(float(v) for v in 9.81 * (np.sin(t) * rot[:, 0] - np.cos(t) * rot[:, 2]))
         self.episode_length_s = EPISODE_S
         self.sim.physics = HandPhysicsCfg()
         apply_hand_buffers(self.sim.physics, spec.mjwarp_buffers)

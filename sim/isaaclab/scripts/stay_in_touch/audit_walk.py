@@ -119,7 +119,7 @@ def _save(path, obj_arr, raw_q, sbody, hand_shapes, stf, types, scales, copies, 
                         local_points=np.array([local[k] for k in hand_shapes], dtype=object), depth=depth, which=which,
                         where=where, alive=alive_log, walked=walked,
                         shape_labels=np.array([labels[k] for k in hand_shapes] if hand_shapes else []),
-                        shape_index=np.array(hand_shapes), radius=radius, length=length,
+                        shape_index=np.array(hand_shapes), radius=radius, length=length, bar=bool(args.shape),
                         meta=json.dumps({"task": args.task, "checkpoint": str(args.checkpoint), "num_envs": n,
                                          "eval_seed": args.eval_seed, "step_m": STEP_M}))
 
@@ -136,6 +136,9 @@ def main() -> int:
     p.add_argument("--checkpoint", type=Path, default=None)
     p.add_argument("--scripted", action="store_true", help="run scripted_walk.py's controller in place of a policy")
     p.add_argument("--set", nargs="*", default=[], help="scripted controller parameters, name=value")
+    p.add_argument("--shape", default=None, choices=("box", "diamond"), help="a square bar of side 2 x radius in place of the cylinder (diamond: started on an edge)")
+    p.add_argument("--start_mm", type=float, nargs=2, default=None, help="the object's start range along the face (default: the task's, on the proximal pad)")
+    p.add_argument("--tilt_deg", type=float, default=0.0, help="gravity pitched tips-down (+) or tips-up (-) about the face's y")
     p.add_argument("--radius_mm", type=float, default=None, help="the object's radius (default: the task's)")
     p.add_argument("--targets_mm", nargs="+", type=float, default=None,
                    help="with --scripted: the walk's alternating targets, face x [mm] (default: the task's)")
@@ -161,6 +164,15 @@ def main() -> int:
     from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper, create_rsl_rl_runner, handle_deprecated_rsl_rl_cfg
     from importlib.metadata import version
 
+    if args.start_mm:
+        import os
+        os.environ["CODE_WALK_START_MM"] = ",".join(str(v) for v in args.start_mm)
+    if args.shape:
+        import os
+        os.environ["CODE_WALK_SHAPE"] = args.shape
+    if args.tilt_deg:
+        import os
+        os.environ["CODE_WALK_TILT_DEG"] = str(args.tilt_deg)
     if args.radius_mm:
         import os
         os.environ["CODE_WALK_RADIUS_MM"] = str(args.radius_mm)
@@ -197,7 +209,12 @@ def main() -> int:
         n = u.num_envs
         objs = [u.scene[k] for k in args.objects]
         obj = objs[0]
-        radius, length = float(obj.cfg.spawn.radius), float(getattr(obj.cfg.spawn, "height", 0.0) or 0.0)  # 0: a ball
+        size = getattr(obj.cfg.spawn, "size", None)  # a square bar (side, length, side): the in-run depth below uses
+        # its inscribed cylinder; audit_check.py uses the bar itself
+        if size is not None:
+            radius, length = float(size[0]) / 2, float(size[1])
+        else:
+            radius, length = float(obj.cfg.spawn.radius), float(getattr(obj.cfg.spawn, "height", 0.0) or 0.0)  # 0: a ball
         # the collision shapes of env 0's hand (every env is a copy: their shapes repeat with an offset in body index)
         hand_shapes = [k for k, lab in enumerate(labels)
                        if lab.startswith("/World/envs/env_0/Robot") and "/visual" not in lab and sbody[k] >= 0]

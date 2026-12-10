@@ -44,6 +44,7 @@ def main() -> int:
     labels = [str(s).split("Robot/")[-1] for s in z["shape_labels"]]
     alive = z["alive"]
     radius, length = float(z["radius"]), float(z["length"])
+    bar = bool(z["bar"]) if "bar" in z.files else False
     T, n = obj.shape[0], obj.shape[1]
     K = len(labels)
     depth = np.zeros((T, n, K), np.float32)
@@ -57,7 +58,7 @@ def main() -> int:
             Ls = Ls[np.random.default_rng(k).choice(len(Ls), MAX_POINTS, replace=False)]
         for e in range(n):
             bq = body_q[:, env_body[e, k]]  # (T, 7)
-            near = np.linalg.norm(bq[:, :3] - obj[:, e, :3], axis=1) < ext + radius + length / 2
+            near = np.linalg.norm(bq[:, :3] - obj[:, e, :3], axis=1) < ext + 1.5 * radius + length / 2
             near &= alive[:, e]
             ts = np.nonzero(near)[0]
             for c0 in range(0, len(ts), 64):
@@ -68,7 +69,10 @@ def main() -> int:
                 M = np.einsum("mji,mjk->mik", Rc, Rb)
                 off = np.einsum("mji,mj->mi", Rc, bq[tt, :3] - obj[tt, e, :3])
                 Q = np.einsum("mik,nk->mni", M, Ls) + off[:, None]
-                if length > 0:
+                if bar:  # a square bar: side 2 radius, length along y
+                    d = np.abs(Q) - np.array([radius, length / 2, radius])
+                    sd = np.linalg.norm(np.maximum(d, 0), axis=-1) + np.minimum(d.max(-1), 0)
+                elif length > 0:
                     dr = np.linalg.norm(Q[..., [0, 2]], axis=-1) - radius
                     dz = np.abs(Q[..., 1]) - length / 2
                     sd = np.hypot(np.maximum(dr, 0), np.maximum(dz, 0)) + np.minimum(np.maximum(dr, dz), 0)
