@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Study 3 pilot, end to end, from sim/isaaclab/ (report/study3/study3.md, "Reproduction").
+# Study 3 pilot, end to end, from sim/isaaclab/ (report/KiT/study3/study3.md, "Reproduction").
 #
 #   bash scripts/study3/run_pilot.sh [stage]      stage: export | validate | train | eval | analyze | all
 #
@@ -7,7 +7,7 @@
 # validate : Gate 0, scripted rollouts of both variants on both backends (implicit servo)
 # train    : PPO, both variants x seeds 0 and 1, 488 iterations x 24 steps x 128 envs (1,499,136 transitions)
 # eval     : every final checkpoint on both variants and both backends, 256 matched episodes, seed 1000
-# analyze  : figures and tables into report/study3/
+# analyze  : figures and tables into report/KiT/study3/
 set -euo pipefail
 STAGE="${1:-all}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1

@@ -1,5 +1,5 @@
 """Stay in Touch: the joint experiments (rev vs cfl vs cfl_cont) against the Drake FEM pad (TPU).
-Writes report/stay_in_touch/figures/joint_final.png.
+Writes report/SiT/figures/joint_final.png.
 
 (a) the three designs at q = 0 / 30 / 60 deg (run_004 CFL poses; rev on a fixed axis);
 (b) press: share of conditions where the object ends inside the rigid joint structure (housings, bar), per simulator;
@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import joint_geometry as J  # noqa: E402
 
 ISAAC = Path(__file__).resolve().parent.parent / "isaaclab" / "logs" / "stay_in_touch"
-OUT = Path(__file__).resolve().parents[2] / "report" / "stay_in_touch" / "figures" / "joint_final.png"
+OUT = Path(__file__).resolve().parents[2] / "report" / "SiT" / "figures" / "joint_final.png"
 DCOL = {"rev": "#8c8c8c", "cfl": "#d1495b", "cfl_cont": "#2e86ab"}
 DLAB = {"rev": "Rev (fixed axis)", "cfl": "CFL (discrete pads)", "cfl_cont": "CFL continuous"}
 SIMS = ["fem", "point", "hydro", "mjwarp", "newton_mesh"]

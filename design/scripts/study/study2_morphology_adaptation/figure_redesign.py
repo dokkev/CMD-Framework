@@ -14,7 +14,7 @@
   path parts from the reference's (the two agree at the extended pose; what
   differs is how the contact faces move as the finger bends).
 
-PNG to ``report/study2/figures``.
+PNG to ``report/KiT/study2/figures``.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 from visualize.style import COLORS, GRID, INK, MARKERS, use  # noqa: E402
 
-FIGURES = REPOSITORY_ROOT.parent / "report" / "study2" / "figures"
+FIGURES = REPOSITORY_ROOT.parent / "report" / "KiT" / "study2" / "figures"
 NAMES = {"cfl": "CFL", "2r_remote": "2R-remote", "2r_dd": "2R-DD", "rcj": "RCJ", "cfl_ideal": "CFL ideal*",
          "rcj_ideal": "RCJ ideal*"}
 LENGTH_MM = 90.0

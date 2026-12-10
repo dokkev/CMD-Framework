@@ -13,7 +13,7 @@ line per architecture (dashed: the idealized upper bounds).
 
 The search maximizes the cylinder coverage ``C_pad`` (summary.csv,
 ``figure.py``); the pad coverage shown here is the more direct reading.
-Writes ``report/study1/figures/study1_designs_q<q>.png``.
+Writes ``report/KiT/study1/figures/study1_designs_q<q>.png``.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ from visualize import sketch  # noqa: E402
 from visualize.finger import view_of  # noqa: E402
 from visualize.style import COLORS, GRID, INK, MARKERS, MUTED, use  # noqa: E402
 
-OUT = ROOT.parent / "report" / "study1" / "figures"
+OUT = ROOT.parent / "report" / "KiT" / "study1" / "figures"
 SUMMARY = ROOT / "output" / "study" / "study1_thickness_coverage" / "summary.csv"
 ARCH = [("cfl", "CFL"), ("2r_remote", "2R-remote"), ("2r_dd", "2R-DD"), ("rcj", "RCJ"),
         ("cfl_ideal", "CFL ideal*"), ("rcj_ideal", "RCJ ideal*")]

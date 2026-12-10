@@ -265,7 +265,7 @@ edge 20 × face-6/face-2/end/quarter/middle × 1/5 N. The traverse moves the obj
 Simulators: Drake point and hydro, MJWarp with the training contact model, and Newton's pipeline (one mesh per pad
 body). The reference is the Drake FEM pad (silicone 0.29 MPa and TPU 26 MPa, nu 0.45, mounting face fixed, §10).
 Rigid parts (housings, bar) are rigid in every model; in FEM, object–rigid contact is SAP point contact.
-Figure: `report/stay_in_touch/figures/joint_final.png`. Data: `report/stay_in_touch/data/joint_final.json`,
+Figure: `report/SiT/figures/joint_final.png`. Data: `report/SiT/data/joint_final.json`,
 `joint_press_fem_zone.json`, `joint_traverse_fem.json`.
 
 **Contact with the rigid joint structure** (press, share of the 90 conditions):
@@ -339,7 +339,7 @@ Figure: `report/stay_in_touch/figures/joint_final.png`. Data: `report/stay_in_to
 - **Drake rigid parts must be boxes.** A sphere on a `Convex` corner gave 1–2 mm depth at 3–7 N. Rectangles are now
   boxes in both simulators. §11's rigid parts were already boxes and cylinders.
 
-**Results** (`report/stay_in_touch/data/joint_task.json`, `joint_task_analyze.py`):
+**Results** (`report/SiT/data/joint_task.json`, `joint_task_analyze.py`):
 
 | | Drake reference: time with rigid overlap > 0.1 mm | MJWarp: same | MJWarp: rigid exposed at the surface | MJWarp: through a pad or bridge | MJWarp peak object speed p90 (Drake) |
 |---|---|---|---|---|---|
@@ -569,7 +569,7 @@ Metrics as in §15 (silicone allowance; MJWarp training contact).
 - checked with `audit_check.py`, then compared per episode with `audit_compare.py`;
 - an episode counts as unrealistic if the cylinder overlaps a rigid shape by more than 0.2 mm, or a pad by more than its thickness.
 
-**Results** (`report/stay_in_touch/data/walk_audit_compare.json`):
+**Results** (`report/SiT/data/walk_audit_compare.json`):
 
 | hand | walked (eval, mm) | episodes with unrealistic rigid contact | events / episode | depth p50 / p90 | bar contact (episodes, events) |
 |---|---|---|---|---|---|
@@ -595,7 +595,7 @@ Metrics as in §15 (silicone allowance; MJWarp training contact).
 - Hand keys:
   - V1 (M0);
   - V1C (M3): the pads extended across the 21.7 mm gap, 11 + 11 mm, face flush with the domed ends.
-- Renders: `report/stay_in_touch/figures/code_v1_render.png`.
+- Renders: `report/SiT/figures/code_v1_render.png`.
 
 **Exposure, crease approach (`hand_section.py` on the v1 export).**
 

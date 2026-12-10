@@ -33,7 +33,7 @@ from pngout import save_rgb  # noqa: E402
 MS = ROOT.parent / "ContactCentricDesign-RSS2027"
 DEST = MS / "figures"
 OUT = ROOT / "design" / "output" / "study"
-S3 = ROOT / "report" / "study3" / "data"
+S3 = ROOT / "report" / "KiT" / "study3" / "data"
 W = 7.16
 INK, INK2, LIGHT = "#111111", "#55534f", "#d9d9d6"
 # figures4papers house palette: method blue, comparator warm red, reference grey (paper-rss/SSoT.md §6.1)
@@ -333,7 +333,7 @@ def fig2():
     from visualize.finger import view_of
     from visualize.finger.view import load_run
     from visualize.fronts import read_rows, with_role
-    proto = ROOT / "report" / "study0" / "data" / "prototype_seeds.csv"
+    proto = ROOT / "report" / "KiT" / "study0" / "data" / "prototype_seeds.csv"
     row = with_role(read_rows(proto), "balanced")
     run = load_run(proto.parent / ("prototype_" + row["run"].split("/")[-1]))
     v = view_of(run.mechanism.name, run.config, list(run.mechanism.read_design(row)))
@@ -610,7 +610,7 @@ def fig3():
     xlim, ylim = (box.x0 - 2, box.x1 + 2), (box.y0 - 2, box.y1 + 2)
     aspect = (ylim[1] - ylim[0]) / (xlim[1] - xlim[0])
     s1 = rows(OUT / "study1_thickness_coverage" / "summary.csv")
-    s2 = rows(ROOT / "report" / "study2" / "data" / "study2_redesign_eq9_summary.csv")  # Eq. 9 form (pivot heights above the link line), 2026-11-28
+    s2 = rows(ROOT / "report" / "KiT" / "study2" / "data" / "study2_redesign_eq9_summary.csv")  # Eq. 9 form (pivot heights above the link line), 2026-11-28
     traj = json.loads((ROOT / "design" / "output" / "paper" / "fig3_paths_q120_3to7.json").read_text())
     # layout (user, 2026-12-01): (a) the optimized designs 2 x 2, (b) the coverage evaluation 3 x 1 beside it, and on
     # the right (c) the coverage of every condition above (d) the redesigns, each 1 x 3 with the same q_req columns
@@ -800,7 +800,7 @@ def fig4():
     """Study 3: four Drake tasks under O's reused command (the hook pull, 38, is in the text: paper-rss/SSoT.md 6.1). Per task: three frames; R and U's object response minus O's
     over E's pairs (median, quartiles; friction 1.3 circles, 2.0 diamonds); each redesign's friction effect minus O's;
     and under the bottom panel each task's error E (median |bias| over placements) for CoDe, Skeleton and Coverage with point
-    and hydroelastic contact. Data: report/study3/data/fig4_sync.json (fig4_sync.py)."""
+    and hydroelastic contact. Data: report/KiT/study3/data/fig4_sync.json (fig4_sync.py)."""
     from PIL import Image
     from scipy.stats import rankdata, spearmanr
     d = json.load(open(S3 / "fig4_sync.json"))
@@ -834,7 +834,7 @@ def fig4():
         tab[key] = {"name": name}
         fig.text((x0 + cw / 2) / W, (h - 0.02) / h, name, fontsize=7, fontweight="bold", ha="center", va="top")
         ia = fig.add_axes((x0 / W, (h - 0.47) / h, cw / W, 0.30 / h))
-        strip = np.asarray(Image.open(ROOT / "report" / "study3" / "figures" / img).convert("RGB"))
+        strip = np.asarray(Image.open(ROOT / "report" / "KiT" / "study3" / "figures" / img).convert("RGB"))
         wq = strip.shape[1] // 3
         rr = np.nonzero((strip.min(axis=2) < 240).any(axis=1))[0]
         frames = []
@@ -948,7 +948,7 @@ def fig4():
         f = lambda rp: "$" + f"{rp[0]:+.2f}".replace("+0.", ".").replace("-0.", "-.") + ("^*" if rp[1] < 0.05 else "") + "$"
         return f"{f(t[('rho_pt', k_)])} ({f(t[('rho_hy', k_)])})"
     # Table II (user, 2026-12-01): each hand's changes, then per task how far its outcome is from O's under the same
-    # command (task deviation, report/study3/data/outcome_dev.json, paper-rss/figures/outcome_dev.py). The effect
+    # command (task deviation, report/KiT/study3/data/outcome_dev.json, paper-rss/figures/outcome_dev.py). The effect
     # error E, point and hydroelastic, and its correlations are Fig. 4's two rows.
     odj = json.load(open(S3 / "outcome_dev.json"))
     od, odh = odj["tasks"], odj["hydro"]  # point, hydroelastic (user, 2026-12-01: both in the table)
@@ -977,10 +977,10 @@ def fig4():
 def fig5():
     """Fig. 5: policies learned on O run unchanged on the 7 mm redesigns; the share of O's performance each keeps,
     per training seed (solid 20, hatched 21), with each task's governing quantity under its bars. Data:
-    report/study4/data/rl_transfer.json (rl_sync.py) and fig4_sync.json (Delta_contact, Delta_skel)."""
-    rl = json.load(open(ROOT / "report" / "study4" / "data" / "rl_transfer.json"))["tasks"]
+    report/KiT/study4/data/rl_transfer.json (rl_sync.py) and fig4_sync.json (Delta_contact, Delta_skel)."""
+    rl = json.load(open(ROOT / "report" / "KiT" / "study4" / "data" / "rl_transfer.json"))["tasks"]
     # the same policies run unchanged in Drake (rl_drake_sync.py): markers on each seed's bar (user, 2026-11-28)
-    dk = json.load(open(ROOT / "report" / "study4" / "data" / "rl_drake_transfer.json"))["tasks"]
+    dk = json.load(open(ROOT / "report" / "KiT" / "study4" / "data" / "rl_drake_transfer.json"))["tasks"]
     d = json.load(open(S3 / "fig4_sync.json"))
     hd7 = d["tasks"]["pull"]["hands"]
     HC = {"C": BLUE, "U": AMBER, "S": TEAL}
@@ -1049,7 +1049,7 @@ def fig5():
                                           connectionstyle="arc3,rad=0.45", **mot))
         iax.set_title(title, fontsize=6.0, pad=8, linespacing=1.0)
         # (user, 2026-12-03) each task's rho over the 7 mm redesigns with the motion at its contact
-        # (report/study3/data/rl_task_rho.json, rl_task_rho.py)
+        # (report/KiT/study3/data/rl_task_rho.json, rl_task_rho.py)
         sym_, key_ = RHO_AT[k]
         r_ = RHO["tasks"][k]["rho"][key_]["rho"]
         iax.text(0.5, 1.0, f"$\\rho$({sym_}) = {r_:.2f}", transform=iax.transAxes, fontsize=5.2, ha="center",
@@ -1119,7 +1119,7 @@ def fig5():
 def fig_protocols():
     """The bias in the measured pad effect (pull-out, friction 1.3 -> 2.0, 7 mm) of CoDe and Coverage under each
     command the redesigns reuse, ordered by the sensing it needs: median and quartiles over placements, + overstating
-    O's effect. Data: report/study3/data/table_signed.json (paper-rss/figures/table_signed.py)."""
+    O's effect. Data: report/KiT/study3/data/table_signed.json (paper-rss/figures/table_signed.py)."""
     pr = json.load(open(S3 / "table_signed.json"))["protocols"]
     cols = (("setpoint", "joint\nsetpoint", "none"), ("contact setpoint", "contact\nsetpoint$^{*}$", "none"),
             ("torque", "joint\ntorque", "joint torque"), ("touch", "close at\ntouch", "touch"),
@@ -1158,7 +1158,7 @@ def table():
     """Table I, a simulator check (user, 2026-12-01): the effect distortion E of the three 7 mm redesigns in the
     power-grasp hold under interface changes other than Fig. 4's friction, in Isaac Lab (MuJoCo-Warp, point contact)
     and Drake. The Drake friction rows are Fig. 4's hold panels and the command protocols are in the text, so neither is
-    here. No dagger marks (user, 2026-12-03). Data: report/study3/data/table_signed.json
+    here. No dagger marks (user, 2026-12-03). Data: report/KiT/study3/data/table_signed.json
     (paper-rss/figures/table_signed.py; median |bias| reproduces each setting's E)."""
     t = json.load(open(S3 / "table_signed.json"))
     st = t["settings"]
@@ -1171,7 +1171,7 @@ def table():
     MU_ = r"$\mu$ $1.3\to2.0$"
     pr = t["protocols"]
     # deformable (FEM) pads in the one-finger hold (user, 2026-12-02): LUMO silicone tets on every hand, dt 2 ms;
-    # report/study3/data/drake_fem_pad.json (sim/drake/two_pad_fem.py, docs/experimental/drake_fem_pad.md)
+    # report/KiT/study3/data/drake_fem_pad.json (sim/drake/two_pad_fem.py, docs/experimental/drake_fem_pad.md)
     fj = json.load(open(S3 / "drake_fem_pad.json"))["hands"]
     fem = {h: fj[n] for h, n in (("C", "mrmid_free"), ("S", "conv_e25"), ("U", "U"))}
     # (user, 2026-12-01) every simulator and contact model on the same friction change (the Drake rows are also Fig. 4's
@@ -1196,7 +1196,7 @@ def table():
         return v  # no pair-count subscript (user, 2026-12-03, removed after adding it at s1v17)
     # one table for the three 7 mm redesigns (user, 2026-12-01: Tables I and II merged): what each changes from O (mm),
     # how it distorts the measured effect in the power-grasp hold (%), and how far its own outcome lies from O's in the
-    # setpoint tasks of Fig. 4 (%, point (hydroelastic); report/study3/data/outcome_dev.json)
+    # setpoint tasks of Fig. 4 (%, point (hydroelastic); report/KiT/study3/data/outcome_dev.json)
     fs4 = json.load(open(S3 / "fig4_sync.json"))["tasks"]["pull"]["hands"]
     dmcp = {"C": 1.06, "S": 4.05, "U": 4.26}  # sim/drake/anchor_f1.py deltas (mrmid_free, conv_e25, U)
     odj = json.load(open(S3 / "outcome_dev.json"))

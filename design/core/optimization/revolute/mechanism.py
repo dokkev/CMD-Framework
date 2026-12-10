@@ -30,7 +30,7 @@ class RevoluteMechanism(Mechanism):
     name = "revolute"
     formulation = "two-r-dd-pf1"
     """The 2R-DD (servo on the joint ``A``, ``MA = 1``) under the problem
-    formulation (2026-11-18, ``paper-rss/SSoT/problem_formulation.md``), as the
+    formulation (2026-11-18, ``report/KiT/study0/formulation.md``), as the
     CFL's: ``F_static`` / ``F_motion`` on the uniform ``q_2`` grid, the mean
     cylinder-based coverage over ``Q_eval``. Earlier formulations
     (``revolute-goal-v1`` to ``v12``) are in ``docs/decisions.md``."""

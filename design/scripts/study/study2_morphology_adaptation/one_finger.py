@@ -167,7 +167,7 @@ def run(path: Path, only_architectures=None, only_flexions=None, output: str | N
             cross += Study(name, flexion, designs).cross()
             shared.write_csv(out / "cross.csv", cross)
     (out / "manifest.json").write_text(json.dumps({
-        "config": str(path), "formulation": "problem_formulation.md A.6.0 (2026-11-20: a fixed finger, other thicknesses)",
+        "config": str(path), "formulation": "report/KiT/study0/formulation.md A.6.0 (2026-11-20: a fixed finger, other thicknesses)",
         "thickness_mm": config["thickness_mm"], "skipped": skipped, **shared.git_commit(out)}, indent=2))
     return out
 

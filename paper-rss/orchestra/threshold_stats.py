@@ -6,9 +6,9 @@ from scipy.stats import mannwhitneyu
 def roc_auc_score(y, score):
     y=np.asarray(y); score=np.asarray(score)
     return mannwhitneyu(score[y==1], score[y==0]).statistic/((y==1).sum()*(y==0).sum())
-fs = json.load(open('report/study3/data/fig4_sync.json'))['tasks']
-r1 = json.load(open('report/experimental/random_redesign_rnd1.json'))['hands']
-r2 = json.load(open('report/experimental/random_redesign_rnd2.json'))['hands']
+fs = json.load(open('report/KiT/study3/data/fig4_sync.json'))['tasks']
+r1 = json.load(open('report/KiT/experimental/random_redesign_rnd1.json'))['hands']
+r2 = json.load(open('report/KiT/experimental/random_redesign_rnd2.json'))['hands']
 for task in ('pull', 'acquire'):
     rows = []
     for h, v in fs[task]['hands'].items():

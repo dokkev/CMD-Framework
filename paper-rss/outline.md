@@ -105,5 +105,5 @@ to 10–51 % of the fixed-axis bound without giving up coverage.
 | Tab. I | Study 1 C̄_pad | experimental_log | in tex |
 | Tab. II | Study 2 D_c / C̄_pad | experimental_log | in tex |
 
-Not used: `report/figures/formulation_study.png` (old Study 1/2 definitions), panel 4 of
+Not used: `report/KiT/figures/formulation_study.png` (old Study 1/2 definitions), panel 4 of
 `study2_principle_sketch.png` (spacer approach, excluded by SSoT A.6.3).

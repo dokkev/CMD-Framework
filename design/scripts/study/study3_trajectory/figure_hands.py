@@ -12,7 +12,7 @@ Bottom row:
   compared face to face;
 - (f) how far R and U are from O at each flexion, for the fingertip (dashed) and the contact point (solid).
 
-Writes ``report/study3/figures/study3_hands_q<q>_h3to<h>.png``. Reads saved designs only.
+Writes ``report/KiT/study3/figures/study3_hands_q<q>_h3to<h>.png``. Reads saved designs only.
 """
 
 from __future__ import annotations
@@ -153,7 +153,7 @@ def main(argv=None) -> int:
 
     fig.suptitle(f"CFL fingers for q_req {args.flexion:g}°: O (3 mm) and its two redesigns for {args.to:g} mm pads",
                  x=0.01, ha="left", fontsize=10)
-    out = ROOT.parent / "report" / "study3" / "figures" / f"study3_hands_q{args.flexion:g}_h3to{args.to:g}.png"
+    out = ROOT.parent / "report" / "KiT" / "study3" / "figures" / f"study3_hands_q{args.flexion:g}_h3to{args.to:g}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=170)
     print(out)

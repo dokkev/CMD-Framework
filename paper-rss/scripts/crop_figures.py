@@ -28,7 +28,7 @@ def crop(path, boxes):
 
 # Native designs at q_req = 150 deg (pad coverage below each), relabelled in the paper's palette.
 from PIL import ImageDraw, ImageFont
-row = crop("report/study1/figures/native_designs_paper_2026-11-20.png", [(90, 800, 2148, 1125)])
+row = crop("report/KiT/study1/figures/native_designs_paper_2026-11-20.png", [(90, 800, 2148, 1125)])
 head = Image.new("RGB", (row.width, 70), "white")
 draw = ImageDraw.Draw(head)
 font = None

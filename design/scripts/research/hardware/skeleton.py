@@ -7,7 +7,7 @@ The counterpart of CoDe (redesign.py --objective eq9 on the same config) in the 
 and bounds, the pivots' heights free (redesign.FREE_HEIGHTS). NSGA-II on the skeleton change (the fingertip path from
 the proximal link line, against O's) and -C_pad, started from O, the Study 1 design for that thickness and CoDe's
 pick. The pick: the least skeleton change at C_pad no lower than CoDe's pick's minus ``--coverage-drop`` (the paper's
-Skeleton rule, report/study3 §3.7).
+Skeleton rule, report/KiT/study3 §3.7).
 
 Writes ``<redesign output>/../skeleton/front.csv`` and ``picks.csv`` (redesign.py's columns, label ``Skeleton``).
 """

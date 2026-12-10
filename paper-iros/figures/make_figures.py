@@ -1,6 +1,6 @@
 """Stay in Touch figures (paper-iros/figure_blueprint.html), from measured data only; panels without data are DUMMY.
 
-Inputs (git-ignored logs, processed into report/stay_in_touch/data/*.json, which are committed):
+Inputs (git-ignored logs, processed into report/SiT/data/*.json, which are committed):
 - Fig. 1: the MuJoCo-Warp audit of the walk policy (sim/isaaclab/logs/stay_in_touch/audit_walk_O_s20_raw*.npz).
 - Fig. 2: the object-facing gap (Keep in Touch Eq. 1; the Study 3 hands; the prototype's trajectory.json) and the
   bridge elastica (design/output/stay_in_touch/bridge/elastica.json).
@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "paper-rss" / "figures"))
 from pngout import register_fonts, save_figure  # noqa: E402
 
 DEST = ROOT / "paper-iros" / "manuscript" / "figures"
-DATA = ROOT / "report" / "stay_in_touch" / "data"
+DATA = ROOT / "report" / "SiT" / "data"
 ISAAC = ROOT / "sim" / "isaaclab" / "logs" / "stay_in_touch"
 DRAKE = ROOT / "sim" / "drake" / "logs"
 BRIDGE = ROOT / "design" / "output" / "stay_in_touch" / "bridge"

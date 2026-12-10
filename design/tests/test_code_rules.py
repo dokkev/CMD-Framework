@@ -1,7 +1,7 @@
 """The rules every mechanism's code keeps, checked on the code itself (the
 rule table is in the repository's ``CLAUDE.md``, "Code rules (design/)").
 
-The formulation is ``report/problem_formulation.md``; these checks hold the
+The formulation is ``report/KiT/study0/formulation.md``; these checks hold the
 code to one implementation of each of its quantities, one touching tolerance,
 one naming of constraints and columns, and one way to write a fixed value.
 """

@@ -16,7 +16,7 @@ from matplotlib.patches import Polygon, Circle
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "design" / "output" / "study"
-REPORT = ROOT / "report"  # paper data, committed (copied from design/output/study)
+REPORT = ROOT / "report" / "KiT"  # paper data, committed (copied from design/output/study)
 DEST = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "ContactCentricDesign-RSS2027" / "figures"
 DEST.mkdir(parents=True, exist_ok=True)
 

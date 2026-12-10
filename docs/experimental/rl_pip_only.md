@@ -623,7 +623,7 @@ G = E(U) − E(R) (양수면 R이 유리)와 이전 비율 간격 (ratio_R − r
 - 따라서 아래의 min/max Δ_skel 대조는 이 버그의 영향을 받지 않는다.
 - FA3는 pad 두께가 O와 같지만 기구학은 다르다. O 기준 Δ_contact와 Δ_skel이 모두 5.6 mm다.
 
-**실행:** 73개 손 × μ 2개 × eval seed 2개 = 292 eval, 모두 rc 0 (`scripts/finger_relay/run_walk_grid.sh`, `logs/finger_walk/grid/`). 분석은 `walk_grid_analysis.py`이고, 결과는 `report/experimental/data/rl_walk_grid_analysis.json`, 그림은 `report/experimental/figures/rl_walk_grid.png`다.
+**실행:** 73개 손 × μ 2개 × eval seed 2개 = 292 eval, 모두 rc 0 (`scripts/finger_relay/run_walk_grid.sh`, `logs/finger_walk/grid/`). 분석은 `walk_grid_analysis.py`이고, 결과는 `report/KiT/experimental/data/rl_walk_grid_analysis.json`, 그림은 `report/KiT/experimental/figures/rl_walk_grid.png`다.
 
 **정지 규칙 점검 (통과):**
 - O와 기존 6개 손의 평균 이동 거리는 손마다 이전 값과 2% 안이다.

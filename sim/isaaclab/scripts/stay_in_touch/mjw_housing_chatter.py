@@ -19,6 +19,6 @@ for name,h in (("soft",None),("d0.9999",(0.012,0.9999,0.9999)),("d0.999",(0.012,
   TR[name]=zs[:,0].round(4).tolist()
   print(name, "sink at steps 1,3,10,30,100,190:", np.round(zs[[0,2,9,29,99,-1],0],3), "vz", np.round(zs[[0,2,9,29,99,-1],1],1), "efc", np.round(zs[[0,2,9,29,99,-1],2],2))
 
-out = __import__("pathlib").Path(__file__).resolve().parents[4] / "report/stay_in_touch/data/mech_chatter.json"
+out = __import__("pathlib").Path(__file__).resolve().parents[4] / "report/SiT/data/mech_chatter.json"
 out.write_text(json.dumps({"dt": 1 / 240, "force_N": 5.0, "sink_mm": TR,
                            "source": "sim/isaaclab/scripts/stay_in_touch/mjw_housing_chatter.py"}))

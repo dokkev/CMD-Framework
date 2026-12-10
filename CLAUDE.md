@@ -39,7 +39,7 @@ All in `design/tests/test_code_rules.py` unless another file is named.
 
 | Rule | Why no check |
 |---|---|
-| The formulation (`report/problem_formulation.md`) decides; when the code disagrees, change the code, or change the formulation on purpose | Needs reading both |
+| The formulation (`report/KiT/study0/formulation.md`) decides; when the code disagrees, change the code, or change the formulation on purpose | Needs reading both |
 | A mechanism's code gives geometry (gaps, contact faces, phalanx ends) and motion samples only; what turns them into a formulation quantity goes in `core.evaluation` | The lint sees a copied name or `np.gradient`, not a quantity computed under a new name |
 | A name follows the formulation's symbol and keeps one meaning (`c_pad_mean`, `ma_wc`, `q_max_deg`); a changed meaning gets a new name | Meaning is not checkable |
 | rad inside, deg and mm in config files and outputs, the unit in the name's suffix | Checked for the shared columns only |

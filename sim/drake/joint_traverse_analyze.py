@@ -53,6 +53,6 @@ if __name__ == "__main__":
         print(f"{m:12s} {v:22s} {len(lst):3d} | {np.median(ex):5.2f} {np.percentile(ex, 90):5.2f} {ex.max():5.2f} | "
               f"{100 * np.mean([x['jumps'] > 0 for x in lst]):5.0f}% | {100 * np.mean([x['housing'] for x in lst]):5.0f}% | "
               f"{np.percentile([x['fx_peak_over_F'] for x in lst], 90):5.2f}")
-    out = Path("../../report/stay_in_touch/data/joint_traverse_metrics.json")
+    out = Path("../../report/SiT/data/joint_traverse_metrics.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"|".join(k): v for k, v in res.items()}, indent=1))

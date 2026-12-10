@@ -330,8 +330,8 @@ def main() -> int:
     # (c), and the transfer plot is compact so the policy, hand and result share the visual emphasis.
     W_, H_ = 3.45, 3.27  # (a) taller for the prototype photo (user, 2026-12-02)
     fig = plt.figure(figsize=(W_, H_))
-    conc = json.load(open(ROOT / "report" / "study3" / "data" / "isaac_conclusion_study3.json"))["hands"]
-    sync = json.load(open(ROOT / "report" / "study3" / "data" / "fig4_sync.json"))["tasks"]
+    conc = json.load(open(ROOT / "report" / "KiT" / "study3" / "data" / "isaac_conclusion_study3.json"))["hands"]
+    sync = json.load(open(ROOT / "report" / "KiT" / "study3" / "data" / "fig4_sync.json"))["tasks"]
     BLUE_, ORANGE_, GREEN_, RED_ = HAND_C["R"], HAND_C["U"], "#2e9b4f", "#d0342c"
 
     def inch(x, y):
@@ -408,7 +408,7 @@ def main() -> int:
     from visualize.finger import view_of
     from visualize.finger.view import load_run
     from visualize.fronts import read_rows, with_role
-    proto = ROOT / "report" / "study0" / "data" / "prototype_seeds.csv"
+    proto = ROOT / "report" / "KiT" / "study0" / "data" / "prototype_seeds.csv"
     prow = with_role(read_rows(proto), "balanced")
     prun = load_run(proto.parent / ("prototype_" + prow["run"].split("/")[-1]))
     four = view_of(prun.mechanism.name, prun.config, list(prun.mechanism.read_design(prow))).joint
@@ -605,10 +605,10 @@ def main() -> int:
              linespacing=1.0)
     # ---- (d) (user, 2026-11-28): a policy learned on O (a neural network pi) runs unchanged on each redesign with the
     # thicker interface; on CoDe it keeps working, so the interface can be evaluated through it. Finger walk, Isaac Lab,
-    # 7 mm, the share of O's performance kept (report/study4/data/rl_transfer.json, mean of the training seeds).
+    # 7 mm, the share of O's performance kept (report/KiT/study4/data/rl_transfer.json, mean of the training seeds).
     yd = y3 - 0.67
     plabel(0.07, yd, "d", "policy transfer")
-    rl = json.load(open(ROOT / "report" / "study4" / "data" / "rl_transfer.json"))["tasks"]["walk"]["ratio"]
+    rl = json.load(open(ROOT / "report" / "KiT" / "study4" / "data" / "rl_transfer.json"))["tasks"]["walk"]["ratio"]
     kept = {"O": 1.0, "MRM": float(np.mean(rl["MRM"])), "U": float(np.mean(rl["U"]))}
     # the policy: a small neural network, labelled pi_O, then the task it runs (the finger-walk render), then the hands
     # (d) row (user, 2026-12-01): network, hand and plot each centred in one third of the width, the arrows centred in
@@ -632,9 +632,9 @@ def main() -> int:
         fig.patches.append(FancyArrowPatch(inch(gm - 0.10, ay), inch(gm + 0.10, ay), transform=fig.transFigure,
                                            arrowstyle="-|>", mutation_scale=7, lw=0.8, color="#8a8a87", zorder=3))
     # measured trajectories (user, 2026-11-28: real cube data): mean cumulative cube rotation of the same seed-20
-    # policy run unchanged on O, CoDe and Skeleton (report/study4/data/fig1_cube_trace.json)
+    # policy run unchanged on O, CoDe and Skeleton (report/KiT/study4/data/fig1_cube_trace.json)
     tax = fig.add_axes((PX0 / W_, (yd - 0.74) / H_, (PX1 - PX0) / W_, 0.64 / H_))
-    tr = json.loads((ROOT / "report" / "study4" / "data" / "fig1_cube_trace_drake.json").read_text())
+    tr = json.loads((ROOT / "report" / "KiT" / "study4" / "data" / "fig1_cube_trace_drake.json").read_text())
     rot = {k: np.deg2rad(np.array(v)) for k, v in tr["rotation_deg"].items()}  # radians
     tt = np.arange(len(rot["O"])) * tr["dt_s"]
     xo, xc, xu = rot["O"], rot["MRM"], rot["SK"]

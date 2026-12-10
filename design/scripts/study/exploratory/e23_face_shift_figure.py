@@ -11,7 +11,7 @@ Hands at 120 deg, 3 -> 7 mm: Original (3 mm), Pad-Pad (Study 2's PR, dt 4) and M
   from the MCP frame (Delta_MCP). The two views differ by the face depth, so a hand that matches Original in one view
   is off by dt in the other unless dt is small.
 
-Writes ``report/experimental/figures/face_shift_dt.png``.
+Writes ``report/KiT/experimental/figures/face_shift_dt.png``.
 """
 import csv
 import sys
@@ -32,7 +32,7 @@ import e20_mcp_referenced as E  # noqa: E402
 from core.optimization.analysis.contact_kinematics import paths  # noqa: E402
 from core.optimization.mechanism import mechanism, read_config_file  # noqa: E402
 
-OUT = ROOT.parent / "report" / "experimental" / "figures" / "face_shift_dt.png"
+OUT = ROOT.parent / "report" / "KiT" / "experimental" / "figures" / "face_shift_dt.png"
 COLORS = {"Original": "#6b6b6b", "Pad-Pad": "#2a78d6", "MO-Pad": "#eb6834"}
 INK, MUTED = "#222222", "#8a8a8a"
 

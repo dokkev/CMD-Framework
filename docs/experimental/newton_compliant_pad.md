@@ -1,7 +1,7 @@
 # Newton 변형 pad로 본 pull-out의 effect distortion (VBD, XPBD) — 음성 결과
 
 2026-12-02. 코드 `sim/isaaclab/scripts/study3_measurement/newton_compliant_pad.py`, 로그 `sim/isaaclab/logs/study3/newton_compliant/`,
-데이터 `report/study3/data/newton_compliant_pad.json`.
+데이터 `report/KiT/study3/data/newton_compliant_pad.json`.
 
 ## 결론 먼저
 

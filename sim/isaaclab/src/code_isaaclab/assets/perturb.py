@@ -4,7 +4,7 @@
 """Contact-face perturbations of a ``code_hand_sim/1`` description, for separating where a contact offset sits.
 
 Two perturbations of equal size ``delta`` [m], applied to the ordinary fingers (Study 3,
-``report/study3/contact_importance.md``):
+``report/KiT/study3/contact_importance.md``):
 
 - :func:`offset_fingers` (P): every body the MCP flexion carries (proximal segment, both four-bar links, distal
   segment, their pads, joint anchors, loop anchors, fingertip) moves ``delta`` palmar (hand ``-z`` at the zero

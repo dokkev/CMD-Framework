@@ -1,7 +1,7 @@
 # Copyright (c) 2026, CoDe Hand.
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Study 3 measurement (problem_formulation A.6.4): the R-versus-U test of the fifteenth and sixteenth experiments.
+"""Study 3 measurement (report/KiT/study3/formulation.md A.6.4): the R-versus-U test of the fifteenth and sixteenth experiments.
 
     python3 scripts/study3_measurement/padk_analysis.py [--condition A-padk|A-hydro]
 

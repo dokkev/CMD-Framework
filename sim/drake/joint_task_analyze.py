@@ -7,7 +7,7 @@ simulator's own logged body poses and object position, every sample:
 - per run: the deepest rigid overlap, the share of samples with rigid overlap > 0.1 mm, the object's peak speed and
   the path deviation from the Drake run of the same condition (max |(x, z) - Drake's| over time).
 
-    uv run python joint_task_analyze.py [--out ../../report/stay_in_touch/data/joint_task.json]
+    uv run python joint_task_analyze.py [--out ../../report/SiT/data/joint_task.json]
 """
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 """The problem formulation's evaluation quantities, shared by every mechanism
-(``paper-rss/SSoT/problem_formulation.md`` A.4-A.5). No mechanism computes them itself
+(``report/KiT/study0/formulation.md`` A.4-A.5). No mechanism computes them itself
 (``tests/test_code_rules.py``).
 
 - ``coverage``: cylinder-based common pad length, posed finger length, contact pad coverage

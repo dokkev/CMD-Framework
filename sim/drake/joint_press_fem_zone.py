@@ -1,5 +1,5 @@
 """Stay in Touch: joint press against the FEM pad, split by where the object sits (pad face vs over the joint),
-and how deep each simulator ends inside the rigid joint structure. Writes report/stay_in_touch/data/joint_press_fem_zone.json.
+and how deep each simulator ends inside the rigid joint structure. Writes report/SiT/data/joint_press_fem_zone.json.
 
     uv run python joint_press_fem_zone.py
 """
@@ -41,4 +41,4 @@ for m in ("silicone","tpu"):
         out[(m,zone,s,d)]=dict(n=len(da),da50=float(np.median(da)),da90=float(np.percentile(da,90)),ds50=float(np.median(ds)),rigmis=float(np.mean(mis)))
         line+=f" | {d}: {np.median(da):5.1f}/{np.percentile(da,90):5.1f}° {np.median(ds):4.2f}mm {100*np.mean(mis):3.0f}%"
       print(line)
-json.dump({"|".join(k):v for k,v in out.items()},open("../../report/stay_in_touch/data/joint_press_fem_zone.json","w"),indent=1)
+json.dump({"|".join(k):v for k,v in out.items()},open("../../report/SiT/data/joint_press_fem_zone.json","w"),indent=1)

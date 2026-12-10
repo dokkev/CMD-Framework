@@ -2,11 +2,11 @@
 fingertip disk e28z, box pivot e35), the per-hand measured friction effect as a share of O's, D(H)/D(O) (100% = in sync
 with O), over the same pairs and gates as the tasks' error E (sim/drake/analyze.py error, analyze_roll.py error and
 tip_error, hook_pull.py hand_error, box_pivot.py hand_error; median |D(H)/D(O) - 1| is E exactly, asserted here against
-report/study3/data), under point contact and, for the hydro labels, hydroelastic contact (experiment 21's rule; e21,
+report/KiT/study3/data), under point contact and, for the hydro labels, hydroelastic contact (experiment 21's rule; e21,
 e23h, e38h, e29zh on the first 32 draws, e35h on the first 32 draws). Then O, R and U's object response over every
 placement as deviation from O (median, quartiles): pull-out and hook held load from the --curve logs (e21c; the hook
 logs carry their curves), acquisition drawn distance (e23c, e23 rerun with a trace every step, bit-identical results),
-the disk's rotation (e28zc) and the block's tilt (e35). Writes report/study3/data/fig4_sync.json.
+the disk's rotation (e28zc) and the block's tilt (e35). Writes report/KiT/study3/data/fig4_sync.json.
 
     cd sim/drake && uv run python ../../paper-rss/figures/fig4_sync.py
 """
@@ -35,7 +35,7 @@ OUTSIDE = {"S": (6.61, 0.34), "C": (1.07, 4.78)}
 Skeleton and CoDe = MO-Pad (mrmid_free; user, 2026-11-27: the figures show MO-Pad as CoDe), with their
 (Delta_contact, Delta_skel) in mm."""
 LOG = DRAKE / "logs"
-S3 = ROOT / "report" / "study3" / "data"
+S3 = ROOT / "report" / "KiT" / "study3" / "data"
 
 
 def pull_pairs(hand, contact="point"):

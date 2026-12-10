@@ -1,6 +1,6 @@
 """Evaluate one revolute-family finger (2R-DD here; 2R-remote and RCJ reuse
 :func:`measure_motion`): the prototype formulation's constraints and
-objective, as the CFL's (``paper-rss/SSoT/problem_formulation.md`` A.4-A.5).
+objective, as the CFL's (``report/KiT/study0/formulation.md`` A.4-A.5).
 
 The MCP is at ``O`` and the joint at ``A = (|OA|, 0)``; the distal segment
 ``A-C`` turns by ``q_2`` about ``A``. The 2R-DD's servo sits on ``A`` and

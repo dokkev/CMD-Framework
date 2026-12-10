@@ -24,7 +24,7 @@ J = goals reached per episode; three primaries, Holm-corrected at alpha 0.05, tw
 - P3: frozen transfer crowned -> flat, J(crowned policy, crowned) - J(crowned policy, flat); exact sign flip;
 each with a 95% percentile bootstrap interval over seeds (10,000 resamples, fixed generator).
 
-Writes report/study3/tables/confirmatory.json and prints it.
+Writes report/KiT/study3/tables/confirmatory.json and prints it.
 """
 
 from __future__ import annotations
@@ -220,7 +220,7 @@ def three_b_main() -> dict:
 
 def main() -> int:
     result = {"3A": three_a(), "3B_ema": three_b(), "3A_main": three_a_main(), "3B_main": three_b_main()}
-    path = common.REPO_ROOT / "report" / "study3" / "tables" / "confirmatory.json"
+    path = common.REPO_ROOT / "report" / "KiT" / "study3" / "tables" / "confirmatory.json"
     path.write_text(json.dumps(result, indent=2, default=str) + "\n")
     print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "table"} for k, v in result.items()}, indent=1, default=str))
     print(path)

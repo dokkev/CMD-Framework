@@ -38,5 +38,5 @@ for f in ("q", "obj", "placement", "force"):
             l = [x for x in res[v] if x[f] == lev]
             cells.append(f"{np.median([x['sink_range'] for x in l]):5.2f} / {100*np.mean([x['disagree'] for x in l]):4.0f}%")
         print(f"  {f:9s} {str(lev):9s} {' | '.join(cells)}")
-Path("../../report/stay_in_touch/data").mkdir(parents=True, exist_ok=True)
-Path("../../report/stay_in_touch/data/joint_spread.json").write_text(json.dumps({"sims": sims, "rows": res}, indent=1))
+Path("../../report/SiT/data").mkdir(parents=True, exist_ok=True)
+Path("../../report/SiT/data/joint_spread.json").write_text(json.dumps({"sims": sims, "rows": res}, indent=1))

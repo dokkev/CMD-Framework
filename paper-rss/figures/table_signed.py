@@ -1,8 +1,8 @@
 """Table I data: the signed bias in the measured pad effect, (D(H) - D(O)) / D(O) per placement-direction pair (+: the
 effect overstated in its own direction, -: understated or reversed), its
 median for CoDe (C = MO-Pad, mrmid_free; R kept for the stored E checks), Skeleton (S, conv_e25: least Delta_skel, 2026-11-27; where its runs exist) and Coverage (U), and O's effect D(O) (median, N), for the seven Study 3B settings. Same pairs
-and gates as each setting's E (median |bias|, checked here against report/study3/data). No simulation: the raw logs
-(sim/isaaclab/logs/study3/two_pad, sim/drake/logs). Writes report/study3/data/table_signed.json.
+and gates as each setting's E (median |bias|, checked here against report/KiT/study3/data). No simulation: the raw logs
+(sim/isaaclab/logs/study3/two_pad, sim/drake/logs). Writes report/KiT/study3/data/table_signed.json.
 
     conda run -n cmd python paper-rss/figures/table_signed.py
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-S3 = ROOT / "report" / "study3" / "data"
+S3 = ROOT / "report" / "KiT" / "study3" / "data"
 sys.path.insert(0, str(ROOT / "sim" / "isaaclab" / "scripts" / "study3_measurement"))
 sys.path.insert(0, str(ROOT / "sim" / "drake"))
 import dose_analysis as da  # noqa: E402
@@ -36,7 +36,7 @@ def _latest_any(hand, mu, cond, radius):
 
 da.latest = _latest_any
 OUTSIDE = {"S": "conv_e25", "C": "mrmid_free"}
-"""Scored with the same pairs and gates but not checked against report/study3/data (no stored E): Skeleton and CoDe =
+"""Scored with the same pairs and gates but not checked against report/KiT/study3/data (no stored E): Skeleton and CoDe =
 MO-Pad (user, 2026-11-27: the figures and Table I show MO-Pad as CoDe)."""
 
 

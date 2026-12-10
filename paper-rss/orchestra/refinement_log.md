@@ -604,7 +604,7 @@ it overstates" dropped for the same reason. Also raised: after re-referencing Sk
 the headline gap is placement/preload (rebuttal: a learned policy cannot be re-referenced, and CoDe still errs least,
 8%). Review cycling paused here: further rounds return the same Stage 2 items.
 
-Rebuttal numbers (2026-11-28, paper-rss/orchestra/rho_ci_drake.py on report/study3/data/fig4_sync.json; Drake, 7 mm,
+Rebuttal numbers (2026-11-28, paper-rss/orchestra/rho_ci_drake.py on report/KiT/study3/data/fig4_sync.json; Drake, 7 mm,
 correlation hands only, per contact model, Spearman with 95% bootstrap CI):
 | task | model | n | rho(Delta^prox_distal) [CI], p | rho(Delta_skel) [CI], p |
 | Hold | point | 16 | +0.67 [+0.25, +0.92], 0.004 | -0.37 [-0.72, +0.14], 0.16 |
@@ -674,7 +674,7 @@ threshold statistics above stay as rebuttal notes only.
 skeletal motion".
 
 2026-12-01 (user): Table II now pairs each task's outcome deviation (median |Y_H - Y_O| / |Y_O| under the same command
-at friction 1.3, point contact, the pairs of E; paper-rss/figures/outcome_dev.py -> report/study3/data/outcome_dev.json)
+at friction 1.3, point contact, the pairs of E; paper-rss/figures/outcome_dev.py -> report/KiT/study3/data/outcome_dev.json)
 with the effect error E, point (hydro); the three Delta rows moved to the top; the rho columns left the table (point
 rho is on Fig. 4; hydro rho, hold .86*, acquire .85*, dial .44, pivot .42, is no longer printed). Deviation, not
 error: O's outcome is not a truth, O's measured effect is. To fit the page the sentence on the Delta_skel range

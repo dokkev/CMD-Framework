@@ -4,7 +4,7 @@ redesign's mean score over O's, per task, training seed and contact model, from 
 
     python paper-rss/figures/rl_drake_sync.py
 
-Writes report/study4/data/rl_drake_transfer.json. Training seeds 20-24; a seed counts only where it passed the Isaac Lab
+Writes report/KiT/study4/data/rl_drake_transfer.json. Training seeds 20-24; a seed counts only where it passed the Isaac Lab
 validity gate (the task's "seeds" in rl_transfer.json, written by rl_sync.py, which runs first) and its Drake O run
 exists. Every list in "O_score" and "ratio" is aligned with the contact model's "seeds"."""
 
@@ -13,10 +13,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LOGS = ROOT / "sim" / "drake" / "logs" / "policy_transfer"
-OUT = ROOT / "report" / "study4" / "data" / "rl_drake_transfer.json"
+OUT = ROOT / "report" / "KiT" / "study4" / "data" / "rl_drake_transfer.json"
 HANDS = ("MRM", "SK", "U")  # CoDe (MO-Pad), Skeleton, Coverage
 SEEDS = (20, 21, 22, 23, 24, 25)
-ISAAC = ROOT / "report" / "study4" / "data" / "rl_transfer.json"
+ISAAC = ROOT / "report" / "KiT" / "study4" / "data" / "rl_transfer.json"
 TAG = {"walk": "wm1", "relay": "pt1", "cube": "pt1"}
 """Run tags: the walk runs with ``--match mujoco`` (Isaac Lab's domed pads, servo, friction pairs and damping; the
 pt1 walk did not run on O), relay and cube as first run."""

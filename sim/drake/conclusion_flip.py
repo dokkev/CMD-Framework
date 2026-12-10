@@ -12,7 +12,7 @@
 
     cd sim/drake && uv run python conclusion_flip.py
 
-Writes report/study3/data/conclusion_flip.json.
+Writes report/KiT/study3/data/conclusion_flip.json.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ import hook_pull as HP  # noqa: E402
 import pad_shape as PS  # noqa: E402
 import dose_analysis as DA  # noqa: E402
 
-OUT = ROOT / "report" / "study3" / "data" / "conclusion_flip.json"
+OUT = ROOT / "report" / "KiT" / "study3" / "data" / "conclusion_flip.json"
 MU = (1.3, 2.0)
 DIRS = ("+x", "+x-z", "-z", "-x")
 R_HANDS = ("h3to5_hr", "R", "h3to9_hr")

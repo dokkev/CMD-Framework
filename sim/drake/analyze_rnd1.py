@@ -5,8 +5,8 @@ acquire_pairs, = analyze.error / analyze_roll.error), and the pre-registered tes
 (one-sided permutation p) and Delta_skel (two-sided), rank partial correlations, 95% bootstrap CIs.
 
     uv run python analyze_rnd1.py [--tags rnd1] [--contact point hydro] [--out ...]
-    uv run python analyze_rnd1.py --tags rnd2 --out ../../report/experimental/random_redesign_rnd2.json
-    uv run python analyze_rnd1.py --tags rnd1 rnd2 --out ../../report/experimental/random_redesign_rnd1_rnd2.json
+    uv run python analyze_rnd1.py --tags rnd2 --out ../../report/KiT/experimental/random_redesign_rnd2.json
+    uv run python analyze_rnd1.py --tags rnd1 rnd2 --out ../../report/KiT/experimental/random_redesign_rnd1_rnd2.json
 """
 from __future__ import annotations
 
@@ -113,7 +113,7 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--contact", nargs="+", default=["point", "hydro"])
     p.add_argument("--tags", nargs="+", default=["rnd1"], help="samples to test together (designs_<tag>.csv)")
-    p.add_argument("--out", type=Path, default=ROOT / "report" / "experimental" / "random_redesign_rnd1.json")
+    p.add_argument("--out", type=Path, default=ROOT / "report" / "KiT" / "experimental" / "random_redesign_rnd1.json")
     args = p.parse_args()
     designs = [r for t in args.tags for r in csv.DictReader((DESIGNS / f"designs_{t}.csv").open())]
     dcs = {r["name"]: float(r["contact_change_mm"]) for r in designs}
@@ -131,7 +131,7 @@ def main() -> int:
           f"D_s {s['d_skel_range_mm'][0]:.2f}-{s['d_skel_range_mm'][1]:.2f} mm, rho(D_c, D_s) {s['rho_dc_ds']:+.2f}, "
           f"C_pad {s['c_pad_range'][0]:.3f}-{s['c_pad_range'][1]:.3f}")
     # check: the pair functions reproduce the published E (fig4_sync.json) for R
-    ref = json.loads((ROOT / "report" / "study3" / "data" / "fig4_sync.json").read_text())
+    ref = json.loads((ROOT / "report" / "KiT" / "study3" / "data" / "fig4_sync.json").read_text())
     for task in TASKS:
         v = np.array(list(TASKS[task]["point"]("R").values()))
         e_r = float(np.median(np.abs(v - 1)))

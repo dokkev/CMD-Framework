@@ -45,5 +45,5 @@ print("\nper run, the worst joint-zone excess (mm): p50 / p90 / max")
 for k, v in sorted(per_run.items()):
     v = np.array(v)
     print(f"  {k[0]:12s} {k[1]:11s} {np.median(v):5.2f} {np.percentile(v, 90):5.2f} {v.max():5.2f}")
-Path("../../report/stay_in_touch/data/joint_traverse_conditional.json").write_text(
+Path("../../report/SiT/data/joint_traverse_conditional.json").write_text(
     json.dumps({"|".join(k): np.round(v, 4).tolist() for k, v in acc.items()}))

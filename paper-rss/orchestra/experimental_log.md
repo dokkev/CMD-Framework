@@ -8,9 +8,9 @@
 All numbers copied from the reports below; the reports cite the run outputs under
 `design/output/study/` (not tracked). Re-check against them before submission.
 
-- Study 0: `report/study0/study0.md`, `report/study2/study2.md`, `report/study0/study0.md`
-- Study 1: `report/study1/study1.md`, `report/study1/study1.md`
-- Study 2: `report/study2/study2.md`
+- Study 0: `report/KiT/study0/study0.md`, `report/KiT/study2/study2.md`, `report/KiT/study0/study0.md`
+- Study 1: `report/KiT/study1/study1.md`, `report/KiT/study1/study1.md`
+- Study 2: `report/KiT/study2/study2.md`
 
 ## Common setup
 
@@ -147,7 +147,7 @@ Readings:
 
 | File | Content |
 |---|---|
-| `report/figures/formulation_study.png` | study formulation sketch |
+| `report/KiT/figures/formulation_study.png` | study formulation sketch |
 
 ## Study 2 supplementary (from `design/output/study/study2_redesign_2026-11-21/front.csv`, coverage end of each front)
 
@@ -190,7 +190,7 @@ Readings:
 
 ## Study 3: does an interface measurement follow the contact-surface motion? (simulation, 2026-11-21/22)
 
-Source: `report/study3/study3.md` (experiments 3–8, pre-registration and amendments),
+Source: `report/KiT/study3/study3.md` (experiments 3–8, pre-registration and amendments),
 logs `sim/isaaclab/logs/study3/two_pad/` (dose_{A,B,C}_*.json, impedance.json), scripts
 `sim/isaaclab/scripts/study3_measurement/two_pad_wrench.py`, `dose_analysis.py`, `impedance_analysis.py`.
 
@@ -345,7 +345,7 @@ runtime contact; joint impedance control kept).
 - Pad-midpoint reference instead: median 35.6%, ρ(Δ_contact) 0.81.
 - Reading: re-referencing one point removes that point's preload difference; the other contact points' path
   difference remains, so the contact-surface motion must still be kept. Only sensed touch (condition E) moves the
-  residual to the skeleton. Data: `report/study3/data/drake_e27_point.json`, `drake_e27m_point.json`.
+  residual to the skeleton. Data: `report/KiT/study3/data/drake_e27_point.json`, `drake_e27m_point.json`.
 
 ## Study 3: the dial task replaced (2026-11-24; experiment 28, pre-registered 1b166a5; results 77b0c9d)
 
@@ -355,16 +355,16 @@ For the manuscript session: Fig. 4 and the text must change wherever experiment 
 - Results, 18 hands: ρ(E, Δ_contact) 0.78 (p 0.0001), ρ(E, Δ_skel) 0.20; R 17.0%, U 46.8%; E 5.6–54.6%; noise floor median 0.9%.
 - Auxiliary 28y (a y-axis dial pushed at its rim by the fingertip): ρ 0.55 (p 0.0095); R 6.5%, U 24.1%; E range near its noise floor (75th percentile 6.9%). Not the headline.
 - Reading: the claim now covers a single-contact fingertip task, not only two-pad grasps.
-- Data: report/study3/data/drake_e28z_point.json, drake_e28y_point.json. Log: report/study3/study3.md, experiment 28. The renders for the new task are being made (sim/drake, render_tipdial*.png).
+- Data: report/KiT/study3/data/drake_e28z_point.json, drake_e28y_point.json. Log: report/KiT/study3/study3.md, experiment 28. The renders for the new task are being made (sim/drake, render_tipdial*.png).
 - Wording: the permutation p for 18 hands uses 20,000 random permutations, not exact enumeration. Say "permutation p", not "exact".
 
 ## Study 3 renders for the paper (2026-11-24; Drake VTK on the hand's URDF geometry, the same visuals as the USD)
 
-- `report/study3/data/renders/render_hold{0,1,2}.png`: grasp pull-out on hand O (index, middle and ring at the frame's flexion); Fig. 4(a) uses these through fig_study3.py's strip_one.
-- `report/study3/data/renders/render_tipdial{0,1,2}.png`: the fingertip disk (experiment 28z), seen from above at 40° off its axis. Only the index finger turns the disk; middle and ring are curled away. t = 1.0 s (just before touch), 2.5 s (30°), 5.0 s (25° after the hold).
-- `report/study3/figures/task_frames.png`: pull-out, acquisition and the fingertip disk at three times each, a candidate overview panel.
+- `report/KiT/study3/data/renders/render_hold{0,1,2}.png`: grasp pull-out on hand O (index, middle and ring at the frame's flexion); Fig. 4(a) uses these through fig_study3.py's strip_one.
+- `report/KiT/study3/data/renders/render_tipdial{0,1,2}.png`: the fingertip disk (experiment 28z), seen from above at 40° off its axis. Only the index finger turns the disk; middle and ring are curled away. t = 1.0 s (just before touch), 2.5 s (30°), 5.0 s (25° after the hold).
+- `report/KiT/study3/figures/task_frames.png`: pull-out, acquisition and the fingertip disk at three times each, a candidate overview panel.
 - Regenerate them with `sim/drake/render_tasks.py`, `render3d.py` and `render_task_times.py`. The acquisition task is being redone (object rolled from the palm), so its frames will change.
-- `report/study3/figures/power_grasp_hold_iso.png` (frames in `report/study3/data/renders/render_hold_iso{0,1,2}.png`): the grasp pull-out as a three-finger power grasp on hand O, isometric from above the palm (palm up). Left to right: placed with the fingers open, held, and the cylinder leaving under the load away from the palm. The user likes this one; it is a candidate for Fig. 4(a). Regenerate it with `sim/drake/render3d.py` (`render_hold_iso`).
+- `report/KiT/study3/figures/power_grasp_hold_iso.png` (frames in `report/KiT/study3/data/renders/render_hold_iso{0,1,2}.png`): the grasp pull-out as a three-finger power grasp on hand O, isometric from above the palm (palm up). Left to right: placed with the fingers open, held, and the cylinder leaving under the load away from the palm. The user likes this one; it is a candidate for Fig. 4(a). Regenerate it with `sim/drake/render3d.py` (`render_hold_iso`).
 
 ## Study 3: fingertip dial with randomized starts (experiment 29, pre-registered 01af200; results 90f2556)
 
@@ -372,11 +372,11 @@ For the manuscript session: Fig. 4 and the text must change wherever experiment 
 - z disk: ρ(E, Δ_contact) 0.68 (permutation p 0.0009), Δ_skel 0.00; R 19.3%, U 54.7%; noise floor median 1.2%.
 - y rim dial: 0.56 (p 0.009), Δ_skel −0.37; R 9.3%, U 26.5%; every hand's E now above the noise 75th percentile.
 - The pre-registered rule picks the z disk (E IQR / noise p75: 7.6 vs 3.7). This answers "chosen after seeing the data": the hand-picked placements of experiment 28 are not what make the result.
-- Data: report/study3/data/drake_e29{z,y}_point.json. Raw runs: report/study3/data/raw/runs_drake_tipdial.csv, tags e29z and e29y.
+- Data: report/KiT/study3/data/drake_e29{z,y}_point.json. Raw runs: report/KiT/study3/data/raw/runs_drake_tipdial.csv, tags e29z and e29y.
 
 ## Reports compressed, and three corrections for the manuscript (2026-11-24)
 
-Each study now has one report: report/study0/study0.md, study1/study1.md, study2/study2.md and study3/study3.md. The old files (derivation.md, experiments.md and so on) are gone from the tree but kept in git history. Study 3's experiment index lists each experiment's plan and result commits.
+Each study now has one report: report/KiT/study0/study0.md, study1/study1.md, study2/study2.md and study3/study3.md. The old files (derivation.md, experiments.md and so on) are gone from the tree but kept in git history. Study 3's experiment index lists each experiment's plan and result commits.
 
 Please check the manuscript for these:
 1. **Pre-registration scope.** Plan and result are separate commits, so the plan provably came first, only from experiment 15 on (15–29). For experiments 3 (Stage B), 4, 9, 10, 12, 13 and 14, plan and result went into the same commit. Experiment 11 has no plan. Experiment 10's gate values were seen before its plan. Experiment 17's redesigned-hand runs had been seen in experiment 15. The headline friction result (experiments 5–9, ρ 0.83) therefore counts as documented, not provably pre-registered. Wherever the paper says every plan was committed before its data, narrow it to "from experiment 15 on". The earlier answers_v33.md item on pre-registration overstates this.
@@ -392,7 +392,7 @@ Please check the manuscript for these:
 - 64 randomized starts (seed 31), the same for every hand. O drags the coin 8.5–13 mm. Pad pressed at most 1.14 mm; nothing lost or over-pressed; the proximal pad never touches.
 - Result: ρ(E, Δ_contact) 0.55, permutation p 0.0098; ρ(E, Δ_skel) −0.48; R 2.2%, U 16.3%; noise floor 0.6%.
 - Honesty note: the short-drag version (experiment 30, 1.8–4.3 mm) was run first and failed judgement 2 (ρ 0.36, p 0.073). The long drag was a new configuration, pre-registered after it. Report both if the coin task is used.
-- Data: report/study3/data/drake_e30b_coin.json. Raw runs: report/study3/data/raw/runs_drake_coin.csv. Render (in progress): report/study3/figures/fingertip_coin.png.
+- Data: report/KiT/study3/data/drake_e30b_coin.json. Raw runs: report/KiT/study3/data/raw/runs_drake_coin.csv. Render (in progress): report/KiT/study3/figures/fingertip_coin.png.
 
 ## Study 3 trimmed (2026-11-24, user decision)
 
@@ -408,7 +408,7 @@ The manuscript should not cite these any more:
 - The fingertip dial is now the z-axis disk only (28z; 29z with randomized starts).
 - Drop the "rim dial agrees more weakly" sentence and the 27m "pad midpoint" sentence if they are in the text.
 
-Fig. 4(a): `report/study3/data/renders/render_hold{0,1,2}.png` are now the isometric power-grasp frames (palm up, seen from above), with the same file names. Re-run fig_study3.py and check the crop.
+Fig. 4(a): `report/KiT/study3/data/renders/render_hold{0,1,2}.png` are now the isometric power-grasp frames (palm up, seen from above), with the same file names. Re-run fig_study3.py and check the crop.
 
 
 ## Study 3: thumb–index pinch rotate (experiment 33, pre-registered 3ae7026; results fae4d3f; added to Study 3 2026-11-25 by user decision)
@@ -417,8 +417,8 @@ Fig. 4(a): `report/study3/data/renders/render_hold{0,1,2}.png` are now the isome
 - 64 randomized starts (seed 33), the same for every hand. On O, D is 1.3–4.5°, all positive. Every hand keeps both contacts (lost 0) and none is over-pressed (penetration at most 0.96 mm). Time step 0.25 ms.
 - Result: ρ(E, Δ_contact) 0.51, permutation p 0.016; ρ(E, Δ_skel) 0.16; R 1.7%, U 11.4%; noise floor 0.99% (75th percentile 1.94%).
 - Small-effect caveat (state it if the task is used). The soft thumb spring absorbs the index path difference. Over time, R − O stays within ±0.05° (median), and U − O peaks at +0.56° (μ 1.3) and +0.89° (μ 2.0), ending at +0.15° and +0.31°; O itself turns 4.1° and 6.6° (medians). Five hands, R among them, err below the noise floor's 75th percentile. The ordering holds, but the errors are small. A stiffer thumb would break the 1.5 mm penetration gate.
-- Data: report/study3/data/drake_e33_pinch.json (with the trajectory-deviation bands in `deviation`). Raw runs: report/study3/data/raw/runs_drake_pinch.csv. Renders: report/study3/data/renders/render_pinch{0,1,2}.png; strip report/study3/figures/fingertip_pinch.png. Log: docs/experimental/drake_pinch.md.
-- **Fig. 4 now has four columns** (2026-11-25): Power-grasp hold, Fingertip dial, Coin drag, **Pinch rotate**. The new column shows the render strip (report/study3/figures/fingertip_pinch.png), the deviation from O ("sphere turned, vs. O (deg)" against time from the sweep's start; R and U, median and quartiles, friction 1.3 and 2.0), and matching O (%) over every redesign (R 98%, U 89%). Data: report/study3/data/fig4_sync.json (`tasks.pinch`, `deviation.pinch`, `curves.pinch_*`), from paper-rss/figures/fig4_sync.py. Update the Fig. 4 caption and text for the fourth task, and keep the small-effect caveat above.
+- Data: report/KiT/study3/data/drake_e33_pinch.json (with the trajectory-deviation bands in `deviation`). Raw runs: report/KiT/study3/data/raw/runs_drake_pinch.csv. Renders: report/KiT/study3/data/renders/render_pinch{0,1,2}.png; strip report/KiT/study3/figures/fingertip_pinch.png. Log: docs/experimental/drake_pinch.md.
+- **Fig. 4 now has four columns** (2026-11-25): Power-grasp hold, Fingertip dial, Coin drag, **Pinch rotate**. The new column shows the render strip (report/KiT/study3/figures/fingertip_pinch.png), the deviation from O ("sphere turned, vs. O (deg)" against time from the sweep's start; R and U, median and quartiles, friction 1.3 and 2.0), and matching O (%) over every redesign (R 98%, U 89%). Data: report/KiT/study3/data/fig4_sync.json (`tasks.pinch`, `deviation.pinch`, `curves.pinch_*`), from paper-rss/figures/fig4_sync.py. Update the Fig. 4 caption and text for the fourth task, and keep the small-effect caveat above.
 
 ## Study 3 update (2026-11-25, user decisions): pad shape back in Table I, the pinch out, the block pivot in Fig. 4
 
@@ -427,10 +427,10 @@ Fig. 4(a): `report/study3/data/renders/render_hold{0,1,2}.png` are now the isome
   - Result: ρ(E, Δ_contact) 0.69, permutation p 0.0027 (16 hands); Δ_skel −0.22; E_R 54.5%, E_U 122.7%.
   - Table I signed bias: CoDe −43%, Conventional +70%. It is a new row in the pad-change section, with footnote d: Drake, placement by O's contact per shape.
   - Caveat: the shape's effect on O is small and changes sign across placements, so E is large for every redesign. The noise floor is 4.6%.
-  - Data: report/study3/data/drake_e34_shape.json; raw runs_drake_shape.csv.
+  - Data: report/KiT/study3/data/drake_e34_shape.json; raw runs_drake_shape.csv.
 - **Block pivot (experiment 35, pre-registered), Fig. 4's fourth column "Box pivot".** The fingertip drags the top of a spring-return block toward the palm and a stop holds its bottom edge, so it tips. It is non-prehensile, with an extrinsic contact.
   - Result: ρ(E, Δ_contact) 0.41, permutation p 0.04995 (weak: just under 0.05); Δ_skel −0.21; E_R 5.4%, E_U 22.2%; noise floor 0.5%.
-  - Data: report/study3/data/drake_e35_pivot.json; raw runs_drake_pivot.csv; renders render_pivot{0,1,2}.png and figures/fingertip_pivot.png.
+  - Data: report/KiT/study3/data/drake_e35_pivot.json; raw runs_drake_pivot.csv; renders render_pivot{0,1,2}.png and figures/fingertip_pivot.png.
 - **Manuscript, already updated in this round:**
   - abstract "four tasks";
   - Replications: the block pivot and the shape measurement;
@@ -440,10 +440,10 @@ Fig. 4(a): `report/study3/data/renders/render_hold{0,1,2}.png` are now the isome
 
 ## Study 3 update (2026-11-26, user decisions): five tasks, point and hydroelastic; the coin out
 
-- **Study 3's tasks are now five**, each holding under point and hydroelastic contact: power-grasp pull-out (21), grasp acquisition (23), hook pull (38, a drawer-handle bar hooked between the pads and pulled out of the hook), fingertip dial (28z/29z) and box pivot (35). The coin drag (30b) and every other extra task (33/33b, 36, 39–42) are out: report/experimental/study3_excluded.md. Drop any coin mention.
+- **Study 3's tasks are now five**, each holding under point and hydroelastic contact: power-grasp pull-out (21), grasp acquisition (23), hook pull (38, a drawer-handle bar hooked between the pads and pulled out of the hook), fingertip dial (28z/29z) and box pivot (35). The coin drag (30b) and every other extra task (33/33b, 36, 39–42) are out: report/KiT/experimental/study3_excluded.md. Drop any coin mention.
 - **Hydroelastic rule** (pre-registered, docs/experimental/drake_hydro.md): O's pad foundation (0.1 MPa over 3 mm) on every hand, 1 ms; dial and pivot on their first 32 randomized starts, paired with point contact on the same starts; the point penetration gate read as a 3.75 N pad-force gate.
 - **E_R / E_U, point; hydro:** pull-out 19.4 / 71.7%; 16.7 / 253.8% (ρ 0.67 → 0.86). Acquisition 21.3 / 74.1%; 15.8 / 65.9% (0.87; 0.85). Hook 28.6 / 150%; 42.5% / no pairs (0.65, 14 hands; 0.55, p 0.043, 11 hands). Dial, same 32 starts, 17.0 / 47.9%; 4.1 / 12.4% (0.69; 0.44, p 0.037). Pivot, same 32 starts, 5.2 / 20.3%; 4.8 / 18.2% (0.44; 0.42, p 0.043). All draws, point: dial 0.68 (29z) / 0.78 (28z), pivot 0.41 (p 0.04995).
 - **Hook under hydro, one-line caveat:** the force gate carried over from point contact removes every Conventional pair (hydro pad forces are 3–4× point's); the pre-registered 18-hand variant scoring failures as the largest error keeps the order (ρ 0.76, p 0.0002). A hydro-equivalent gate gives 0.69 (p 0.006) but is post hoc; do not cite it as a result.
-- **Fig. 4 (paper-rss/figures/fig_paper.py fig4, data fig4_sync.py):** five columns Power-grasp hold, Grasp acquisition, Hook pull, Fingertip dial, Box pivot; the three rows as before (deviation rows now over each task's E pairs); under each column the error E of CoDe and Conventional with point and hydro ("n/a" for the hook's Conventional under hydro). New strips report/study3/figures/grasp_acquisition.png (render_acquire.py, the hold's palm-up camera) and hook_pull.png (render_hook.py, a view along the handle).
+- **Fig. 4 (paper-rss/figures/fig_paper.py fig4, data fig4_sync.py):** five columns Power-grasp hold, Grasp acquisition, Hook pull, Fingertip dial, Box pivot; the three rows as before (deviation rows now over each task's E pairs); under each column the error E of CoDe and Conventional with point and hydro ("n/a" for the hook's Conventional under hydro). New strips report/KiT/study3/figures/grasp_acquisition.png (render_acquire.py, the hold's palm-up camera) and hook_pull.png (render_hook.py, a view along the handle).
 - **Manuscript, already updated in this round (manuscript commit after 8713b57):** abstract "five tasks"; Replications lists the four further tasks with both contact models; Fig. 4 caption (five tasks, the E rows, n/a); Results "Other simulators and tasks": a new paragraph on the five tasks under both contact models, the pivot as weakest, hydro shrinking the dial's errors, the hook's force-gate caveat, in-hand rolling. Table I is unchanged (it lists no tasks).
 - Record corrections in study3.md: experiment 23 holds 1 s (not 2 s), and a hand that loses the cylinder is counted apart, not scored as the largest error.

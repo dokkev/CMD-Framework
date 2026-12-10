@@ -9,7 +9,7 @@ trajectory), with outward normal n(q) = (-sin q, -cos q) and tangent t(q) = (cos
 turn against each other by q on any design, so at the same q two fingers' distal faces are parallel and
 differ only by dc(q) = c_X(q) - c_0(q): a normal offset n.dc (the face moves into or away from a held
 object) and a tangential offset t.dc (it slides along itself). No controller can remove these at the same
-q: the relative pose is one point of a curve fixed by the mechanism (problem_formulation proposition 4).
+q: the relative pose is one point of a curve fixed by the mechanism (report/KiT/study0/formulation.md, proposition 4).
 
 A cylinder of radius rho touching both faces has its centre at (x_c, -rho) with n(q0).(centre - c(q0)) =
 rho, so x_c = (rho + n_z rho + n.c) / n_x on the reference finger H0 at flexion q0. Held at that centre,

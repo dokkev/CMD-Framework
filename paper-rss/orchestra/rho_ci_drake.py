@@ -1,7 +1,7 @@
 import json, numpy as np
 from pathlib import Path
 from scipy.stats import spearmanr
-S3=Path('report/study3/data'); d=json.load(open(S3/'fig4_sync.json'))
+S3=Path('report/KiT/study3/data'); d=json.load(open(S3/'fig4_sync.json'))
 rng=np.random.default_rng(0)
 def boot(x,y,n=5000):
     x,y=np.array(x),np.array(y); r=[]

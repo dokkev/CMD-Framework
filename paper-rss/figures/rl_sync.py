@@ -15,7 +15,7 @@ on fewer seeds (MS: 20 and 21 only) lists its own under "hand_seeds".
 
 Hands: O, R (Pad-Pad), U (Coverage), SK (Skeleton, conv_e25), MRM (MO-Pad, CoDe in the paper), MS (Palm-Tip).
 
-    python3 paper-rss/figures/rl_sync.py  ->  report/study4/data/rl_transfer.json
+    python3 paper-rss/figures/rl_sync.py  ->  report/KiT/study4/data/rl_transfer.json
 """
 import json
 from pathlib import Path
@@ -81,7 +81,7 @@ def main():
             if len(have) < len(seeds):
                 hand_seeds[h] = [sd for sd, _ in have]
         out["tasks"][task] = {"seeds": seeds, "failed_seeds": failed, "O": o, "ratio": ratio, "hand_seeds": hand_seeds}
-    dest = ROOT / "report" / "study4" / "data" / "rl_transfer.json"
+    dest = ROOT / "report" / "KiT" / "study4" / "data" / "rl_transfer.json"
     dest.write_text(json.dumps(out, indent=1))
     for name, t in out["tasks"].items():
         print(name, "seeds", t["seeds"], "failed", t["failed_seeds"])

@@ -1,7 +1,7 @@
 # Idea (sparse)
 
-Source of truth: `paper-rss/SSoT/research-objective.md`, `paper-rss/SSoT/problem_formulation.md` (A.6),
-`report/study0/study0.md`. Scope of this paper: Studies 0–2 only (no learning results).
+Source of truth: `paper-rss/SSoT/research-objective.md`, `report/KiT/study0/formulation.md` (A.6),
+`report/KiT/study0/study0.md`. Scope of this paper: Studies 0–2 only (no learning results).
 
 ## Problem
 

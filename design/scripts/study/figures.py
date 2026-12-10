@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The studies' figures, from their saved results only.
 
-    python scripts/study/figures.py [--out report/figures/study]
+    python scripts/study/figures.py [--out report/KiT/figures/study]
 
 Reads ``output/study/study1_fixed_morphology`` (``assembly_results.csv``,
 ``references.csv``), ``output/study/study2_morphology_adaptation``
@@ -321,7 +321,7 @@ def before_after(best, study2: Path, out: Path, cases) -> None:
 
 def main(argv) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT.parent / "report/figures/study")  # report/ is at the monorepo root
+    parser.add_argument("--out", type=Path, default=ROOT.parent / "report/KiT/figures/study")  # report/ is at the monorepo root
     args = parser.parse_args(argv)
     study1_rows = read(STUDY1 / "assembly_results.csv")
     accommodation_maps(study1_rows, args.out)

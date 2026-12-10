@@ -42,4 +42,4 @@ for ax,q in zip(axs,(0,60,120)):
     ax.set_xlim(30,135); ax.set_ylim(40,-60) if q==120 else ax.set_ylim(30,-25)
 axs[0].legend(fontsize=7,loc="lower left")
 fig.suptitle("CoDe v1 index finger (x-z, hand frame; pads and object side up, dorsal down): which link the PIP servo turns")
-out="/home/dk/workspace/cmd_framework/report/stay_in_touch/figures/code_v1_kinematics.png"; fig.savefig(out,dpi=110,bbox_inches="tight"); print(out)
+out="/home/dk/workspace/cmd_framework/report/SiT/figures/code_v1_kinematics.png"; fig.savefig(out,dpi=110,bbox_inches="tight"); print(out)

@@ -1,7 +1,7 @@
 """Per-task Spearman rho of the RL task deviation |Y_H/Y_O - 1| (mean over training seeds 20 and 21, MJWarp, the
 original interface) against each 7 mm redesign's motion changes from O: Delta_prox, Delta_base, Delta_skel (max over
 q in [0, 120 deg], as fig1_paths.py) and Delta t (proximal face depth change). Existing evals only (rl_sync.score);
-the dial has 9 redesigns, rolling and cube 11. Writes report/study3/data/rl_task_rho.json.
+the dial has 9 redesigns, rolling and cube 11. Writes report/KiT/study3/data/rl_task_rho.json.
 
     cd sim/drake && uv run python ../../paper-rss/figures/rl_task_rho.py
 """
@@ -49,4 +49,4 @@ for task in ("walk", "relay", "cube"):
         x = [met[k][m] for k, _, _ in rows]
         r, pv = spearmanr(x, y); print(f"  rho(dev, {m:4s}) = {r:+.2f}  p={pv:.3f}")
         out["tasks"].setdefault(task, {"hands": {k: d for k, d, _ in rows}, "rho": {}})["rho"][m] = {"rho": float(r), "p": float(pv)}
-(ROOT / "report" / "study3" / "data" / "rl_task_rho.json").write_text(json.dumps(out, indent=1))
+(ROOT / "report" / "KiT" / "study3" / "data" / "rl_task_rho.json").write_text(json.dumps(out, indent=1))

@@ -1,6 +1,6 @@
 # Numbers audit: RSS 2027 manuscript vs repository data (2026-12-03)
 
-Manuscript: `/home/dk/workspace/ContactCentricDesign-RSS2027/sections/`. Abbreviations: S3 = `/home/dk/workspace/cmd_framework/report/study3/data/`, RO = `paper-rss/SSoT/research-objective.md`. Hand keys: C = CoDe (MO-Pad, `mrmid_free`/`MRM`), S = Skeleton (`conv_e25`/`SK`), U = Coverage.
+Manuscript: `/home/dk/workspace/ContactCentricDesign-RSS2027/sections/`. Abbreviations: S3 = `/home/dk/workspace/cmd_framework/report/KiT/study3/data/`, RO = `paper-rss/SSoT/research-objective.md`. Hand keys: C = CoDe (MO-Pad, `mrmid_free`/`MRM`), S = Skeleton (`conv_e25`/`SK`), U = Coverage.
 Table I was rebuilt from the JSON with the same code as `fig_paper.py:table()`, and every cell matches `table_robust.tex`. The Fig. 4 ρ values were recomputed with the `fig4()` code, the Study 1/2 values from the CSVs `fig3()` reads, and the Fig. 5 values from `rl_transfer.json`, `rl_drake_transfer.json` and `rl_task_rho.json`.
 
 ## Table
@@ -17,7 +17,7 @@ Table I was rebuilt from the JSON with the same code as `fig_paper.py:table()`, 
 | 2.4–14.6 pp, "all ten conditions where both are feasible" | 03:134-135 | summary.csv, c_pad_mean CFL − 2R-DD | 10 conditions (2R-DD infeasible at 150°/7, 9 mm); min 2.44 (90°/9 mm), max 14.56 (150°/5 mm) | OK |
 | "remote matches or exceeds CFL only at smaller flexion and thickness" | 03:132 | summary.csv, 2R-remote vs CFL | remote > CFL at 90° for all of 3/5/7/9 mm and at 120° for 3/5 mm | OK with note: at 90° it holds even at 9 mm |
 | "RCJ covers less than the CFL wherever feasible" | 03:133 | summary.csv | RCJ < CFL in all 11 feasible conditions | OK |
-| "RCJ's Δ_prox below the bound in most conditions" | 03:145 | report/study2/data/study2_redesign_eq9_summary.csv, change_at_most_c_pad_mm vs 90·fixed_axis_change | below in 7 of 8 feasible (above only at 90°/5 mm: 3.04 vs 2.83) | OK |
+| "RCJ's Δ_prox below the bound in most conditions" | 03:145 | report/KiT/study2/data/study2_redesign_eq9_summary.csv, change_at_most_c_pad_mm vs 90·fixed_axis_change | below in 7 of 8 feasible (above only at 90°/5 mm: 3.04 vs 2.83) | OK |
 | "CFL lowest Δ_prox in all nine redesign conditions" | 03:145-146 | same CSV, 3 q_req × 5/7/9 mm | CFL lowest in all 9 | OK |
 | 3 mm (O's interface); 5, 7, 9 mm at q_req=120° | 04:13-15 | isaac_dose_A_all.json hands[*].thickness_mm | 5, 7, 9 | OK |
 | Δ_prox "from 0.4 to 5.5 mm" (correlation set) | 04:17-18 | isaac_dose_A_all / fig4_sync.json tasks[*].hands[*].d_contact; isaac_dose_E_all | min 0.35 (`h3to5_hr`); max 5.08 (`h3to9_d5_minDs_s0`, MJWarp friction set) or 5.40 (`d5p5_s0`, Drake acquire/dial/pivot and MJWarp touch set) | **MISMATCH** (upper end) |
@@ -25,7 +25,7 @@ Table I was rebuilt from the JSON with the same code as `fig_paper.py:table()`, 
 | E ≤ 6% (O under a perturbed command) | 04:28 | RO R3 (noise floor 0.05° command change): ≤1.24% Drake point, ≤5.8% Drake hydro (acquisition), 4.6% shape, 2.4% soft pads; MJWarp 2.2% | max 5.8% | OK (no noise run for the FEM pad, per RO) |
 | ρ, *p<0.05 (Fig. 4 caption: "over the correlation set's 7 mm members", "every 7 mm redesign") | 04:52-53 | fig_paper.py fig4 uses every hand in fig4_sync.json tasks[key].hands except C, S | grey points include 5 and 9 mm hands (`h3to5_*`, `h3to9_*`: 8 of 16–18) | **MISMATCH** (wording; see list) |
 | "not significantly in the pivot and the hydroelastic dial" | 04:83 | fig4 recomputation (two-sided spearmanr, 16–18 hands) | pull 0.67* / 0.86*; acquire 0.87* / 0.85*; dial 0.69* / 0.44 (p 0.068); pivot 0.44 (p 0.068) / 0.42 (p 0.082) | OK for the plotted set |
-| five training seeds (Fig. 5) | 04:65 | report/study4/data/rl_transfer.json ratio[MRM/SK/U] and rl_drake_transfer.json | 5 seeds per hand, task and simulator | OK |
+| five training seeds (Fig. 5) | 04:65 | report/KiT/study4/data/rl_transfer.json ratio[MRM/SK/U] and rl_drake_transfer.json | 5 seeds per hand, task and simulator | OK |
 | ρ, n = 9–11 (Fig. 5) | 04:66 | S3/rl_task_rho.json tasks.{walk,relay,cube}.hands | 11, 9, 11 | OK |
 | −41% (O) | 04:73 | S3/isaac_conclusion_study3.json outside.mrmid_free.true_change_pct; hands.U.true_change_pct | −41.38; −41.10 | OK (soft pad 2.5×3/h kN/m, conclusion_analysis.py) |
 | −39% (CoDe) | 04:73 | same, outside.mrmid_free.measured_change_pct | −39.31 | OK |
@@ -41,7 +41,7 @@ Table I was rebuilt from the JSON with the same code as `fig_paper.py:table()`, 
 | 38% at 9 mm | 04:84; 05_conclusion:11 | same table, MO-Pad 9 mm | 38.1% (48 pairs) | OK (doc only) |
 | 2–10% (oracle) | 04:89 | table_signed.json protocols.force.{C,S,U}.E | 1.97, 10.0, 6.84 | OK |
 | "lowest median distortion across interface properties, contact models and commands" without force feedback | 04:97-98 | Table I non-oracle rows + protocols["contact setpoint"] (C 8.3, S 33.3, U 25.9) | C lowest in every row | OK |
-| 5° past detected contact | 04:101 | report/study3/study3.md:52 (condition E: q_touch at 0.05 N, then +5°) | 5° | OK |
+| 5° past detected contact | 04:101 | report/KiT/study3/study3.md:52 (condition E: q_touch at 0.05 N, then +5°) | 5° | OK |
 | 14–20% (touch) | 04:102; table_robust:28 | table_signed.json protocols.touch | C 14.12, S 15.76, U 20.0 | OK |
 | ρ = 0.88 (touch, Δ_skel) | 04:103 | S3/isaac_dose_E_all.json tests.rho_E_Ds | 0.878 (n=18) | OK (n not stated; 18 hands incl. d4p5/d5p5) |
 | partial ρ = 0.68 (Δ_MCP, palm-fixed) | 04:107 | docs/experimental/pr_mr.md:265-268; study3.md:152; RO R3.1 | 0.68 (p < 1e-4, 29 hands, pivot, Drake point, anchor f1) | OK with note: this is the pivot only. In the dial y, Δ_MCP's partial is 0.71 but Δ_skel's is 0.72 too. |
@@ -98,5 +98,5 @@ Minor notes, not mismatches:
 
 - Table I Δ_MCP for Coverage is 4.26, hard-coded in fig_paper.py. anchor_f1/rl_task_rho gives 4.22 (4.2) for the same hand.
 - The "p < 0.001" at 04:81 comes from the plain-ρ permutation test, not from the partial ρ it is attached to. The partial would also be < 0.001.
-- 4% (5 mm) and 38% (9 mm) exist only in docs/experimental/pr_mr.md, with no data JSON in report/study3/data. memory "paper data in report" requires paper inputs in report/studyN/data.
+- 4% (5 mm) and 38% (9 mm) exist only in docs/experimental/pr_mr.md, with no data JSON in report/KiT/study3/data. memory "paper data in report" requires paper inputs in report/studyN/data.
 - Partial ρ 0.68 is from the pivot only, over 29 hands, with the object anchored to the palm (f1).

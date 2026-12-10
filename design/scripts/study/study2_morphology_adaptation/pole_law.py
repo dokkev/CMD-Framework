@@ -24,7 +24,7 @@ a required flexion, A.6.2), with no search:
 
 Writes ``output/study/study2_pole_law/designs.csv``, ``poles.csv``, ``changes.csv`` (Study 2)
 and ``fixed_finger.csv``, and
-``report/study2/figures/study2_pole_law_<tag>.png``.
+``report/KiT/study2/figures/study2_pole_law_<tag>.png``.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ from core.optimization.analysis.contact_kinematics import tip_path  # noqa: E402
 from core.optimization.mechanism import mechanism, read_config_file  # noqa: E402
 from visualize.style import COLORS, GRID, INK, MARKERS, use  # noqa: E402
 
-FIGURES = REPOSITORY_ROOT.parent / "report" / "study2" / "figures"
+FIGURES = REPOSITORY_ROOT.parent / "report" / "KiT" / "study2" / "figures"
 OUTPUT = REPOSITORY_ROOT / "output" / "study" / "study2_pole_law"
 NAMES = {"cfl": "CFL", "2r_remote": "2R-remote", "2r_dd": "2R-DD", "rcj": "RCJ", "cfl_ideal": "CFL ideal*",
          "rcj_ideal": "RCJ ideal*"}

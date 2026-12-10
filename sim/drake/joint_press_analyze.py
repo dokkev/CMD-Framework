@@ -9,7 +9,7 @@ Per condition (variant, q, object, placement, force) and simulator, against the 
 - mismatch: the outcome differs from FEM's (contact with the housing yes/no, or lost yes/no), or d_angle > 10 deg.
 Each design is compared with the FEM pad of the same design and material.
 
-    uv run python joint_press_analyze.py [--out ../../report/stay_in_touch/data/joint_press_gap.json]
+    uv run python joint_press_analyze.py [--out ../../report/SiT/data/joint_press_gap.json]
 """
 from __future__ import annotations
 

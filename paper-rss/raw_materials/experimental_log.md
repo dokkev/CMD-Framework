@@ -5,9 +5,9 @@
 All numbers copied from the reports below; the reports cite the run outputs under
 `design/output/study/` (not tracked). Re-check against them before submission.
 
-- Study 0: `report/study0/study0.md`, `report/study2/study2.md`, `report/study0/study0.md`
-- Study 1: `report/study1/study1.md`, `report/study1/study1.md`
-- Study 2: `report/study2/study2.md`
+- Study 0: `report/KiT/study0/study0.md`, `report/KiT/study2/study2.md`, `report/KiT/study0/study0.md`
+- Study 1: `report/KiT/study1/study1.md`, `report/KiT/study1/study1.md`
+- Study 2: `report/KiT/study2/study2.md`
 
 ## Common setup
 
@@ -144,4 +144,4 @@ Readings:
 
 | File | Content |
 |---|---|
-| `report/figures/formulation_study.png` | study formulation sketch |
+| `report/KiT/figures/formulation_study.png` | study formulation sketch |

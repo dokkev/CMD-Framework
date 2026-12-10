@@ -1,6 +1,6 @@
 # CoDe prototype: 단일 목적, 휘는 bar, AB′–servo 충돌 (2026-12-06)
 
-**Track: prototype optimization** (`design/scripts/optimize/prototype/`). Study·research와 섞지 않는다(repository README, "Two optimizations: prototype and study"). 이전 결과(`report/code_prototype_2026-11-19.md`, C̄ 0.720 / MA 0.448)는 pivot 지름, bar 모델, 충돌 규칙이 달라 숫자를 바로 비교하지 않는다.
+**Track: prototype optimization** (`design/scripts/optimize/prototype/`). Study·research와 섞지 않는다(repository README, "Two optimizations: prototype and study"). 이전 결과(`report/KiT/code_prototype_2026-11-19.md`, C̄ 0.720 / MA 0.448)는 pivot 지름, bar 모델, 충돌 규칙이 달라 숫자를 바로 비교하지 않는다.
 
 ## 1. 바뀐 설정
 

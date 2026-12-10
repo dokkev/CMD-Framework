@@ -100,7 +100,7 @@ def main():
         'not_found is search-budget/domain dependent. Pilot costs need not be monotone. In addition, endpoint-only face usability',
         'means feasible sets at different required ROMs are not guaranteed nested, even though collision-free reach requirements are nested.',
         'No physical torque, buildability, 3D accessibility or learning performance was measured.', '']
-    (ROOT.parent / 'report/study2_rom_conditioned_2026-11-09.md').write_text('\n'.join(lines))
+    (ROOT.parent / 'report/KiT/study2_rom_conditioned_2026-11-09.md').write_text('\n'.join(lines))
     inputs = {name: hashlib.sha256((OUT / name).read_bytes()).hexdigest() for name in ['manifest.json','baseline_best.csv','interface_best.csv']}
     analysis_source = OUT / 'analysis_source'
     analysis_source.mkdir(exist_ok=True)

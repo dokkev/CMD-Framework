@@ -1,7 +1,7 @@
 # Drake FEM pad로 본 pull-out의 effect distortion (e21fem)
 
 2026-12-02. 코드 `sim/drake/two_pad_fem.py`, 로그 `sim/drake/logs/dk_<hand>_mu<mu>_fem-e21fem_r<rho>.json`,
-데이터 `report/study3/data/drake_fem_pad.json`.
+데이터 `report/KiT/study3/data/drake_fem_pad.json`.
 
 ## 결론 먼저
 

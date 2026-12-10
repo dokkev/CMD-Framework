@@ -9,7 +9,7 @@ ROM and the fold rule are the same, and links through a pad block count as route
 an idealized comparison condition: no link geometry was designed or checked for it.
 
 Writes ``faceoff_counts.csv`` and ``faceoff_changes.csv`` to the OFF run's folder and
-``report/figures/study1_faceoff/study1_faceoff.png``. Stops if any assembly feasible ON fails OFF
+``report/KiT/figures/study1_faceoff/study1_faceoff.png``. Stops if any assembly feasible ON fails OFF
 (F_ON must be a subset of F_OFF).
 """
 
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[4]
 DESIGN = ROOT / "design"
 ON = DESIGN / "output/study/study1_fixed_morphology_tilt_sweep"
 OFF = DESIGN / "output/study/study1_fixed_morphology_tilt_sweep_faceoff"
-FIGURES = ROOT / "report/figures/study1_faceoff"
+FIGURES = ROOT / "report/KiT/figures/study1_faceoff"
 FLEXIONS = (90.0, 120.0, 150.0)
 # The comparison set: each architecture's physical actuations at the nominal CoDe tilt, then the bound.
 REFERENCES = [

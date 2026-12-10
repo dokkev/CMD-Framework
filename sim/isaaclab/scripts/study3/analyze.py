@@ -6,7 +6,7 @@
     uv run python scripts/study3/analyze.py [--eval_root logs/study3_pilot/eval]
 
 Reads every training run with a ``study3_manifest.json`` (smoke runs excluded) and every evaluation summary,
-and writes, under ``report/study3/``:
+and writes, under ``report/KiT/study3/``:
 
 - ``figures/study3_learning_curves.png``: success rate, episode length and reward against environment
   transitions, per variant and seed;
@@ -40,7 +40,7 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
 
-REPORT = common.REPO_ROOT / "report" / "study3"
+REPORT = common.REPO_ROOT / "report" / "KiT" / "study3"
 COLORS = {"flat": "#2a78d6", "crowned": "#eb6834"}
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 VARIANTS = ("flat", "crowned")

@@ -2,8 +2,8 @@
 interface (friction 1.3), median over placements of |Y_H - Y_O| / |Y_O|, for the three named 7 mm redesigns in the
 four Drake tasks, point and hydroelastic contact. Same pairs and gates as the effect error E (fig4_sync.py's pair functions, repeated
 here with the outcomes kept); dial and pivot on the first 32 randomized draws, as Table II's E. The effect error
-recomputed from these pairs is asserted against report/study3/data/fig4_sync.json. Writes
-report/study3/data/outcome_dev.json.
+recomputed from these pairs is asserted against report/KiT/study3/data/fig4_sync.json. Writes
+report/KiT/study3/data/outcome_dev.json.
 
     cd sim/drake && uv run python ../../paper-rss/figures/outcome_dev.py
 """
@@ -19,7 +19,7 @@ import analyze as A  # noqa: E402
 import analyze_roll as AR  # noqa: E402
 import box_pivot as BP  # noqa: E402
 
-S3 = ROOT / "report" / "study3" / "data"
+S3 = ROOT / "report" / "KiT" / "study3" / "data"
 MU = (1.3, 2.0)
 NAME = {"U": "U", "S": "conv_e25", "C": "mrmid_free"}
 

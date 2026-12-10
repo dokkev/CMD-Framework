@@ -22,7 +22,7 @@ Panels (b)-(d) below were (a), (b), (d) before 2026-11-23.
     degrees, replaced experiment 24's 5-10 degree dial on 2026-11-23). In-hand rolling (experiment 22, which
     failed its test) is left out of the figure; the paper states it as a limitation.
 Legends give Spearman rho(E, Delta_contact) and its exact or Monte Carlo one-sided permutation p (sim/drake/analyze.py).
-Experiments 21-26: report/study3/study3.md.
+Experiments 21-26: report/KiT/study3/study3.md.
 """
 import json
 import sys
@@ -34,7 +34,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "report" / "study3" / "data"  # paper data, committed (copied from sim/*/logs)
+DATA = ROOT / "report" / "KiT" / "study3" / "data"  # paper data, committed (copied from sim/*/logs)
 sys.path.insert(0, str(ROOT / "sim" / "drake"))
 from analyze import spearman_perm  # noqa: E402
 

@@ -24,7 +24,7 @@ Logs: logs/dk_<hand>_mu<mu>_fem-<tag>_r<rho>.json, loadable by analyze.load_drak
     uv run python two_pad_fem.py --hand O --mu 1.3 2.0 --radius_mm 15 20 --min_q0 70 --tag e21fem
     uv run python two_pad_fem.py --hand mrmid_free conv_e25 U --mu 1.3 2.0 --radius_mm 15 20 --min_q0 70 \
         --tag e21fem --pairable_only
-    uv run python two_pad_fem.py --tag e21fem --analyze ../../report/study3/data/drake_fem_pad.json
+    uv run python two_pad_fem.py --tag e21fem --analyze ../../report/KiT/study3/data/drake_fem_pad.json
 """
 from __future__ import annotations
 

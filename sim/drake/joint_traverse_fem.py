@@ -1,7 +1,7 @@
 """Stay in Touch: joint traverse (5 N) against the FEM pad: path deviation |z - z_FEM| over the joint, rigid overlap
 beyond FEM's, and the peak vertical speed of the object.
 
-    uv run python joint_traverse_fem.py ../../report/stay_in_touch/data/joint_traverse_fem.json
+    uv run python joint_traverse_fem.py ../../report/SiT/data/joint_traverse_fem.json
 """
 import sys, json, numpy as np
 from collections import defaultdict

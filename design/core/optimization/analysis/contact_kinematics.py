@@ -70,7 +70,7 @@ def path_change(path, reference, scale_mm: float) -> float:
 
 def anchored(path, reference):
     """``path`` moved so that it starts where ``reference`` does: what is left of the difference of two contact paths
-    is the change of the contact Jacobian (the integral term of Delta_contact, problem_formulation.md), for fingers
+    is the change of the contact Jacobian (the integral term of Delta_contact, report/KiT/study0/formulation.md), for fingers
     whose extended poses differ (another finger length)."""
 
     if path is None or reference is None or len(path) == 0:

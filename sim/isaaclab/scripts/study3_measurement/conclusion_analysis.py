@@ -1,7 +1,7 @@
 # Copyright (c) 2026, CoDe Hand.
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Study 4 (problem_formulation A.6.5): does a redesign change an interface study's conclusion?
+"""Study 4 (report/KiT/study3/formulation.md A.6.5): does a redesign change an interface study's conclusion?
 
     python3 scripts/study3_measurement/conclusion_analysis.py [--set study3|grid]
 

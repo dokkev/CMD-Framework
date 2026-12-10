@@ -134,7 +134,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=HERE / "logs" / "e22_posthoc.json")
     args = ap.parse_args()
     scored = {x["hand"]: x for x in json.loads(
-        (HERE.parents[1] / "report" / "study3" / "data" / "drake_e22_point.json").read_text())}
+        (HERE.parents[1] / "report" / "KiT" / "study3" / "data" / "drake_e22_point.json").read_text())}
     o = Hand("O")
     rows, o_pairs = [], {}
     for hand in DESIGN:

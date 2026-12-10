@@ -266,7 +266,7 @@ def run(path: Path, resume: bool = False, only_architectures=None, only_flexions
                 shared.write_csv(out / "summary.csv", summary)
                 shared.write_csv(out / "profiles.csv", profiles)
     (out / "manifest.json").write_text(json.dumps({
-        "config": str(path), "formulation": "problem_formulation.md A.6.3 (2026-11-20: contact-centric redesign)",
+        "config": str(path), "formulation": "report/KiT/study2/formulation.md A.6.3 (2026-11-20: contact-centric redesign)",
         "redesign": settings, "objective": objective, "free_heights": ranges if heights else None,
         "near_c_pad": NEAR_C_PAD, "skipped": skipped, **shared.git_commit(out)}, indent=2))
     return out
