@@ -30,6 +30,7 @@ DT = 1e-3
 K_T, D_N, D_T, MASS = 1.0e4, 20.0, 40.0, 0.03
 PAD_K = 1.0e4  # N/m: the training pads' effective stiffness in MJWarp (0.59 mm at 5 N, relaxation), so only the rigid parts differ
 RIGID_K = 1e7
+DEBUG = bool(__import__('os').environ.get('JOINT_TASK_DEBUG'))
 # the moving bodies are held like servo-driven links (Isaac Lab's XM335: K_q 5 N m/rad, D_q 0.08 N m s/rad, armature
 # 0.0031 kg m^2), reflected to a 20 mm lever for translation; the commanded motion is joint_kin's (velocity fed forward)
 LEVER = 0.02
@@ -123,7 +124,7 @@ def run(task):
     plant.AddJointActuator("push", jn)
     if obj == "sphere":
         shape, Xg = Sphere(J.OBJECTS[obj] * MM), RigidTransform()
-    elif obj == "cylinder":
+    elif obj in ("cylinder", "bar"):
         shape, Xg = Cylinder(J.OBJECTS[obj] * MM, 0.04), RigidTransform(RotationMatrix.MakeXRotation(math.pi / 2))
     else:
         s = J.OBJECTS[obj] * MM
@@ -141,7 +142,7 @@ def run(task):
     jn.set_translation(pc, z0 * MM)
 
     def hand_des(t):
-        st = K.body_state(design, t)
+        st = K.body_state(design, t, scen=scen)
         pos, vel = [], []
         for n in order:
             p, v = st[n]
@@ -157,7 +158,8 @@ def run(task):
         jr.set_angle(pc, val[2])
     hport = plant.get_desired_state_input_port(hand)
     oport = plant.get_desired_state_input_port(objm)
-    plant.get_actuation_input_port(objm).FixValue(pc, [0.0, -force])
+    aport = plant.get_actuation_input_port(objm)
+    aport.FixValue(pc, [0.0, K.fz_of_t(0.0, force, scen)])
     plant.get_actuation_input_port(hand).FixValue(pc, np.zeros(3 * len(order)))
     insp = sg.model_inspector()
     rigid = {n for n, k, _, _ in K.parts(design) if k == "rigid"}
@@ -165,9 +167,10 @@ def run(task):
     traj = []
     try:
         t = 0.0
-        while t < K.T_END - 1e-9:
+        while t < K.t_end(scen) - 1e-9:
             t = round(t + DT, 6)
             pos, vel = hand_des(t)
+            aport.FixValue(pc, [0.0, K.fz_of_t(t, force, scen)])
             hport.FixValue(pc, pos + vel)
             r, rd = K.rest_of_t(design, scen, t)
             oport.FixValue(pc, [r * MM, 0.0, rd * MM, 0.0])
@@ -181,11 +184,15 @@ def run(task):
                     if {insp.GetName(pp.id_A).split("::")[-1], insp.GetName(pp.id_B).split("::")[-1]} & rigid:
                         fr += float(np.linalg.norm(info.contact_force()))
                         rd = max(rd, float(pp.depth) / MM)
+                        if pp.depth > 5e-4 and DEBUG:
+                            print("DBG", round(t, 3), insp.GetName(pp.id_A), insp.GetName(pp.id_B), "depth mm",
+                                  round(pp.depth / MM, 3), "F", np.round(info.contact_force(), 3), "n", np.round(pp.nhat_BA_W, 3),
+                                  "p", np.round(info.contact_point() / MM, 2), flush=True)
                 xq, zq = jt.get_translation(pc), jn.get_translation(pc)
                 v = plant.GetVelocities(pc, objm)
                 bp = [v_ for bn in order for v_ in (joints[bn][0].get_translation(pc) / MM, joints[bn][1].get_translation(pc) / MM,
                                                     -joints[bn][2].get_angle(pc))]
-                traj.append((t, K.q_of_t(t)[0], r, xq / MM, zq / MM, -K_T * (xq - r * MM), fr, float(np.abs(v).max()), rd,
+                traj.append((t, K.q_of_t(t, scen)[0], r, xq / MM, zq / MM, -K_T * (xq - r * MM), fr, float(np.abs(v).max()), rd,
                              *bp))
         out["bodies"] = order
         out["traj"] = np.round(np.array(traj), 5).tolist()

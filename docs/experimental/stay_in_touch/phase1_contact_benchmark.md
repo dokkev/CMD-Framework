@@ -361,3 +361,77 @@ Figure: `report/stay_in_touch/figures/joint_final.png`. Data: `report/stay_in_to
   removes exposed rigid parts. It does not remove the relaxation through a pad under high load (H1'').
 - **Path deviation from Drake** (median / p90 of the per-run maximum) does not favour the continuous pad:
   knuckle 1.3 / 3.8, rev 2.3 / 8.2, cfl 3.6 / 4.5, cfl_cont 3.4 / 4.0 mm. Pad overlap under the pinch dominates it.
+
+## 13. The full hand: where hand O exposes rigid structure at the PIP, and a continuous cover for it (2026-12-09)
+
+**Model.** `sim/drake/hand_section.py` builds the index finger of hand O (`design/output/sim/study3/hands/cfl_q120_h3to7_h0.json`) as a planar section:
+- The pads are the description's boxes.
+- The rigid parts are its capsules: the proximal and distal bones, and the four-bar's driver and servo links (the bars).
+- Each body is posed at any PIP flexion from the description's four-bar table.
+
+**Test.** A disk of radius r approaches the crease along the bisector of the two pads' normals. The approach lines are offset −20 to +20 mm across. For each line we record whether the disk touches a rigid part first.
+
+| q (deg) | r 3 mm | r 5 mm | r 10 mm |
+|---|---|---|---|
+| 0 | 14% (bars) | 4% (servo link) | 0 |
+| 30, 60 | 0 | 0 | 0 |
+| 90 | 16% (bars) | 10% (bars) | 0 |
+| 105 | 26% | 19% | 4% |
+| 120 | 28% | 20% | 4% |
+
+**Findings.**
+- Hand O exposes its four-bar in two places:
+  - In extension, small objects pass through the 11.4 mm pad gap to the bars 9–14 mm below.
+  - From 90° flexion on, the bars come out of the pads' envelope at the fold. This is the audit's link intrusion at 100–116° (H1').
+- The gap closes by 60° (about 1.5 mm), so mid-flexion is safe.
+- A bridge in the pads' plane fixes the extension case but not the fold:
+  - Boxes extending the proximal pad forward and the distal pad backward, 6 + 6 mm, flat.
+  - The fold needs the bars themselves covered.
+- **Hand OC = O + bridge (6 + 6 mm) + 2 mm elastomer sleeves on the bars.** No disk of r ≥ 5 mm meets rigid structure first at any q. For r 3 mm, 1% of lines do at 120° (the distal bone).
+
+**Rigid-simulator form.**
+- The two bridge boxes sit on different phalanges. They overlap and slide past each other under the pad faces as the finger flexes:
+  - From 2° on, they would intersect each other and the opposite pad.
+  - So OC filters proximal-distal collisions. The pads themselves never meet between −10 and 120°.
+- A bridge corner sticks out of the opposite pad's face by at most 0.77 mm, at 120°.
+
+**Asset.**
+- `sim/isaaclab/scripts/stay_in_touch/make_cover_hand.py` writes the OC description. New boxes end in `_pad`, so they take pad friction and the pad contact class.
+- The task's pad profile stays on the six original pads only.
+- OC is registered as hand key "OC", with the tasks `CoDe-Finger-Walk-OC` and its `-Eval`.
+- A walk policy on OC is training under O's seed-20 protocol (`scripts/stay_in_touch/run_walk_cover.sh`), followed by the same penetration audit as O's.
+
+## 14. Object-level count of unrealistic contacts; wrap and hook; pad thickness; covered bars (2026-12-09)
+
+**Metric (replaces §12's time share).** For each run, the object either has or has not overlapped a rigid part by more than 0.1 mm (`joint_task_analyze.py`, `object_level`). An event is one contiguous stretch of such overlap, and its depth is the deepest overlap within it. A time share rewards brief, deep intrusions and penalises long, shallow ones; counting per object does not.
+
+**Conditions added.**
+- **Wrap:** the finger closes to 90° on an object held at the quarter or the middle point.
+- **Hook:** the finger closes to 75° around a bar (R 5 mm) or a cylinder; the set point then drags it 8 mm towards the distal pad.
+- **Pad thickness:** 2 mm pads (`JOINT_PAD_T_MM`).
+- **`cfl_cover`:** `cfl_cont` plus 2 mm elastomer sleeves on the bar and the pin housings, the section version of hand OC.
+- **`rev`** gets a clevis under the housing. A planar section has no sides, so a bar would otherwise slip below the joint.
+
+**The Drake reference holds only for spheres and edge-down cubes.** A Drake cylinder lying parallel to a box edge (a line contact) reports a normal that does not separate the bodies, so the overlap persists: 0.5–0.8 mm at 3 N, the same at 1e7 and 1e9 N/m. Static presses on tilted boxes give 5 µm. This is the edge-normal problem (M2) inside the reference itself. Drake's nonzero rows below are all cylinders and bars. With spheres the reference is 0 in every task and design.
+
+**MJWarp, share of runs with an unrealistic rigid contact | events per run | event depth p90.**
+
+| design | squeeze / sweep, 4 mm pads | 2 mm pads | wrap + hook |
+|---|---|---|---|
+| pad-rigid-pad (`rev_knuckle`) | 75% \| 3.0 \| 2.4 mm | 75% \| 4.2 \| 2.4 | 100% \| 10.5 \| 2.5 |
+| pad-void-pad (`rev`) | 46% \| 3.3 \| 2.4 | 50% \| 4.1 \| 2.4 | 81% \| 10.8 \| 2.6 |
+| pad-void-pad (`cfl`) | 88% \| 6.5 \| 2.9 | 96% \| 8.2 \| 2.8 | 100% \| 17.1 \| 3.0 |
+| pad-pad-pad (`cfl_cont`) | 46% \| 3.2 \| 2.1 | 83% \| 4.4 \| 2.0 | 100% \| 16.0 \| 3.0 |
+| pad-pad-pad + covered bars (`cfl_cover`) | 46% \| **1.3** \| **1.0** | – | 100% \| **8.0** \| **1.9** |
+
+Drake reference, spheres: 0 for every design and task.
+
+**What this changes.**
+- **Per object, the continuous pad is not a cure.**
+  - In squeeze and sweep it ties the plain revolute (46%) and beats the knuckle (75%) and the discrete CFL (88%).
+  - With 2 mm pads it rises to 83%.
+  - At 75–90° (wrap, hook) every design reaches rigid parts in every run.
+- The remaining contacts go through the pad or bridge under pinch loads: MuJoCo's relaxation (§7) lets the object sink through a few millimetres of elastomer. They are not exposures. In the crease-approach geometry `cfl_cont` exposes nothing at any q.
+- **Covering the bars halves the events and the depth** (1.3 vs 3.2 events per run; p90 1.0 vs 2.1 mm). It cannot lower the share of runs: any pinch still reaches some rigid part through 2–4 mm of material.
+- **The defensible claim:** a continuous, enveloping pad turns the training simulator's unrealistic contacts from exposed rigid contacts (direct hits, deepest, most frequent with a knuckle) into through-pad overshoots. These are shallower and fewer, and they scale with the elastomer thickness.
+- **What would cure the through-pad overshoots:** thicker cover or MuJoCo contact tuning (stiffer solimp on the cover only, §9). No geometry change alone does it.

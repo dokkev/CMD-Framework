@@ -24,6 +24,23 @@ ISAAC = Path(__file__).resolve().parent.parent / "isaaclab" / "logs" / "stay_in_
 OFF = 9  # first body-pose column in both logs
 
 
+THRESH = 0.1  # mm: an overlap with a rigid part deeper than this counts
+
+
+def _events(rig):
+    """Contiguous stretches of rigid overlap > THRESH: their deepest overlap each (mm)."""
+    out, cur = [], 0.0
+    for v in rig:
+        if v > THRESH:
+            cur = max(cur, v)
+        elif cur > 0:
+            out.append(cur)
+            cur = 0.0
+    if cur > 0:
+        out.append(cur)
+    return out
+
+
 def evaluate(r):
     a = np.array(r["traj"])
     names = r["bodies"]
@@ -42,9 +59,13 @@ def evaluate(r):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--tag", default="", help="log suffix of a condition, e.g. _t2 (pad thickness 2 mm; run with the "
+                                                "same JOINT_PAD_T_MM)")
     args = ap.parse_args()
-    runs = {"drake": json.loads(Path("logs/joint_task_drake.json").read_text()),
-            "mjwarp": json.loads((ISAAC / "mjw_joint_task.json").read_text())}
+    mj = sorted(ISAAC.glob(f"mjw_joint_task{args.tag}_*.json")) if args.tag else []
+    mj = mj or sorted(ISAAC.glob(f"mjw_joint_task{args.tag}.json")) + sorted(ISAAC.glob(f"mjw_joint_task{args.tag}_cover.json"))
+    runs = {"drake": json.loads(Path(f"logs/joint_task_drake{args.tag}.json").read_text()),
+            "mjwarp": [r for f in mj for r in json.loads(f.read_text())]}
     ev = {}
     for sim, rows in runs.items():
         for r in rows:
@@ -60,7 +81,9 @@ def main() -> int:
             out["|".join(map(str, (sim, *key)))] = {"error": e["error"]}
             continue
         a = e["a"]
-        rec = {"rigid_max": float(e["rigid"].max()), "link_max": float(e["link"].max()),
+        ev_ = _events(e["rigid"])
+        rec = {"events": len(ev_), "event_depths": [float(x) for x in ev_], "any": bool(len(ev_) > 0),
+               "rigid_max": float(e["rigid"].max()), "link_max": float(e["link"].max()),
                "joint_max": float(e["joint"].max()), "rigid_share": float(np.mean(e["rigid"] > 0.1)),
                "pad_max": float(e["pad"].max()), "vmax": float(a[:, 7].max()), "fx_max_over_F": float(np.abs(a[:, 5]).max() / key[3]),
                "escaped": bool(a[:, 4].min() < -20.0)}
@@ -71,12 +94,34 @@ def main() -> int:
             zi = np.interp(da[:, 0], a[:, 0], a[:, 4])
             rec["path_dev_max"] = float(np.max(np.hypot(xi - da[:, 3], zi - da[:, 4])))
         out["|".join(map(str, (sim, *key)))] = rec
+    # object-level: per run, did the object meet a rigid part (> THRESH)? events per run, event depth
+    print(f"per object run: share of runs with an unrealistic rigid contact | events per run | event depth p50/p90 (mm)")
+    objs = sorted({k.split("|")[2] for k in out})
+    designs = [d for d in ("rev", "rev_knuckle", "cfl", "cfl_cont", "cfl_cover") if any(f"|{d}|" in k for k in out)]
+    obj_summ = {}
+    for sim in ("drake", "mjwarp"):
+        for des in designs:
+            R = [v for k, v in out.items() if k.startswith(f"{sim}|{des}|") and "error" not in v]
+            if not R:
+                continue
+            dep = [x for v in R for x in v["event_depths"]]
+            per_obj = {o: np.mean([v["any"] for k, v in out.items() if k.startswith(f"{sim}|{des}|{o}|")
+                                   and "error" not in v]) for o in objs}
+            obj_summ[f"{sim}|{des}"] = {"runs_with_contact": float(np.mean([v["any"] for v in R])),
+                                        "events_per_run": float(np.mean([v["events"] for v in R])),
+                                        "event_depth_p50": float(np.median(dep)) if dep else 0.0,
+                                        "event_depth_p90": float(np.percentile(dep, 90)) if dep else 0.0,
+                                        "by_object": {o: float(x) for o, x in per_obj.items()}}
+            s_ = obj_summ[f"{sim}|{des}"]
+            print(f"  {sim:7s} {des:12s} {100 * s_['runs_with_contact']:5.1f}% | {s_['events_per_run']:4.2f} | "
+                  f"{s_['event_depth_p50']:4.2f} / {s_['event_depth_p90']:4.2f} | "
+                  + " ".join(f"{o} {100 * x:3.0f}%" for o, x in s_["by_object"].items()))
     # summary per simulator and design
     print(f"{'sim':7s} {'design':12s} {'n':>3s} | rigid max p50/p90/max | joint-part max p90 | share>0.1mm | vmax p90 | "
           f"path dev vs Drake p50/p90 | escaped")
     summ = {}
     for sim in ("drake", "mjwarp"):
-        for des in ("rev", "rev_knuckle", "cfl", "cfl_cont"):
+        for des in ("rev", "rev_knuckle", "cfl", "cfl_cont", "cfl_cover"):
             R = [v for k, v in out.items() if k.startswith(f"{sim}|{des}|") and "error" not in v]
             errs = sum(1 for k, v in out.items() if k.startswith(f"{sim}|{des}|") and "error" in v)
             if not R:
@@ -100,16 +145,16 @@ def main() -> int:
                   + (f" | errors {errs}" if errs else ""))
     # by scenario, MJWarp rigid max p90
     print("\nMJWarp rigid max (p90) by scenario:")
-    for sc in K.SCENARIOS:
+    for sc in sorted({k.split("|")[3] for k in out}):
         cells = []
-        for des in ("rev", "rev_knuckle", "cfl", "cfl_cont"):
+        for des in ("rev", "rev_knuckle", "cfl", "cfl_cont", "cfl_cover"):
             v = [x["rigid_max"] for k, x in out.items() if k.startswith(f"mjwarp|{des}|") and f"|{sc}|" in k
                  and "error" not in x]
             cells.append(f"{des} {np.percentile(v, 90):5.2f}" if v else f"{des} -")
         print(f"  {sc:16s} " + " | ".join(cells))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps({"summary": summ, "runs": out}, indent=1))
+        args.out.write_text(json.dumps({"object_level": obj_summ, "summary": summ, "runs": out}, indent=1))
     return 0
 
 

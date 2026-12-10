@@ -49,6 +49,10 @@ MR_HANDS = {"MR": "mr_free", "MRM": "mrmid_free", "MRbz": "mr_bz", "MRMbz": "mrm
 HANDS.update({k: MR_HAND_DIR / f"cfl_q120_h3to7_{v}.json" for k, v in MR_HANDS.items()})
 MR_HANDS_59 = {f"{k}{t}": (t, v) for t in (5, 9) for k, v in (("MR", "mr_free"), ("MRM", "mrmid_free"), ("S2F", "s2free_s2f"), ("SK", "conv_e25"), ("SKF", "conv_e25f"))}
 HANDS.update({k: MR_HAND_DIR / f"cfl_q120_h3to{t}_{v}.json" for k, (t, v) in MR_HANDS_59.items()})
+_STAY_DEFAULT = Path(__file__).resolve().parents[4] / "logs" / "stay_in_touch" / "hands"
+HANDS["OC"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q120_h3to7_h0_cover.json"
+"""Stay in Touch: O with a continuous pad over each PIP (bridge boxes and bar sleeves), written by
+``scripts/stay_in_touch/make_cover_hand.py``; its original six pads keep the task's pad profile."""
 """The 5 and 9 mm MR and MR-mid (A's and B's heights free): MR5, MRM5, MR9, MRM9."""
 """The MCP-referenced 7 mm redesigns (``docs/experimental/pr_mr.md``): MR and MR-mid with A's and B's heights free
 (MR, MRM) or B's alone (MRbz, MRMbz), exported from ``design/output/sim/study3/hands/cfl_q120_h3to7_<v>.yaml``."""

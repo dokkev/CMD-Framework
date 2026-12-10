@@ -17,7 +17,7 @@ for _v in ("", "Touch", "TouchDir", "ObsS", "ObsL"):
             "default_agent": "rsl_rl",
         },
     )
-    for _key in ("O", "R", "U", "R5", "U5", "R9", "U9"):
+    for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC"):
         gym.register(
             id=f"CoDe-Finger-Walk-{_key}" + (f"-{_v}" if _v else "") + "-Eval",
             entry_point="isaaclab.envs:ManagerBasedRLEnv",
@@ -28,6 +28,17 @@ for _v in ("", "Touch", "TouchDir", "ObsS", "ObsL"):
                 "default_agent": "rsl_rl",
             },
         )
+
+gym.register(  # Stay in Touch: O with the continuous joint cover (hand "OC"), trained like CoDe-Finger-Walk-O
+    id="CoDe-Finger-Walk-OC",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.env_cfg:FingerWalkOCEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{__name__}.agents:FingerWalkPPORunnerCfg",
+        "default_agent": "rsl_rl",
+    },
+)
 
 from .grid import GRID  # noqa: E402
 

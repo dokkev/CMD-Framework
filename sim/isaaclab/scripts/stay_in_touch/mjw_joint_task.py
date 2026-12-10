@@ -75,7 +75,7 @@ def mjcf(design, obj, dt=1 / 240, tc=0.012, d0=0.95, d1=0.99, rigid=None):
                         f'ctrllimited="false"/>')
     if obj == "sphere":
         og = f'type="sphere" size="{J.OBJECTS[obj] * MM}"'
-    elif obj == "cylinder":
+    elif obj in ("cylinder", "bar"):
         og = f'type="cylinder" size="{J.OBJECTS[obj] * MM} 0.02" zaxis="0 1 0"'
     else:
         s = J.OBJECTS[obj] * MM / 2
@@ -110,7 +110,7 @@ def run(design, obj, scen, force, **kw):
     dox, doz = m.jnt_dofadr[m.joint("ox").id], m.jnt_dofadr[m.joint("oz").id]
     x0, _ = K.rest_of_t(design, scen, 0.0)
     z0 = K.touching_z(design, obj, x0)
-    for n, (p, v) in K.body_state(design, 0.0).items():
+    for n, (p, v) in K.body_state(design, 0.0, scen=scen).items():
         d.qpos[adr[n]] = [p[0] * MM, p[1] * MM, -p[2]]
     d.qpos[ox], d.qpos[oz] = x0 * MM, z0 * MM
     mm, dd = mjw.put_model(m), mjw.put_data(m, d, nconmax=128, njmax=512)
@@ -120,11 +120,11 @@ def run(design, obj, scen, force, **kw):
     every = max(1, int(round(0.005 / dt)))
     ctrl = np.zeros((1, m.nu), np.float32)
     frc = np.zeros((1, m.nv), np.float32)
-    for i in range(int(round(K.T_END / dt))):
+    for i in range(int(round(K.t_end(scen) / dt))):
         t = (i + 1) * dt
         frc[:] = 0.0
-        frc[0, doz] = -force
-        for n, (p, v) in K.body_state(design, t).items():
+        frc[0, doz] = K.fz_of_t(t, force, scen)
+        for n, (p, v) in K.body_state(design, t, scen=scen).items():
             ctrl[0, aid[n]] = [p[0] * MM, p[1] * MM, -p[2]]
             frc[0, vadr[n]] = [KD_T * v[0] * MM, KD_T * v[1] * MM, -KD_R * v[2]]
         r, _ = K.rest_of_t(design, scen, t)
@@ -142,7 +142,7 @@ def run(design, obj, scen, force, **kw):
             hd = max([-x for (g1, g2), x in zip(geoms, dist) if g1 in rid or g2 in rid] + [0.0])
             vo = max(abs(qv[dox]), abs(qv[doz]))
             bp = [v_ for n in names for v_ in (qp[adr[n][0]] / MM, qp[adr[n][1]] / MM, -qp[adr[n][2]])]
-            traj.append((t, K.q_of_t(t)[0], r, qp[ox] / MM, qp[oz] / MM, -K_T * (qp[ox] - r * MM), hd / MM,
+            traj.append((t, K.q_of_t(t, scen)[0], r, qp[ox] / MM, qp[oz] / MM, -K_T * (qp[ox] - r * MM), hd / MM,
                          float(vo), nac, *bp))
     return {"model": "mjwarp", "design": design, "obj": obj, "scenario": scen, "force": force,
             "traj": np.round(np.array(traj), 5).tolist(), "bodies": names, "sec": time.time() - t0}

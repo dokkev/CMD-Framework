@@ -23,6 +23,8 @@ import numpy as np
 import joint_geometry as J
 
 N_CAPS = 12
+COVER = 2.0  # mm: the elastomer sleeve of ``cfl_cover`` on the bar and the pin housings
+BASE = {"cfl_cover": "cfl_cont"}  # cfl_cover = the continuous pad plus the sleeves (hand OC's cover, section 13)
 LINK_T = 6.0  # mm: the phalanx (rigid) under each pad, as long as the pad
 
 
@@ -66,6 +68,7 @@ def _pose_cfl(qk):
 
 def section_at(design, q):
     """joint_geometry.Section at any q (0.1 deg resolution)."""
+    design = BASE.get(design, design)
     qk = int(round(q * 10))
     return _section_cached(design, qk)
 
@@ -99,10 +102,21 @@ def parts(design):
                         ("quad", J._quad(a, b, sl.normal[0], sl.normal[-1], LINK_T, LINK_T))))
     for name, c, r in S0.circles:
         out.append((name, "rigid", "distal" if name == "housing_b" else "world", ("circle", r, np.array(c))))
+    if design == "rev":  # the clevis under the housing closes the void below the links (a 2-D section has no sides)
+        ax = np.array(S0.extra["axis"])
+        x0, x1 = float(S0.p_face[0]), float(S0.d_face[0])
+        out.append(("clevis", "rigid", "world", ("quad", np.array([[x0, ax[1] - 4 - 6], [x1, ax[1] - 4 - 6],
+                                                                   [x1, ax[1] - 4], [x0, ax[1] - 4]]))))
     for name, _, h, _ in S0.boxes:
         out.append((name, "rigid", name, ("box", h, np.zeros(2), 0.0)))
-    if design == "cfl_cont":
-        L = max(_bridge_nodes(q)[1] for q in np.arange(0, 60.01, 1.0))
+    if design == "cfl_cover":
+        for name, c, r in S0.circles:
+            out.append((name + "_sleeve", "pad", "distal" if name == "housing_b" else "world",
+                        ("circle", r + COVER, np.array(c))))
+        for name, _, h, _ in S0.boxes:
+            out.append((name + "_sleeve", "pad", name, ("box", np.asarray(h) + COVER, np.zeros(2), 0.0)))
+    if BASE.get(design, design) == "cfl_cont":
+        L = max(_bridge_nodes(q)[1] for q in np.arange(0, 90.01, 1.0))
         for i in range(N_CAPS):
             out.append((f"cap_{i}", "bridge", f"cap_{i}", ("capsule", J.T_BRIDGE / 2, L / 2)))
     return tuple(out)
@@ -141,7 +155,7 @@ def poses(design, q):
     out["distal"] = (float(ts[0]), float(ts[1]), th)
     for name, c, _, a in S.boxes:
         out[name] = (float(c[0]), float(c[1]), float(a))
-    if design == "cfl_cont":
+    if BASE.get(design, design) == "cfl_cont":
         nodes, _ = _bridge_nodes(q)
         for i in range(N_CAPS):
             m = (nodes[i] + nodes[i + 1]) / 2
@@ -159,25 +173,61 @@ def place(shape_quad, pose):
 T_SETTLE, T_CYCLE = 0.3, 2.0
 T_END = T_SETTLE + T_CYCLE + 0.3
 Q_MAX = 60.0
+# scripted tasks: q 'cycle' (0 -> qmax -> 0 over T_CYCLE) or 'close' (0 -> qmax over T_CLOSE, then held); the object's
+# spring set point from a placement or a sweep; the normal force pressing (negative z) or, for the hook, pressing
+# while the finger closes; the hook then drags the set point towards the distal pad (load K_T x drag at most)
+T_CLOSE, HOOK_PULL = 1.5, 4.0
+SCEN = {
+    "squeeze_end": {"q": "cycle", "qmax": 60.0, "at": "end"},
+    "squeeze_quarter": {"q": "cycle", "qmax": 60.0, "at": "quarter"},
+    "squeeze_middle": {"q": "cycle", "qmax": 60.0, "at": "middle"},
+    "sweep": {"q": "cycle", "qmax": 60.0, "at": "sweep"},
+    "wrap_quarter": {"q": "close", "qmax": 90.0, "at": "quarter"},
+    "wrap_middle": {"q": "close", "qmax": 90.0, "at": "middle"},
+    "hook": {"q": "close", "qmax": 75.0, "at": "middle", "drag": 8.0},
+}
 SCENARIOS = ("squeeze_end", "squeeze_quarter", "squeeze_middle", "sweep")
 TASK_OBJECTS = ("sphere", "cylinder", "cube_edge")
 TASK_FORCES = (1.0, 5.0)
 
 
-def q_of_t(t):
-    """Flexion (deg) and its rate (deg/s): 0 -> Q_MAX -> 0 over T_CYCLE after the settle (a cosine)."""
-    s = (t - T_SETTLE) / T_CYCLE
-    if s <= 0 or s >= 1:
+def t_end(scen="sweep"):
+    return 3.2 if SCEN[scen].get("drag") else T_END
+
+
+def q_of_t(t, scen="sweep"):
+    """Flexion (deg) and its rate (deg/s)."""
+    sp = SCEN[scen]
+    if sp["q"] == "cycle":
+        s = (t - T_SETTLE) / T_CYCLE
+        if s <= 0 or s >= 1:
+            return 0.0, 0.0
+        w = 2 * math.pi / T_CYCLE
+        return sp["qmax"] / 2 * (1 - math.cos(2 * math.pi * s)), sp["qmax"] / 2 * w * math.sin(2 * math.pi * s)
+    s = (t - T_SETTLE) / T_CLOSE
+    if s <= 0:
         return 0.0, 0.0
-    w = 2 * math.pi / T_CYCLE
-    return Q_MAX / 2 * (1 - math.cos(2 * math.pi * s)), Q_MAX / 2 * w * math.sin(2 * math.pi * s)
+    if s >= 1:
+        return sp["qmax"], 0.0
+    return sp["qmax"] / 2 * (1 - math.cos(math.pi * s)), sp["qmax"] / 2 * math.pi / T_CLOSE * math.sin(math.pi * s)
+
+
+def fz_of_t(t, force, scen="sweep"):
+    """The normal force on the object (N, + away from the finger)."""
+    return -force
 
 
 def rest_of_t(design, scenario, t):
     """The object's horizontal spring set point (mm) and its rate (mm/s); placements from the q = 0 section."""
     pl = section_at(design, 0).placements()
-    if scenario.startswith("squeeze_"):
-        return pl[scenario.split("_", 1)[1]], 0.0
+    sp = SCEN[scenario]
+    at = sp["at"]
+    if sp.get("drag"):  # the hook's load: once closed, the set point moves towards the distal pad by drag mm
+        t0, t1 = T_SETTLE + T_CLOSE + 0.1, t_end(scenario) - 0.2
+        s = min(max((t - t0) / (t1 - t0), 0.0), 1.0)
+        return pl[at] + s * sp["drag"], (sp["drag"] / (t1 - t0) if 0 < s < 1 else 0.0)
+    if at != "sweep":
+        return pl[at], 0.0
     x0, x1 = pl["face-6"], 2 * pl["middle"] - pl["face-6"]
     s = (t - T_SETTLE) / T_CYCLE
     if s <= 0:
@@ -187,11 +237,11 @@ def rest_of_t(design, scenario, t):
     return x0 + s * (x1 - x0), (x1 - x0) / T_CYCLE
 
 
-def body_state(design, t, h=1e-4):
+def body_state(design, t, h=1e-4, scen="sweep"):
     """{moving body: (pose (3,), velocity (3,))} at t: mm, rad and per second (the commanded motion)."""
-    q, _ = q_of_t(t)
-    qa, _ = q_of_t(t - h)
-    qb, _ = q_of_t(t + h)
+    q, _ = q_of_t(t, scen)
+    qa, _ = q_of_t(t - h, scen)
+    qb, _ = q_of_t(t + h, scen)
     P, Pa, Pb = poses(design, q), poses(design, qa), poses(design, qb)
     out = {}
     for k in moving_bodies(design):

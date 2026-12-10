@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -249,7 +250,7 @@ def section(design: str, q: int) -> Section:
 def section_from_pose(design: str, q, p) -> Section:
     """The section from a pose record (the tabulated run_004 poses, or joint_kin's interpolated ones)."""
     ref = _poses()[0]
-    thick = float(ref["pad_height_mm"])
+    thick = float(os.environ.get("JOINT_PAD_T_MM", ref["pad_height_mm"]))  # override: the pad-thickness condition
     pr = float(ref["pivot_radius_mm"])
     P_face = _sec(p["P_face"])
     left = _pad_slab("pad_l", "pad_l", _sec(np.array(p["prox_pad"])[3]), P_face, np.array([0.0, -1.0]), thick)
@@ -287,14 +288,14 @@ def section_from_pose(design: str, q, p) -> Section:
 
 
 # --------------------------------------------------------------------------------------------- objects (x-z section)
-OBJECTS = {"sphere": 10.0, "cylinder": 15.0, "cube_edge": 20.0}  # radius or cube edge (mm)
+OBJECTS = {"sphere": 10.0, "cylinder": 15.0, "cube_edge": 20.0, "bar": 5.0}  # radius or cube edge (mm); bar: a thin cylinder
 
 
 @lru_cache(maxsize=16)
 def object_outline(obj: str, n=720):
     """Boundary points (mm) of the object's x-z section around its centre, counter-clockwise (the cube rotated
     45 deg about y, an edge down)."""
-    if obj in ("sphere", "cylinder"):
+    if obj in ("sphere", "cylinder", "bar"):
         t = np.linspace(0, 2 * math.pi, n, endpoint=False)
         r = OBJECTS[obj]
         return np.stack([r * np.cos(t), r * np.sin(t)], 1)
