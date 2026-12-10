@@ -838,6 +838,24 @@ rising at the cap; 117 mm in the audit episodes). Data `report/SiT/data/walk_v1r
 by a wide margin, each on its own policy. The continuous extension (V1C against V1) helps only under a fixed policy
 (a third fewer PIP events) and is worse on its own policy because of the tilted gait.
 
+**Ball rolling, V1R.** Walked 137.2, 173.6, 191.9, 197.7 mm after segments 1 to 4 (plateau at 4). Data
+`report/SiT/data/ball_v1r_regions.json`. Each hand on its own policy:
+
+| hand | walked (mm) | pip: episodes | pip: events/ep | pip: depth p50 (mm) | mcp: events/ep | through-pad: episodes |
+|---|---|---|---|---|---|---|
+| V1 | 151 | 0% | 0 | - | 1.2 | 9% |
+| V1C | 218 | 3% | 0.03 | 3.27 | 6.8 | 89% |
+| V1R | 199 | 100% | 8.9 | 0.28 | 0 | 100% |
+
+The ball touches V1R's PIP-region rigid shapes in every episode (8.9 events per episode, shallow), and in none or
+almost none on the two CFL hands, at a comparable rolled distance. This is the second task in which the 2R-DD hand
+has the PIP-region contacts and the CFL hands do not.
+
+**Baoding.** V1 and V1S stopped at iteration 6 on a NaN reward (the torque penalty was the one term that did not
+guard a non-finite state; guarded in `tasks/baoding/mdp.py`, reruns queued). V1R ran its 600 iterations and did not
+learn the task: 0.027 turns per episode, 27% of episodes end with a ball lost. The task needs work (reward or
+curriculum) before it can compare hands.
+
 Next: more seeds per hand for the walk (is the tilted gait a seed or the hand?; seeds 21 and 22 queued), and the
 same cross-play for V1R when its run finishes. Ball V1C, V1R and the Baoding runs are queued.
 
