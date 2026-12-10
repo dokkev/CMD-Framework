@@ -9,6 +9,11 @@ questions are in `hypotheses.md`, the reasons in `decisions.md`.
 - **Title (working).** *Stay in Touch: Simulation-Aware Contact Morphology Design for Robotic Hands.*
 - **Question.** Can physically realizable contact morphology reduce nonphysical object penetration in simulated
   dexterous manipulation, without making the manipulation less useful?
+- **Thesis (user, 2026-12-09).** For sim-to-real, the shapes that produce unrealistic contacts should be prevented in
+  the first place: the contact interface must be continuous, and the CFL is what makes a continuous interface
+  realizable. A fixed-axis joint needs an object-facing gap of at least 2t tan(q/2) or a rigid knuckle at the surface;
+  the CFL's pads approach each other as it flexes, so a short bridge closes the interface. The CFL and the clearance
+  relation stay cited enablers (Keep in Touch), not contributions.
 - **Philosophy.** Keep the hand fixed, redesign the contact. Same hand, same simulator, same learning algorithm,
   different pads. Do not solve difficult contacts in the solver: design them out.
 - **Fixed.** The CoDe CFL finger (linkage, skeleton, actuation, joint limits, control interface), the simulator

@@ -31,3 +31,10 @@
     - RQ2 (morphology): the joint-surface comparison and the full-hand cover OC (continuous pad = M3, covered bars).
     - RQ3 (sensitivity to settings): the pad-only stiffening contact calibrated to the FEM pad (E12). It is not a second remedy.
     - RQ4 (learning): the O vs OC policies.
+- **2026-12-09 — Thesis fixed (user).**
+  - The thesis: a continuous contact interface prevents the unrealistic-contact shapes, and the CFL makes it realizable.
+  - The section's fixed-axis variants (pad-void-pad, pad-rigid-pad) serve as the argument for the CFL, not as
+    morphologies of the fixed hand.
+  - Two caveats stay in the paper:
+    - deep flexion needs the bars covered;
+    - through-pad overshoot remains a contact-model effect (RQ3).
