@@ -123,7 +123,9 @@ def v1(d):
     return d
 
 
-def cover(d):
+def cover(d, crown=CROWN):
+    """``crown``: how far the bridge face sits below the pads' nominal face (the walk's domed pads end CROWN lower;
+    the skin's pads, crowned across their width only, keep their full height at the ends: 0)."""
     d = copy.deepcopy(d)
     bodies = {b["name"]: b for b in d["bodies"]}
     for f in FINGERS:
@@ -132,9 +134,9 @@ def cover(d):
             pad = next(x for x in b["boxes"] if x["name"] == f"{f}_{seg}_pad")
             c = np.array(pad["center"], float)
             c[0] += sign * (pad["half_extents"][0] + L / 2)
-            c[2] += CROWN / 2
+            c[2] += crown / 2
             b["boxes"].append({"name": f"{f}_{seg}_bridge_pad", "center": c.tolist(), "quat_wxyz": pad["quat_wxyz"],
-                               "half_extents": [L / 2, pad["half_extents"][1] - CROWN / 2, pad["half_extents"][2]]})
+                               "half_extents": [L / 2, pad["half_extents"][1] - crown / 2, pad["half_extents"][2]]})
         d["collision"]["filtered_pairs"].append([f"{f}_proximal", f"{f}_distal"])
         sag_coupler, sag_driver = sagittas()
         for seg, sag, plates in (("servo_link", sag_driver, (("driver_plate_l", +DRIVER_Y, DRIVER_T),
@@ -159,10 +161,33 @@ def cover(d):
     return d
 
 
+PALM_X, PALM_Y, PALM_T = (-0.064, 0.030), (-0.062, 0.012), 4.0e-3  # m: the palm shell's extent and thickness
+
+
+def skin(d):
+    """CoDe v1 skin (Atlas-like; the tasks give every pad a 2 mm crown across its width only, so the surface stays
+    level along the finger and over the joint): V1C with full-height bridges plus a palm shell (one pad over the palmar side of the palm housing, heel to the
+    MCPs, the fingers' full width including the driver links, PALM_T thick under the heel's palmar face) and an
+    elastomer skin on the PIP servo housings (their colliders take the pad contact class)."""
+    d = copy.deepcopy(d)
+    palm = next(b for b in d["bodies"] if b["name"] == "palm")
+    heel = next(h for h in palm["housing"] if h["name"] == "palm_heel")
+    z_face = heel["center"][2] - heel["half_extents"][2]  # the heel's palmar face (hand -z)
+    palm.setdefault("boxes", []).append({
+        "name": "palm_shell_pad", "center": [sum(PALM_X) / 2, sum(PALM_Y) / 2, z_face - PALM_T / 2],
+        "quat_wxyz": [1.0, 0.0, 0.0, 0.0],
+        "half_extents": [(PALM_X[1] - PALM_X[0]) / 2, (PALM_Y[1] - PALM_Y[0]) / 2, PALM_T / 2]})
+    d["servo_collider_pad"] = True
+    d["code_v1"]["skin"] = {"palm_shell_mm": {"x": [v * 1e3 for v in PALM_X], "y": [v * 1e3 for v in PALM_Y],
+                                              "t": PALM_T * 1e3, "face_z": (z_face - PALM_T) * 1e3},
+                            "servo_skin": True}
+    return d
+
+
 def main() -> int:
     base = v1(json.loads(SRC.read_text()))
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base))):
+    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_skin.json", skin(cover(base, crown=0.0)))):
         (OUT / name).write_text(json.dumps(d, indent=1))
         print(OUT / name)
     return 0

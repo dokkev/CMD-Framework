@@ -418,7 +418,10 @@ def write_usd(
                 [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
             ])  # fmt: skip
             pts = np.asarray(item["position"], dtype=float) + sv @ rot.T - origin[item["body"]]
-            path = f"/code_hand/{item['body']}/{item['name']}_collider"
+            # an elastomer skin on the servo housing (Stay in Touch, a description's "servo_collider_pad": true): the
+            # collider is named as a pad, so it takes the pads' contact class and friction
+            suffix = "_collider_pad" if desc.data.get("servo_collider_pad") else "_collider"
+            path = f"/code_hand/{item['body']}/{item['name']}{suffix}"
             mesh = UsdGeom.Mesh.Define(stage, path)
             mesh.CreatePointsAttr([Gf.Vec3f(*p) for p in pts])
             mesh.CreateFaceVertexCountsAttr([3] * len(sf))
