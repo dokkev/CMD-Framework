@@ -17,7 +17,8 @@ section 13), for index, middle and ring:
 All new boxes end in ``_pad`` (pad friction and contact class); the tasks keep their pad profile on the six original
 pads only (the new ones stay flat boxes).
 
-    uv run python scripts/stay_in_touch/make_cover_hand.py
+    uv run python scripts/stay_in_touch/make_cover_hand.py              # OC: bridge and sleeves (M3)
+    uv run python scripts/stay_in_touch/make_cover_hand.py --no-sleeve  # OB: the pads extended only (M1)
 """
 
 from __future__ import annotations
@@ -37,6 +38,9 @@ ORIGINAL_PADS = tuple(f"{f}_{s}_pad" for f in FINGERS for s in ("proximal", "dis
 
 
 def main() -> int:
+    import sys
+    sleeve = "--no-sleeve" not in sys.argv
+    out = OUT if sleeve else OUT.with_name("cfl_q120_h3to7_h0_extended.json")
     d = json.loads(SRC.read_text())
     bodies = {b["name"]: b for b in d["bodies"]}
     for f in FINGERS:
@@ -48,7 +52,7 @@ def main() -> int:
             c[0] += sign * (hx + L / 2)  # pads lie along the hand's x at the geometric zero (rotation about x only)
             b["boxes"].append({"name": f"{f}_{seg}_bridge_pad", "center": c.tolist(), "quat_wxyz": pad["quat_wxyz"],
                                "half_extents": [L / 2, pad["half_extents"][1], pad["half_extents"][2]]})
-        for seg in ("driver_link", "servo_link"):
+        for seg in (("driver_link", "servo_link") if sleeve else ()):
             b = bodies[f"{f}_{seg}"]
             cap = b["capsule"]
             s, e = np.array(cap["start"], float), np.array(cap["end"], float)
@@ -63,10 +67,10 @@ def main() -> int:
         d["collision"]["filtered_pairs"].append([f"{f}_proximal", f"{f}_distal"])
     d.setdefault("source", {})
     d["stay_in_touch_cover"] = {"from": str(SRC.relative_to(ROOT)), "bridge_mm": [L_PROX * 1e3, L_DIST * 1e3],
-                                "sleeve_mm": SLEEVE * 1e3, "original_pads": list(ORIGINAL_PADS)}
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(d, indent=1))
-    print(OUT)
+                                "sleeve_mm": SLEEVE * 1e3 if sleeve else 0.0, "original_pads": list(ORIGINAL_PADS)}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(d, indent=1))
+    print(out)
     return 0
 
 

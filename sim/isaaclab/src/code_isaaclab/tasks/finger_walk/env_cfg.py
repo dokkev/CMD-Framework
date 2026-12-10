@@ -172,7 +172,7 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
         desc_path = HANDS[self.hand_key]
         desc = Description.load(desc_path)
         profile = PadProfile("dome1x1", crown_mm=1.0, crown_wid_mm=1.0)
-        if self.hand_key == "OC":  # Stay in Touch: the joint cover's boxes stay flat; the six pads keep the dome
+        if self.hand_key in ("OC", "OB"):  # Stay in Touch: the cover's boxes stay flat; the six pads keep the dome
             profile = PadProfile("dome1x1", crown_mm=1.0, crown_wid_mm=1.0,
                                  pads=tuple(json.loads(Path(desc_path).read_text())["stay_in_touch_cover"]["original_pads"]))
         o, r = face_frame(desc, 0.0)
@@ -263,13 +263,14 @@ OBS_NOISE = {"ObsS": {"pos_amp_m": 0.002, "delay_steps": (3, 6)},
 for _v, _noise in OBS_NOISE.items():
     _n = f"FingerWalkO{_v}EnvCfg"
     globals()[_n] = configclass(type(_n, (FingerWalkEnvCfg,), {"hand_key": "O", "object_noise": _noise}))
-    for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC"):
+    for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC", "OB"):
         _n = f"FingerWalk{_key}{_v}EvalEnvCfg"
         globals()[_n] = configclass(type(_n, (FingerWalkEnvCfg,), {"hand_key": _key, "object_noise": _noise,
                                                                     "evaluation": True}))
 
 FingerWalkOCEnvCfg = configclass(type("FingerWalkOCEnvCfg", (FingerWalkEnvCfg,), {"hand_key": "OC"}))
-for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC"):
+FingerWalkOBEnvCfg = configclass(type("FingerWalkOBEnvCfg", (FingerWalkEnvCfg,), {"hand_key": "OB"}))
+for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC", "OB"):
     for _v, _obs, _dir in (("", True, False), ("Touch", False, False), ("TouchDir", False, True)):
         _n = f"FingerWalk{_key}{_v}EvalEnvCfg"
         globals()[_n] = configclass(type(_n, (FingerWalkEnvCfg,), {"hand_key": _key, "object_observed": _obs,
