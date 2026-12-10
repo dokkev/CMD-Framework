@@ -168,6 +168,38 @@ def cover(d, crown=CROWN):
     return d
 
 
+MCP_COVER_X, MCP_COVER_T, TIP_CAP = (-0.0100, 0.0100), 3.0e-3, 6.0e-3  # m
+
+
+def envelope(d):
+    """V1E: V1C with the pad chain's two ends closed (section 28, hypothesis 1): a pad over each MCP flexion servo
+    housing, which stands 1.5 mm proud of the proximal pad's face over the pad's first 9.5 mm (MCP_COVER_X about the
+    pad's start, MCP_COVER_T of elastomer on the housing's face; on the MCP body), and a cap around the fingertip, where
+    the distal bone's capsule passes the distal pad's end by its radius (TIP_CAP long, from the pad's face to the bone's
+    back; on the distal body)."""
+    d = copy.deepcopy(d)
+    bodies = {b["name"]: b for b in d["bodies"]}
+    for f in FINGERS:
+        pad = next(x for x in bodies[f"{f}_proximal"]["boxes"] if x["name"] == f"{f}_proximal_pad")
+        c, h = np.array(pad["center"], float), pad["half_extents"]
+        start, face = c[0] - h[0], c[2] - h[1]  # the pad's start and its nominal face (palmar: -z)
+        proud = 1.5e-3
+        bodies[f"{f}_mcp"].setdefault("boxes", []).append({
+            "name": f"{f}_mcp_cover_pad", "quat_wxyz": pad["quat_wxyz"],
+            "center": [start + sum(MCP_COVER_X) / 2, c[1], face - proud - MCP_COVER_T / 2],
+            "half_extents": [(MCP_COVER_X[1] - MCP_COVER_X[0]) / 2, MCP_COVER_T / 2, h[2]]})
+        pad = next(x for x in bodies[f"{f}_distal"]["boxes"] if x["name"] == f"{f}_distal_pad")
+        c, h = np.array(pad["center"], float), pad["half_extents"]
+        cap = bodies[f"{f}_distal"]["capsule"]
+        lo, hi = c[2] - h[1], max(cap["start"][2], cap["end"][2]) + cap["radius"]  # pad face .. the bone's back
+        bodies[f"{f}_distal"]["boxes"].append({
+            "name": f"{f}_tip_cap_pad", "quat_wxyz": pad["quat_wxyz"],
+            "center": [c[0] + h[0] + TIP_CAP / 2, c[1], (lo + hi) / 2], "half_extents": [TIP_CAP / 2, (hi - lo) / 2, h[2]]})
+    d["code_v1"]["envelope"] = {"mcp_cover_x_mm": [v * 1e3 for v in MCP_COVER_X], "mcp_cover_t_mm": MCP_COVER_T * 1e3,
+                                "tip_cap_mm": TIP_CAP * 1e3}
+    return d
+
+
 PALM_X, PALM_Y, PALM_T = (-0.064, 0.024), (-0.062, 0.012), 4.0e-3  # m: the palm pad footprint (to 6 mm short of the MCP axes) and thickness
 
 
@@ -357,7 +389,7 @@ def main() -> int:
     base = palm_pad(v1(json.loads(SRC.read_text())))
     base["servo_colliders"] = ["pip", "fe"]  # the MCP flexion servos collide too (user, 2026-12-10)
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_skin.json", skin(cover(base, crown=0.0))),
+    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_env.json", envelope(cover(base))), ("code_v1_skin.json", skin(cover(base, crown=0.0))),
                     ("code_v1_rev.json", rev(base))):
         (OUT / name).write_text(json.dumps(d, indent=1))
         print(OUT / name)

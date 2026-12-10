@@ -54,6 +54,7 @@ HANDS["OC"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q
 HANDS["OB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q120_h3to7_h0_extended.json"
 HANDS["V1"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1.json"
 HANDS["V1C"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_cont.json"
+HANDS["V1E"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env.json"
 HANDS["V1R"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_rev.json"
 """CoDe v1 (the prototype, pivot 8 mm, e = 0; driver links both sides, coupler in the middle), its continuous-pad
 variant and V1R (pad-rigid-pad: 2R-DD fingers, the PIP a fixed-axis revolute joint with its servo housing on it), written

@@ -1114,3 +1114,32 @@ distal pad and the MCP housing, or it passes the distal pad's end.
 3. *A floor on the closing clearance.* At full flexion the clearance between the distal face and the MCP side falls
    below the object's size and forces an overlap. Predicts: a flexion limit or a shape that keeps the clearance
    removes the events at 117 deg, at the cost of range.
+
+## 29. V1E: the continuous pad with the pad chain's two ends closed (hypothesis 1 of §28) (2026-12-10)
+
+The geometry behind V1C's remaining events (index finger, proximal pad frame, mm): the MCP flexion servo housing's
+collider stands 1.5 mm proud of the proximal pad's face over the pad's first 9.5 mm, and the distal bone's capsule
+passes the distal pad's end by 4 mm. V1E (`make_v1_hand.py: envelope`, `code_v1_env.json`, hand key `V1E`) is V1C
+plus a 3 mm pad on each MCP housing's face (20 mm long, on the MCP body) and a 6 mm cap around each fingertip from
+the pad's face to the bone's back. V1C's file is unchanged. Same runs as V1C's worst conditions, 64 episodes each;
+share of episodes by deepest rigid overlap, and through a pad; data
+`report/SiT/data/grasp_cycle_envelope_depth.json`:
+
+| run | V1C > 0.2 mm | V1C > 0.5 mm | V1C deepest | V1E > 0.2 mm | V1E deepest | through a pad (V1C / V1E) |
+|---|---|---|---|---|---|---|
+| cylinder R 20 mm | 11% | 0% | 0.50 mm | 0% | 0.00 mm | 0% / 0% |
+| cylinder R 15 mm, friction 0.8 | 23% | 5% | 0.97 mm | 0% | 0.00 mm | 0% / 0% |
+| tips down, R 10 mm | 3% | 3% | 0.86 mm | 0% | 0.00 mm | 0% / 0% |
+| tips down, R 15 mm | 2% | 2% | 0.62 mm | 0% | 0.00 mm | 3% / 3% |
+| tips up, R 10 mm | 100% | 14% | 0.61 mm | 0% | 0.00 mm | 0% / 0% |
+| tips up, R 15 mm | 69% | 2% | 0.54 mm | 0% | 0.00 mm | 0% / 0% |
+| bar 10 mm over the joint | 0% | 0% | 0.00 mm | 0% | 0.00 mm | 0% / 0% |
+| bar 20 mm over the joint | 0% | 0% | 0.10 mm | 0% | 0.09 mm | 2% / 2% |
+
+- **Hypothesis 1 holds in these runs:** no rigid overlap over 0.1 mm in 512 episodes on V1E, in the conditions where
+  V1C had it in 2 to 100% of the episodes at 0.2 mm; the result over the PIP is unchanged.
+- **What is left is through-pad only, and the covers do not change it:** 3 episodes, 4.1 mm into the ring finger's
+  distal pad at 21 to 31 deg of flexion (tips-down R 15 mm cylinder and the 20 mm bar). It is always the ring
+  finger, where the object's end lies: the object's own end edge on a pad (H15), not the hand's rigid parts.
+- Limits: MCP locked (the MCP cover sits on the MCP body and has not been moved against the proximal pad), one
+  motion, eight conditions.
