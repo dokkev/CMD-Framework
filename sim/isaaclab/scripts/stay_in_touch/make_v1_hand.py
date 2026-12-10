@@ -174,7 +174,7 @@ def palm_pad(d):
     the footprint PALM_X x PALM_Y, with a void wherever the digits' base segments sweep (MCP bodies and proximal
     phalanges with their servos over MCP abduction/flexion and PIP; the thumb's CMC and metacarpal over their limits;
     2 mm clear, ``palm_clearance.py``), cut as plain rectangles (user), as the Atlas hand's palm is recessed for its digits. The distal phalanges and
-    the thumb's outer segments may still meet it (a fist), as on a real hand."""
+    the thumb's outer segments may still meet it (a fist), as on a real hand."""  # noqa: D401
     d = copy.deepcopy(d)
     palm = next(b for b in d["bodies"] if b["name"] == "palm")
     heel = next(h for h in palm["housing"] if h["name"] == "palm_heel")
@@ -216,6 +216,7 @@ def skin(d, servo=True):
 
 def main() -> int:
     base = palm_pad(v1(json.loads(SRC.read_text())))
+    base["servo_colliders"] = ["pip", "fe"]  # the MCP flexion servos collide too (user, 2026-12-10)
     OUT.mkdir(parents=True, exist_ok=True)
     for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_skin.json", skin(cover(base, crown=0.0)))):
         (OUT / name).write_text(json.dumps(d, indent=1))

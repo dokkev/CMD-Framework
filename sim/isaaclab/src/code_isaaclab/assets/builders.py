@@ -405,6 +405,9 @@ def write_usd(
                 cube.CreatePurposeAttr(UsdGeom.Tokens.guide)
 
     added = []
+    if colliders and servo_colliders and desc.data.get("servo_colliders") is not None:
+        # a description may name its own colliding servos (Stay in Touch's CoDe v1: the PIP and the MCP flexion servos)
+        servo_colliders = tuple(desc.data["servo_colliders"])
     shape = (desc.data.get("servo") or {}).get("shape")
     if colliders and servo_colliders and shape:  # exports without servo shapes (the pilot's) get none
         sv, sf = servo_mesh(shape)
