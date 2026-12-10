@@ -115,13 +115,16 @@ class Description:
         return float(np.interp(pip_deg, table["pip_deg"], table["ap_deg"]))
 
     def closed_pose(self, digit: str, pip_deg: float) -> dict[str, float]:
-        """Tree joint angles [deg] of ``digit``'s four-bar at ``pip_deg``."""
+        """Tree joint angles [deg] of ``digit``'s four-bar at ``pip_deg`` (a revolute PIP without the passive ``a`` and
+        ``b`` joints, Stay in Touch's V1R: the servo joint alone)."""
         table = self.four_bar[digit]
-        return {
+        pose = {
             f"{digit}_a": float(np.interp(pip_deg, table["pip_deg"], table["a_deg"])),
             f"{digit}_pip_servo": float(np.interp(pip_deg, table["pip_deg"], table["ap_deg"])),
             f"{digit}_b": float(np.interp(pip_deg, table["pip_deg"], table["b_deg"])),
         }
+        names = {j["name"] for j in self.joints}
+        return {k: v for k, v in pose.items() if k in names}
 
     def closed_pose_from_servo(self, digit: str, ap_deg: float) -> dict[str, float]:
         """Tree joint angles [deg] of ``digit``'s four-bar at servo tree-joint angle ``ap_deg`` [deg]."""

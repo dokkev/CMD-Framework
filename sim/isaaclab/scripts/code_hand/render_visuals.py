@@ -44,7 +44,8 @@ HAND_VIEW_TARGET, HAND_VIEW_DIST, HAND_VIEW_FOV = (0.02, 0.01, 0.0), 0.44, 35.0
 def side_camera(desc, digit: str = "ring", side: float = -1.0):
     """The camera on ``digit`` from its ``-y`` side (``side=+1``: from ``+y``, mirrored): eye and target."""
     o = np.asarray(desc.joint(f"{digit}_fe")["anchor"], float)
-    x = np.asarray(desc.joint(f"{digit}_a")["anchor"], float) - o
+    names = {j["name"] for j in desc.joints}  # a revolute PIP (V1R) has no pivot A: toward its axis
+    x = np.asarray(desc.joint(f"{digit}_a" if f"{digit}_a" in names else f"{digit}_pip_servo")["anchor"], float) - o
     x /= np.linalg.norm(x)
     y = -side * np.asarray(desc.joint(f"{digit}_fe")["axis"], float)
     z = np.cross(x, -side * y)

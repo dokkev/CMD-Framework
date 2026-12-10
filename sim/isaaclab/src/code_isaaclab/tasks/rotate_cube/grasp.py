@@ -54,8 +54,10 @@ HANDS["OC"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q
 HANDS["OB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q120_h3to7_h0_extended.json"
 HANDS["V1"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1.json"
 HANDS["V1C"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_cont.json"
-"""CoDe v1 (the prototype, pivot 8 mm, e = 0; driver links both sides, coupler in the middle) and its continuous-pad
-variant, written by ``scripts/stay_in_touch/make_v1_hand.py``."""
+HANDS["V1R"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_rev.json"
+"""CoDe v1 (the prototype, pivot 8 mm, e = 0; driver links both sides, coupler in the middle), its continuous-pad
+variant and V1R (pad-rigid-pad: the PIP a fixed-axis revolute joint under a rigid knuckle flush with the pads), written
+by ``scripts/stay_in_touch/make_v1_hand.py``."""
 HANDS["V1S"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_skin.json"
 """CoDe v1 with the elastomer skin (palm shell pad, bridge pads, link sleeves, pad-class PIP servo colliders), the
 Baoding task's hand (``tasks/baoding``)."""
@@ -157,11 +159,9 @@ def distal_wall_along(desc: Description, mcp_deg: float = GRASP_MCP_DEG, pip_deg
     origin, rot9 = face_frame(desc, mcp_deg)
     origin, rot = np.asarray(origin), np.asarray(rot9).reshape(3, 3)
     pose = desc.closed_pose("middle", pip_deg)
-    m = (
-        _joint_tf(desc, "middle_fe", mcp_deg)
-        @ _joint_tf(desc, "middle_pip_servo", pose["middle_pip_servo"])
-        @ _joint_tf(desc, "middle_b", pose["middle_b"])
-    )
+    m = _joint_tf(desc, "middle_fe", mcp_deg) @ _joint_tf(desc, "middle_pip_servo", pose["middle_pip_servo"])
+    if "middle_b" in pose:  # the four-bar (a revolute PIP, V1R, has the servo joint alone)
+        m = m @ _joint_tf(desc, "middle_b", pose["middle_b"])
     box = next(b for b in desc.body("middle_distal")["boxes"] if b["name"] == "middle_distal_pad")
     c, h = np.asarray(box["center"]), box["half_extents"]
     flip = np.diag([1.0, -1.0, -1.0])

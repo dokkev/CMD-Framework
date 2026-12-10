@@ -22,6 +22,8 @@ Variants (hand keys):
   plate (driver and coupler) sleeved in SLEEVE of elastomer (pad boxes around the plate's boxes): in the planar section
   the flat extensions alone leave the coupler exposed at 55-60 deg (off-pad 42% of squeeze/sweep runs), and with the
   sleeves no run reaches rigid structure off the pads (section 21).
+- V1R (pad-rigid-pad): V1 with the PIP a fixed-axis revolute joint under a rigid knuckle flush with the pads
+  (:func:`rev`; ``code_v1_rev.json``).
 
     uv run python scripts/stay_in_touch/make_v1_hand.py
 """
@@ -214,11 +216,82 @@ def skin(d, servo=True):
     return d
 
 
+REV_H, REV_Q_REQ = 8.0e-3, 120.0  # the axis depth below the pad faces (the CFL's pin housings) and the required flexion
+
+
+def rev(d):
+    """V1R (pad-rigid-pad): CoDe v1's finger and hand with the PIP a plain fixed-axis revolute joint, the full-hand
+    version of ``sim/drake/joint_geometry.py``'s ``rev_knuckle``. Per finger: the axis REV_H below the pad faces, at the
+    middle of the extension gap g0 = 2 REV_H tan(REV_Q_REQ / 2) between the proximal pad's face end and the distal
+    pad's face start at q = 0 (the smallest gap that keeps the face ends apart to REV_Q_REQ); the distal phalanx (its
+    pad as CoDe v1's, link, tip) moved so, turning by q about the axis; a rigid knuckle on the proximal phalanx, a
+    cylinder of radius REV_H about the axis (its palmar side flush with the faces), as wide as the pads: the housing of
+    the PIP servo, which a direct-drive joint carries at the axis, so CoDe v1's PIP servo body (visual and collider)
+    goes. The four-bar's links, their joints and loops go too; ``<f>_pip_servo`` (proximal -> distal) keeps its name
+    and actuator, and ``four_bar[f]`` becomes the identity (ap = pip; a = b = 0, no such joints) so that flexion
+    commands map 1:1. The proximal and distal phalanges do not collide with each other (the knuckle reaches into the
+    distal link's capsule at the axis; the distal pad stays clear of the knuckle at any angle)."""
+    d = copy.deepcopy(d)
+    drop = {f"{f}_{s}" for f in FINGERS for s in ("servo_link", "driver_link")}
+    bodies = {b["name"]: b for b in d["bodies"]}
+    joints = {j["name"]: j for j in d["joints"]}
+    g0 = 2 * REV_H * math.tan(math.radians(REV_Q_REQ) / 2)
+    rec = {"h_mm": REV_H * 1e3, "q_req_deg": REV_Q_REQ, "g0_mm": g0 * 1e3, "axis_mm": {}, "distal_shift_mm": {},
+           "knuckle": "proximal cylinder <f>_knuckle (rigid), radius h, as wide as the pads"}
+    for f in FINGERS:
+        prox, dist = bodies[f"{f}_proximal"], bodies[f"{f}_distal"]
+        pp = next(x for x in prox["boxes"] if x["name"] == f"{f}_proximal_pad")
+        dp = next(x for x in dist["boxes"] if x["name"] == f"{f}_distal_pad")
+        p_end = np.array([pp["center"][0] + pp["half_extents"][0], pp["center"][1],
+                          pp["center"][2] - pp["half_extents"][1]])  # the proximal face's end (palmar face: hand -z)
+        d_start = np.array([dp["center"][0] - dp["half_extents"][0], dp["center"][1],
+                            dp["center"][2] - dp["half_extents"][1]])
+        axis = p_end + np.array([g0 / 2, 0.0, REV_H])
+        shift = p_end + np.array([g0, 0.0, 0.0]) - d_start  # the distal face flush with the proximal one, g0 on
+
+        def moved(p):
+            return [float(v) for v in np.asarray(p, float) + shift]
+        tip = moved(d["tips"][f])
+        dist.update(origin=[float(v) for v in axis], com=moved(dist["com"]),
+                    capsule={"start": [float(v) for v in axis], "end": moved(dist["capsule"]["end"]),
+                             "radius": dist["capsule"]["radius"]})
+        for box in dist.get("boxes", []):
+            box["center"] = moved(box["center"])
+        for item in d.get("visuals") or []:
+            if item["body"] == dist["name"]:
+                item["position"] = moved(item["position"])
+        d["tips"][f] = tip
+        prox["cylinders"] = [{"name": f"{f}_knuckle", "center": [float(v) for v in axis], "axis": [0.0, 1.0, 0.0],
+                              "radius": REV_H, "half_length": float(pp["half_extents"][2])}]
+        js = joints[f"{f}_pip_servo"]
+        js.update(parent=prox["name"], child=dist["name"], anchor=[float(v) for v in axis], axis=[0.0, 1.0, 0.0])
+        t = d["four_bar"][f]
+        js["limits_deg"] = [float(t["pip_deg"][0]), float(t["pip_deg"][-1])]  # the table's range, as V1's servo limits
+        js["actuator"] = {**js["actuator"], "zero_deg": 0.0}
+        t["ap_deg"] = list(t["pip_deg"])
+        t["a_deg"] = [0.0] * len(t["pip_deg"])
+        t["b_deg"] = [0.0] * len(t["pip_deg"])
+        rec["axis_mm"][f] = [round(float(v) * 1e3, 4) for v in axis]
+        rec["distal_shift_mm"][f] = [round(float(v) * 1e3, 4) for v in shift]
+    gone = {f"{f}_{j}" for f in FINGERS for j in ("a", "b")}
+    d["joints"] = [j for j in d["joints"] if j["name"] not in gone]
+    d["bodies"] = [b for b in d["bodies"] if b["name"] not in drop]
+    d["loops"] = []
+    d["visuals"] = [v for v in d.get("visuals") or [] if not v.get("servo", "").endswith("/pip")]
+    pairs = [p for p in d["collision"]["filtered_pairs"] if not (set(p) & drop)]
+    pairs += [[f"{f}_proximal", f"{f}_distal"] for f in FINGERS]
+    d["collision"]["filtered_pairs"] = pairs
+    d["servo_colliders"] = ["fe"]  # the PIP servo is the knuckle now
+    d["code_v1"]["rev"] = rec
+    return d
+
+
 def main() -> int:
     base = palm_pad(v1(json.loads(SRC.read_text())))
     base["servo_colliders"] = ["pip", "fe"]  # the MCP flexion servos collide too (user, 2026-12-10)
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_skin.json", skin(cover(base, crown=0.0)))):
+    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_skin.json", skin(cover(base, crown=0.0))),
+                    ("code_v1_rev.json", rev(base))):
         (OUT / name).write_text(json.dumps(d, indent=1))
         print(OUT / name)
     return 0

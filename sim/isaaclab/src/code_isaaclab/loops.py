@@ -148,8 +148,8 @@ class FourBarTables:
                 _DigitTable(
                     digit=digit,
                     servo_idx=index[f"{digit}_pip_servo"],
-                    a_idx=index[f"{digit}_a"],
-                    b_idx=index[f"{digit}_b"],
+                    a_idx=index.get(f"{digit}_a"),  # None: a revolute PIP (no passive joints)
+                    b_idx=index.get(f"{digit}_b"),
                     pip_rad=torch.tensor(pip.copy(), device=device, dtype=dtype),
                     ap_rad=torch.tensor(ap.copy(), device=device, dtype=dtype),
                     a_rad=torch.tensor(a.copy(), device=device, dtype=dtype),
@@ -157,7 +157,8 @@ class FourBarTables:
                 )
             )
         self._entries = tuple(entries)
-        self.passive_indices: tuple[int, ...] = tuple(idx for e in self._entries for idx in (e.a_idx, e.b_idx))
+        self.passive_indices: tuple[int, ...] = tuple(idx for e in self._entries for idx in (e.a_idx, e.b_idx)
+                                                      if idx is not None)
 
     @classmethod
     def from_description(
@@ -202,8 +203,10 @@ class FourBarTables:
         out = joint_pos.clone()
         for e in self._aligned(out)._entries:
             ap = out[..., e.servo_idx]
-            out[..., e.a_idx] = _interp_1d(ap, e.ap_rad, e.a_rad)
-            out[..., e.b_idx] = _interp_1d(ap, e.ap_rad, e.b_rad)
+            if e.a_idx is not None:
+                out[..., e.a_idx] = _interp_1d(ap, e.ap_rad, e.a_rad)
+            if e.b_idx is not None:
+                out[..., e.b_idx] = _interp_1d(ap, e.ap_rad, e.b_rad)
         return out
 
     def close_from_pip(
@@ -221,8 +224,10 @@ class FourBarTables:
             else:
                 ap, a, b = e.ap_rad, e.a_rad, e.b_rad
             out[..., e.servo_idx] = _interp_1d(target, xp, ap)
-            out[..., e.a_idx] = _interp_1d(target, xp, a)
-            out[..., e.b_idx] = _interp_1d(target, xp, b)
+            if e.a_idx is not None:
+                out[..., e.a_idx] = _interp_1d(target, xp, a)
+            if e.b_idx is not None:
+                out[..., e.b_idx] = _interp_1d(target, xp, b)
         return out
 
 
