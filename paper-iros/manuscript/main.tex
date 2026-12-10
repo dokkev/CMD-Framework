@@ -17,7 +17,7 @@ not present such contacts in the first place: its contact interface should be co
 policy in its own training simulator with an independent geometric checker, we find that every episode drives the
 object into rigid parts of the hand. We trace these contacts to the discontinuities of the contact interface: where the
 pads end, the object leaves them for rigid structure that a soft-constraint simulator cannot make both stiff and stable,
-and a contact handed over from a pad to a rigid part is born deep. Comparing three joint surfaces in four simulators
+and the rigid contact is already deep when it starts. Comparing three joint surfaces in four simulators
 against finite-element and stiff-contact references, we show that only a continuous surface removes these contacts. A
 fixed-axis joint cannot provide one without a wide gap or a rigid knuckle at the surface; a crossed four-bar finger,
 whose pads approach each other as it flexes, can, with a short compliant bridge. We apply this to a full hand with a
@@ -52,7 +52,7 @@ Our main contributions are:
 \item an audit of a learned dexterous policy with a simulator-independent checker, showing that every episode passes
 through rigid hand parts, located at the joint (Sec.~\ref{sec:audit});
 \item an analysis of the soft-constraint contact model that ties these contacts to discontinuities of the contact
-interface: an object leaving the pads (off-pad), a contact handed over from a pad to a rigid part, and an object sinking
+interface: an object leaving the pads (off-pad), rigid contacts that start deep, and an object sinking
 through a pad under load (Sec.~\ref{sec:mechanism});
 \item a comparison of three joint surfaces, pad-rigid-pad, pad-void-pad and pad-pad-pad, in four simulators against
 finite-element and stiff-contact references, showing that only the continuous surface removes off-pad contact
@@ -125,6 +125,17 @@ policy in proportion to the sleeve's thickness: it walks 516\,mm per episode on 
 
 \section{Why the Contact Model Gets These Contacts Wrong}
 \label{sec:mechanism}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4.pdf}
+\caption{\textbf{Why the training contact model gets rigid contact wrong.} (a)~Sink of a sphere into a 4\,mm pad against
+the contact force: the training contact deepens in proportion to the load, while finite-element pads of silicone and
+of a stiffer thermoplastic stiffen; a pad-only contact can be fitted to the stiffer pad. (b)~A sphere pressed at 5\,N
+onto a rigid bar: the training contact settles 0.6\,mm inside it, and a contact stiffened toward a rigid one never
+settles. (c)~Depth at which rigid contacts start in the scripted tasks: direct hits start deepest, hand-overs from a pad
+shallower, both two orders of magnitude deeper than in the stiff reference.}
+\label{fig:mechanism}
+\end{figure*}
 \textbf{Relaxation sets the depth.} A soft-constraint contact settles where the constraint's reference acceleration
 balances the load. For a single contact the steady depth is
 \begin{equation}
@@ -133,22 +144,25 @@ r = \frac{1-d}{d^{2}}\, d_{\max}^{2}\,\tau^{2}\zeta^{2}\,\hat{A}\,F,
 \end{equation}
 with impedance $d$, time constant $\tau$, damping ratio $\zeta$ and the approximate inverse mass $\hat{A}$ of the
 constraint. The prediction matches single-contact presses in the training model to within a micrometer, and the
-audit's contacts to a median ratio of 1.00 at forces of 23\,N (median) to 51\,N (90th percentile). At those forces the
+audit's contacts to a median ratio of 1.00 at forces of 23\,N (median) to 51\,N (90th percentile), where a real pad
+would have stiffened (Fig.~\ref{fig:mechanism}(a)). At those forces the
 training contact sinks 2--6\,mm, on a pad or on a rigid part alike. Pad curvature does not change it, because the
 simulator keeps one contact per pair for round objects.
 
 \textbf{Rigid parts cannot be made both stiff and stable.} Removing the relaxation requires $d\to1$ or a smaller
 $\tau$. The time constant is floored at two time steps, and below it the integration diverges. With $d\to1$ the
-constraint loses its damping: an object pressed onto a stiffened rigid part keeps rebounding, losing contact and
+constraint loses its damping: an object pressed onto a stiffened rigid part keeps rebounding
+(Fig.~\ref{fig:mechanism}(b)), losing contact and
 re-arriving deep, instead of settling, and the whole hand diverges at $d=0.9999$. The same parts are held to
 micrometers by an implicit convex contact solver~\cite{castro2023sap}, which we use as the reference. In the training
 simulator a rigid part is necessarily either too soft or unstable.
 
 \textbf{Two failure modes follow.} An object that leaves the pads' cover meets a rigid part (\emph{off-pad}), and the
 contact is wrong by construction. An object pressed onto a pad sinks by Eq.~\eqref{eq:relax} and, past the pad's
-thickness, reaches the rigid part behind it (\emph{through-pad}). A contact that moves from a pad onto a rigid part
-inherits the pad's depth: it is born deep, and a momentary contact loss during the handover adds an overshoot of about
-$(F/m)\,\Delta t^{2}$. The first mode depends on where the morphology exposes rigid structure, the second on how much
+thickness, reaches the rigid part behind it (\emph{through-pad}). Every rigid contact is born deep: before the constraint acts, the object moves on for about one time constant,
+and a rigid contact starts 0.45--0.56\,mm deep when the object hits it directly, against micrometers in the stiff
+reference (Fig.~\ref{fig:mechanism}(c)). A contact reached from a pad starts shallower; the hit from outside the pads is
+the worst case. A momentary contact loss adds an overshoot of about $(F/m)\,\Delta t^{2}$. The first mode depends on where the morphology exposes rigid structure, the second on how much
 elastomer lies in front of it and on the pad's contact parameters.
 
 \section{Three Joint Surfaces}
@@ -238,15 +252,7 @@ strain and bulges toward the object, whereas a strip pre-folded into the joint h
 
 \section{A Continuous Joint Cover for a Full Hand}
 \label{sec:hand}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig4.pdf}
-\caption{\dummy{DUMMY (to be regenerated). The audited hand and its cover. (a)~Index finger at 0, 90, 120$^\circ$: where a
-disk approaching the crease meets rigid structure first. (b)~The cover: the pads extended across the gap and sleeves on
-the four-bar's bars.}}
-\label{fig:hand}
-\end{figure}
-The audited hand exposes its four-bar in two places (Fig.~\ref{fig:hand}(a)). At extension, objects with a radius of
+The audited hand exposes its four-bar in two places. At extension, objects with a radius of
 3--5\,mm pass through the 11\,mm gap between the pads to the bars below; from 90$^\circ$ of flexion, the bars come out of
 the pads' envelope at the fold: a disk approaching the crease meets them first on up to 28\% of the approach lines at
 120$^\circ$. A bridge in the pads' plane closes the first but not the second, so the cover has two parts: the pads are
@@ -258,8 +264,9 @@ unchanged.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5.pdf}
-\caption{\dummy{DUMMY. Finger-walk policies trained on the original hand and on the covered hand with the same
-algorithm, reward and budget: task performance, and episodes with off-pad and through-pad contacts.}}
+\caption{\dummy{DUMMY. (a)~The audited hand's index finger and its cover (pads extended across the gap, bars sleeved).
+(b)~Finger-walk policies trained on the original hand (M0), with the pads extended (M1) and with the full cover (M3),
+same algorithm, reward and budget: task performance, and episodes with off-pad and through-pad contacts.}}
 \label{fig:learning}
 \end{figure*}
 \dummy{Placeholder: a policy trained on the covered hand with the original algorithm, reward and training budget,
@@ -269,7 +276,7 @@ compared with the original hand's policy by task performance and by the audit of
 \section{Conclusion}
 A successful dexterous policy passes through rigid parts of the hand in its own simulator, and the contacts it uses are
 those a discontinuous contact interface presents: the object leaves the pads for rigid structure that a soft-constraint
-simulator cannot make both stiff and stable, and contacts handed over from a pad to a rigid part are born deep. Across
+simulator cannot make both stiff and stable, and those contacts start deep. Across
 four simulators, only a continuous surface over the joint removes these contacts, and the crossed four-bar makes such a
 surface realizable where a fixed axis would need a wide gap or a rigid knuckle. Continuity has limits we measured. In
 deep flexion the linkage's bars leave the pads' envelope, so the cover must include them. An object pressed hard onto

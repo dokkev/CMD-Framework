@@ -427,13 +427,68 @@ def fig3_surfaces():
     plt.close(fig)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+def fig4_mechanism():
+    """SiT Study 0: why the training contact model gets rigid contact wrong. (a) Steady sink of a sphere on a 4 mm pad
+    against force: the training contact, two FEM pads and a pad-only contact calibrated to the TPU pad. (b) A sphere
+    pressed at 5 N onto a rigid bar: the training contact settles at its relaxation depth, a stiffened one never
+    settles. (c) Depth at which rigid contacts start: training simulator (direct hits, hand-overs from a pad) vs the stiff
+    reference."""
+    pc = json.loads((DATA / "mech_pad_curves.json").read_text())
+    ch = json.loads((DATA / "mech_chatter.json").read_text())
+    on = json.loads((DATA / "joint_task_onset.json").read_text())
+    fem = json.loads((DATA / "joint_task_realism.json").read_text())["fem_curves"]
+    F = np.array([1, 2, 5, 10, 20, 35, 50], float)
+    fig, axs = plt.subplots(1, 3, figsize=(W2, 2.05), gridspec_kw={"wspace": 0.5, "width_ratios": [1.1, 1.2, 1.0]})
+    fig.subplots_adjust(bottom=0.2, top=0.8)
+    ax = axs[0]
+    ax.axvspan(23, 51, color=LIGHT, alpha=0.6, lw=0)
+    ax.text(37, 3.05, "audit forces", ha="center", fontsize=5.3, color=INK2)
+    tr = [x["depth_mm"] for x in pc["training (0.95,0.99,1mm)"]]
+    ax.plot(F, tr, color=RED, marker="o", ms=2.5, label="training contact")
+    for mat, col, ls in (("silicone", INK2, "--"), ("tpu", INK, "-")):
+        a, b = fem[f"{mat}|sphere"]
+        ax.plot(F, np.minimum(a * F ** b, 3.0), color=col, ls=ls, label=f"FEM pad, {mat if mat == 'silicone' else 'TPU'}")
+    ax.plot(F, pc["calibrated"]["tpu"]["depth"], color=BLUE, marker="s", ms=2.2, lw=0.9, label="pad-only, fit to TPU")
+    ax.set_xlabel("contact force (N)")
+    ax.set_ylabel("sink into a 4 mm pad (mm)")
+    ax.set_ylim(0, 3.3)
+    ax.legend(frameon=False, fontsize=4.9, loc="lower left", bbox_to_anchor=(0.06, 1.0), ncol=2, columnspacing=0.7,
+              handlelength=1.3)
+    tag(ax, "a")
+    ax = axs[1]
+    t = np.arange(len(ch["sink_mm"]["soft"])) * ch["dt"] * 1e3
+    ax.plot(t, ch["sink_mm"]["soft"], color=RED, label="training contact")
+    ax.plot(t, ch["sink_mm"]["d0.9999"], color=INK2, lw=0.8, label="rigid stiffened (d = 0.9999)")
+    ax.axhline(0, color=LIGHT, lw=0.6)
+    ax.set_xlim(0, 400)
+    ax.set_xlabel("time (ms)")
+    ax.set_ylabel("sphere inside the rigid bar (mm)")
+    ax.legend(frameon=False, fontsize=5.0, loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=1, handlelength=1.4)
+    tag(ax, "b")
+    ax = axs[2]
+    designs = [d for d in ("rev", "cfl", "cfl_cont") if d in on]
+    x = np.arange(len(designs))
+    ax.bar(x - 0.2, [on[d]["direct_p50"] or 0 for d in designs], 0.36, color=RED, label="direct hit")
+    ax.bar(x + 0.2, [on[d]["handover_p50"] or 0 for d in designs], 0.36, color=RED, alpha=0.4, label="from a pad")
+    ax.axhline(on["drake"]["p50"], color=INK, lw=1.0)
+    ax.text(-0.45, 0.63, f"stiff reference: {on['drake']['p50'] * 1e3:.0f} µm (black line)", fontsize=5.0, ha="left")
+    ax.set_xticks(x, ["revolute", "CFL", "CFL bridge"], fontsize=5.5)
+    ax.set_ylabel("rigid contact onset\ndepth, median (mm)")
+    ax.set_ylim(0, 0.7)
+    ax.legend(frameon=False, fontsize=5.0, loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, handlelength=1.2)
+    tag(ax, "c")
+    save_figure(fig, DEST / "fig4.pdf")
+    plt.close(fig)
+
+
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
     DATA.mkdir(parents=True, exist_ok=True)
     d1 = fig1()
     fig2()
     fig3_surfaces()
-    fig4()
+    fig4_mechanism()
     fig_dummy("fig5", "task success vs. penetration-valid success (M0-M3)", w=W2, h=1.5)
     print(json.dumps({k: d1[k] for k in ("share_over_allowance", "walked_mm_median", "episodes_with_rigid_intrusion")}))
 

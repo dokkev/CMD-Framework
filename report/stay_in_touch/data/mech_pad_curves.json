@@ -1,0 +1,262 @@
+{
+ "training (0.95,0.99,1mm)": [
+  {
+   "F": 1,
+   "depth_mm": 0.235,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 2,
+   "depth_mm": 0.387,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 5,
+   "depth_mm": 0.586,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 10,
+   "depth_mm": 0.743,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 20,
+   "depth_mm": 0.968,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 35,
+   "depth_mm": 1.68,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 50,
+   "depth_mm": 2.4,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  }
+ ],
+ "w3 d0.999 p2": [
+  {
+   "F": 1,
+   "depth_mm": 0.261,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 2,
+   "depth_mm": 0.499,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 5,
+   "depth_mm": 1.009,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 10,
+   "depth_mm": 1.421,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 20,
+   "depth_mm": 1.76,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 35,
+   "depth_mm": 2.009,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 50,
+   "depth_mm": 2.152,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  }
+ ],
+ "w3 d0.9999 p2": [
+  {
+   "F": 1,
+   "depth_mm": 0.261,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 2,
+   "depth_mm": 0.499,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 5,
+   "depth_mm": 1.007,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 10,
+   "depth_mm": 1.414,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 20,
+   "depth_mm": 1.745,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 35,
+   "depth_mm": 1.984,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 50,
+   "depth_mm": 2.12,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  }
+ ],
+ "w3 d0.9999 p3 mid0.7": [
+  {
+   "F": 1,
+   "depth_mm": 0.265,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 2,
+   "depth_mm": 0.525,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 5,
+   "depth_mm": 1.159,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 10,
+   "depth_mm": 1.667,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 20,
+   "depth_mm": 1.997,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 35,
+   "depth_mm": 2.155,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 50,
+   "depth_mm": 2.239,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  }
+ ],
+ "w3.5 d0.99995 p4 mid0.8": [
+  {
+   "F": 1,
+   "depth_mm": 0.266,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 2,
+   "depth_mm": 0.531,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 5,
+   "depth_mm": 1.279,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 10,
+   "depth_mm": 2.028,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 20,
+   "depth_mm": 2.497,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 35,
+   "depth_mm": 2.698,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  },
+  {
+   "F": 50,
+   "depth_mm": 2.778,
+   "link_overlap_mm": 0.0,
+   "residual_speed_mm_s": 0.0
+  }
+ ],
+ "calibrated": {
+  "silicone": {
+   "solimp": [
+    0.95,
+    0.9999,
+    0.004,
+    0.7,
+    3.0
+   ],
+   "log_rms": 0.24321225084156933,
+   "depth": [
+    0.27,
+    0.53,
+    1.24,
+    1.97,
+    2.51,
+    2.78,
+    2.9
+   ]
+  },
+  "tpu": {
+   "solimp": [
+    0.97,
+    0.9999,
+    0.002,
+    0.5,
+    2.0
+   ],
+   "log_rms": 0.26509602031995894,
+   "depth": [
+    0.15,
+    0.29,
+    0.61,
+    0.9,
+    1.13,
+    1.29,
+    1.39
+   ]
+  }
+ }
+}
