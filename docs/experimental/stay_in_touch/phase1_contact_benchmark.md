@@ -816,6 +816,28 @@ Data `report/SiT/data/ball_v1_v1c_cross_regions.json`; walked distance from the 
 
 The ball task gives no evidence for or against the continuous pad at the PIP.
 
+**Walk, V1R (2R-DD, pad-rigid-pad).** Walked 61.5, 76.6, 81.5, 118.8, 130.7 mm after segments 1 to 5 (still
+rising at the cap; 117 mm in the audit episodes). Data `report/SiT/data/walk_v1r_cross_regions.json`.
+
+| hand, own policy | walked (mm) | pip: episodes | pip: events/ep | pip: depth p50 (mm) | pip: step share | mcp: events/ep | through-pad: events/ep |
+|---|---|---|---|---|---|---|---|
+| V1 | 405 | 78% | 2.7 | 1.62 | 4.1% | 9.2 | 4.2 |
+| V1C | 373 | 100% | 12.1 | 3.21 | 49.0% | 9.9 | 13.7 |
+| V1R | 117 | 100% | 17.1 | 0.84 | 11.6% | 3.6 | 11.0 |
+
+- V1R has the most PIP-region events (17.1 per episode, in every episode) while walking the least: the cylinder
+  meets the PIP servo housing and the bones around the joint, which stand between the two pads. Against V1 this is
+  6 times the events over 0.3 times the distance.
+- Cross-play with V1 does not hold: V1's policy moves the cylinder 8 mm on V1R, V1R's 3 mm on V1 (different PIP
+  transmission), so those runs compare nothing. With V1's policy the cylinder sits almost still on V1R and still
+  counts 27 shallow PIP events per episode (depth p50 0.37 mm): the housing is touched whenever the cylinder rests
+  near the joint.
+- Limits: one seed, and V1R's run had not converged at the 5-segment cap.
+
+**Where the evidence stands (walk, seed 20).** The CFL hand V1 has fewer PIP-region events than the 2R-DD hand V1R
+by a wide margin, each on its own policy. The continuous extension (V1C against V1) helps only under a fixed policy
+(a third fewer PIP events) and is worse on its own policy because of the tilted gait.
+
 Next: more seeds per hand for the walk (is the tilted gait a seed or the hand?; seeds 21 and 22 queued), and the
 same cross-play for V1R when its run finishes. Ball V1C, V1R and the Baoding runs are queued.
 

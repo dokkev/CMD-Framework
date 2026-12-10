@@ -19,7 +19,8 @@ from code_isaaclab.flexion_control import FlexionTables
 from code_isaaclab.loops import FourBarTables
 
 from ..finger_relay.mdp import _finite, action_rate_l2  # noqa: F401
-from ..rotate_cube.rotate_cube_mdp import _t, actuated_targets_normalized, servo_torque_l2  # noqa: F401
+from ..rotate_cube.rotate_cube_mdp import _t, actuated_targets_normalized  # noqa: F401
+from ..rotate_cube.rotate_cube_mdp import servo_torque_l2 as _servo_torque_l2
 from ..rotate_cube_omnireset.mdp import recover_worlds
 
 BALLS = ("ball_a", "ball_b")
@@ -155,6 +156,12 @@ class PairRotation(ManagerTermBase):
 
 def pair_rotation(env) -> PairRotation:
     return env.reward_manager.get_term_cfg("rotation").func
+
+
+def servo_torque_l2(env, tau_max: float, asset_cfg: SceneEntityCfg) -> torch.Tensor:
+    """rotate_cube's torque penalty, 0 in a world whose state is non-finite (``NonFinite`` ends it on the same step;
+    a NaN reward stops the runner)."""
+    return _finite(_servo_torque_l2(env, tau_max, asset_cfg))
 
 
 def ball_off_centre(env, free_radius_m: float) -> torch.Tensor:
