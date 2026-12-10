@@ -166,7 +166,37 @@ def cover(d, crown=CROWN):
     return d
 
 
-PALM_X, PALM_Y, PALM_T = (-0.064, 0.030), (-0.062, 0.012), 4.0e-3  # m: the palm shell's extent and thickness
+PALM_X, PALM_Y, PALM_T = (-0.064, 0.024), (-0.062, 0.012), 4.0e-3  # m: the palm pad footprint (to 6 mm short of the MCP axes) and thickness
+
+
+def palm_pad(d):
+    """The palm pad every CoDe v1 variant has (user, 2026-12-10): PALM_T of elastomer under the heel's palmar face over
+    the footprint PALM_X x PALM_Y, with a void wherever the digits' base segments sweep (MCP bodies and proximal
+    phalanges with their servos over MCP abduction/flexion and PIP; the thumb's CMC and metacarpal over their limits;
+    2 mm clear, ``palm_clearance.py``), as the Atlas hand's palm is recessed for its digits. The distal phalanges and
+    the thumb's outer segments may still meet it (a fist), as on a real hand."""
+    from palm_clearance import palm_pad_boxes
+    d = copy.deepcopy(d)
+    palm = next(b for b in d["bodies"] if b["name"] == "palm")
+    heel = next(h for h in palm["housing"] if h["name"] == "palm_heel")
+    z_face = heel["center"][2] - heel["half_extents"][2]  # the heel's palmar face (hand -z)
+    import palm_clearance as pc
+    full = pc.body_points
+
+    def base_only(d_, name):  # the segments that cannot avoid the palm
+        if name.endswith(("_mcp", "_proximal", "_cmc", "_metacarpal")) and name != "thumb_proximal":
+            return full(d_, name)
+        return np.zeros((0, 3)), np.zeros(0)
+    pc.body_points = base_only
+    try:
+        boxes, free, xs, ys = palm_pad_boxes(d, PALM_X, PALM_Y, z_face, PALM_T)
+    finally:
+        pc.body_points = full
+    palm.setdefault("boxes", []).extend(boxes)
+    d["code_v1"]["palm_pad"] = {"x_mm": [v * 1e3 for v in PALM_X], "y_mm": [v * 1e3 for v in PALM_Y],
+                                "t_mm": PALM_T * 1e3, "face_z_mm": (z_face - PALM_T) * 1e3, "boxes": len(boxes),
+                                "covered": float(free.mean()), "clear_mm": pc.CLEAR * 1e3}
+    return d
 
 
 def skin(d, servo=True):
@@ -179,26 +209,15 @@ def skin(d, servo=True):
         # capsules stay 0.2 mm placeholders
         if body["name"].endswith(("_servo_link", "_driver_link")):
             body["boxes"] = []
-    palm = next(b for b in d["bodies"] if b["name"] == "palm")
-    heel = next(h for h in palm["housing"] if h["name"] == "palm_heel")
-    z_face = heel["center"][2] - heel["half_extents"][2]  # the heel's palmar face (hand -z)
-    # the pads' convention: local x along, local y the thickness (turned to hand -z: the face), local z across
-    palm.setdefault("boxes", []).append({
-        "name": "palm_shell_pad", "center": [sum(PALM_X) / 2, sum(PALM_Y) / 2, z_face - PALM_T / 2],
-        "quat_wxyz": [0.707106781, -0.707106781, 0.0, 0.0],
-        "half_extents": [(PALM_X[1] - PALM_X[0]) / 2, PALM_T / 2, (PALM_Y[1] - PALM_Y[0]) / 2]})
     d["servo_collider_pad"] = bool(servo)
-    d["code_v1"]["skin"] = {"palm_shell_mm": {"x": [v * 1e3 for v in PALM_X], "y": [v * 1e3 for v in PALM_Y],
-                                              "t": PALM_T * 1e3, "face_z": (z_face - PALM_T) * 1e3},
-                            "servo_skin": bool(servo), "linkage_collision": False}
+    d["code_v1"]["skin"] = {"servo_skin": bool(servo), "linkage_collision": False}
     return d
 
 
 def main() -> int:
-    base = v1(json.loads(SRC.read_text()))
+    base = palm_pad(v1(json.loads(SRC.read_text())))
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_skin.json", skin(cover(base, crown=0.0))),
-                    ("code_v1_palm.json", skin(base, servo=False))):
+    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_skin.json", skin(cover(base, crown=0.0)))):
         (OUT / name).write_text(json.dumps(d, indent=1))
         print(OUT / name)
     return 0

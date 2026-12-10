@@ -10,7 +10,7 @@
 
 import gymnasium as gym
 
-for _key in ("V1S", "V1", "V1P"):
+for _key in ("V1S", "V1"):
     for _sfx in ("", "-Eval"):
         gym.register(
             id=f"CoDe-Baoding-{_key}{_sfx}",

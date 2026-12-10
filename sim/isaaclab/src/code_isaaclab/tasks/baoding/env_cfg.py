@@ -4,11 +4,11 @@
 """Baoding balls (Stay in Touch): the palm-up CoDe v1 hand turns two balls around each other on its palm, as Chinese
 Baoding balls (or Boston Dynamics' Atlas hand rolling two balls in its palm).
 
-Hands (``rotate_cube.grasp.HANDS``), all with the same palm shell pad ``palm_shell_pad`` (x -64..30 mm, y -62..12 mm,
-palmar face at z -21.5 mm; in the pads' box convention, so the profile's crown across the width rounds it like the
-pads): ``V1P`` (Baoding's M0: CoDe v1's discrete pads, ``code_v1_palm.json``) and ``V1S`` (M3: the pads extended over
-the joints and pad-class PIP servo colliders, ``code_v1_skin.json``); ``V1``, the plain CoDe v1 without a palm, only
-as a reference (the balls roll off its stepped palm). No linkage collision in any.
+Hands (``rotate_cube.grasp.HANDS``), every CoDe v1 variant with the same palm pad (``palm_pad*_pad`` boxes, 4 mm
+under the heel, x -64..24 mm, y -62..12 mm, palmar face at z -21.5 mm, recessed where the digits' base segments sweep;
+``scripts/stay_in_touch/palm_clearance.py``): ``V1`` (M0: discrete pads, ``code_v1.json``)
+and ``V1S`` (M3: the pads extended over the joints and pad-class PIP servo colliders, ``code_v1_skin.json``). No
+linkage collision in any.
 
 Design choices (kept simple):
 
@@ -75,9 +75,10 @@ BALL_RADIUS_M = 0.0175
 BALL_MASS_KG = 0.030
 BALL_SEPARATION_M = 2 * BALL_RADIUS_M + 0.001
 """Centre distance at reset: 1 mm between the balls."""
-PALM_CENTER_HAND_M = (-0.017, -0.025, -0.0215)
-"""The palm shell's palmar face centre in the hand frame (``code_v1_skin.json``'s ``palm_shell_pad``: x -64..30 mm,
-y -62..12 mm, face z -21.5 mm)."""
+PALM_CENTER_HAND_M = (-0.020, -0.034, -0.0215)
+"""Where the pair is centred, on the palm pad's face (hand frame; the pad spans x -64..24 mm, y -62..12 mm at face
+z -21.5 mm, with a void over the thumb's sweep at x -37..-13, y > -10: the pair, 36 mm apart, stays on the pad at any
+angle)."""
 SPAWN_LIFT_M = 0.001
 CENTER_JITTER_M = 0.003
 OPEN_MCP_DEG, OPEN_PIP_DEG = 20.0, 30.0
@@ -201,7 +202,11 @@ class BaodingEnvCfg(ManagerBasedRLEnvCfg):
     def __post_init__(self):
         desc_path = HANDS[self.hand_key]
         desc = Description.load(desc_path)
-        profile = PadProfile("skin", crown_mm=2.0, across_width=True)
+        # the fingers' pads crowned across their width; the palm pad stays flat (a crown across its 74 mm width would
+        # be a dome the balls roll off)
+        pads = tuple(b["name"] for body in desc.data["bodies"] for b in body.get("boxes", [])
+                     if b["name"].endswith("_pad") and not b["name"].startswith("palm_pad")) + ("thumb_distal_pad",)
+        profile = PadProfile("skin", crown_mm=2.0, across_width=True, pads=pads)
         self.palm_origin = palm_origin_env()
         z0 = BALL_RADIUS_M + SPAWN_LIFT_M
 
@@ -255,7 +260,7 @@ class BaodingEnvCfg(ManagerBasedRLEnvCfg):
         self.sim.default_visualizer_cfg = recording_visualizer_cfg(self.scene.num_envs, self.scene.env_spacing)
 
 
-for _key in ("V1S", "V1", "V1P"):
+for _key in ("V1S", "V1"):
     for _sfx, _ev in (("", False), ("Eval", True)):
         _n = f"Baoding{_key}{_sfx}EnvCfg"
         globals()[_n] = configclass(type(_n, (BaodingEnvCfg,), {"hand_key": _key, "evaluation": _ev}))

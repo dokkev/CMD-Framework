@@ -31,6 +31,7 @@ SIDE_CAMERA = {"target_mm": (40.0, -12.0), "dist": 0.24, "az_deg": -20.0, "el_de
 
 HAND_VIEWS = {
     "palm_up": {"rpy": (math.pi, 0.0, 0.0), "dir": (0.55, -0.55, 0.63), "joints": {}},
+    "palm_top": {"rpy": (math.pi, 0.0, 0.0), "dir": (0.02, -0.02, 1.0), "joints": {}},
     "palm_down": {"rpy": (0.0, 0.0, 0.0), "dir": (0.55, -0.55, 0.63), "joints": {}},
     "atlas": {"rpy": (0.0, 0.0, 0.0), "dir": (-0.62, -0.5, 0.6),
               "joints": {"fe": 25.0, "pip": 35.0, "thumb_mcp": 20.0, "thumb_ip": 20.0}},
