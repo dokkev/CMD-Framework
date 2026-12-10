@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 """Stay in Touch, Phase I: a penetration audit of the trained finger-walk policies in their own simulator (Isaac Lab,
-Newton MuJoCo-Warp), with a checker that does not use the simulator's contacts (paper-iros/penetration_spec.md).
+Newton MuJoCo-Warp), with a checker that does not use the simulator's contacts (report/SiT/penetration_spec.md).
 
 Each environment runs one deterministic 10 s episode (eval_walk.py's protocol). After every control step the posed
 collision geometry of the hand (every collision shape of the articulation: boxes, convex meshes, capsules, spheres,

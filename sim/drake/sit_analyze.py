@@ -1,4 +1,4 @@
-"""Stay in Touch, Phase II analysis: the penetration classes of paper-iros/penetration_spec.md (v1) on the gap-traverse
+"""Stay in Touch, Phase II analysis: the penetration classes of report/SiT/penetration_spec.md (v1) on the gap-traverse
 runs (contact_gap_traverse.py), from the cylinder's recorded centre and the scene's analytic geometry.
 
 Per run: the deepest overlap with a pad (the cylinder centre's distance to the pad's solid, rounded edge included,

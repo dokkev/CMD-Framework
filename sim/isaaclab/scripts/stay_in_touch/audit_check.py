@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 """Stay in Touch, Phase I: the independent penetration check on a raw audit (audit_walk.py without --online), classified
-by paper-iros/penetration_spec.md v1.
+by report/SiT/penetration_spec.md v1.
 
 For every recorded step and environment, every hand collision shape's surface points (posed by the recorded body
 transform) are tested against the cylinder's analytic signed distance (axis y, Isaac Lab's spawn); the deepest overlap

@@ -9,7 +9,7 @@ Scene: two pads (boxes, 20 x 20 x 3 mm, faces at z = 0, a gap G between them, op
 by r: a box short of the edge plus a capsule along y), a rigid floor 6 mm below the faces, a cylinder (rho 10 mm, axis
 y) on slide joints x, z and a hinge (rolling) or no hinge (sliding). x follows a ramp at 20 mm/s through a stiff
 position servo, z carries a 1 N load. The overlap with each pad and the floor is computed analytically from the
-cylinder's centre (sit_analyze.py's rule) and classed by paper-iros/penetration_spec.md v1.
+cylinder's centre (sit_analyze.py's rule) and classed by report/SiT/penetration_spec.md v1.
 
     uv run python scripts/stay_in_touch/mj_gap_traverse.py [--solref 0.012] [--substep_dt 0.0041667]
 """

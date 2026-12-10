@@ -1,7 +1,7 @@
 # Stay in Touch: experiment plan and status (2026-12-09)
 
 Stay in Touch only (`paper-iros/`). Keep in Touch (`paper-rss/`, `report/study*`) is not touched. Results are written up in
-`phase1_contact_benchmark.md` (sections cited as §N); hypotheses are in `paper-iros/hypotheses.md`.
+`phase1_contact_benchmark.md` (sections cited as §N); hypotheses are in `report/SiT/hypotheses.md`.
 
 ## The question, as it stands
 

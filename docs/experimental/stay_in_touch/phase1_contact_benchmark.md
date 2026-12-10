@@ -1,7 +1,7 @@
 # Stay in Touch — contact-level evidence (2026-12-09)
 
-Playground report for `paper-iros/` (Stay in Touch). Spec: `paper-iros/penetration_spec.md` v1. Hypotheses:
-`paper-iros/hypotheses.md`. Nothing here is in the paper yet.
+Playground report for `paper-iros/` (Stay in Touch). Spec: `report/SiT/penetration_spec.md` v1. Hypotheses:
+`report/SiT/hypotheses.md`. Nothing here is in the paper yet.
 
 ## 1. Static pad: where do the contact models disagree with an FEM pad? (`sim/drake/contact_press.py`)
 
@@ -29,7 +29,7 @@ reference.
   cylinder meets the pad's edge (the Drake point-contact query on Cylinder-Box; cf. the 2026-12-02 bug in `pr_mr.md`).
 - **Hydroelastic** over-softens the edge and has almost no stiffness on the pad's side face: the object is pushed
   through under 1 N where the FEM pad holds 0.2 mm (the compliant box's pressure field is bounded by its half-thickness).
-- Retracted: an earlier flat-face-on-corner error was a sign bug in the test (decisions.md).
+- Retracted: an earlier flat-face-on-corner error was a sign bug in the test (`report/SiT/decisions.md`).
 
 ## 2. Gap traverse: a cylinder crossing between two pads (`sim/drake/contact_gap_traverse.py`, `sit_analyze.py`)
 

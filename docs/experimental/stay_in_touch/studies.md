@@ -3,7 +3,7 @@
 Stay in Touch only (IROS, `paper-iros/`). Named "SiT Study N" to keep them apart from Keep in Touch's Studies 0–3
 (RSS, `paper-rss/`, `report/study*`), which these do not reuse or change.
 
-**Thesis (paper-iros/SSoT.md).** For sim-to-real, the shapes that produce unrealistic contacts should be prevented in
+**Thesis (paper-iros/north-star.md).** For sim-to-real, the shapes that produce unrealistic contacts should be prevented in
 the first place: the contact interface must be continuous, and the CFL makes a continuous interface realizable.
 
 | Study | Question | RQ | Paper | Status |

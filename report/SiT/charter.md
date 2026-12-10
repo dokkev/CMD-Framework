@@ -2,7 +2,7 @@
 
 Condensed from the user's directives of 2026-12-09 (three messages; the last one, "Stay in Touch: Contact-Centric Hand
 Design for Sim-to-Real, simulation-based scientific investigation", governs) and the figure blueprint
-(`figure_blueprint.html`).
+(`paper-iros/figure_blueprint.html`).
 
 **Definition of success.** A reproducible reduction in unacceptable numerical penetration achieved through a physically
 realizable contact morphology on the fixed CoDe hand. Stronger: comparable manipulation capability, reduced sensitivity
