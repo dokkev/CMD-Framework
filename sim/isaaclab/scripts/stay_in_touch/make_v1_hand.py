@@ -6,7 +6,7 @@ from design/output/stay_in_touch/hand/sit_hand_p8e0.json (design/scripts/stay_in
 
 The export draws each four-bar link as one capsule in the finger's mid-plane. CoDe v1 (Onshape) has
 - the driver links (export ``servo_link``, A'-B, turned by the PIP servo) on both sides of the finger: two plates at
-  y = +-DRIVER_Y, DRIVER_T thick;
+  y = +-DRIVER_Y (outside the PIP servo body, on its horns, as the CAD), DRIVER_T thick;
 - the coupler (export ``driver_link``, A-B', kept clear of the PIP servo body by the optimization) in the middle: one
   plate COUPLER_T thick.
 Plates are BAR_H high (the prototype's 6 mm bars) and bowed as the optimization chose them (seeds.csv
@@ -36,7 +36,7 @@ SRC = ROOT / "design/output/stay_in_touch/hand/sit_hand_p8e0.json"
 OUT = Path(__file__).resolve().parents[2] / "logs" / "stay_in_touch" / "hands"
 FINGERS = ("index", "middle", "ring")
 BAR_H, PIN_R = 6.0e-3, 4.0e-3
-DRIVER_Y, DRIVER_T, COUPLER_T = 8.0e-3, 3.0e-3, 4.0e-3
+DRIVER_Y, DRIVER_T, COUPLER_T = 12.0e-3, 1.5e-3, 4.0e-3  # drivers outside the PIP servo (body +-11 mm along its shaft), as the CAD; 25 mm finger pitch
 L_PROX, L_DIST, CROWN = 11.0e-3, 11.0e-3, 1.0e-3
 ARC_SEGMENTS = 1  # boxes per plate (the chord): 2, 3 and 6 per plate ran out of GPU memory at 4096 environments
 # (MJWarp sizes its narrowphase buffers by geom pairs x worlds); the bow is in the kinematics plot and the exposure analysis
