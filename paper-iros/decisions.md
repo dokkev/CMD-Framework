@@ -42,3 +42,7 @@
   SiT 2 (full hand and policies), SiT 3 (sensitivity) and SiT 4 (real hardware, added by the user).
   - The SSoT's hardware exclusion is lifted for SiT 4.
   - Real-world claims wait for its data.
+- **2026-12-09 — SiT 4 / SiT 5 split (user).**
+  - SiT 4 covers fabrication and operation plus the measured pad compression. The pads are fabricated anyway.
+  - SiT 5 is sim-to-real transfer, as a reach goal.
+  - Without SiT 5, the paper claims simulation fidelity and realizability, not transfer.

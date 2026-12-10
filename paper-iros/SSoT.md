@@ -24,7 +24,9 @@ questions are in `hypotheses.md`, the reasons in `decisions.md`.
   tunneling), measured by an independent geometric checker (`penetration_spec.md`), not the simulator's contacts.
 - **Not in scope.** A new hand, simulator, contact solver, RL algorithm, compliant-mechanism research, filler
   optimization. No real-world transfer claim before SiT Study 4's data exist.
-- **Hardware (user, 2026-12-09).** SiT Study 4 validates on the prototype finger with interchangeable pad sets
+- **Hardware (user, 2026-12-09).** SiT Study 4: the continuous interface is built on the prototype finger and runs, and
+  the real pad's compression curve is measured. SiT Study 5 (reach goal): sim-to-real transfer. The paper's claims
+  are simulation fidelity plus realizability; transfer is claimed only with SiT 5's data
   (`docs/experimental/stay_in_touch/studies.md`).
 - **Relation to Keep in Touch.** The CFL and the clearance relation (Keep in Touch Eq. 1) are enabling and cited, not
   contributions. Keep in Touch's contact-motion claims are not repeated.
