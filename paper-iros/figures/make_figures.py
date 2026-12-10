@@ -320,12 +320,119 @@ def fig_dummy(name, title, w=W1, h=1.6):
     plt.close(fig)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+def fig3_surfaces():
+    """Three joint surfaces (SiT Study 1): geometry, press outcome per simulator, force-direction error against the FEM
+    pad over the joint, and per-object off-pad contact in the training simulator against the stiff reference."""
+    sys.path.insert(0, str(ROOT / "sim" / "drake"))
+    import joint_geometry as JG  # noqa: E402
+    import joint_kin as JK  # noqa: E402
+    fin = json.loads((DATA / "joint_final.json").read_text())
+    zone = json.loads((DATA / "joint_press_fem_zone.json").read_text())
+    rz = json.loads((DATA / "joint_task_realism.json").read_text())["summary"]
+    rg = json.loads((DATA / "joint_task_realism_tip2.json").read_text())["summary"]
+    COL = {"rev_knuckle": INK2, "rev": GREY, "cfl": RED, "cfl_cont": BLUE, "cfl_cover": TEAL}
+    LAB = {"rev_knuckle": "pad-rigid-pad\n(knuckle)", "rev": "pad-void-pad\n(revolute)", "cfl": "pad-void-pad\n(CFL)",
+           "cfl_cont": "pad-pad-pad\n(CFL bridge)", "cfl_cover": "pad-pad-pad\n+ covered"}
+    fig = plt.figure(figsize=(W2, 2.55))
+    gs = fig.add_gridspec(2, 4, width_ratios=[1.25, 1.0, 1.0, 1.35], height_ratios=[1, 1], wspace=0.5, hspace=0.55)
+    # (a) geometry at 30 deg
+    for k, d in enumerate(("rev_knuckle", "cfl", "cfl_cover")):
+        ax = fig.add_subplot(gs[0, 0]) if k == 0 else None
+        if k == 0:
+            axa = ax
+    axa.remove()
+    sub = gs[:, 0].subgridspec(3, 1, hspace=0.15)
+    for k, d in enumerate(("rev_knuckle", "cfl", "cfl_cover")):
+        ax = fig.add_subplot(sub[k])
+        P = JK.poses(d, 30.0)
+        for name, kind, body, shape in JK.parts(d):
+            x, z, a = P[body]
+            R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+            if shape[0] == "quad":
+                q = shape[1] @ R.T + [x, z]
+            elif shape[0] == "circle":
+                t = np.linspace(0, 2 * np.pi, 40)
+                q = (shape[2] + shape[1] * np.stack([np.cos(t), np.sin(t)], 1)) @ R.T + [x, z]
+            elif shape[0] == "box":
+                h = shape[1]
+                q = np.array([[-h[0], -h[1]], [h[0], -h[1]], [h[0], h[1]], [-h[0], h[1]]]) @ R.T + [x, z]
+            else:
+                r, hl = shape[1], shape[2]
+                t = np.linspace(0, 2 * np.pi, 24)
+                q = np.concatenate([np.stack([-hl + r * np.cos(t[t > np.pi / 2][t[t > np.pi / 2] < 3 * np.pi / 2]),
+                                              r * np.sin(t[t > np.pi / 2][t[t > np.pi / 2] < 3 * np.pi / 2])], 1),
+                                    np.stack([hl + r * np.cos(t[(t < np.pi / 2) | (t > 3 * np.pi / 2)]),
+                                              r * np.sin(t[(t < np.pi / 2) | (t > 3 * np.pi / 2)])], 1)]) @ R.T + [x, z]
+            if kind == "rigid":
+                ax.fill(q[:, 0], q[:, 1], color=LIGHT, lw=0.4, ec=GREY)
+            else:
+                ax.fill(q[:, 0], q[:, 1], color=COL[d], alpha=0.75, lw=0)
+        ax.set_aspect("equal")
+        ax.set_xlim(28, 72)
+        ax.set_ylim(-14, 14)
+        ax.axis("off")
+        ax.text(28, 11, LAB[d].replace("\n", " "), fontsize=6, color=INK)
+    fig.text(0.115, 0.93, "a", fontsize=8, fontweight="bold")
+    # (b) press: conditions ending in rigid structure
+    ax = fig.add_subplot(gs[0, 1])
+    sims = [("fem", "FEM"), ("point", "point"), ("mjwarp", "MJWarp"), ("newton_mesh", "Newton")]
+    for i, d in enumerate(("rev", "cfl", "cfl_cont")):
+        v = [100 * (fin.get(f"{s}|{d}", {}).get("press_rigid_share") or 0.0) for s, _ in sims]
+        ax.bar(np.arange(len(sims)) + (i - 1) * 0.26, v, 0.24, color=COL[d])
+        for xi, vi in zip(np.arange(len(sims)) + (i - 1) * 0.26, v):
+            if vi < 0.5:
+                ax.text(xi, 0.4, "0", ha="center", va="bottom", fontsize=5, color=COL[d])
+    ax.set_xticks(range(len(sims)), [l for _, l in sims], fontsize=5.2, rotation=25, ha="right")
+    ax.set_ylabel("press ending in\nrigid parts (%)")
+    tag(ax, "b")
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=COL[d]) for d in ("rev", "cfl", "cfl_cont")],
+              labels=["revolute", "CFL", "CFL bridge"], frameon=False, fontsize=5, loc="upper left",
+              bbox_to_anchor=(0.0, 1.25), ncol=3, handlelength=0.8, columnspacing=0.6)
+    # (c) force-direction error over the joint (TPU FEM)
+    ax = fig.add_subplot(gs[1, 1])
+    sims2 = [("point", "point"), ("mjwarp", "MJWarp"), ("newton_mesh", "Newton")]
+    for i, d in enumerate(("rev", "cfl", "cfl_cont")):
+        v = [zone.get(f"tpu|joint|{s}|{d}", {}).get("da90", np.nan) for s, _ in sims2]
+        ax.bar(np.arange(len(sims2)) + (i - 1) * 0.26, v, 0.24, color=COL[d])
+    ax.set_xticks(range(len(sims2)), [l for _, l in sims2], fontsize=5.2, rotation=25, ha="right")
+    ax.set_ylabel("force direction error\nover the joint, p90 (deg)")
+    tag(ax, "c")
+    # (d) per object: off-pad contact (training simulator) vs the stiff reference
+    order = ("rev_knuckle", "rev", "cfl", "cfl_cont", "cfl_cover")
+    for row, (src, title) in enumerate(((rz, "squeeze and sweep"), (rg, "wrap and hook, 75–90°"))):
+        ax = fig.add_subplot(gs[row, 2:])
+        off = [100 * src[f"silicone|{d}"]["off_pad_runs"] for d in order]
+        thr = [100 * src[f"silicone|{d}"]["through_pad_runs"] for d in order]
+        ref = [src[f"silicone|{d}"].get("drake_rigid_touch_runs") for d in order]
+        x = np.arange(len(order))
+        ax.bar(x - 0.18, off, 0.34, color=[COL[d] for d in order], label="off-pad")
+        ax.bar(x + 0.18, thr, 0.34, color=[COL[d] for d in order], alpha=0.35, hatch="////", lw=0, label="through-pad")
+        for xi, vi in zip(x - 0.18, off):
+            if vi < 0.5:
+                ax.text(xi, 1.5, "0", ha="center", va="bottom", fontsize=5.5, color=TEAL)
+        for xi, rv in zip(x, ref):
+            if rv is not None:
+                ax.plot([xi - 0.36, xi], [100 * rv] * 2, color=INK, lw=1.0)
+        ax.set_ylim(0, 125)
+        ax.set_yticks([0, 50, 100])
+        ax.set_xticks(x, [LAB[d] for d in order] if row == 1 else [""] * len(order), fontsize=5.3)
+        ax.set_ylabel("runs (%)")
+        ax.set_title(title, fontsize=6.5, loc="left")
+        if row == 0:
+            ax.legend(frameon=False, fontsize=5.5, loc="upper right", ncol=2, handlelength=1.2, bbox_to_anchor=(1.0, 1.08))
+            ax.text(0.01, 0.93, "— stiff reference: rigid touched", transform=ax.transAxes, fontsize=5.3, color=INK)
+            tag(ax, "d")
+    save_figure(fig, DEST / "fig3.pdf")
+    plt.close(fig)
+
+
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
     DATA.mkdir(parents=True, exist_ok=True)
     d1 = fig1()
     fig2()
-    fig3()
+    fig3_surfaces()
     fig4()
     fig_dummy("fig5", "task success vs. penetration-valid success (M0-M3)", w=W2, h=1.5)
     print(json.dumps({k: d1[k] for k in ("share_over_allowance", "walked_mm_median", "episodes_with_rigid_intrusion")}))

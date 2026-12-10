@@ -156,11 +156,13 @@ elastomer lies in front of it and on the pad's contact parameters.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3.pdf}
-\caption{\dummy{DUMMY (to be regenerated). Three joint surfaces in a planar finger section: pad-rigid-pad (a revolute
-knuckle flush with the pads), pad-void-pad (a revolute joint; the CFL with discrete pads) and pad-pad-pad (the CFL with a
-continuous bridge). (a)~Geometry at 0, 30, 60$^\circ$. (b)~Press: share of conditions ending in rigid structure per
-simulator. (c)~Error of the contact-force direction against the FEM pad, on the pad face and over the joint. (d)~Scripted
-tasks in the training simulator: runs with an off-pad or a through-pad contact, and event depth.}}
+\caption{\textbf{Only a continuous, covering surface keeps the object off rigid structure.} (a)~Planar sections at
+30$^\circ$: a revolute knuckle flush with the pads (pad-rigid-pad), the CFL with discrete pads (pad-void-pad), and the
+CFL with a bridge and elastomer-covered bars and housings (pad-pad-pad); rigid parts in grey. (b)~Press conditions that
+end in rigid structure, per simulator and the FEM reference. (c)~90th percentile of the force-direction error against
+the FEM pad where the object meets the joint. (d)~Scripted tasks in the training simulator: runs in which the object
+meets a rigid part off the pads (solid) or through a pad (hatched); bars mark how often the stiff reference's object
+touches rigid structure.}
 \label{fig:surfaces}
 \end{figure*}
 The audit locates the violations but cannot isolate their cause, since the policy changes load, speed and contact
