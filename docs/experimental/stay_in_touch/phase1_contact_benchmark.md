@@ -900,3 +900,51 @@ Where this stands: the slow sweep separates the three joint interfaces with one 
 clearest statement so far of what the continuous pad changes (the object stays on pad faces and can be moved by the
 flexion). A closed-loop walk without learning is not there yet: the task as defined needs a strike, and the
 integrator is not tuned for V1C.
+
+## 25. Grasp cycle on the hand set: the same motion, contacts only (2026-12-10)
+
+The user's point: what matters is how few unrealistic contacts a hand makes, not whether a task succeeds. So the
+hands get one motion that uses the proximal and distal pads together, with no target and no learning
+(`scripted_walk.py`, `cycle=1`): every finger flexes at 60 deg/s until its own distal touch force passes 1 N, the
+grasp is held 0.5 s, the fingers open to 0 and rest 0.3 s, and the cycle repeats for 10 s. The object is enclosed
+by the two pads and released, and moves over the PIP joint in between. Walk and ball Eval environments (MCP locked,
+palm up), 64 episodes each, object radius set with `audit_walk.py --radius_mm`. Events as in §23 (rigid overlap
+> 0.2 mm; through-pad > 4 mm). Data `report/SiT/data/grasp_cycle_regions.json`, runs `logs/stay_in_touch/grasp/`.
+
+PIP-region rigid contact (episodes with an event; events per episode; share of steps):
+
+| object | V1 (pad-void-pad) | V1C (continuous pad) | V1R (2R-DD, pad-rigid-pad) |
+|---|---|---|---|
+| cylinder R 10 mm | 89%; 2.9; 16.1% | 0%; 0; 0% | 100%; 3.7; 19.3% |
+| cylinder R 15 mm | 0%; 0; 0% | 0%; 0; 0% | 94%; 6.4; 20.3% |
+| cylinder R 20 mm | 0%; 0; 0% | 0%; 0; 0% | 100%; 4.3; 45.9% |
+| ball R 15 mm | 0%; 0; 0% | 0%; 0; 0% | 14%; 0.1; 0.0% |
+| ball R 20 mm | 0%; 0; 0% | 0%; 0; 0% | 28%; 0.3; 0.1% |
+
+The object's lowest height above the proximal face (1st percentile, mm) shows the void:
+
+| object | V1 | V1C | V1R |
+|---|---|---|---|
+| cylinder R 10 mm | -5.4 | 8.7 | 8.7 |
+| cylinder R 15 mm | 9.1 | 13.9 | 13.9 |
+| cylinder R 20 mm | 16.0 | 18.9 | 19.2 |
+| ball R 15 mm | 7.9 | 12.7 | 12.7 |
+| ball R 20 mm | 14.5 | 17.9 | 18.0 |
+
+- **V1C has no PIP-region rigid contact with any of the five objects** (0 of 320 episodes), and no through-pad
+  event. Its only rigid event is the 20 mm cylinder resting on an MCP servo housing (11% of episodes, 0.1 per
+  episode).
+- **V1R touches the PIP servo housing with every cylinder** (94 to 100% of episodes, 20 to 46% of the steps: the
+  cylinder rests against it) and with the balls in 14 to 28% of the episodes. Depths are shallow (p50 0.22 to
+  0.50 mm): this is a rigid surface in the contact path, not a penetration artifact.
+- **V1's void takes the object in.** Every object sits 3 to 5 mm lower than on V1C, and the 10 mm cylinder goes
+  below the pad face (-5.4 mm) onto rigid shapes in 89% of the episodes. With the larger objects the contact stays
+  on the two pads' ends, so no rigid event is counted, but the grasp differs: V1 runs 7 to 8 short cycles per
+  episode with the cylinders where V1C and V1R run 3, because the fingers meet the sunken cylinder at once.
+- MCP and palm rigid events are absent (0 to 3% of episodes) apart from the one case above: unlike the RL walk,
+  nothing here throws the object at the MCP.
+
+What this supports: under one hand-independent motion, the continuous pad is the only interface on which the object
+meets pad faces alone, for every object tried; the void fails for small objects and changes the grasp for the
+others; the rigid joint is in the contact path for all. Limits: one motion, MCP locked, palm up, five objects, one
+simulator, no hardware yet.

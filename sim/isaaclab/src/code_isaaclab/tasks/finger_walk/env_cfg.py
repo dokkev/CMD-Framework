@@ -156,6 +156,9 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
     contact_model: dict | None = None
     object_shape: str = "cylinder"
     """Stay in Touch's ball rolling: ``"sphere"`` (radius BALL_RADIUS_M, between two fingers at face y BALL_Y_M)."""
+    object_radius_m: float | None = float(os.environ["CODE_WALK_RADIUS_MM"]) * 1e-3 if os.environ.get("CODE_WALK_RADIUS_MM") else None
+    """The object's radius; None: the task's (RADIUS_M, BALL_RADIUS_M). Stay in Touch's joint sweep sets it with
+    ``CODE_WALK_RADIUS_MM`` (read when the task is imported; ``audit_walk.py --radius_mm``)."""
     touch_body: str = "distal"
     """The body carrying each finger's distal pad, which the touch sensor filters (the fixed-axis hands: servo_link)."""
 
@@ -189,7 +192,8 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
         start_x = tuple(v * sx for v in START_X_M)
         targets = tuple(v * sx for v in TARGETS_M)
         ball = self.object_shape == "sphere"
-        z0 = (BALL_RADIUS_M if ball else RADIUS_M) + 0.0015  # dropped onto the domed pads
+        radius = self.object_radius_m or (BALL_RADIUS_M if ball else RADIUS_M)
+        z0 = radius + 0.0015  # dropped onto the domed pads
         y0 = BALL_Y_M if ball else 0.0
         start = np.asarray(o) + rot @ np.array([sum(start_x) / 2, y0, z0])
         common = dict(rigid_props=sim_utils.UsdPhysicsRigidBodyCfg(), mass_props=sim_utils.MassCfg(mass=MASS_KG),
@@ -197,11 +201,12 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
                       visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.3, 0.6, 0.8)))
         obj = RigidObjectCfg(
             prim_path="{ENV_REGEX_NS}/object",
-            spawn=(sim_utils.SphereCfg(radius=BALL_RADIUS_M, **common) if ball else
-                   sim_utils.CylinderCfg(radius=RADIUS_M, height=LENGTH_M, axis="Y", **common)),
+            spawn=(sim_utils.SphereCfg(radius=radius, **common) if ball else
+                   sim_utils.CylinderCfg(radius=radius, height=LENGTH_M, axis="Y", **common)),
             init_state=RigidObjectCfg.InitialStateCfg(pos=tuple(float(v) for v in start), rot=_matrix_to_quat_xyzw(rot)),
         )  # fmt: skip
         name = register_description_hand(f"finger_walk_{self.hand_key}_{profile.key()}" + ("_ball" if ball else "")
+                                         + (f"_r{1e3 * radius:g}" if self.object_radius_m else "")
                                          + ("_vis" if VIDEO_VISUALS else ""), desc_path, obj,
                                          servo_saturation=(True, True), profile=profile, thumb_pad=True,
                                          visuals=VIDEO_VISUALS, servo_colliders=("pip",))  # fmt: skip

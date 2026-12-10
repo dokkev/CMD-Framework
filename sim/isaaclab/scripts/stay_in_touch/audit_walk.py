@@ -136,6 +136,7 @@ def main() -> int:
     p.add_argument("--checkpoint", type=Path, default=None)
     p.add_argument("--scripted", action="store_true", help="run scripted_walk.py's controller in place of a policy")
     p.add_argument("--set", nargs="*", default=[], help="scripted controller parameters, name=value")
+    p.add_argument("--radius_mm", type=float, default=None, help="the object's radius (default: the task's)")
     p.add_argument("--targets_mm", nargs="+", type=float, default=None,
                    help="with --scripted: the walk's alternating targets, face x [mm] (default: the task's)")
     p.add_argument("--num_envs", type=int, default=64)
@@ -160,6 +161,9 @@ def main() -> int:
     from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper, create_rsl_rl_runner, handle_deprecated_rsl_rl_cfg
     from importlib.metadata import version
 
+    if args.radius_mm:
+        import os
+        os.environ["CODE_WALK_RADIUS_MM"] = str(args.radius_mm)
     import code_isaaclab.tasks  # noqa: F401
     from code_isaaclab.tasks.finger_walk.mdp import walk_goal
 
