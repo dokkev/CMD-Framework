@@ -33,14 +33,20 @@ ROOT = Path(__file__).resolve().parents[4]
 SRC = ROOT / "design/output/sim/study3/hands/cfl_q120_h3to7_h0.json"
 OUT = Path(__file__).resolve().parents[2] / "logs" / "stay_in_touch" / "hands" / "cfl_q120_h3to7_h0_cover.json"
 L_PROX, L_DIST, SLEEVE = 6.0e-3, 6.0e-3, 2.0e-3
+CROWN = 1.0e-3  # the tasks' domed pads end 1 mm below their middle: the bridge is that much thinner, on the same mount,
+# so its face is flush with the pad ends (a bridge at the nominal face height left a 1 mm ridge that stopped the walk)
 FINGERS = ("index", "middle", "ring")
 ORIGINAL_PADS = tuple(f"{f}_{s}_pad" for f in FINGERS for s in ("proximal", "distal"))
 
 
 def main() -> int:
     import sys
+    global SLEEVE
     sleeve = "--no-sleeve" not in sys.argv
     out = OUT if sleeve else OUT.with_name("cfl_q120_h3to7_h0_extended.json")
+    if "--sleeve-mm" in sys.argv:  # a test variant, written next to OC
+        SLEEVE = float(sys.argv[sys.argv.index("--sleeve-mm") + 1]) * 1e-3
+        out = OUT.with_name(f"cfl_q120_h3to7_h0_cover_s{SLEEVE * 1e3:g}.json")
     d = json.loads(SRC.read_text())
     bodies = {b["name"]: b for b in d["bodies"]}
     for f in FINGERS:
@@ -50,8 +56,9 @@ def main() -> int:
             hx = pad["half_extents"][0]
             c = np.array(pad["center"], float)
             c[0] += sign * (hx + L / 2)  # pads lie along the hand's x at the geometric zero (rotation about x only)
+            c[2] += CROWN / 2  # towards the mount (the pads face -z): same mounting face, face lowered by CROWN
             b["boxes"].append({"name": f"{f}_{seg}_bridge_pad", "center": c.tolist(), "quat_wxyz": pad["quat_wxyz"],
-                               "half_extents": [L / 2, pad["half_extents"][1], pad["half_extents"][2]]})
+                               "half_extents": [L / 2, pad["half_extents"][1] - CROWN / 2, pad["half_extents"][2]]})
         for seg in (("driver_link", "servo_link") if sleeve else ()):
             b = bodies[f"{f}_{seg}"]
             cap = b["capsule"]
@@ -66,7 +73,7 @@ def main() -> int:
                 "half_extents": [L / 2, r, r]})
         d["collision"]["filtered_pairs"].append([f"{f}_proximal", f"{f}_distal"])
     d.setdefault("source", {})
-    d["stay_in_touch_cover"] = {"from": str(SRC.relative_to(ROOT)), "bridge_mm": [L_PROX * 1e3, L_DIST * 1e3],
+    d["stay_in_touch_cover"] = {"from": str(SRC.relative_to(ROOT)), "bridge_mm": [L_PROX * 1e3, L_DIST * 1e3], "bridge_face_drop_mm": CROWN * 1e3,
                                 "sleeve_mm": SLEEVE * 1e3 if sleeve else 0.0, "original_pads": list(ORIGINAL_PADS)}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(d, indent=1))
