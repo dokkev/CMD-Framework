@@ -38,3 +38,7 @@
   - Two caveats stay in the paper:
     - deep flexion needs the bars covered;
     - through-pad overshoot remains a contact-model effect (RQ3).
+- **2026-12-09 — Studies SiT 0–4 (user).** The studies are SiT 0 (contact mechanics), SiT 1 (three joint surfaces),
+  SiT 2 (full hand and policies), SiT 3 (sensitivity) and SiT 4 (real hardware, added by the user).
+  - The SSoT's hardware exclusion is lifted for SiT 4.
+  - Real-world claims wait for its data.

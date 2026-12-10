@@ -12,6 +12,7 @@ the first place: the contact interface must be continuous, and the CFL makes a c
 | SiT 1 | Does a continuous joint surface remove the unrealistic contacts? Three joint surfaces, four simulators, two references. | RQ1–2 | Fig. 3, Sec. "Three joint surfaces" | done (section model) |
 | SiT 2 | On the real hand: where does hand O expose rigid structure, what does a continuous cover need, and do policies trained on M0 / M1 / M3 differ? | RQ2, RQ4 | Figs. 4–5, Sec. "Full hand" | training |
 | SiT 3 | Does the benefit survive changes of the simulation settings, and what remains for the contact model? | RQ3 | Sec. "Sensitivity", Fig. 4 or supplement | partly run |
+| SiT 4 | On real hardware: do the pad sets behave as the references predict, and does a continuous interface shrink the gap between simulated and real contact? | sim-to-real | Sec. "Hardware" | planned (user, 2026-12-09) |
 
 ## SiT Study 0: contact mechanics and the simulator's mathematics
 
@@ -87,6 +88,30 @@ Does the morphology effect survive changes of the simulation, and what does the 
 | 3.5 | Simulator and collision representation (MJWarp convex pieces, Newton mesh, Drake point / hydro) | done for press and traverse (§11) |
 | 3.6 | The policy under the calibrated pad contact (retrain or replay M0 / M3) | after Study 2 |
 
+## SiT Study 4: real hardware (sim-to-real)
+
+The prototype finger (run_004, the CFL with its TPU contact bridge) with interchangeable pad sets on the unchanged
+linkage. The sets: M0 discrete pads, M1 pads extended across the gap, M3 continuous bridge with covered bars.
+
+| # | Measurement | Validates | Simulation counterpart |
+|---|---|---|---|
+| 4.1 | Pad compression vs force on the face, at the pad end and on the bridge (indenter: sphere, cylinder, edge; force gauge or load cell) | SiT 0.6, the FEM allowance | FEM pad, joint_press.json face rows |
+| 4.2 | Press over the joint (placements face to middle, 1–5 N): object sink, slide and force direction; does the object reach rigid structure (contact, witness marks or conductive sensing)? | SiT 1 press, off-pad | joint_press / joint_task_realism |
+| 4.3 | Scripted flex-and-squeeze and sweep with the finger driven by its servo (same q(t) as joint_kin), object tracked (camera or motion capture) | SiT 1 tasks | joint_task (Drake stiff) and mjw_joint_task (training) |
+| 4.4 | Policy transfer: finger walk policies of M0 / M1 / M3 (SiT 2) on the matching pad set; walked distance, drops, and the gap to the simulated rollouts | SiT 2, the thesis | eval_walk / audit |
+
+Metric of success:
+- the real object's motion and contact outcome (rigid reached or not) match the stiff reference;
+- the training simulator's error to the real outcome is smaller for M3 than for M0, with the largest gain where the
+  object meets the joint;
+- M3's policy transfers with a smaller drop in performance.
+
+Prerequisites:
+- fabricated pad sets: the TPU bridge exists on run_004;
+- a load-measuring indenter;
+- object tracking;
+- the servo trajectory interface of the prototype.
+
 ## Proposed order of the paper
 
 1. Audit (SiT 2's O).
@@ -95,4 +120,5 @@ Does the morphology effect survive changes of the simulation, and what does the 
 4. Why the CFL (SiT 0.8–0.9).
 5. SiT 2 (hand and policies).
 6. SiT 3 (sensitivity, short).
-7. Conclusion with the limits.
+7. SiT 4 (hardware).
+8. Conclusion with the limits.

@@ -23,8 +23,9 @@ questions are in `hypotheses.md`, the reasons in `decisions.md`.
 - **Primary target.** Nonphysical penetration (excess over a defensible deformation allowance, rigid intrusion,
   tunneling), measured by an independent geometric checker (`penetration_spec.md`), not the simulator's contacts.
 - **Not in scope.** A new hand, simulator, contact solver, RL algorithm, compliant-mechanism research, filler
-  optimization, hardware campaign. The paper is simulation-only unless hardware data exist; no real-world transfer
-  claim.
+  optimization. No real-world transfer claim before SiT Study 4's data exist.
+- **Hardware (user, 2026-12-09).** SiT Study 4 validates on the prototype finger with interchangeable pad sets
+  (`docs/experimental/stay_in_touch/studies.md`).
 - **Relation to Keep in Touch.** The CFL and the clearance relation (Keep in Touch Eq. 1) are enabling and cited, not
   contributions. Keep in Touch's contact-motion claims are not repeated.
 - **Format.** About six pages, five primary figures (`figure_blueprint.html`: Fig. 1 problem, 2 design, 3 mechanism,
