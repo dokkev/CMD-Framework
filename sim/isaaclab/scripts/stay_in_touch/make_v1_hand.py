@@ -9,8 +9,10 @@ The export draws each four-bar link as one capsule in the finger's mid-plane. Co
   y = +-DRIVER_Y, DRIVER_T thick;
 - the coupler (export ``driver_link``, A-B', kept clear of the PIP servo body by the optimization) in the middle: one
   plate COUPLER_T thick.
-Plates are BAR_H high (the prototype's 6 mm bars, unbowed) and run pin to pin plus the pins' radius. The links'
-capsules shrink to a placeholder (no contact); the plates are their colliders.
+Plates are BAR_H high (the prototype's 6 mm bars) and bowed as the optimization chose them (seeds.csv
+``bar_a_bp_sagitta_mm`` for the coupler A-B', ``bar_ap_b_sagitta_mm`` for the driver A'-B; positive bows to the left of
+start -> end in x-z, core.morphology.mechanism.linkage.motion.arc_points): each plate is ARC_SEGMENTS boxes along the
+arc, extended by the pins' radius at both ends. The links' capsules shrink to a placeholder (no contact).
 
 Variants (hand keys):
 - V1  (M0): as built;
@@ -36,34 +38,74 @@ FINGERS = ("index", "middle", "ring")
 BAR_H, PIN_R = 6.0e-3, 4.0e-3
 DRIVER_Y, DRIVER_T, COUPLER_T = 8.0e-3, 3.0e-3, 4.0e-3
 L_PROX, L_DIST, CROWN = 11.0e-3, 11.0e-3, 1.0e-3
+ARC_SEGMENTS = 6
+SEEDS = ROOT / "design/output/linkage/config/convergence/portfolio_001/seeds.csv"
 
 
-def plate(name, s, e, y, t):
-    u = e - s
-    L = float(np.linalg.norm(u))
-    th = math.atan2(-u[2], u[0])
-    c = (s + e) / 2
-    c[1] += y
-    return {"name": name, "center": c.tolist(), "quat_wxyz": [math.cos(th / 2), 0.0, math.sin(th / 2), 0.0],
-            "half_extents": [L / 2 + PIN_R, t / 2, BAR_H / 2]}
+def arc_xz(s, e, sagitta, n=ARC_SEGMENTS):
+    """Points (x, z) along the arc from s to e whose middle is ``sagitta`` off the chord, to its left when positive
+    (the design's convention)."""
+    s2, e2 = np.array([s[0], s[2]]), np.array([e[0], e[2]])
+    t = np.linspace(0.0, 1.0, n + 1)
+    if abs(sagitta) < 1e-12:
+        return s2[None] + (e2 - s2)[None] * t[:, None]
+    ch = e2 - s2
+    L = float(np.linalg.norm(ch))
+    left = np.array([-ch[1], ch[0]]) / L
+    r = (L ** 2 / 4 + sagitta ** 2) / (2 * abs(sagitta))
+    c = (s2 + e2) / 2 + left * (sagitta - math.copysign(r, sagitta))
+    a0 = math.atan2(*(s2 - c)[::-1])
+    a1 = math.atan2(*(e2 - c)[::-1])
+    sw = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+    ang = a0 + sw * t
+    return c[None] + r * np.stack([np.cos(ang), np.sin(ang)], 1)
+
+
+def plate(name, s, e, y, t, sagitta=0.0):
+    """A bowed plate as boxes along the arc s -> e (hand frame, m), y offset across the finger, t thick."""
+    pts = arc_xz(s, e, sagitta)
+    out = []
+    for k in range(len(pts) - 1):
+        a, b = pts[k], pts[k + 1]
+        u = b - a
+        L = float(np.linalg.norm(u))
+        ext0 = PIN_R if k == 0 else 0.0
+        ext1 = PIN_R if k == len(pts) - 2 else 0.0
+        un = u / L
+        a, b = a - un * ext0, b + un * ext1
+        th = math.atan2(-un[1], un[0])
+        c = (a + b) / 2
+        out.append({"name": f"{name}_{k}", "center": [float(c[0]), float(s[1] + y), float(c[1])],
+                    "quat_wxyz": [math.cos(th / 2), 0.0, math.sin(th / 2), 0.0],
+                    "half_extents": [float(np.linalg.norm(b - a)) / 2 + 2.0e-4, t / 2, BAR_H / 2]})
+    return out
+
+
+def sagittas():
+    import csv
+    row = next(r for r in csv.DictReader(SEEDS.open()) if "balanced" in r["seed_role"].split(";"))
+    return float(row["bar_a_bp_sagitta_mm"]) * 1e-3, float(row["bar_ap_b_sagitta_mm"]) * 1e-3
 
 
 def v1(d):
     d = copy.deepcopy(d)
     bodies = {b["name"]: b for b in d["bodies"]}
+    sag_coupler, sag_driver = sagittas()
     for f in FINGERS:
-        for seg, plates in (("servo_link", [("driver_plate_l", +DRIVER_Y, DRIVER_T), ("driver_plate_r", -DRIVER_Y, DRIVER_T)]),
-                            ("driver_link", [("coupler_plate", 0.0, COUPLER_T)])):
+        for seg, sag, plates in (("servo_link", sag_driver, [("driver_plate_l", +DRIVER_Y, DRIVER_T),
+                                                             ("driver_plate_r", -DRIVER_Y, DRIVER_T)]),
+                                 ("driver_link", sag_coupler, [("coupler_plate", 0.0, COUPLER_T)])):
             b = bodies[f"{f}_{seg}"]
             cap = b["capsule"]
             s, e = np.array(cap["start"], float), np.array(cap["end"], float)
             b.setdefault("boxes", [])
             for nm, y, t in plates:
-                b["boxes"].append(plate(f"{f}_{nm}", s, e, y, t))
+                b["boxes"] += plate(f"{f}_{nm}", s, e, y, t, sag)
             cap["radius"] = 2.0e-4  # placeholder: the plates collide
     d["code_v1"] = {"from": str(SRC.relative_to(ROOT)), "driver_links": "both sides (export servo_link, A'-B)",
                     "coupler": "middle (export driver_link, A-B')", "bar_h_mm": BAR_H * 1e3,
-                    "driver_y_mm": DRIVER_Y * 1e3, "original_pads": [f"{f}_{s}_pad" for f in FINGERS
+                    "driver_y_mm": DRIVER_Y * 1e3,
+                    "sagitta_mm": {"coupler_a_bp": sag_coupler * 1e3, "driver_ap_b": sag_driver * 1e3}, "original_pads": [f"{f}_{s}_pad" for f in FINGERS
                                                                    for s in ("proximal", "distal")]}
     return d
 
