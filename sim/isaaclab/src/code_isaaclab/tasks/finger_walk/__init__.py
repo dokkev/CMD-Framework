@@ -17,7 +17,7 @@ for _v in ("", "Touch", "TouchDir", "ObsS", "ObsL"):
             "default_agent": "rsl_rl",
         },
     )
-    for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC", "OB"):
+    for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC", "OB", "V1", "V1C"):
         gym.register(
             id=f"CoDe-Finger-Walk-{_key}" + (f"-{_v}" if _v else "") + "-Eval",
             entry_point="isaaclab.envs:ManagerBasedRLEnv",
@@ -29,7 +29,7 @@ for _v in ("", "Touch", "TouchDir", "ObsS", "ObsL"):
             },
         )
 
-for _key in ("OC", "OB"):  # Stay in Touch: O with the joint cover (OC) or the extended pads only (OB), trained like O
+for _key in ("OC", "OB", "V1", "V1C"):  # Stay in Touch: O with the joint cover (OC) or the extended pads only (OB), trained like O
     gym.register(
         id=f"CoDe-Finger-Walk-{_key}",
         entry_point="isaaclab.envs:ManagerBasedRLEnv",

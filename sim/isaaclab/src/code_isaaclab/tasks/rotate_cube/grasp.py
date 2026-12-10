@@ -52,6 +52,10 @@ HANDS.update({k: MR_HAND_DIR / f"cfl_q120_h3to{t}_{v}.json" for k, (t, v) in MR_
 _STAY_DEFAULT = Path(__file__).resolve().parents[4] / "logs" / "stay_in_touch" / "hands"
 HANDS["OC"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q120_h3to7_h0_cover.json"
 HANDS["OB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q120_h3to7_h0_extended.json"
+HANDS["V1"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1.json"
+HANDS["V1C"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_cont.json"
+"""CoDe v1 (the prototype, pivot 8 mm, e = 0; driver links both sides, coupler in the middle) and its continuous-pad
+variant, written by ``scripts/stay_in_touch/make_v1_hand.py``."""
 """Stay in Touch: O with a continuous pad over each PIP (bridge boxes and bar sleeves), written by
 ``scripts/stay_in_touch/make_cover_hand.py``; its original six pads keep the task's pad profile. OB: the pads extended
 across the gap only, no sleeves (``--no-sleeve``)."""
