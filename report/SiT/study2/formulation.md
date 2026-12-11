@@ -97,6 +97,14 @@ model differences only where the version check covers the condition.
 
 For each experiment the check is whether the main conclusion holds in both versions, not a full replication.
 
+### Multi-CCD
+
+`enable_multiccd` is a fourth configuration variable (`SIT_MULTICCD=0|1` in the standalone scenes; Isaac Lab
+`MJWarpSolverCfg.enable_multiccd`, default False in the training environment). Results name their setting; the
+effective flag is read back from the converted model. When comparing ON and OFF, nothing else changes (timestep,
+friction, stiffness, damping, gap, iterations). Findings are classed as **configuration-dependent** (changed
+substantially by the setting) or **robust** (hold under both, or under the selected training configuration).
+
 ### Three design variables
 
 Contact model (point, hydroelastic), collision algorithm (MuJoCo-Warp, Newton) and physical morphology (C, F, W) are

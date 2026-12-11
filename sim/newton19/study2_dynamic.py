@@ -109,10 +109,10 @@ def tilted_cylinder(pad, mode, loads=(5.0, 20.0), tilt=24.0, edge_mm=2.0):
 
 
 # ---- rolling / sliding -----------------------------------------------------------------------------------------
-def roll(pad, obj, mode, F=5.0, speed=8 * MM, span=12 * MM):
+def roll(pad, obj, mode, F=5.0, speed=8 * MM, span=12 * MM, held=False):
     """The object (free to rotate) is dragged along the pad's length by a spring (300 N/m, 3 N s/m) on its centre from x = -12 to +12 mm
     at 8 mm/s under 5 N; a ball and a cylinder (axis across the width) roll, a block would slide."""
-    s = Sim(pad, obj, mode, x_off=-span)
+    s = Sim(pad, obj, mode, x_off=-span, **({"inertia": HELD} if held else {}))
     k, c = 300.0, 3.0; t = [0]  # explicit drive spring stable at 1/240 s for 30 g (omega dt 0.42); 3000 N/m diverges
     def force(q, v):
         u = max(0.0, t[0] - 120) / 240 * speed; xr = -span + min(u, 2 * span)
@@ -131,6 +131,13 @@ def roll(pad, obj, mode, F=5.0, speed=8 * MM, span=12 * MM):
             "loss_events_per_s": float(((on[1:] == 0) & (on[:-1] == 1)).sum() / (len(a) * dt)), "contact_loss_frac": float((~on).mean()),
             "backing_active_frac": float((a[:, 13] > 0).mean()), "vz_peak_mm_s": float(np.abs(a[:, 5]).max() * 1e3),
             "x_end_mm": float(a[-1, 0] * 1e3), "active_median": float(np.median(n_act))}
+
+
+def slide(pad, obj, mode, F):
+    """Sliding: the object's orientation held (it cannot roll), dragged along the length as in ``roll``; stick-slip,
+    drive and normal force fluctuation, chatter. Also reports the object's x-speed fluctuation."""
+    r = roll(pad, obj, mode, F=F, held=True)
+    return r
 
 
 # ---- transient -------------------------------------------------------------------------------------------------
@@ -161,8 +168,8 @@ if __name__ == "__main__":
     out["_meta"] = {"collision": cv.COLLISION, "contact_model": cv.CONTACT_MODEL, "substeps_point": cv.SUBSTEPS, "newton": newton.__version__, "mujoco_warp": getattr(mujoco_warp, "__version__", "?")}
     def save(): json.dump(out, open(path, "w"), indent=1)
     for exp in exps:
-        for pad in pads + (["split4"] if exp == "roll" and "split4" not in pads else []):
-            for mode in ("point", "hydro"):
+        for pad in pads + (["split4"] if exp in ("roll", "slide") and "split4" not in pads else []):
+            for mode in os.environ.get("SIT_MODES", "point,hydro").split(","):
                 if exp == "location":
                     for obj in ("sphere", "flat"):
                         for tag, y in (("centre", 0.0), ("off6", 6 * MM), ("edge2", 7.5 * MM)):
@@ -176,6 +183,12 @@ if __name__ == "__main__":
                         k = f"roll|{pad}|{obj}|{mode}"
                         if k in out: continue
                         out[k] = roll(pad, obj, mode); print(k, out[k], flush=True); save()
+                elif exp == "slide":
+                    for obj in ("flat", "cylinder15"):
+                        for F in (1.0, 2.0):  # friction 1.3: 1.3-2.6 N, below the drive spring's 7.2 N, so the object slides (at 5 and 20 N it mostly stuck)
+                            k = f"slide|{pad}|{obj}|F{F:g}|{mode}"
+                            if k in out: continue
+                            out[k] = slide(pad, obj, mode, F); print(k, out[k], flush=True); save()
                 elif exp == "transient":
                     for obj in ("sphere", "flat"):
                         for kind in ("step", 0.1, 0.3):

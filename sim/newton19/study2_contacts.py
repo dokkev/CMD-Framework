@@ -22,7 +22,8 @@ def contact_state(solver, model):
     adr = d.contact.efc_address.numpy()[:n]; adr = adr[:, 0] if adr.ndim == 2 else adr
     f = d.efc.force.numpy(); f = f[0] if f.ndim == 2 else f
     geom = d.contact.geom.numpy()[:n]; frame = d.contact.frame.numpy()[:n]; dist = d.contact.dist.numpy()[:n]
-    obj, back = model.sit_obj_shape, model.sit_backing_shape
+    obj = model.sit_obj_shape
+    backs = set(getattr(model, "sit_backing_shapes", [model.sit_backing_shape]))
     N = np.zeros(3)
     for k in range(n):
         s = [int(g2s[g]) for g in geom[k]]
@@ -35,7 +36,7 @@ def contact_state(solver, model):
         out["n_active"] += 1; out["fn_total"] += fn
         N += sign * fn * frame[k][0]
         out["pen_max_mm"] = max(out["pen_max_mm"], float(-dist[k] * 1e3))
-        if back in s:
+        if backs & set(s):
             out["n_backing_active"] += 1; out["fn_backing"] += fn
     nn = np.linalg.norm(N)
     out["normal"] = (N / nn).tolist() if nn > 0 else [0.0, 0.0, 0.0]

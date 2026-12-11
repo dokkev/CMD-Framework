@@ -66,3 +66,22 @@ In order; each step reuses the scenes above.
 10. **Coupons** (C, F, W): normal force–deformation first, then directional loading and location.
 
 Steps 1–3 decide whether W needs the full suite (if W fails generation or only stiffens, H3 is answered early).
+
+## 4. MultiCCD revision (2026-12-11)
+
+All point-contact records listed above are **multi-CCD OFF**. Stage A screening is done (S2-15 to S2-17 in
+`experimental/study2_controlled.md`):
+
+| Item | Status |
+|---|---|
+| A1 contact generation and static indentation, ON vs OFF (C, F, flat, W, bump × 5 objects × 3 loads) | done |
+| A2 cost, ON (sphere and cube, 128 and 4,096 worlds) and OFF cube | done |
+| Prescribed-velocity sliding, plain MuJoCo 4.1 CPU vs MuJoCo-Warp, flat box; F and C hulls ON/OFF | done |
+| Opposing contacts, OFF, MuJoCo-Warp 4.1 and 3.12 | done (S2-12) |
+| Full-hand buffer, OFF (V1B, V1CB, V1W) | done (S2-13) |
+| Training-engine reproduction, OFF (location, tilted cylinder, roll, transient, direction) | done (S2-14) |
+
+Stage B (after the configuration decision): calibration generalization recalibrated under the selected setting;
+tilted-cylinder state; rolling; transient; full-hand buffer with the setting verified in the hand; then opposing
+contacts, prescribed-velocity sliding in the scene, torsion, mass.
+

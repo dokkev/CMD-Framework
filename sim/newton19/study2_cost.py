@@ -16,7 +16,7 @@ WORLDS = {"point": [1, 128, 1024, 4096], "hydro": [1, 128]}
 BUF = {"point": dict(nconmax=96, njmax=768), "hydro": dict(nconmax=512, njmax=3072)}
 
 
-def one(pad, mode, nworld):
+def one(pad, mode, nworld, obj="sphere"):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import warp as wp, newton
     from newton.geometry import HydroelasticSDF
@@ -24,7 +24,7 @@ def one(pad, mode, nworld):
     wp.config.quiet = True
     t0 = time.perf_counter()
     ke = cv.TRAIN_KE if (cv.CONTACT_MODEL == "train" and mode == "point") else cv.KE0
-    b, opts, R, back = cv.scene(cv.PROFILES[PADS[pad]], "sphere", mode, ke, 0.0, 0.0, inertia=10.0, build_only=True)
+    b, opts, R, back = cv.scene(cv.PROFILES[PADS[pad]], obj, mode, ke, 0.0, 0.0, inertia=10.0, build_only=True)
     scene = newton.ModelBuilder(gravity=(0.0, 0.0, -9.81))
     if cv.CONTACT_MODEL == "train" and mode == "point": newton.solvers.SolverMuJoCo.register_custom_attributes(scene)
     scene.replicate(b, nworld)
@@ -60,7 +60,7 @@ def one(pad, mode, nworld):
     f = d.efc.force.numpy(); f = f[0] if f.ndim == 2 else f
     active = int(sum(1 for k in range(n) if adr[k] >= 0 and f[adr[k]] > 1e-4))
     z = s0.body_q.numpy()[obj_bodies, 2]
-    return {"pad": pad, "mode": mode, "worlds": nworld, "build_s": build_s, "ms_per_step": run_s / steps * 1e3,
+    return {"pad": pad, "mode": mode, "worlds": nworld, "object": obj, "multiccd": bool(opts.get("enable_multiccd", False)), "build_s": build_s, "ms_per_step": run_s / steps * 1e3,
             "world_steps_per_s": nworld * steps / run_s, "mem_high_MB": wp.get_mempool_used_mem_high("cuda:0") / 2**20,
             "contacts_reported_per_world": n / nworld, "contacts_active_per_world": active / nworld,
             "buffer_use": n / (BUF[mode]["nconmax"] * nworld) if not mj else n / (BUF[mode]["nconmax"] * nworld),
@@ -69,15 +69,19 @@ def one(pad, mode, nworld):
 
 if __name__ == "__main__":
     if sys.argv[1] == "--one":
-        print("RESULT " + json.dumps(one(sys.argv[2], sys.argv[3], int(sys.argv[4])))); sys.exit(0)
+        print("RESULT " + json.dumps(one(sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5] if len(sys.argv) > 5 else "sphere"))); sys.exit(0)
     out = json.load(open(sys.argv[1])) if os.path.exists(sys.argv[1]) else {}
-    pads = sys.argv[2].split(",") if len(sys.argv) > 2 else list(PADS)
+    pads = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else list(PADS)
+    objs = sys.argv[3].split(",") if len(sys.argv) > 3 else ["sphere"]
+    modes = os.environ.get("SIT_MODES", "point,hydro").split(",")
+    worlds = {m: [int(w) for w in os.environ["SIT_WORLDS"].split(",")] for m in modes} if os.environ.get("SIT_WORLDS") else WORLDS
     for pad in pads:
-        for mode in ("point", "hydro"):
-            for w in WORLDS[mode]:
-                k = f"{pad}|{mode}|W{w}"
+      for obj in objs:
+        for mode in modes:
+            for w in worlds[mode]:
+                k = f"{pad}|{mode}|W{w}" + ("" if obj == "sphere" else f"|{obj}")
                 if k in out: continue
-                p = subprocess.run([sys.executable, __file__, "--one", pad, mode, str(w)], capture_output=True, text=True, timeout=2400)
+                p = subprocess.run([sys.executable, __file__, "--one", pad, mode, str(w), obj], capture_output=True, text=True, timeout=2400)
                 line = [s for s in p.stdout.splitlines() if s.startswith("RESULT ")]
                 out[k] = json.loads(line[-1][7:]) if line else {"pad": pad, "mode": mode, "worlds": w, "error": (p.stderr or "")[-500:]}
                 r = out[k]

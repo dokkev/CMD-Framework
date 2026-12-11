@@ -323,3 +323,229 @@ Flat box, 10 mm cube, held indenter, point (MuJoCo-Warp 4.1, training model), ke
 
 The training model fixes kd = 2/0.012, so doubling ke keeps the solref time constant at 12 ms (above 2 dt = 8.3 ms) and lowers the damping ratio from 1 to about 0.41; the stiffness time scale τζ = 1/√ke drops to 4.9 ms, near the 4.2 ms step. The cube has 4 active contacts whose stiffnesses add; a sphere at the same doubled stiffness (S2-2) was stable. The mechanism (under-damping, contact multiplicity, step size) is not separated further.
 
+
+## MultiCCD labelling (2026-12-11)
+
+All point-contact results above (S2-1 to S2-10) and the P0 runs below up to S2-14 use MuJoCo-Warp collision with **multi-CCD OFF** (`disableflags` contains `mjDSBL_MULTICCD` = 524288), as in the training environment (Isaac Lab `MJWarpSolverCfg.enable_multiccd = False`). Box–box and other specialized pairs still produce several contacts with it off. From S2-15 on, `SIT_MULTICCD=0|1` selects it; the effective flag is read back from the converted model (`curvature.effective_config`).
+
+## S2-11. Bump lodging after a sudden load (MultiCCD OFF, 2026-12-11)
+
+10 mm cube on the bump pad, 5 N applied at once (`transient` step). Step 0: the cube moves 2.8 mm with no active contact (it starts 0.3 mm above, so no contact is active in that step); it passes the 0.8 mm bump tops and rests on the base box at its four corners (2 mm penetration, 40 N each) with bumps inside it pushing sideways (normals ±x). Peak / final depth versus physics step:
+
+| Physics step | bump cube | flat sphere | W cube |
+|---|---|---|---|
+| 1/240 s (training) | 3.95 / 2.88 | 3.40 / 0.60 | 3.81 / 0.34 |
+| 1/480 s | 1.53 / 0.21 | 1.56 / 0.60 | 1.58 / 0.33 |
+| 1/960 s | 1.67 / 0.21 | 1.69 / 0.60 | 1.71 / 0.32 |
+
+## S2-12. Opposing contacts (MultiCCD OFF, 2026-12-11)
+
+`study2_opposing.py`; data `study2_opposing_mjw41.json` (Newton 1.9 / MJWarp 4.1) and `study2_opposing_mjw312.json` (Newton 1.6.1 / MJWarp 3.12, point only). Bottom pad static; top pad the same morphology face-down on a 0.1 kg body: squeeze (translation only, pressed by F) or hinge (revolute 25 mm behind the pad, torque giving F at the pad's middle). Object free. Both backings narrow. Cell: status; object drift [mm]; peak spin [rad/s]; median active contacts; contact-count changes /s; backing fraction; deepest active penetration [mm].
+
+| Kind | Pad | Object | F [N] | point 4.1 | hydro 4.1 | point 3.12 |
+|---|---|---|---|---|---|---|
+| squeeze | C | sphere | 5 | 0.0; 0.0; 2; 0; 0.0; 0.7 | 0.0; 0.4; 33; 104; 0.0; 0.5 | 0.0; 0.0; 2; 0; 0.0; 0.7 |
+| squeeze | C | sphere | 20 | 1.4; 4.6; 2; 0; 0.0; 1.3 | 0.7; 0.3; 55; 229; 0.0; 0.9 | 1.4; 4.6; 2; 0; 0.0; 1.3 |
+| squeeze | C | cube | 5 | 0.6; 64.8; 2; 154; 0.5; 6.5 | 0.0; 0.0; 49; 893; 0.0; 0.2 | 5.0; 105.7; 2; 20; 0.0; 9.1 |
+| squeeze | C | cube | 20 | 9.9; 189.8; 3; 106; 0.5; 8.4 | 0.0; 0.0; 74; 76; 0.0; 0.4 | ejected |
+| squeeze | C | cylinder R15 | 5 | 0.0; 0.0; 2; 0; 0.0; 0.7 | 0.0; 0.0; 30; 0; 0.0; 0.3 | 0.0; 0.0; 2; 0; 0.0; 0.7 |
+| squeeze | C | cylinder R15 | 20 | 0.6; 3.1; 2; 0; 0.0; 1.3 | 0.0; 0.0; 47; 311; 0.0; 0.6 | 0.5; 2.9; 2; 0; 0.0; 1.3 |
+| squeeze | F | sphere | 5 | 0.0; 0.0; 2; 0; 0.0; 0.7 | 0.0; 0.2; 41; 43; 0.0; 0.4 | 0.0; 0.0; 2; 0; 0.0; 0.7 |
+| squeeze | F | sphere | 20 | 0.0; 0.0; 2; 0; 0.0; 1.3 | 0.5; 0.2; 56; 120; 0.0; 0.8 | 0.0; 0.0; 2; 0; 0.0; 1.3 |
+| squeeze | F | cube | 5 | 2.9; 90.9; 4; 99; 1.0; 6.6 | 0.0; 0.0; 59; 884; 0.0; 0.1 | 0.4; 35.4; 2; 0; 1.0; 7.6 |
+| squeeze | F | cube | 20 | ejected | 0.0; 0.1; 78; 789; 0.0; 0.2 | 1.2; 35.3; 2; 0; 1.0; 7.5 |
+| squeeze | F | cylinder R15 | 5 | 0.3; 5.3; 2; 0; 0.0; 1.1 | 0.0; 0.0; 45; 457; 0.0; 0.2 | 0.1; 3.6; 2; 0; 0.0; 1.0 |
+| squeeze | F | cylinder R15 | 20 | 0.1; 26.0; 2; 0; 0.0; 4.2 | 0.0; 0.1; 48; 525; 0.0; 0.4 | 1.5; 25.6; 2; 0; 0.0; 4.1 |
+| squeeze | W | sphere | 5 | 0.0; 0.0; 8; 0; 0.0; 0.7 | 0.1; 0.0; 159; 551; 0.0; 0.7 | 0.0; 0.0; 8; 0; 0.0; 0.7 |
+| squeeze | W | sphere | 20 | 0.1; 0.0; 8; 0; 0.0; 1.0 | 0.2; 0.1; 249; 712; 0.0; 0.7 | 0.1; 0.0; 8; 0; 0.0; 1.0 |
+| squeeze | W | cube | 5 | 0.0; 0.0; 12; 0; 0.0; 0.4 | 0.1; 0.0; 141; 184; 0.0; 0.5 | 0.0; 0.0; 12; 0; 0.0; 0.4 |
+| squeeze | W | cube | 20 | 0.0; 0.0; 12; 0; 0.0; 0.7 | 0.0; 0.1; 210; 357; 0.0; 0.7 | 0.0; 0.0; 12; 0; 0.0; 0.7 |
+| squeeze | W | cylinder R15 | 5 | 0.0; 0.0; 10; 0; 0.0; 0.3 | 0.5; 0.2; 244; 522; 0.0; 0.5 | 0.0; 0.0; 10; 0; 0.0; 0.3 |
+| squeeze | W | cylinder R15 | 20 | 0.0; 0.0; 10; 0; 0.0; 0.6 | 0.8; 0.3; 376; 932; 0.0; 0.7 | 0.0; 0.0; 10; 0; 0.0; 0.6 |
+| squeeze | flat | sphere | 5 | 0.0; 0.0; 2; 0; 0.0; 0.7 | 0.0; 0.1; 41; 57; 0.0; 0.4 | 0.0; 0.0; 2; 0; 0.0; 0.7 |
+| squeeze | flat | sphere | 20 | 0.0; 0.0; 2; 0; 0.0; 1.3 | 0.5; 0.2; 56; 114; 0.0; 0.8 | 0.0; 0.0; 2; 0; 0.0; 1.3 |
+| squeeze | flat | cube | 5 | 0.0; 0.0; 8; 0; 0.0; 0.4 | 0.0; 0.0; 59; 875; 0.0; 0.1 | 0.0; 0.0; 8; 0; 0.0; 0.4 |
+| squeeze | flat | cube | 20 | 0.0; 0.0; 8; 0; 0.0; 0.7 | 0.0; 0.1; 78; 851; 0.0; 0.2 | 0.0; 0.0; 8; 0; 0.0; 0.7 |
+| squeeze | flat | cylinder R15 | 5 | 0.3; 7.4; 2; 0; 0.0; 1.8 | 0.0; 0.0; 44; 568; 0.0; 0.1 | 0.3; 7.4; 2; 0; 0.0; 1.8 |
+| squeeze | flat | cylinder R15 | 20 | 0.3; 31.6; 2; 0; 0.0; 6.9 | 0.0; 0.0; 48; 599; 0.0; 0.3 | 1.4; 31.6; 2; 0; 0.0; 7.0 |
+| squeeze | bump | sphere | 5 | 0.0; 0.0; 4; 0; 0.0; 0.5 | out of GPU memory | 0.0; 0.0; 4; 0; 0.0; 0.5 |
+| squeeze | bump | sphere | 20 | 0.0; 0.0; 14; 1; 0.0; 0.8 | out of GPU memory | 0.0; 0.0; 14; 1; 0.0; 0.8 |
+| squeeze | bump | cube | 5 | 0.0; 0.0; 12; 0; 0.0; 0.3 | out of GPU memory | 0.0; 0.0; 12; 0; 0.0; 0.3 |
+| squeeze | bump | cube | 20 | 0.0; 0.0; 24; 0; 0.0; 0.5 | out of GPU memory | 0.0; 0.0; 24; 0; 0.0; 0.5 |
+| squeeze | bump | cylinder R15 | 5 | 0.0; 0.0; 20; 0; 0.0; 0.2 | out of GPU memory | 0.0; 0.0; 20; 0; 0.0; 0.2 |
+| squeeze | bump | cylinder R15 | 20 | 0.0; 0.0; 20; 0; 0.0; 0.5 | out of GPU memory | 0.0; 0.0; 20; 0; 0.0; 0.5 |
+| hinge | C | sphere | 5 | 0.0; 0.0; 2; 0; 0.0; 0.6 | 0.0; 0.0; 33; 31; 0.0; 0.5 | 0.0; 0.0; 2; 0; 0.0; 0.6 |
+| hinge | C | sphere | 20 | 0.0; 0.0; 2; 0; 0.0; 1.1 | 0.0; 0.0; 53; 44; 0.0; 0.9 | 0.0; 0.0; 2; 0; 0.0; 1.1 |
+| hinge | C | cube | 5 | 0.1; 0.0; 2; 0; 0.0; 0.6 | 0.0; 0.0; 55; 70; 0.0; 0.2 | 0.1; 0.0; 2; 0; 0.0; 0.6 |
+| hinge | C | cube | 20 | 0.2; 0.0; 2; 0; 0.0; 1.0 | 0.0; 0.0; 75; 78; 0.0; 0.5 | 0.2; 0.0; 2; 0; 0.0; 1.0 |
+| hinge | C | cylinder R15 | 5 | 0.0; 0.0; 2; 0; 0.0; 0.6 | 0.0; 0.0; 31; 49; 0.0; 0.3 | 0.0; 0.0; 2; 0; 0.0; 0.6 |
+| hinge | C | cylinder R15 | 20 | 0.0; 0.0; 2; 0; 0.0; 1.1 | 0.0; 0.0; 40; 42; 0.0; 0.6 | 0.0; 0.0; 2; 0; 0.0; 1.1 |
+| hinge | F | sphere | 5 | 0.0; 0.0; 2; 0; 0.0; 0.6 | 0.0; 0.0; 40; 53; 0.0; 0.4 | 0.0; 0.0; 2; 0; 0.0; 0.6 |
+| hinge | F | sphere | 20 | 0.0; 0.0; 2; 0; 0.0; 1.1 | 0.0; 0.0; 55; 165; 0.0; 0.8 | 0.0; 0.0; 2; 0; 0.0; 1.1 |
+| hinge | F | cube | 5 | 0.1; 0.0; 2; 0; 0.0; 0.6 | 0.2; 0.0; 64; 207; 0.0; 0.2 | 0.1; 0.0; 2; 0; 0.0; 0.6 |
+| hinge | F | cube | 20 | 0.0; 0.0; 2; 0; 0.0; 1.0 | 0.0; 0.0; 82; 764; 0.0; 0.3 | 0.0; 0.0; 2; 0; 0.0; 1.0 |
+| hinge | F | cylinder R15 | 5 | 0.1; 0.0; 2; 0; 0.0; 0.6 | 0.0; 0.0; 47; 103; 0.0; 0.2 | 0.1; 0.0; 2; 0; 0.0; 0.6 |
+| hinge | F | cylinder R15 | 20 | 0.1; 0.0; 2; 0; 0.0; 1.1 | 0.0; 0.0; 50; 31; 0.0; 0.3 | 0.1; 0.0; 2; 0; 0.0; 1.1 |
+| hinge | W | sphere | 5 | 0.1; 0.0; 8; 0; 0.0; 0.6 | 0.0; 0.0; 167; 568; 0.0; 0.7 | 0.1; 0.0; 8; 0; 0.0; 0.6 |
+| hinge | W | sphere | 20 | 0.1; 0.0; 9; 0; 0.0; 0.9 | 0.1; 0.0; 255; 693; 0.0; 0.7 | 0.1; 0.0; 9; 0; 0.0; 0.9 |
+| hinge | W | cube | 5 | 0.0; 0.0; 10; 1; 0.0; 0.4 | 0.0; 0.0; 132; 115; 0.0; 0.5 | 0.0; 0.0; 10; 1; 0.0; 0.4 |
+| hinge | W | cube | 20 | 0.0; 0.0; 12; 0; 0.0; 0.7 | 0.0; 0.0; 197; 309; 0.0; 0.7 | 0.0; 0.0; 12; 0; 0.0; 0.7 |
+| hinge | W | cylinder R15 | 5 | 0.0; 0.0; 10; 0; 0.0; 0.4 | 0.2; 7.9; 210; 729; 0.0; 0.6 | 0.0; 0.0; 10; 0; 0.0; 0.4 |
+| hinge | W | cylinder R15 | 20 | 0.0; 0.0; 10; 0; 0.0; 0.7 | 0.0; 0.0; 373; 878; 0.0; 0.7 | 0.0; 0.0; 10; 0; 0.0; 0.7 |
+| hinge | flat | sphere | 5 | 0.0; 0.0; 2; 0; 0.0; 0.6 | 0.0; 0.0; 40; 70; 0.0; 0.4 | 0.0; 0.0; 2; 0; 0.0; 0.6 |
+| hinge | flat | sphere | 20 | 0.0; 0.0; 2; 0; 0.0; 1.1 | 0.0; 0.0; 55; 132; 0.0; 0.8 | 0.0; 0.0; 2; 0; 0.0; 1.1 |
+| hinge | flat | cube | 5 | 0.0; 0.0; 8; 0; 0.0; 0.4 | 0.4; 0.0; 63; 188; 0.0; 0.2 | 0.0; 0.0; 6; 0; 0.0; 0.5 |
+| hinge | flat | cube | 20 | 0.0; 0.0; 8; 0; 0.0; 0.7 | 0.0; 0.0; 82; 753; 0.0; 0.3 | 0.0; 0.1; 6; 79; 0.0; 0.7 |
+| hinge | flat | cylinder R15 | 5 | 0.1; 0.0; 2; 0; 0.0; 0.6 | 0.0; 0.0; 39; 92; 0.0; 0.1 | 0.1; 0.0; 2; 0; 0.0; 0.6 |
+| hinge | flat | cylinder R15 | 20 | 0.1; 0.0; 2; 0; 0.0; 1.1 | 0.0; 0.0; 49; 56; 0.0; 0.3 | 0.1; 0.0; 2; 0; 0.0; 1.1 |
+| hinge | bump | sphere | 5 | 0.0; 0.0; 4; 0; 0.0; 0.5 | out of GPU memory | 0.0; 0.0; 4; 0; 0.0; 0.5 |
+| hinge | bump | sphere | 20 | 0.0; 0.0; 12; 2; 0.0; 0.8 | out of GPU memory | 0.0; 0.0; 12; 2; 0.0; 0.8 |
+| hinge | bump | cube | 5 | 0.0; 0.0; 12; 0; 0.0; 0.3 | out of GPU memory | 0.0; 0.0; 12; 0; 0.0; 0.3 |
+| hinge | bump | cube | 20 | 0.0; 0.0; 21; 0; 0.0; 0.5 | out of GPU memory | 0.0; 0.0; 21; 0; 0.0; 0.5 |
+| hinge | bump | cylinder R15 | 5 | 0.0; 0.0; 20; 0; 0.0; 0.2 | out of GPU memory | 0.0; 0.0; 20; 0; 0.0; 0.2 |
+| hinge | bump | cylinder R15 | 20 | 0.0; 0.0; 20; 0; 0.0; 0.5 | out of GPU memory | 0.0; 0.0; 20; 0; 0.0; 0.5 |
+
+## S2-13. Full-hand contact buffer (MultiCCD OFF, 2026-12-11)
+
+`hand_buffer.py`; data `study2_hand_buffer_{V1B,V1CB,V1W}.json`. Isaac Lab finger-walk evaluation tasks, 64 environments, scripted walk, 300 control steps; per environment and control step, contacts reported by MuJoCo-Warp and contacts with normal force > 1e-4 N.
+
+| Hand | buffer per env | reported median / p99 / max | active median / p99 / max | overflow |
+|---|---|---|---|---|
+| V1B | 256 | 62 / 71 / 72 | 3 / 6 / 6 | none |
+| V1CB | 256 | 56 / 62 / 63 | 3 / 6 / 7 | none |
+| V1W | 600 | 410 / 410 / 410 | 7 / 12 / 13 | none |
+
+## S2-14. Training-engine reproduction (MuJoCo-Warp 3.12, MultiCCD OFF, 2026-12-11)
+
+Data `study2_dynamic_mjw312.json`, `study2_angle_train_mjw312.json`; same scripts in the Isaac Lab environment's Python (Newton 1.6.1), point only. Against MuJoCo-Warp 4.1: 75 of 77 location/tilted-cylinder/roll/transient conditions agree in status and within 0.05 mm (split4 cylinder roll depth range differs by 1.07 mm); 25 of 27 directional-loading conditions agree (W at 60°: sphere slide distance differs by 1.1 mm, cylinder held in 3.12 and left in 4.1). Opposing-contact anomalies (S2-12) reproduce in class: C/F cube squeeze spins and penetrates or is ejected; F and flat cylinder at 20 N spin 26–32 rad/s with 4–7 mm penetration; W and bump stable.
+
+## Sliding with a spring drive (superseded, MultiCCD OFF, 2026-12-11)
+
+Data `study2_slide_spring_v1.json` (5 and 20 N) and the `slide|` entries of `study2_dynamic_mjw41.json` (1 and 2 N): the object, orientation held, dragged by a 300 N/m spring. At 5–20 N the spring could not exceed static friction (objects barely moved); at 1–2 N they moved with stick-slip and ended 0–8 mm short of the 24 mm path. Kept as records; replaced by the prescribed-velocity test (S2-17).
+
+## S2-15. MultiCCD screening A1: contact generation and static indentation (2026-12-11)
+
+`study2_multiccd_screen.py`; data `study2_multiccd_screen_mccd{0,1}.json`. Held indenter, nominal training model, MuJoCo-Warp 4.1 collision, loads 2 / 5 / 20 N; only `enable_multiccd` differs (effective flag read back). Cell: depth [mm] at 2 / 5 / 20 N (active contacts); every active contact's position, normal and force is in the data. No backing contact in any case.
+
+| Pad | Object | OFF | ON |
+|---|---|---|---|
+| C | sphere | 0.418 / 0.598 / 0.978 (1/1/1) | 0.418 / 0.598 / 0.978 (1/1/1) |
+| C | cylinder_across | 0.418 / 0.598 / 0.978 (1/1/1) | 0.295 / 0.481 / 0.778 (2/2/2) |
+| C | cylinder_along | 0.418 / 0.598 / 0.978 (1/1/1) | 0.264 / 0.451 / 0.978 (2/2/1) |
+| C | cube | 0.418 / 0.598 / 0.978 (1/1/1) | 0.177 / 0.326 / 0.621 (4/4/4) |
+| C | bar | 0.418 / 0.598 / 0.978 (1/1/1) | 0.177 / 0.326 / 0.621 (4/4/4) |
+| F | sphere | 0.418 / 0.598 / 0.978 (1/1/1) | 0.418 / 0.598 / 0.978 (1/1/1) |
+| F | cylinder_across | 0.418 / 0.598 / 0.978 (1/1/1) | 0.263 / 0.450 / 0.746 (2/2/2) |
+| F | cylinder_along | 0.418 / 0.598 / 0.978 (1/1/1) | 0.263 / 0.450 / 0.746 (2/2/2) |
+| F | cube | 0.418 / 0.598 / 0.978 (1/1/1) | 0.144 / 0.293 / 0.589 (4/4/4) |
+| F | bar | 0.418 / 0.598 / 0.978 (1/1/1) | 0.144 / 0.293 / 0.589 (4/4/4) |
+| flat | sphere | 0.418 / 0.598 / 0.978 (1/1/1) | 0.418 / 0.598 / 0.978 (1/1/1) |
+| flat | cylinder_across | 0.418 / 0.598 / 0.978 (1/1/1) | 0.263 / 0.450 / 0.746 (2/2/2) |
+| flat | cylinder_along | 0.418 / 0.598 / 0.978 (1/1/1) | 0.263 / 0.451 / 0.746 (2/2/2) |
+| flat | cube | 0.144 / 0.293 / 0.589 (4/4/4) | 0.144 / 0.293 / 0.589 (4/4/4) |
+| flat | bar | 0.144 / 0.293 / 0.589 (4/4/4) | 0.144 / 0.293 / 0.589 (4/4/4) |
+| W | sphere | 0.650 / 0.812 / 1.089 (1/4/4) | 0.650 / 0.812 / 1.089 (1/4/4) |
+| W | cylinder_across | 0.429 / 0.504 / 0.811 (5/5/6) | 0.429 / 0.504 / 0.811 (5/5/7) |
+| W | cylinder_along | 0.263 / 0.451 / 0.748 (2/2/2) | 0.263 / 0.451 / 0.748 (2/2/2) |
+| W | cube | 0.184 / 0.291 / 0.569 (4/6/6) | 0.184 / 0.291 / 0.569 (4/6/6) |
+| W | bar | 0.117 / 0.217 / 0.450 (5/10/10) | 0.117 / 0.217 / 0.450 (5/10/10) |
+| bump | sphere | 0.485 / 0.610 / 0.916 (2/2/7) | 0.485 / 0.610 / 0.916 (2/2/7) |
+| bump | cylinder_across | 0.425 / 0.428 / 0.660 (10/10/10) | 0.425 / 0.428 / 0.660 (10/10/10) |
+| bump | cylinder_along | 0.144 / 0.293 / 0.589 (4/4/4) | 0.144 / 0.293 / 0.589 (4/4/4) |
+| bump | cube | 0.098 / 0.212 / 0.476 (6/6/12) | 0.098 / 0.212 / 0.476 (6/6/12) |
+| bump | bar | 0.059 / 0.134 / 0.387 (10/10/20) | 0.059 / 0.134 / 0.387 (10/10/20) |
+
+Nominal P − H RMS over 5 objects × 3 loads [mm] (H from S2-2) and bar/sphere depth ratio at 5 N:
+
+| Pad | OFF RMS | ON RMS | P bar/sphere OFF | ON | H |
+|---|---|---|---|---|---|
+| C | 0.369 | 0.213 | 1.00 | 0.54 | 0.43 |
+| F | 0.478 | 0.259 | 1.00 | 0.49 | 0.14 |
+| flat | 0.357 | 0.274 | 0.49 | 0.49 | 0.11 |
+| W | 0.156 | 0.156 | 0.27 | 0.27 | 0.47 |
+| bump | 0.205 | 0.205 | 0.22 | 0.22 | 0.54 |
+
+## S2-16. MultiCCD screening A2: computational cost (2026-12-11)
+
+`study2_cost.py`; data `study2_cost_mjw41.json` (OFF sphere), `study2_cost_mccd0_cube.json` (OFF cube), `study2_cost_mccd1.json` (ON). Point, training model, MuJoCo-Warp 4.1, CUDA graph, GPU alone, CPU load 1.3–1.9. The held object is pressed with 5 N applied at once, so bump and W cubes can lodge (S2-11): their rows reflect that state. Cell: ms per physics step; M world-steps/s; memory [MB]; reported / active contacts per world; final depth [mm].
+
+| Pad | Object | Worlds | OFF | ON |
+|---|---|---|---|---|
+| C | sphere | 128 | 0.197; 0.65; 71; 2/1; 0.60 | 0.201; 0.64; 71; 2/1; 0.60 |
+| C | sphere | 4096 | 0.534; 7.67; 2275; 2/1; 0.60 | 0.510; 8.03; 2275; 2/1; 0.60 |
+| C | cube | 128 | 0.271; 0.47; 77; 2/1; 0.60 | 0.319; 0.40; 107; 5/4; 0.33 |
+| C | cube | 4096 | 0.609; 6.73; 2470; 2/1; 0.60 | 0.694; 5.90; 3415; 5/4; 0.33 |
+| F | sphere | 128 | 0.211; 0.61; 71; 2/1; 0.60 | 0.206; 0.62; 71; 2/1; 0.60 |
+| F | sphere | 4096 | 0.515; 7.96; 2275; 2/1; 0.60 | 0.514; 7.96; 2275; 2/1; 0.60 |
+| F | cube | 128 | 0.239; 0.54; 77; 2/1; 0.60 | 0.266; 0.48; 92; 5/4; 0.29 |
+| F | cube | 4096 | 0.569; 7.20; 2470; 2/1; 0.60 | 0.645; 6.35; 2932; 5/4; 0.29 |
+| W | sphere | 128 | 0.250; 0.51; 73; 27/4; 0.81 | 0.239; 0.54; 73; 27/4; 0.81 |
+| W | sphere | 4096 | 0.848; 4.83; 2337; 27/4; 0.81 | 0.852; 4.81; 2337; 27/4; 0.81 |
+| W | cube | 128 | 0.328; 0.39; 80; 27/6; 0.33 | 0.566; 0.23; 83; 47/28; 4.01 |
+| W | cube | 4096 | 1.884; 2.17; 2532; 27/6; 0.33 | 4.658; 0.88; 2652; 47/28; 4.01 |
+| flat | sphere | 128 | 0.176; 0.73; 17; 2/1; 0.60 | 0.175; 0.73; 17; 2/1; 0.60 |
+| flat | sphere | 4096 | 0.512; 7.99; 552; 2/1; 0.60 | 0.512; 7.99; 552; 2/1; 0.60 |
+| flat | cube | 128 | 0.221; 0.58; 48; 5/4; 0.29 | 0.220; 0.58; 48; 5/4; 0.29 |
+| flat | cube | 4096 | 0.572; 7.16; 1530; 5/4; 0.29 | 0.574; 7.13; 1530; 5/4; 0.29 |
+| bump | sphere | 128 | 0.184; 0.70; 21; 52/2; 0.64 | 0.181; 0.71; 21; 52/2; 0.64 |
+| bump | sphere | 4096 | 0.649; 6.32; 675; 52/2; 0.64 | 0.665; 6.16; 675; 52/2; 0.64 |
+| bump | cube | 128 | 0.255; 0.50; 52; 55/16; 2.78 | 0.255; 0.50; 52; 55/16; 2.78 |
+| bump | cube | 4096 | 1.497; 2.74; 1653; 55/16; 2.78 | 1.492; 2.75; 1653; 55/16; 2.78 |
+
+## S2-17. Prescribed-velocity sliding in plain MuJoCo 4.1, CPU and MuJoCo-Warp (2026-12-11)
+
+`mjcf_slide.py`; data `study2_mjcf_slide_mj41.json` (flat box, CPU and Warp), `study2_mjcf_slide_pads_mj41.json` (F and C hulls from `pad_mesh`, CPU). One MJCF, no Newton conversion. The object rides on two slide joints: x driven by a velocity actuator (kv 3000; the speed command ramped 0 → 8 mm/s over 60 steps, since a step in the command launches the object through the elliptic friction cone), z free; no y or rotation. Normal load F as an external force (ramped over 60 steps), 60 settle steps. Training contact model (solref 0.012 / 1, solimp (0.95, 0.99, 0.001, 0.5, 2), condim 4 with torsional 0.003 m, friction pad 1.3 / object 0.5, elliptic, impratio 1000, Newton solver 100 iterations, dt 1/240 s) with margin 0 and gap 0 (in plain MJCF, the training gap of 10 mm with margin 0 activates contacts only beyond 10 mm of penetration, and margin 10 mm makes objects float; Newton handles its gap differently). Expected friction reaction: 1.3 × (F + 0.294 N weight). Metrics after the speed ramp.
+
+| Engine | Pad | Object | MultiCCD | F [N] | travel [mm] | depth [mm] | height range [mm] | active contacts (min–max) | active-count changes /s | reaction mean ± std [N] (expected) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| cpu | flat | cube | OFF | 1 | 22.1 | 0.181 | 0.851 | 0–4 | 9.7 | 0.93 ± 0.52 (1.68) |
+| cpu | flat | cube | OFF | 2 | 21.4 | 0.248 | 1.528 | 0–4 | 5.9 | 1.60 ± 0.92 (2.98) |
+| cpu | flat | cube | OFF | 5 | 17.2 | 0.207 | 2.873 | 4–4 | 0.0 | 6.04 ± 1.68 (6.88) |
+| cpu | flat | cube | ON | 1 | 22.1 | 0.181 | 0.851 | 0–4 | 9.7 | 0.93 ± 0.52 (1.68) |
+| cpu | flat | cube | ON | 2 | 21.4 | 0.248 | 1.528 | 0–4 | 5.9 | 1.60 ± 0.92 (2.98) |
+| cpu | flat | cube | ON | 5 | 17.2 | 0.207 | 2.873 | 4–4 | 0.0 | 6.04 ± 1.68 (6.88) |
+| cpu | flat | sphere | OFF | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | flat | sphere | OFF | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| cpu | flat | sphere | OFF | 5 | 17.3 | 0.577 | 3.376 | 0–1 | 0.7 | 5.93 ± 1.83 (6.88) |
+| cpu | flat | sphere | ON | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | flat | sphere | ON | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| cpu | flat | sphere | ON | 5 | 17.3 | 0.577 | 3.376 | 0–1 | 0.7 | 5.93 ± 1.83 (6.88) |
+| warp | flat | cube | OFF | 1 | 22.1 | 0.181 | 0.851 | 0–4 | 9.7 | 0.93 ± 0.52 (1.68) |
+| warp | flat | cube | OFF | 2 | 21.4 | 0.248 | 1.528 | 0–4 | 5.9 | 1.60 ± 0.92 (2.98) |
+| warp | flat | cube | OFF | 5 | 17.2 | 0.207 | 2.873 | 4–4 | 0.0 | 6.04 ± 1.68 (6.88) |
+| warp | flat | cube | ON | 1 | 22.1 | 0.181 | 0.851 | 0–4 | 9.7 | 0.93 ± 0.52 (1.68) |
+| warp | flat | cube | ON | 2 | 21.4 | 0.248 | 1.528 | 0–4 | 5.9 | 1.60 ± 0.92 (2.98) |
+| warp | flat | cube | ON | 5 | 17.2 | 0.207 | 2.873 | 4–4 | 0.0 | 6.04 ± 1.68 (6.88) |
+| warp | flat | sphere | OFF | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| warp | flat | sphere | OFF | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| warp | flat | sphere | OFF | 5 | 17.3 | 0.577 | 3.376 | 0–1 | 0.7 | 5.93 ± 1.83 (6.88) |
+| warp | flat | sphere | ON | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| warp | flat | sphere | ON | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| warp | flat | sphere | ON | 5 | 17.3 | 0.577 | 3.376 | 0–1 | 0.7 | 5.93 ± 1.83 (6.88) |
+| cpu | F | cube | OFF | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | F | cube | OFF | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| cpu | F | cube | ON | 1 | 22.1 | 0.181 | 0.851 | 0–4 | 9.7 | 0.93 ± 0.52 (1.68) |
+| cpu | F | cube | ON | 2 | 21.4 | 0.248 | 1.528 | 0–4 | 5.9 | 1.60 ± 0.92 (2.98) |
+| cpu | F | sphere | OFF | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | F | sphere | OFF | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| cpu | F | sphere | ON | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | F | sphere | ON | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| cpu | C | cube | OFF | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | C | cube | OFF | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| cpu | C | cube | ON | 1 | 22.1 | 0.185 | 0.858 | 0–4 | 13.9 | 0.94 ± 0.53 (1.68) |
+| cpu | C | cube | ON | 2 | 21.4 | 0.246 | 1.539 | 0–4 | 8.3 | 1.63 ± 0.92 (2.98) |
+| cpu | C | sphere | OFF | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | C | sphere | OFF | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| cpu | C | sphere | ON | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | C | sphere | ON | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| cpu | flat | cube | OFF | 1 | 22.1 | 0.181 | 0.851 | 0–4 | 9.7 | 0.93 ± 0.52 (1.68) |
+| cpu | flat | cube | OFF | 2 | 21.4 | 0.248 | 1.528 | 0–4 | 5.9 | 1.60 ± 0.92 (2.98) |
+| cpu | flat | cube | ON | 1 | 22.1 | 0.181 | 0.851 | 0–4 | 9.7 | 0.93 ± 0.52 (1.68) |
+| cpu | flat | cube | ON | 2 | 21.4 | 0.248 | 1.528 | 0–4 | 5.9 | 1.60 ± 0.92 (2.98) |
+| cpu | flat | sphere | OFF | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | flat | sphere | OFF | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+| cpu | flat | sphere | ON | 1 | 21.4 | 0.102 | 0.777 | 1–1 | 0.0 | 1.67 ± 0.08 (1.68) |
+| cpu | flat | sphere | ON | 2 | 20.1 | 0.290 | 0.270 | 1–1 | 0.0 | 2.98 ± 0.03 (2.98) |
+
+Ablations on the flat box and cube (CPU, OFF): impratio 10, condim 3 and a pyramidal cone leave the hopping (height range 0.85–1.57 mm, 5–11 contact changes /s, reaction 0.86–1.60 N against 1.68–2.98 N); dt 1/480 s halves the height range and doubles the changes; impratio 1 removes it at 2 N (0.18 mm, 0 changes, 2.82 N) but not at 1 N.
+

@@ -82,16 +82,9 @@ class MujocoContacts:
     def collide(self, state, contacts): pass
 
 
-def scene(profile, obj, mode, ke, yaw, y_off, inertia=None, tilt_deg=0.0, z0=None, mass=0.030, x_off=0.0, build_only=False, narrow_backing=False):
-    """``inertia``: override the object's rotational inertia [kg m^2] (a large value holds its orientation, as an
-    indenter guided on a load frame). ``tilt_deg``: the object tilted about the pad's length axis (x) after ``yaw``.
-    ``z0``: the object's start height [m] (default: just above the face). ``mass`` [kg]. ``build_only``: return the
-    unfinalized builder (for replication), with the solver options as a dict.
-    Profiles: a PadProfile, None (flat box), "wave" (W), "bump" (sphere bumps on a box base), "split4" (the flat box
-    cut into 4 colliders along its length). The model records ``sit_obj_shape`` (0) and ``sit_backing_shape``."""
+def make_cfg(mode, ke):
+    """The shape-config factory for a scene: cfg(kind, mesh=False) with kind in pad, rigid, obj."""
     hydro = mode == "hydro"; train = CONTACT_MODEL == "train" and not hydro
-    b = newton.ModelBuilder(gravity=(0.0, 0.0, -9.81))
-    if train: newton.solvers.SolverMuJoCo.register_custom_attributes(b)
     def cfg(kind, mesh=False):
         kd = TRAIN_KD if train else 2 * np.sqrt(ke * 0.03)
         tors = 0.003 if train and kind in ("pad", "obj") else 0.0
@@ -100,23 +93,12 @@ def scene(profile, obj, mode, ke, yaw, y_off, inertia=None, tilt_deg=0.0, z0=Non
             c.is_hydroelastic = True; c.kh = 1e9 if kind == "pad" else 1e11
             if not mesh: c.sdf_max_resolution = 64; c.sdf_narrow_band_range = (-0.006, 0.006)
         return c
-    # the object is body 0 (the scenes index it so); in the welded-pad variant the pad's body comes after it
-    oc = cfg("obj"); q = wp.quat_from_axis_angle(wp.vec3(0, 0, 1), float(np.radians(yaw)))
-    if tilt_deg: q = wp.mul(wp.quat_from_axis_angle(wp.vec3(1, 0, 0), float(np.radians(tilt_deg))), q)
-    R = 10 * MM if obj == "sphere" else 15 * MM if obj == "cylinder15" else 5 * MM
-    HH = 35 * MM if obj == "cylinder15" else 8 * MM  # cylinder half length; cylinder15 is the walk task's object
-    obj = "cylinder" if obj == "cylinder15" else obj
-    body = b.add_body(xform=wp.transform((x_off, y_off, (R + 0.0003) if z0 is None else z0), q))
-    if obj == "sphere": b.add_shape_sphere(body, radius=R, cfg=oc)
-    elif obj == "cylinder": b.add_shape_cylinder(body, xform=wp.transform((0, 0, 0), wp.quat_from_axis_angle(wp.vec3(1, 0, 0), np.pi / 2)), radius=R, half_height=HH, cfg=oc)
-    elif obj == "bar10": b.add_shape_box(body, hx=R, hy=35 * MM, hz=R, cfg=oc)  # the hand tasks' 10 mm square bar, 70 mm long, along y
-    else: b.add_shape_box(body, hx=R, hy=R, hz=R, cfg=oc)
-    pb = -1
-    if PAD_BODY == "fixed":  # pad and backing on a body welded to the world, as the hand's pads sit on links
-        pb = b.add_body(xform=wp.transform((0, 0, 0), wp.quat_identity()))
-        b.body_mass[pb] = 1.0; b.body_inv_mass[pb] = 1.0
-        b.body_inertia[pb] = wp.mat33(1e-3, 0, 0, 0, 1e-3, 0, 0, 0, 1e-3); b.body_inv_inertia[pb] = wp.mat33(1e3, 0, 0, 0, 1e3, 0, 0, 0, 1e3)
-        b.add_joint_fixed(-1, pb)
+    return cfg
+
+
+def add_pad(b, profile, cfg, hydro, pb, narrow_backing=False):
+    """The pad and its backing on body ``pb`` (-1: static), in the pad frame (face at z = 0, normal +z). Returns the
+    backing's shape index."""
     if isinstance(profile, str) and profile == "wave":
         import wave_pad
         wave_pad.add(b, cfg, hydro, body=pb)
@@ -138,7 +120,76 @@ def scene(profile, obj, mode, ke, yaw, y_off, inertia=None, tilt_deg=0.0, z0=Non
         b.add_shape_convex_hull(pb, mesh=m, cfg=cfg("pad", mesh=True))
     bx, by = (HALF[0], HALF[2]) if narrow_backing else (0.03, 0.02)  # narrow: the backing no wider than the pad, as a finger link
     b.add_shape_box(pb, xform=wp.transform((0, 0, -4 * MM - 5 * MM), wp.quat_identity()), hx=bx, hy=by, hz=5 * MM, cfg=cfg("rigid"))
-    backing_shape = len(b.shape_material_mu) - 1
+    return len(b.shape_material_mu) - 1
+
+
+def apply_train_attrs(b):
+    """The training model's condim 4 (shapes with torsional friction) and solimp on every shape."""
+    train = True
+    if train:  # as contact_model.NewtonMJWarpContactManager sets them
+        from newton._src.solvers.mujoco.solver_mujoco import vec5
+        condim, solimp = b.custom_attributes["mujoco:condim"], b.custom_attributes["mujoco:geom_solimp"]
+        for attr in (condim, solimp):
+            if attr.values is None: attr.values = {}
+        for i in range(len(b.shape_material_mu)):
+            solimp.values[i] = vec5(0.95, 0.99, 0.001, 0.5, 2.0)
+            if b.shape_material_mu_torsional[i] > 0: condim.values[i] = 4
+
+
+MULTICCD = os.environ.get("SIT_MULTICCD", "0") == "1"
+"""MuJoCo-Warp's multi-CCD contact generation (up to 4 contacts per convex geom pair); the training environment's
+default (Isaac Lab ``MJWarpSolverCfg.enable_multiccd``) is off. Only the solver flag changes."""
+
+
+def effective_config(solver):
+    """What the converted MuJoCo model actually uses: versions, the multi-CCD and native-CCD settings, margins, gaps."""
+    import mujoco, newton
+    m = solver.mj_model
+    try:
+        import mujoco_warp; mjw_v = getattr(mujoco_warp, "__version__", "?")
+    except Exception: mjw_v = "?"
+    return {"newton": newton.__version__, "mujoco_warp": mjw_v, "multiccd": not bool(m.opt.disableflags & int(mujoco.mjtDisableBit.mjDSBL_MULTICCD)),
+            "nativeccd": not bool(m.opt.disableflags & int(mujoco.mjtDisableBit.mjDSBL_NATIVECCD)), "disableflags": int(m.opt.disableflags),
+            "ccd_iterations": int(m.opt.ccd_iterations), "ccd_tolerance": float(m.opt.ccd_tolerance),
+            "geom_types": sorted({mujoco.mjtGeom(int(t)).name for t in m.geom_type}), "margin": sorted({float(x) for x in m.geom_margin}),
+            "gap": sorted({float(x) for x in m.geom_gap})}
+
+
+def solver_opts(mode):
+    hydro = mode == "hydro"; train = CONTACT_MODEL == "train" and not hydro
+    mj = COLLISION == "mujoco" and not hydro
+    return dict(use_mujoco_contacts=mj, enable_multiccd=MULTICCD and not hydro, solver="newton", integrator="implicitfast", cone="elliptic", njmax=3000, nconmax=1000, iterations=100 if train else 20, ls_iterations=50, impratio=1000.0 if train else 10.0, **(dict(tolerance=1e-6) if train else {}))
+
+
+def scene(profile, obj, mode, ke, yaw, y_off, inertia=None, tilt_deg=0.0, z0=None, mass=0.030, x_off=0.0, build_only=False, narrow_backing=False):
+    """``inertia``: override the object's rotational inertia [kg m^2] (a large value holds its orientation, as an
+    indenter guided on a load frame). ``tilt_deg``: the object tilted about the pad's length axis (x) after ``yaw``.
+    ``z0``: the object's start height [m] (default: just above the face). ``mass`` [kg]. ``build_only``: return the
+    unfinalized builder (for replication), with the solver options as a dict.
+    Profiles: a PadProfile, None (flat box), "wave" (W), "bump" (sphere bumps on a box base), "split4" (the flat box
+    cut into 4 colliders along its length). The model records ``sit_obj_shape`` (0) and ``sit_backing_shape``."""
+    hydro = mode == "hydro"; train = CONTACT_MODEL == "train" and not hydro
+    b = newton.ModelBuilder(gravity=(0.0, 0.0, -9.81))
+    if train: newton.solvers.SolverMuJoCo.register_custom_attributes(b)
+    cfg = make_cfg(mode, ke)
+    # the object is body 0 (the scenes index it so); in the welded-pad variant the pad's body comes after it
+    oc = cfg("obj"); q = wp.quat_from_axis_angle(wp.vec3(0, 0, 1), float(np.radians(yaw)))
+    if tilt_deg: q = wp.mul(wp.quat_from_axis_angle(wp.vec3(1, 0, 0), float(np.radians(tilt_deg))), q)
+    R = 10 * MM if obj == "sphere" else 15 * MM if obj == "cylinder15" else 5 * MM
+    HH = 35 * MM if obj == "cylinder15" else 8 * MM  # cylinder half length; cylinder15 is the walk task's object
+    obj = "cylinder" if obj == "cylinder15" else obj
+    body = b.add_body(xform=wp.transform((x_off, y_off, (R + 0.0003) if z0 is None else z0), q))
+    if obj == "sphere": b.add_shape_sphere(body, radius=R, cfg=oc)
+    elif obj == "cylinder": b.add_shape_cylinder(body, xform=wp.transform((0, 0, 0), wp.quat_from_axis_angle(wp.vec3(1, 0, 0), np.pi / 2)), radius=R, half_height=HH, cfg=oc)
+    elif obj == "bar10": b.add_shape_box(body, hx=R, hy=35 * MM, hz=R, cfg=oc)  # the hand tasks' 10 mm square bar, 70 mm long, along y
+    else: b.add_shape_box(body, hx=R, hy=R, hz=R, cfg=oc)
+    pb = -1
+    if PAD_BODY == "fixed":  # pad and backing on a body welded to the world, as the hand's pads sit on links
+        pb = b.add_body(xform=wp.transform((0, 0, 0), wp.quat_identity()))
+        b.body_mass[pb] = 1.0; b.body_inv_mass[pb] = 1.0
+        b.body_inertia[pb] = wp.mat33(1e-3, 0, 0, 0, 1e-3, 0, 0, 0, 1e-3); b.body_inv_inertia[pb] = wp.mat33(1e3, 0, 0, 0, 1e3, 0, 0, 0, 1e3)
+        b.add_joint_fixed(-1, pb)
+    backing_shape = add_pad(b, profile, cfg, hydro, pb, narrow_backing)
     m_ = mass
     if inertia is not None: Ix = Iy = Iz = inertia
     elif train and obj == "cylinder":  # solid cylinder, axis along the body's y (radius R, length 16 mm)
@@ -147,16 +198,9 @@ def scene(profile, obj, mode, ke, yaw, y_off, inertia=None, tilt_deg=0.0, z0=Non
     elif train and obj == "bar10": Ix = m_ * ((70 * MM) ** 2 + (2 * R) ** 2) / 12; Iy = m_ * (2 * R) ** 2 / 6; Iz = Ix
     else: Ix = Iy = Iz = 0.4 * m_ * R * R  # sphere (and, in the "scene" model, every object)
     b.body_mass[body] = m_; b.body_inv_mass[body] = 1 / m_; b.body_inertia[body] = wp.mat33(Ix, 0, 0, 0, Iy, 0, 0, 0, Iz); b.body_inv_inertia[body] = wp.mat33(1 / Ix, 0, 0, 0, 1 / Iy, 0, 0, 0, 1 / Iz)
-    if train:  # the training model's condim and solimp, as contact_model.NewtonMJWarpContactManager sets them
-        from newton._src.solvers.mujoco.solver_mujoco import vec5
-        condim, solimp = b.custom_attributes["mujoco:condim"], b.custom_attributes["mujoco:geom_solimp"]
-        for attr in (condim, solimp):
-            if attr.values is None: attr.values = {}
-        for i in range(len(b.shape_material_mu)):
-            solimp.values[i] = vec5(0.95, 0.99, 0.001, 0.5, 2.0)
-            if b.shape_material_mu_torsional[i] > 0: condim.values[i] = 4
+    if train: apply_train_attrs(b)
     mj = COLLISION == "mujoco" and not hydro
-    opts = dict(use_mujoco_contacts=mj, solver="newton", integrator="implicitfast", cone="elliptic", njmax=3000, nconmax=1000, iterations=100 if train else 20, ls_iterations=50, impratio=1000.0 if train else 10.0, **(dict(tolerance=1e-6) if train else {}))
+    opts = solver_opts(mode)
     if build_only: return b, opts, R, backing_shape
     model = b.finalize(); model.sit_obj_shape = 0; model.sit_backing_shape = backing_shape  # hydroelastic exists only in Newton's pipeline
     pipe = MujocoContacts() if mj else newton.CollisionPipeline(model, **(dict(sdf_hydroelastic_config=HydroelasticSDF.Config()) if hydro else {}))

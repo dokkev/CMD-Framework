@@ -119,7 +119,7 @@ if __name__ == "__main__":
             for oname in objects:
                 for F in loads:
                     for theta in angles:
-                        for mode in ("point", "hydro"):
+                        for mode in os.environ.get("SIT_MODES", "point,hydro").split(","):
                             k = f"{plane}|{pname}|{oname}|F{F:g}|{theta}|{mode}"
                             if k in out: continue
                             r = run(pname, oname, theta, F, plane, mode); out[k] = r
