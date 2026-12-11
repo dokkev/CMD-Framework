@@ -12,7 +12,25 @@ Direction: [North Star](../../paper-iros/north-star.md). The current study numbe
 | [Study 3](study3/study3.md) — Learning-driven contact reliability | How much can we trust the contact? | Planned; exploratory policy audits available |
 | [Study 4](study4/study4.md) — Manipulation capability | Can we still manipulate effectively? | Planned; simulation-based RL |
 
-- **Every study ends in a robot-facing result** (north-star, "Study priorities"): what the hand, its pads or its learned behaviour do differently, stated in hand terms. Contact-level quantities explain the result; they are not the result.
+
+## Robotics-first research and reporting principle
+
+Stay in Touch is a robotic hand design and learning paper, not a contact mechanics or simulator benchmarking paper. Contact mechanics, collision diagnostics, hydroelastic comparisons and numerical analysis are tools for explaining and supporting robotics design decisions, not contributions by themselves.
+
+Every study must deliver a reader-facing robotics result: a concrete design choice, an actionable guideline, or a clearly identified limitation that matters for building, training or using a robotic hand. State the practical question first, present the evidence, explain the mechanism only as far as needed, and conclude with what the designer should do differently.
+
+| Study | Practical question the reader should be able to answer |
+|---|---|
+| 0 — Mechanics | What contact-model limitations should I account for when designing and training a hand? |
+| 1 — Coverage | Where should I place compliant contact surfaces, and which rigid structures should I shield? |
+| 2 — Representation | Should I use a convex, rounded-flat or wave pad, under what conditions, and why? What are the fidelity, stability, computational cost and physical utility trade-offs? |
+| 3 — Reliability | Which interface makes learned manipulation less susceptible to physically invalid or numerically unstable contact? |
+| 4 — Utility | Can I retain useful manipulation and learning performance with that interface? |
+
+A study need not establish a universal winner; conditional guidance, negative results and unresolved trade-offs are valid when supported by evidence. Do not equate more contact points, object-dependent indentation or hydroelastic agreement alone with better robotic manipulation. Hydroelastic is a comparison model, not physical ground truth. Distinguish controlled contact evidence from learned-policy and hardware validation.
+
+Start with sparse experiments. Expand only if the additional evidence can resolve an important design decision, test a plausible competing explanation, or establish the scope of a central claim. Preserve existing exploratory results and use mechanism-level results as supporting evidence. For each canonical study report, include a plain-language robotics takeaway, its supporting evidence, and its limitations; do not manufacture a recommendation before the evidence supports it.
+
 - [Study 0 formulation](study0/formulation.md)
 - [Study 1 formulation](study1/formulation.md)
 - [Study 2 formulation](study2/formulation.md), [Study 2 evidence inventory](study2/evidence_inventory.md)

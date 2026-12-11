@@ -126,15 +126,7 @@ The first contribution is not a claim of novelty in RL auditing or stress testin
 
 ## Study priorities
 
-**Every study ends in a robot-facing result.** Stay in Touch is a robot hand paper, not a contact-mechanics paper. Each study must yield a result a robotics reader grasps without contact-mechanics background: what the hand, its pads or its learned behaviour do differently, in hand terms (grasp, push, roll, slip, what the object touches, what the policy does). Contact-level quantities (depth, contact count, solver rows) explain that result; they are not the result.
-
-| Study | Robot-facing result it must yield |
-|---|---|
-| 0 | Why a simulated hand pushes an object into its pad: the depth grows with grip force and with a lighter object, on a pad and on a rigid link alike |
-| 1 | With a continuous pad, the object stops touching the hand's joint and servo housing during grasps and squeezes |
-| 2 | Which pad surface lets the simulated hand tell objects and push directions apart as a real pad would (e.g. a hull pad makes a cylinder and a bar feel like the same point; whether a grasped object stays put when pushed sideways) |
-| 3 | Learned policies on the redesigned hand produce fewer physically impossible hand–object states |
-| 4 | The redesigned hand still learns and performs the tasks |
+**Every study ends in a robot-facing result.** Stay in Touch is a robot hand paper, not a contact-mechanics paper: each study answers a practical question a hand designer or learner has, in hand terms, and contact-level quantities only explain that answer. The practical question per study is in the [SiT README](../report/SiT/README.md) ("Robotics-first research and reporting principle").
 
 **Study 0 — Contact mechanics and numerical representation** is the formal analytical foundation ([report](../report/SiT/study0/study0.md), [formulation](../report/SiT/study0/formulation.md)). Separate collision generation from constraint force resolution, derive single-contact relaxation, explain the role of contact geometry and multiplicity, and diagnose dynamic and numerical failures. This connects directly to Study 1 (where contact occurs) and Study 2 (how contact is represented). Native MJWarp and Newton-supplied contacts must be identified separately; contact counts and stability findings are implementation-specific. Study 0 consolidates existing evidence; targeted diagnostic closure remains.
 
