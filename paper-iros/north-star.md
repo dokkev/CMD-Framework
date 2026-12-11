@@ -4,7 +4,9 @@ Revised 2026-12-11. This file defines the research direction, not the current ma
 
 ## In one sentence
 
-Design contact interfaces that make physically invalid manipulation difficult to discover and execute in a computationally inexpensive contact simulator, while preserving useful manipulation in the real hand.
+Design contact interfaces that remain physically faithful and numerically stable under computationally inexpensive contact models, even under aggressive exploration by learned policies, while preserving useful manipulation in the real hand.
+
+The practical goal is to make physically invalid contact and numerical contact instability difficult to induce without relying on specialized reward engineering or a more expensive contact model.
 
 The mechanism inside a finger may be complex; the object does not have to experience that complexity.
 
@@ -18,7 +20,7 @@ Keep in Touch provides the freedom to redesign the contact interface. Stay in To
 
 ## The research question
 
-Can we redesign a physically realizable contact interface so that useful manipulation learned with point contact remains physically admissible, without requiring a more expensive contact model or sacrificing mechanical capability?
+Can we redesign a physically realizable contact interface so that useful manipulation learned with point contact remains physically admissible and numerically stable, without requiring a more expensive contact model, specialized reward engineering or sacrificing mechanical capability?
 
 The original continuous-interface hypothesis remains important, but is one candidate solution, not the thesis. Rigid shielding, pad shape, local thickness, material distribution, and the collision representation that a physical surface admits are design variables.
 
@@ -27,10 +29,10 @@ The original continuous-interface hypothesis remains important, but is one candi
 | Step | Claim or question |
 |---|---|
 | Observation | Task success does not establish physical admissibility; learned policies reveal contact configurations that scripted tests can miss. |
-| Diagnosis | Separate physical exposure to fragile contacts, contact generation errors, and inaccurate force/deformation responses. |
+| Diagnosis | Separate physical exposure to fragile contacts, contact generation errors, inaccurate force/deformation responses, and numerical instability. |
 | Design | Change the physical interface to reduce those errors under a fixed inexpensive model. |
 | Realization | Use contact-centric articulation where it makes the desired interface mechanically feasible. |
-| Validation | Demonstrate improved contact fidelity and fewer invalid learned contacts while maintaining useful manipulation. |
+| Validation | Demonstrate improved contact fidelity, fewer invalid learned contacts and fewer numerical contact instabilities while maintaining useful manipulation. |
 
 Do not tell a retrospective story in which every discovery originated from RL. Some were discovered in scripted and isolated contact tests. Use the actual sequence of observations.
 
@@ -61,9 +63,22 @@ Distinguish these quantities rather than treating reduced penetration as synonym
 | Contact generation and retention | Missing, lost or spurious contacts; report failures separately from conditional response errors. |
 | Contact fidelity | Force–indentation, force direction, resultant wrench and motion relative to a validated physical reference. |
 | Calibration generalization | Held-out error after a limited calibration; freeze parameters across loads, objects and orientations. |
+| Numerical stability | Contact-induced oscillation, artificial chatter, repeated unintended contact loss, force or velocity spikes, solver divergence and non-finite states. Measure their frequency, severity and recovery under representative loads and learned-policy exploration. Distinguish numerical artifacts from physically valid impacts, slip, oscillation and contact transitions. |
 | Numerical robustness | Response variation with legitimate numerical settings and equivalent collision representations. Do not confuse numerical uncertainty with real material/friction variation. |
 | Load path | Rigid impulse, mixed support and location of contacts; measures exposure, not physical error by itself. |
 | Capability and cost | Useful grasp/manipulation, ROM, bridge mechanics, throughput and memory. |
+
+### Success criteria
+
+A successful morphology must jointly support:
+
+- Physically admissible and faithful contact: no systematic nonphysical penetration, spurious contact forces or unrealistic compliance within the tested operating envelope.
+- Numerically stable contact: reduced artificial force oscillation, contact-induced divergence and other numerical instabilities under realistic loading and policy exploration.
+- Reliable contact generation and retention where contact is physically expected.
+- Preserved useful manipulation capability and mechanical realizability.
+- Reliable performance with the inexpensive point-contact pipeline and ordinary task rewards, without requiring specialized anti-penetration or anti-instability reward terms, or a more expensive contact model.
+
+These are design and validation targets, not guarantees or established results. A stable but physically incorrect contact is not sufficient; neither is an accurate nominal response that becomes numerically unstable. Legitimate contact transitions and physical instabilities are not failures merely because they produce motion or force variation.
 
 Report unconditional failures and conditional errors together. Do not claim fidelity from agreement between two unvalidated simulators. A physically valid trajectory is necessary, not sufficient, for successful sim-to-real transfer.
 
@@ -79,9 +94,9 @@ RL is both an evaluation tool and a way to discover morphology failure modes.
 
 This is a research loop, not a completed result. A policy encountering invalid contacts is not proof that it needs them to succeed. Changed morphology or contact stiffness also changes legitimate dynamics.
 
-As a bounded exploratory extension, use RL-based adversarial morphology stress testing: an ordinary PPO policy with a failure-discovery objective (e.g., rigid intrusion or contact loss under load), subject to realistic actuator, load and task-relevant state constraints. Compare against scripted and random exploration if making a discovery-efficiency claim. Do not reward trivial crushing or contact avoidance. Validate discovered states offline. No new adversarial learning algorithm, automated morphology optimization or general-purpose stress-testing methodology is required for this paper.
+As a bounded exploratory extension, use RL-based adversarial morphology stress testing: an ordinary PPO policy with a failure-discovery objective (e.g., rigid intrusion, contact loss under load, or contact-induced numerical instability), subject to realistic actuator, load and task-relevant state constraints. Compare against scripted and random exploration if making a discovery-efficiency claim. Do not reward trivial crushing or contact avoidance. Validate discovered states offline. No new adversarial learning algorithm, automated morphology optimization or general-purpose stress-testing methodology is required for this paper.
 
-The primary morphology comparison uses task rewards unchanged, equal training budgets and independent seeds. Keep the earlier policy audit as motivation; the old bar-cover experiment is a sensitivity result, not proof that shielding improves manipulation.
+The primary morphology comparison uses task rewards unchanged, equal training budgets and independent seeds. Record numerical contact failures as well as physical violations; do not silently exclude diverged episodes or count a policy that avoids useful contact as successful. Keep the earlier policy audit as motivation; the old bar-cover experiment is a sensitivity result, not proof that shielding improves manipulation.
 
 ## Simulator roles and computational budget
 
@@ -105,7 +120,7 @@ The CFL is an enabling mechanism, not a new contribution. Do not optimize a comp
 
 1. **Failure diagnosis.** Show how learned manipulation exposes contact-model and morphology failure modes, and explain representative cases with controlled contact mechanics.
 2. **Contact morphology design principles.** Determine how physical geometry, load path and collision representation affect point-contact fidelity and calibration generalization, including the trade-off with manipulation capability.
-3. **Hardware realization and validation.** Implement a mechanically feasible interface and demonstrate that at least one diagnosis-driven redesign improves physical fidelity and reduces invalid learned contacts at comparable useful manipulation capability and computational budget.
+3. **Hardware realization and validation.** Implement a mechanically feasible interface and demonstrate that at least one diagnosis-driven redesign improves physical fidelity and reduces invalid learned contacts and numerical contact failures at comparable useful manipulation capability and computational budget.
 
 The first contribution is not a claim of novelty in RL auditing or stress testing itself. The second is not a claim that flat pads or continuous skins are new. The third must be supported by actual redesign and validation, not simply a thicker pad crossing a different threshold.
 
@@ -123,7 +138,7 @@ Keep SiT 0–5 and existing track records for traceability. The following is the
 | P1 | Complete the mechanical realization comparison and verified computational benchmark. |
 | Reach | Hardware manipulation and actual sim-to-real transfer; separate from coupon validation. |
 
-Do not pursue every experimental branch. The decisive result is a physically useful interface whose response is more faithfully represented by the inexpensive simulator, with a corresponding reduction in invalid learned contact. If that result fails, revise the design hypothesis or narrow the claim.
+Do not pursue every experimental branch. The decisive result is a physically useful interface whose response is more faithfully represented by the inexpensive simulator, with a corresponding reduction in invalid learned contact and contact-induced numerical instability. If that result fails, revise the design hypothesis or narrow the claim.
 
 ## What is not claimed
 
@@ -159,4 +174,4 @@ Calibration alone suffices for all relevant morphologies; a numerical representa
 - What is the smallest useful RL stress-testing demonstration?
 - How should the MCP termination and bridge be physically implemented once the target surface is selected?
 
-Keep the paper focused: make pads that learned policies cannot easily use in physically impossible ways. Let the experiments determine which pad design achieves that goal.
+Keep the paper focused: make pads that learned policies cannot easily use in physically impossible ways or drive into numerical contact instability. Let the experiments determine which pad design achieves that goal.
