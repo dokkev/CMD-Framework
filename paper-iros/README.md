@@ -13,7 +13,7 @@ Read top-down: an earlier row decides, a later row follows it.
 | [north-star.md](north-star.md) | Where is the paper going? | The problem, the question, the thesis and philosophy, the contributions, what is not claimed, the relation to Keep in Touch, the hand, the study structure SiT 0-5 | Equations and numbers |
 | [SSoT.md](SSoT.md) | What does the paper say? | The definitions and mathematics the manuscript uses (unrealistic contact and how it is counted, the relaxation relation, why rigid parts cannot be both stiff and stable, off-pad and through-pad, the joint surfaces, the gap of a fixed-axis joint) and what each experiment verifies, with the manuscript's numbers and where they appear; the manuscript's lags behind current decisions | Anything that is not in the manuscript (that goes to `report/SiT/`) |
 | [writing-rules.md](writing-rules.md) | How is this manuscript written? | Format, terms and names, the figure plan, DUMMY marking, location and build | Claims and results (they are in SSoT.md) |
-| [`../paper-rss/general-paper-guideline.md`](../paper-rss/general-paper-guideline.md) | How is any paper of ours written? | Rules that hold for every paper; shared, not copied here | Anything specific to one manuscript |
+| `~/workspace/claude-common/paper/general-paper-guideline.md` ([claude-common](https://github.com/dokkev/claude-common)) | How is any paper of ours written? | Rules that hold for every paper; shared by every project | Anything specific to one manuscript |
 
 When a result or a claim changes, change the manuscript and `SSoT.md` together (and `north-star.md` if the direction
 moved). A decision the manuscript does not yet reflect is listed in `SSoT.md` under "Manuscript lags". When only the

@@ -1,7 +1,7 @@
 # Writing rules — Keep in Touch manuscript (RSS 2027)
 
 How the manuscript is written: format, section order, words, symbols, figures, review. What the paper says is
-in `SSoT.md` and is not repeated here. Rules for any paper are in `general-paper-guideline.md`; this file wins
+in `SSoT.md` and is not repeated here. Rules for any paper are in the shared `~/workspace/claude-common/paper/general-paper-guideline.md`; this file wins
 where they differ. Each rule's dated history: `report/KiT/legacy/ssot_2026-12-10/writing-rules.md`.
 
 ## 1. Precedence and sync
@@ -11,7 +11,7 @@ where they differ. Each rule's dated history: `report/KiT/legacy/ssot_2026-12-10
 | 1 | `paper-rss/north-star.md` | the direction: problem, question, contributions, stated limits |
 | 2 | `paper-rss/SSoT.md` | the mathematics, what each experiment verifies, the numbers |
 | 3 | this file | how this manuscript says it |
-| 4 | `paper-rss/general-paper-guideline.md` | how any paper says it |
+| 4 | `~/workspace/claude-common/paper/general-paper-guideline.md` | how any paper says it |
 | 5 | the manuscript (`../ContactCentricDesign-RSS2027`) | — |
 | 6 | `paper-rss/orchestra/` inputs (`idea.md`, `experimental_log.md`) | — |
 
@@ -129,7 +129,7 @@ Hardware), V Conclusion.
 
 ## 6. Figures
 
-General rules: `general-paper-guideline.md` §5. This manuscript's production:
+General rules: the shared general paper guideline §5. This manuscript's production:
 
 - Draw at print size, include at scale 1: 3.45 in (column), 7.16 in (page); labels 6-7 pt, Helvetica Light (bold
   and math italic in Nimbus Sans). Prefer column floats; define a float in the section that discusses it.
@@ -169,7 +169,7 @@ manuscript, and its data is committed under `report/KiT/study*/data`.
 
 ## 8. Revision and review
 
-- No defensive growth and the general review-round rules: `general-paper-guideline.md` §6.
+- No defensive growth and the general review-round rules: the shared general paper guideline §6.
 - A round has three independent Claude reviewers, each given `paper-rss/orchestra/prompt_reviewer_rss_stage1.txt`
   verbatim (the venue's form; never the 1-10 `prompt_reviewer.txt`), the built PDF (Nimbus Roman build, §2) and
   its text. Reviewers see only the paper: no earlier reviews, no repository files.

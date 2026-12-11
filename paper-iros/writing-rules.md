@@ -1,10 +1,10 @@
 # Stay in Touch — Writing Rules
 
-How this manuscript is written: its format, its words, its figures and its build. What the paper claims is in [north-star.md](north-star.md) and [SSoT.md](SSoT.md) and is not repeated here. Rules that hold for any paper are in `paper-rss/general-paper-guideline.md`; this file keeps only what is specific to this manuscript and wins where the two differ.
+How this manuscript is written: its format, its words, its figures and its build. What the paper claims is in [north-star.md](north-star.md) and [SSoT.md](SSoT.md) and is not repeated here. Rules that hold for any paper are in the shared `~/workspace/claude-common/paper/general-paper-guideline.md`; this file keeps only what is specific to this manuscript and wins where the two differ.
 
 ## 1. Precedence
 
-`north-star.md` → `SSoT.md` → this file → `paper-rss/general-paper-guideline.md` → the manuscript. When a higher source changes, the lower ones are fixed to match, in this order. `SSoT.md` holds only what the manuscript says: a new decision is recorded in `report/SiT/decisions.md` and listed under "Manuscript lags" until the manuscript is revised.
+`north-star.md` → `SSoT.md` → this file → the shared general paper guideline → the manuscript. When a higher source changes, the lower ones are fixed to match, in this order. `SSoT.md` holds only what the manuscript says: a new decision is recorded in `report/SiT/decisions.md` and listed under "Manuscript lags" until the manuscript is revised.
 
 ## 2. Format, location and build
 

@@ -1,16 +1,9 @@
-# Working principles
+# Shared instructions
 
-Code work in this repository follows pstack's principles (`.claude/skills/principle-*/SKILL.md`; read a leaf only
-when it applies). Names only:
-
-- Encode Lessons in Structure: a rule becomes a check, not a sentence.
-- Subtract Before You Add; Laziness Protocol: delete first, then the smallest change that solves it.
-- Model the Domain; Boundary Discipline: one implementation per concept, validation at the boundaries.
-- Prove It Works; Fix Root Causes: verify on the real artifact; fix where it first went wrong.
-- Attack the Premise: after two failures on one premise, test the premise.
-- Explain the Number: say why a number is what it is before reporting it.
-
-The expensive pstack skills (poteto-mode, swarm, arena, the blinded ablation of no-prose) run only when the user asks.
+The working principles (pstack) and the paper-writing reading order load from `~/.claude/CLAUDE.md`, linked from
+[claude-common](https://github.com/dokkev/claude-common) (its `setup.sh`), shared with every project. This repository's
+papers: `paper-rss/` (Keep in Touch, RSS 2027) and `paper-iros/` (Stay in Touch, IROS 2027); their claims are never
+mixed. The general paper guideline is the shared one, `~/workspace/claude-common/paper/general-paper-guideline.md`.
 
 # Code rules (design/)
 
