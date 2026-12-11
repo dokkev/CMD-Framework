@@ -10,10 +10,11 @@ rigid part share the load. Reads ``logs/stay_in_touch/setB_force/<run>_<hand>.co
 import sys, json, pickle, numpy as np
 sys.path.insert(0, "scripts/stay_in_touch")
 from audit_regions import region
-RUNS = ["cyl15", "cyl10", "bar10", "bar10edge", "bar20", "squeeze_bar10", "squeeze_bar20", "squeeze_cyl10", "pinch_cyl15", "pinch_cyl10", "down10_cyl15", "up10_cyl10"]
+import os
+RUNS = os.environ.get("LOAD_PATH_RUNS", "").split(",") if os.environ.get("LOAD_PATH_RUNS") else ["cyl15", "cyl10", "bar10", "bar10edge", "bar20", "squeeze_bar10", "squeeze_bar20", "squeeze_cyl10", "pinch_cyl15", "pinch_cyl10", "down10_cyl15", "up10_cyl10"]
 out = {}
 for run in RUNS:
-    for H in ("V1B", "V1RB", "V1CB"):
+    for H in os.environ.get("LOAD_PATH_HANDS", "V1B,V1RB,V1CB").split(","):
         f = f"logs/stay_in_touch/setB_force/{run}_{H}"
         try: log = pickle.load(open(f + ".contacts.pkl", "rb")); al = np.load(f + ".npz", allow_pickle=True)["alive"].astype(bool)
         except Exception as e: print(run, H, "missing", str(e)[:60]); continue

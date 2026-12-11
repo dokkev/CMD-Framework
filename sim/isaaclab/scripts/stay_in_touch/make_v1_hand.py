@@ -228,6 +228,24 @@ def tip_pad(d):
     return d
 
 
+MCP_CLEAR = 9.5e-3  # m
+
+
+def cad_start(d):
+    """The proximal pad started where the Onshape v1 finger starts it, after the MCP flexion servo housing's bracket
+    (section 33: in the description the pad overlaps the housing by MCP_CLEAR; in the CAD it does not). The pad is
+    shortened from its MCP end; nothing else moves. A test variant: the description's pad start comes from the design
+    export and is not changed there."""
+    d = copy.deepcopy(d)
+    for body in d["bodies"]:
+        for box in body.get("boxes", []):
+            if box["name"].endswith("_proximal_pad") and not box["name"].startswith("thumb"):
+                box["center"] = [box["center"][0] + MCP_CLEAR / 2, box["center"][1], box["center"][2]]
+                box["half_extents"] = [box["half_extents"][0] - MCP_CLEAR / 2, box["half_extents"][1], box["half_extents"][2]]
+    d["code_v1"]["cad_start_mm"] = MCP_CLEAR * 1e3
+    return d
+
+
 WAVE_LAMBDA, WAVE_AMP = 8.0e-3, 0.4e-3  # m
 
 
@@ -466,6 +484,7 @@ def main() -> int:
                     # set B (section 33): the CAD's fingertip pad on every hand, no MCP cover, bridges at the pads' height
                     ("code_v1b.json", tip_pad(base)), ("code_v1b_cont.json", tip_pad(cover(base, crown=0.0))),
                     ("code_v1b_rev.json", tip_pad(rev(base))),
+                    ("code_v1b_cont_cadstart.json", cad_start(tip_pad(cover(base, crown=0.0)))),
                     ("code_v1_rev.json", rev(base))):
         (OUT / name).write_text(json.dumps(d, indent=1))
         print(OUT / name)

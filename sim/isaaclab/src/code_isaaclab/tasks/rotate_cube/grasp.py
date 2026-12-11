@@ -61,6 +61,7 @@ HANDS["V1ED"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cod
 HANDS["V1EA1"] = HANDS["V1EA3"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_flat.json"
 HANDS["V1B"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b.json"
 HANDS["V1CB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_cont.json"
+HANDS["V1CB2"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_cont_cadstart.json"
 HANDS["V1RB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_rev.json"
 HANDS["V1R"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_rev.json"
 """CoDe v1 (the prototype, pivot 8 mm, e = 0; driver links both sides, coupler in the middle), its continuous-pad

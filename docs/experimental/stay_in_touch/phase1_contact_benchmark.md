@@ -1450,3 +1450,20 @@ steps in which a pad and a rigid part each carry more than 5% of the load. Data
 - **Tips up is the MCP servo housing on every hand** (59% of the impulse, 73% of the loaded steps): the proximal
   pad's start in the simulated hand, not the joint surface (§33).
 - The force count and the overlap count of §33 agree on the order of the three surfaces in every run.
+
+**The proximal pad started as in the CAD** (`make_v1_hand.py: cad_start`, hand key `V1CB2`: V1CB with the proximal
+pad shortened by 9.5 mm from its MCP end, so it starts after the MCP servo housing as the Onshape v1 finger's does; a
+test variant, the description's pad is not changed). Share of the normal impulse on rigid parts / loaded steps
+shared; data `report/SiT/data/setB_load_path_cad_start.json`:
+
+| run | V1CB | V1CB2 |
+|---|---|---|
+| tips up, cylinder R 10 mm | 59.3% / 73% | 59.4% / 73% |
+| grasp cycle, cylinder R 20 mm | 3.6% / 3% | 6.2% / 6% |
+| grasp cycle, cylinder R 15 mm | 0.0% / 0% | 1.3% / 39% |
+
+Starting the pad where the CAD starts it does not take the MCP servo housing out of the load path; it puts it in
+more often (the 15 mm cylinder leans on it in 39% of the loaded steps, against 0%). The MCP events are therefore not
+an artefact of the description's longer pad: the housing stands proud of the pad's face at the pad's proximal end
+(1.5 mm in the simulated hand, about 0.4 mm in the CAD), and an object that gets there is carried by it. The proximal
+end of the pad chain is a second place where the interface ends, on every hand.
