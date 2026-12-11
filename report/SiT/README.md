@@ -36,7 +36,7 @@ Start with sparse experiments. Expand only if the additional evidence can resolv
 - [Study 2 formulation](study2/formulation.md), [Study 2 evidence inventory](study2/evidence_inventory.md)
 - Studies 3–4 contain research questions and desired observations only; protocols and conclusions remain open.
 - Physical verification is distributed across Study 1 (bridge fabrication, loading and ROM) and Study 2 (pad response and fidelity). Studies 3 and 4 evaluate reliability and manipulation capability in simulation; actual hardware manipulation and policy transfer remain reach goals.
-- **Two tiers.** `experimental/`: raw data first, with every detail needed to rerun or reanalyse (setup, versions, parameters, denominators, failures, paths); no conclusions beyond reading the tables. `studyN/`: what will interest the paper's readers and what is new, with the evidence cited from `experimental/` and `data/`, not copied.
+- **Two tiers.** `experimental/`: raw data first, with every detail needed to rerun or reanalyse (setup, versions, parameters, denominators, failures, paths); no conclusions beyond reading the tables. `studyN/`: leads with what will interest the paper's readers and what is new; raw tables may appear, with their sources in `experimental/` and `data/` cited.
 - [Experimental records](experimental/): original track reports and ongoing exploratory work. Study 1 results are promoted into its own folder; source records remain for traceability, not as the canonical study report.
 - [Data](data/) and [figures](figures/): shared canonical assets. Keep original paths for scripts and reproducibility.
 - [Decisions](decisions.md), [hypotheses](hypotheses.md), [charter](charter.md).
