@@ -62,12 +62,42 @@ Newton collision with the MuJoCo solver (the standalone scenes, Newton 1.9), or 
 Newton-specific collision behaviour is not generalized to native MJWarp; representative failures are cross-checked
 in native MJWarp (§7).
 
-Engine versions: point-contact cells run in the training engine (Isaac Lab's environment: Newton 1.6.1, MuJoCo-Warp
-3.12, MuJoCo-Warp collision). Hydroelastic cells run in Newton 1.9 (MuJoCo-Warp 4.1 solver, Newton HydroelasticSDF),
-because hydroelastic in the Newton 1.6.1 environment gives wrong results. The mix is justified by the held-indenter
-check: point contact in MuJoCo-Warp 3.12 and 4.1 agrees within 0.002 mm in every tested case
-([study2.md §3.0b](study2.md)); each result still names its versions, and representative point-contact conditions
-are repeated in MuJoCo-Warp 4.1 so that P and H can also be compared within one version.
+### Environments and comparisons
+
+| | Newton 1.6.1 (training environment) | Newton 1.9 |
+|---|---|---|
+| MuJoCo-Warp point contact (MuJoCo-Warp collision) | **Primary** (MuJoCo-Warp 3.12) | Cross-validation (MuJoCo-Warp 4.1) |
+| Newton point contact (Newton collision, MuJoCo-Warp solver) | not used | Collision-provider sensitivity |
+| Newton hydroelastic | excluded (wrong results in this environment) | **Primary reference** |
+
+Each pair answers one question:
+
+- **P3.12 vs P4.1:** version dependence.
+- **P4.1 vs H4.1:** contact model within one version.
+- **MuJoCo-Warp point vs Newton point:** dependence on the collision-generation implementation.
+- **P3.12 vs H4.1:** representation fidelity in the actual training environment.
+
+Version equivalence is established **only for static indentation with a held indenter**: point contact in MuJoCo-Warp
+3.12 and 4.1 agrees within 0.002 mm in every tested case ([study2.md §3.0b](study2.md)). Dynamic contact, friction,
+wrench and contact transitions are not yet shown to match. P3.12 vs H4.1 differences are therefore read as contact
+model differences only where the version check covers the condition.
+
+| Experiment | Repeat across versions |
+|---|---|
+| Static indentation | done, within 0.002 mm |
+| Directional loading | representative conditions |
+| Rolling / sliding | representative conditions |
+| Torsional wrench | representative conditions |
+| Full parameter sweeps | not needed |
+
+For each experiment the check is whether the main conclusion holds in both versions, not a full replication.
+
+### Three design variables
+
+Contact model (point, hydroelastic), collision algorithm (MuJoCo-Warp, Newton) and physical morphology (C, F, W) are
+separate design variables, and a result is attributed to one only when the others are controlled. Example: the
+rounded flat's object-dependent response in A5/A7 depended on Newton's collision algorithm and disappears in
+MuJoCo-Warp collision, while W's object-dependent response appeared in all three point-contact implementations.
 
 ## 2. Controls
 
