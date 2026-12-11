@@ -1,0 +1,26 @@
+# O, CoDe and Skeleton designed together (joint.py) for a 5 mm O against 10 mm redesigns, under research's
+# prototype pins (2026-12-11, user: 15 mm pads leave a finger hardly usable; 8 mm pivots and the linkage, the
+# coupler A-B' included, checked against the PIP servo body, as the prototype). Pads flush on their link lines.
+#
+#   python scripts/research/hardware/joint.py scripts/research/hardware/joint_5v10.yaml --preset quick
+
+config: scripts/research/hardware/cfl_hw.yaml   # research base: pads flush, own pins unchecked, e = 0, 8 mm pivots
+required_flexion_deg: 120
+reference_thickness_mm: 5                       # O
+thickness_mm: [10]                              # CoDe and Skeleton
+set: ["goal.link.finger_length_mm=[85, 100]"]   # every hand's finger length, O's too
+free_heights: true                              # CoDe's and Skeleton's pivots off their link lines
+change_step_mm: 0.1
+# Starts: no random design is feasible for all three hands at once; quick single-hand searches under these pins
+# (cfl_hw --tag pins8_h5, pins8_h10, warm from the prototype's pad8 convergence) combined into 3 feasible starts.
+warm_from: null
+warm_front: [output/research/hardware/joint_5v10/starts/front.csv]
+presets:
+  quick: {algorithm: nsga2, population: 200, generations: 300, seeds: [0]}
+  search: {algorithm: nsga2, population: 300, generations: 1000, seeds: [0, 1, 2],   # carrying the quick front on
+           warm_front: [output/research/hardware/joint_5v10/starts/front.csv,
+                        output/research/hardware/joint_5v10/quick/front.csv]}
+  refine: {algorithm: nsga2, population: 300, generations: 1500, seeds: [0, 1, 2],
+           warm_front: [output/research/hardware/joint_5v10/search/front.csv]}
+workers: 4
+output: output/research/hardware/joint_5v10

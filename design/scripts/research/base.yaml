@@ -9,7 +9,8 @@
 #     user: far easier to build; it costs about 0.01 of O's C_pad and 0.04-0.05
 #     of the redesigns' in the joint design's quick runs, accepted; before,
 #     searched in [0, 12], then with no cap);
-#   - every pivot's clearance diameter 6 mm (A' too; the study's is 10);
+#   - every pivot's clearance diameter 8 mm, the prototype's pins (2026-12-11,
+#     user: as the prototype; 6 mm before; the study's is 10);
 #   - each pad flush on its link line (mounting depth 0) and cut away in
 #     hardware around its own body's pin housings, so those pairs are not
 #     checked; the other body's pins still are (2026-12-10, user: the contact face's depth below the joint axes
@@ -18,11 +19,13 @@
 #     against each other and the servos.
 #
 # The crossing bars' occlusion of the contact faces is counted, the bars
-# 6 mm wide and each an arc bowed off its chord up to 10 mm either way
-# (2026-12-07; 5 before), whichever hides least (goal.loss:
-# include_linkage_occlusion, linkage_occlusion_width_mm,
-# linkage_bar_sagitta_max_mm); the bars' collisions are not checked, nor the
-# linkage against the PIP servo.
+# 6 mm wide and each an arc bowed off its chord up to 6 mm either way
+# (2026-12-11, as the prototype's last search; 10 from 2026-12-07, 5 before),
+# whichever hides least (goal.loss: include_linkage_occlusion,
+# linkage_occlusion_width_mm, linkage_bar_sagitta_max_mm). The linkage is
+# checked against the PIP servo body as in the prototype (2026-12-11, user:
+# the pins A, B, B' and the bar A-B'; unchecked from 2026-12-07); the bars'
+# collisions with each other are not.
 #
 #   python scripts/optimize/run.py scripts/research/<file>.yaml
 #
@@ -100,23 +103,24 @@ goal:
   collision:
     param:
       # Each pivot's clearance diameter, its tolerance included.
-      pivot_diameter_mm:
-        a: 6
-        a_prime: 6
-        b: 6
-        b_prime: 6
-    # Which pairs are checked. The linkage (its pins' housings and the bar
-    # A-B') against the PIP servo body: none (2026-12-07, user).
+      pivot_diameter_mm:          # the prototype's pins (2026-12-11; 6 before)
+        a: 8
+        a_prime: 8
+        b: 8
+        b_prime: 8
+    # Which pairs are checked: the prototype's (2026-12-11, user), the linkage
+    # (its pins' housings and the bar A-B') against the PIP servo body
+    # included (none from 2026-12-07), and A's housing kept off the MCP servo.
     check:
-      a_pin_and_pip_servo: false
+      a_pin_and_pip_servo: true
       a_pin_and_a_prime_pin: false
-      b_prime_pin_and_pip_servo: false
-      b_pin_and_pip_servo: false
-      a_b_prime_bar_and_pip_servo: false
+      b_prime_pin_and_pip_servo: true
+      b_pin_and_pip_servo: true
+      a_b_prime_bar_and_pip_servo: true
       proximal_pad_and_distal_pad: true
       pip_servo_and_proximal_pad: true    # the servo may come down to the pad's top face
       mcp_servo_and_proximal_pad: true    # the proximal pad starts at the MCP servo's shaft disk
-      a_pin_and_b_pin: false
+      a_pin_and_b_pin: true
       a_pin_and_mcp_servo: true           # A's housing off the MCP servo body (2026-11-20)
       pads_and_own_pins: false            # each pad cut away around its own pin housings (2026-12-10)
 
@@ -124,7 +128,7 @@ goal:
   loss:
     include_linkage_occlusion: true
     linkage_occlusion_width_mm: 6    # each bar a 6 mm wide capsule about its centre line
-    linkage_bar_sagitta_max_mm: 10   # each bar an arc bowed up to 10 mm either way, the least hiding
+    linkage_bar_sagitta_max_mm: 6    # each bar an arc bowed up to 6 mm either way, the least hiding (10 before 2026-12-11)
 
 
 # 2. Solver -------------------------------------------------------------------

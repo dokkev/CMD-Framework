@@ -1,7 +1,7 @@
 # The research CFL for the hardware hands (O, CoDe, Skeleton; 2026-12-06):
-# base.yaml as it is (pad ends just over the pin housings, 6 mm pivots, 6 mm
-# bars bowed <= 10 mm, occlusion counted, no linkage-PIP servo collision), the
-# PIP servo's tilt searched. joint.py searches O, CoDe and Skeleton together.
+# base.yaml as it is (pads flush, ends just over the pin housings, the
+# prototype's 8 mm pivots and PIP servo checks, 6 mm bars bowed <= 6 mm,
+# occlusion counted), the PIP servo's tilt searched. joint.py searches O, CoDe and Skeleton together.
 # O is its design for 3 mm pads (preset search); the 5, 7 and 9 mm designs
 # only start the redesigns.
 base: ../base.yaml

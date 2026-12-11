@@ -23,7 +23,13 @@ def settings(**changes):
     # the pads as these tests were written (before 2026-12-10: each as deep as its own pins need, kept off the pins;
     # flush pads leave few random designs clear of the PIP servo)
     before = ["goal.pads.mount_policy=shallowest_supported", "goal.pads.proximal.mount_offset_mm=[0, 10]",
-              "goal.pads.distal.mount_offset_mm=[0, 10]", "goal.collision.check.pads_and_own_pins=true"]
+              "goal.pads.distal.mount_offset_mm=[0, 10]", "goal.collision.check.pads_and_own_pins=true",
+              # and research's pins as then (before 2026-12-11: 6 mm, the linkage unchecked against the PIP servo)
+              *(f"goal.collision.param.pivot_diameter_mm.{k}=6" for k in ("a", "a_prime", "b", "b_prime")),
+              *(f"goal.collision.check.{k}=false" for k in ("a_pin_and_pip_servo", "b_prime_pin_and_pip_servo",
+                                                           "b_pin_and_pip_servo", "a_b_prime_bar_and_pip_servo",
+                                                           "a_pin_and_b_pin")),
+              "goal.loss.linkage_bar_sagitta_max_mm=10"]
     return {**found, "set": [*found.get("set", ()), *before], **changes}
 
 
