@@ -289,5 +289,5 @@ hydroelastic 기준에서도 구가 경사를 따라 옆으로 미끄러진다(�
 ### 다음
 
 - 같은 단면·물체 조합을 학습 환경의 MJWarp 충돌 검출(`mjw_object_sweep.py` 계열)로 돌려, 2번 실패가 Newton 구현에만
-  있는지 확인한다(SiT Study 0 §9의 첫 closure 시험).
+  있는지 확인한다(SiT Study 0 §10의 첫 closure 시험).
 - 구 옆 6 mm는 옆 위치를 고정(더 단단한 안내 또는 관절 구속)해서 다시 잰다.

@@ -140,15 +140,21 @@ Physical verification belongs to Study 1 (fabricated bridge, loading and ROM) an
 
 Studies 2–4 are short research plans, not formalized results or fixed protocols. Keep historical SiT 0–5 identifiers and track records for traceability; the current report numbering does not silently renumber the manuscript. The following priorities apply to the remaining research.
 
-| Priority | Work |
-|---|---|
-| P0 | Correct contact-generation diagnostics and depth measurement in curved/off-center cases. Reproduce the actual tilted-cylinder edge failure under controlled support. |
-| P0 | Physical pad coupons: flat, shallow dome, directional crown, half-ellipse, rounded-flat. Fit on one sphere/load and test held-out indenters, loads and orientations. Include moment/rolling data where feasible. |
-| P0 | Demonstrate at least one mechanism-driven morphology intervention that improves fidelity beyond increasing allowable thickness; compare against calibrated baselines. |
-| P1 | Evaluate selected morphologies in the full hand with controlled/scripted loads, moving seams and relevant manipulation capability tests. |
-| P1 | Studies 3–4: retrain a small number of point-contact task policies; audit contact reliability, task performance and learning curves across independent seeds and held-out conditions at comparable budgets. Share trajectories where appropriate. A limited adversarial stress-test pilot is optional supporting evidence. |
-| P1 | Study 1: complete the mechanical realization comparison, bridge fabrication/loading/ROM verification and verified computational benchmark. |
-| Reach | Hardware manipulation and actual sim-to-real transfer; separate from coupon validation. |
+The central question for the remaining work: **what makes a contact numerically unreliable, and how can physical design prevent it?**
+
+| Priority | Work | Study |
+|---|---|---|
+| P0 | Define the numerical stability measurands (separate failure modes, per physics substep; no single score). | 0 |
+| P0 | Controlled experiments with a known physical response (indentation, step load, sliding, rolling, seam traversal, opposing contacts, moving articulation); establish which events are numerical artifacts and the criteria for Study 3. | 2 |
+| P0 | Compare morphologies for fidelity and stability: contact-generation diagnostics (native MJWarp as well as Newton contacts), physical pad coupons (flat, shallow dome, directional crown, half-ellipse, rounded-flat; fit on one sphere/load, test held-out indenters, loads and orientations), and at least one mechanism-driven intervention beyond allowable thickness, against calibrated baselines. | 2 |
+| P1 | Select promising morphologies. | 2 |
+| P1 | Prepare the RL training environment (B-set finger-walk training configurations, smoke test). | 3·4 |
+| P1 | RL-based failure discovery (task RL; bounded adversarial RL optional). | 3 |
+| P1 | Reproduce discovered failures, including the tilted-cylinder edge failure, in minimal scenes and redesign. | 2 |
+| P1 | Independent reliability validation on trajectories separate from discovery. | 3 |
+| P1 | Manipulation capability under comparable budgets. | 4 |
+| P1 | Complete the mechanical realization comparison and bridge fabrication/loading/ROM verification. | 1 |
+| Reach | Hardware manipulation and actual sim-to-real transfer; separate from coupon validation. | — |
 
 Do not pursue every experimental branch. The decisive result is a physically useful interface whose response is more faithfully represented by the inexpensive simulator, with a corresponding reduction in invalid learned contact and contact-induced numerical instability. If that result fails, revise the design hypothesis or narrow the claim.
 

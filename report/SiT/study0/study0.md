@@ -128,7 +128,23 @@ A real contact can legitimately open or switch. Distinguish unintended contact l
 
 Study 1 is formal and its core simulated load-path evidence is consolidated. Study 2 remains exploratory; the mechanisms above are hypotheses to test against meaningful shape and manipulation requirements.
 
-## 9. Closure tests (not yet established)
+## 9. Numerical stability measurands
+
+Numerical stability is reported as separate failure modes, not one score. Study 0 defines what is measured; whether an observed event is a numerical artifact is decided in Study 2 from controlled experiments with a known physical response. A change in contact count is not instability by itself, and a force spike is not nonphysical by itself: real impacts and contact transitions produce both.
+
+| Measurand | How it is measured | Unit |
+|---|---|---|
+| Force fluctuation | Standard deviation of the contact force in a constant-load, steady-state window | N, % of the mean |
+| Contact chatter | Repeated contact on/off switching where contact should persist | events/s |
+| Contact count variation | Change in active contact count between consecutive physics steps | changes/s |
+| Unintended contact loss | Loss of a contact that should persist: count and duration | events/s, % of time |
+| Force spike | Contact force outside the physically expected range | events/s, N |
+| Velocity spike | Body velocity outside the physically expected range | events/s, m/s |
+| Divergence | Episodes with non-finite states or numerical blow-up | % of episodes |
+
+All are recorded at the physics substep, not the policy control rate, so that short chatter and spikes are not missed. "Should persist" and "expected range" are defined per controlled experiment in Study 2; no thresholds are set here.
+
+## 10. Closure tests (not yet established)
 
 - Reproduce a compact matrix of sphere/cylinder/block × flat/dome/crown using the actual native training collision provider and Newton external provider. Record collision flags, geom IDs, contact position/normal/depth, active rows, force, object pose and buffer state.
 - Check the equilibrium formula under distinct pad/rigid parameters, load and effective mass (a mass sweep at fixed external force: the predicted delta ∝ F/m); separate generation failures from conditional calibration residuals.
@@ -138,7 +154,7 @@ Study 1 is formal and its core simulated load-path evidence is consolidated. Stu
 
 These are focused Study 0 closure tests or shared diagnostic protocols, not a request to repeat all Study 2 morphology sweeps. Study 2 owns pad design comparison and redesign; the later RL study owns failure discovery and policy validation.
 
-## 10. Source records
+## 11. Source records
 
 Evidence snapshot: `4d30d86ab08ade5d5383a60cb365f001fdeac0cc`. No experiments were rerun for this consolidation.
 

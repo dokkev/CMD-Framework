@@ -85,6 +85,8 @@ Separate:
 
 The refsafe floor tau >= 2 dt applies to the positive-solref configuration studied with the relevant integrator; do not universalize it to other integrators or solvers. Lowering tau or increasing d can reduce static relaxation but changes dynamic response and conditioning. In a redundant contact system A may be rank deficient; reducing R can worsen conditioning, but a specific failure mechanism requires measurements.
 
+Numerical stability is measured as the separate quantities of [study0.md §9](study0.md) (force fluctuation, chatter, contact count variation, unintended contact loss, force and velocity spikes, divergence), recorded per physics substep. Which events are numerical artifacts rather than physical transitions is established in Study 2.
+
 ## 5. Design implications and falsification
 
 | Insight | Study 1 | Study 2 |
