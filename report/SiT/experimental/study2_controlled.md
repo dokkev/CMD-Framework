@@ -704,3 +704,120 @@ Scripts `sim/isaaclab/scripts/stay_in_touch/run_s2f.sh` (`dump_mjw_model.py`, `h
 | V1W | ON | 0 | 235 / 205 | 8 (22 bases), 29 (183 crests) | 1/120 s / 4 / 2 | 410 / 410 | 7 / 12 / 12 | 1558 | 0 |
 
 Pad geoms: solref (0.012, 1), solimp (0.95, 0.99, 0.001, 0.5, 2), friction (1.3, 0.003, 1e-4), condim 4, margin 0, gap 0.01 m; opt: impratio 1000, elliptic cone, 100 iterations (read back from the converted model). The CPU model's opt.timestep (0.002) is not the step Newton integrates with (sim dt / substeps = 1/240 s).
+
+## S2-23. Tilted task cylinder and sudden loads, native CPU MuJoCo 4.1, multi-CCD OFF and ON (S2-D, 2026-12-11)
+
+Script `sim/study2/tilt_transient.py`. Data `report/SiT/data/study2_tilt_transient_mj41.json`. Native re-run of S2-5 (tilted cylinder) and S2-9 (transient) conditions: narrow backing, held indenter (x, y, z slides, no rotation; x, y guided by 300 N/m, 3 N s/m), training contact model, dt 1/240 s.
+
+- Tilted: cylinder R 15 x 70 mm, 30 g, tilted 24 deg about the pad's length axis, lowest rim 2 mm inside the lateral edge, started 0.5 mm above; F 5 then 20 N, 120 steps each (stops at the first fall-through). Sink: centre drop from the start (mean of the last 30 steps); fell through: drop > 20 mm.
+- Step: 5 N at once on an object resting 0.3 mm above the pad. Approach: start 2 mm above at -0.3 m/s under 5 N. 240 steps; final = mean of the last 60. Lodged: final > 1 mm.
+
+| Pad | Multi-CCD | Tilted 5 N: status / sink mm / active | Tilted 20 N | Step ball: peak / final mm | Approach ball | Step cube: peak / final / active / backing frac | Approach cube |
+|---|---|---|---|---|---|---|---|
+| C | OFF | held / 3.46 / 1 | held / 3.60 / 1 | 3.40 / 0.60 | 3.38 / 0.60 | 3.40 / 0.60 / 1 / 0.00 | 3.38 / 0.60 / 1 / 0.00 |
+| C | ON | held / 3.46 / 1 | held / 3.60 / 1 | 3.40 / 0.60 | 3.38 / 0.60 | 3.36 / 0.30 / 4 / 0.00 | 3.34 / 0.30 / 4 / 0.00 |
+| F | OFF | fell through | – | 3.40 / 0.60 | 3.38 / 0.60 | 3.40 / 0.60 / 1 / 0.00 | 3.38 / 0.60 / 1 / 0.00 |
+| F | ON | fell through | – | 3.40 / 0.60 | 3.38 / 0.60 | 3.36 / 0.29 / 4 / 0.00 | 3.34 / 0.29 / 4 / 0.00 |
+| W | OFF | held / 0.99 / 2 | held / 1.31 / 3 | 3.27 / 0.80 | 3.31 / 0.80 | 3.81 / 0.32 / 6 / 0.00 | 3.93 / 0.34 / 6 / 0.00 |
+| W | ON | fell through | – | 3.27 / 0.80 | 3.31 / 0.80 | 4.08 / 3.97 / 25 / 0.46 | 4.19 / 3.99 / 29 / 0.60 |
+| bump | OFF | held / 1.08 / 3 | held / 1.33 / 3 | 3.13 / 0.64 | 3.25 / 0.64 | 3.95 / 2.90 / 16 / 0.00 | 3.81 / 2.88 / 16 / 0.00 |
+| bump | ON | held / 1.08 / 3 | held / 1.33 / 3 | 3.13 / 0.64 | 3.25 / 0.64 | 3.95 / 2.90 / 16 / 0.00 | 3.81 / 2.88 / 16 / 0.00 |
+| flat | OFF | fell through | – | 3.40 / 0.60 | 3.38 / 0.60 | 3.36 / 0.29 / 4 / 0.00 | 3.34 / 0.29 / 4 / 0.00 |
+| flat | ON | fell through | – | 3.40 / 0.60 | 3.38 / 0.60 | 3.36 / 0.29 / 4 / 0.00 | 3.34 / 0.29 / 4 / 0.00 |
+
+Earlier Newton scene (S2-5, OFF): W and bump held, C sank 3.9 mm, F and the flat box fell through at 20 N; here F and the flat box fall through already at 5 N.
+
+## S2-24. Sliding hop against the drive (2026-12-11)
+
+Script `sim/study2/slide_drive.py`. Data `report/SiT/data/study2_slide_drive_mj41.json`. The S2-18 slide (cylinder R15, 30 g, 1 N, multi-CCD off) with the object's x driven by S2-18's velocity actuator or by position actuators along the same ramped path.
+
+| Pad | Drive | Speed command (mm/s) | Support lost | Height range (mm) | Drive force / F | Object speed mean ± std (mm/s) |
+|---|---|---|---|---|---|---|
+| flat | velocity kv3000 | 5 | 0.00 | 0.339 | 1.29 | 4.6 ± 0.0 |
+| flat | velocity kv3000 | 20 | 0.06 | 0.626 | 0.78 | 19.7 ± 0.2 |
+| flat | position kp2000 kv60 | 5 | 0.02 | 0.673 | 0.53 | 5.1 ± 5.8 |
+| flat | position kp2000 kv60 | 20 | 0.06 | 0.591 | 0.76 | 20.0 ± 7.4 |
+| flat | position kp200 kv6 | 5 | 0.00 | 0.154 | 1.16 | 3.7 ± 2.2 |
+| flat | position kp200 kv6 | 20 | 0.05 | 0.901 | 1.15 | 17.0 ± 27.4 |
+| flat | position kp50 kv1 | 5 | 0.00 | 0.000 | 0.63 | 0.0 ± 0.0 |
+| flat | position kp50 kv1 | 20 | 0.00 | 0.062 | 0.73 | 0.1 ± 0.4 |
+| C | velocity kv3000 | 5 | 0.00 | 0.339 | 1.29 | 4.6 ± 0.0 |
+| C | velocity kv3000 | 20 | 0.06 | 0.626 | 0.78 | 19.7 ± 0.2 |
+| C | position kp2000 kv60 | 5 | 0.02 | 0.675 | 0.53 | 5.1 ± 5.8 |
+| C | position kp2000 kv60 | 20 | 0.06 | 0.588 | 0.76 | 20.0 ± 7.4 |
+| C | position kp200 kv6 | 5 | 0.00 | 0.154 | 1.16 | 3.8 ± 2.2 |
+| C | position kp200 kv6 | 20 | 0.05 | 0.694 | 1.15 | 16.4 ± 27.1 |
+| C | position kp50 kv1 | 5 | 0.00 | 0.000 | 0.63 | 0.0 ± 0.0 |
+| C | position kp50 kv1 | 20 | 0.00 | 0.064 | 0.73 | 0.1 ± 0.4 |
+
+## S2-25. Opposing contacts, native CPU MuJoCo 4.1, multi-CCD OFF and ON (S2-C, 2026-12-11)
+
+Script `sim/study2/opposing.py`. Data `report/SiT/data/study2_opposing_native_mj41.json`.
+
+- Scene: the coupon with a second identical pad face down on a 50 g body (x: position actuator kp 2000, kv 60 along a path ramped to 10 mm/s over 0.1 s; z: loaded, its weight compensated); narrow backings; the object free, 30 g, started 0.3 mm above the lower pad, the top pad 1 mm above it.
+- Phases: close (squeeze ramped 0 -> F over 0.3 s), hold 0.5 s, shear (0.1 s ramp + 0.6 s at 10 mm/s), release (squeeze to 0 over 0.1 s, then the top lifted by 1 N for 0.3 s). F = 2, 5 N. Training contact model, dt 1/240 s.
+- Per phase: spin = max object angular speed (rad/s); tilt = max rotation from the hold's start (deg); penetration = deepest object contact (mm), lower / upper pad; backing = share of steps with a force-carrying contact on either backing; travel ratio = object x travel / top x travel during shear (rolling between the pads: 0.5); launch = peak upward object speed during release (m/s); ejected: |x| > 25 mm, |y| > 15 mm or 5 mm below the lower pad's top.
+- A first version drove the top's x with a velocity actuator (kv 3000): the held object was launched at the start of the shear (ball centre 77 mm/s while the top moved at 10 mm/s; scaling with kv). Replaced by the position actuator (travel ratio 0.50–0.52 for the ball, as rolling requires).
+
+| Pad | Object | Multi-CCD | F (N) | Hold: spin / tilt / pen lower, upper / backing | Shear: ratio / spin / tilt / pen max / backing | Release: launch | Ejected |
+|---|---|---|---|---|---|---|---|
+| C | ball | OFF | 2 | 0.00 / 0.0 / 0.42, 0.49 / 0.00 | 0.52 / 0.54 / 19.1 / 0.49 / 0.00 | 0.00 | False |
+| C | ball | OFF | 5 | 0.00 / 0.0 / 0.60, 0.69 / 0.00 | 0.52 / 0.55 / 19.3 / 0.69 / 0.00 | 0.01 | False |
+| C | ball | ON | 2 | 0.00 / 0.0 / 0.42, 0.49 / 0.00 | 0.52 / 0.54 / 19.1 / 0.49 / 0.00 | 0.00 | False |
+| C | ball | ON | 5 | 0.00 / 0.0 / 0.60, 0.69 / 0.00 | 0.52 / 0.55 / 19.3 / 0.69 / 0.00 | 0.01 | False |
+| C | cylinder | OFF | 2 | 0.00 / 0.0 / 0.42, 0.49 / 0.00 | 0.52 / 1.12 / 39.1 / 0.49 / 0.00 | 0.00 | False |
+| C | cylinder | OFF | 5 | 0.00 / 0.0 / 0.60, 0.69 / 0.00 | 0.52 / 1.16 / 39.9 / 0.69 / 0.00 | 0.01 | False |
+| C | cylinder | ON | 2 | 0.00 / 0.0 / 0.27, 0.34 / 0.00 | 0.52 / 1.09 / 36.8 / 0.34 / 0.00 | 0.00 | False |
+| C | cylinder | ON | 5 | 0.00 / 0.0 / 0.45, 0.54 / 0.00 | 0.52 / 1.11 / 37.9 / 0.54 / 0.00 | 0.01 | False |
+| C | cube | OFF | 2 | 52.13 / 10.4 / 4.77, 4.79 / 0.17 | 0.41 / 49.11 / 7.6 / 4.91 / 0.17 | 0.06 | False |
+| C | cube | OFF | 5 | 63.60 / 14.6 / 5.39, 5.55 / 0.53 | 0.34 / 76.36 / 16.5 / 5.49 / 0.52 | 0.08 | False |
+| C | cube | ON | 2 | 0.00 / 0.0 / 0.15, 0.20 / 0.00 | 0.52 / 1.61 / 30.1 / 0.35 / 0.00 | 0.01 | False |
+| C | cube | ON | 5 | 0.00 / 0.0 / 0.30, 0.39 / 0.00 | 0.54 / 2.37 / 28.2 / 0.55 / 0.00 | 0.02 | False |
+| F | ball | OFF | 2 | 0.00 / 0.0 / 0.42, 0.49 / 0.00 | 0.52 / 0.54 / 19.1 / 0.49 / 0.00 | 0.00 | False |
+| F | ball | OFF | 5 | 0.00 / 0.0 / 0.60, 0.69 / 0.00 | 0.52 / 0.55 / 19.3 / 0.69 / 0.00 | 0.01 | False |
+| F | ball | ON | 2 | 0.00 / 0.0 / 0.42, 0.49 / 0.00 | 0.52 / 0.54 / 19.1 / 0.49 / 0.00 | 0.00 | False |
+| F | ball | ON | 5 | 0.00 / 0.0 / 0.60, 0.69 / 0.00 | 0.52 / 0.55 / 19.3 / 0.69 / 0.00 | 0.01 | False |
+| F | cylinder | OFF | 2 | 60.59 / 7.7 / 8.16, 2.58 / 0.00 | 0.52 / 1.66 / 38.7 / 0.50 / 0.00 | 0.02 | False |
+| F | cylinder | OFF | 5 | 0.01 / 0.0 / 0.60, 0.69 / 0.00 | 0.52 / 1.14 / 39.6 / 0.69 / 0.00 | 0.01 | False |
+| F | cylinder | ON | 2 | 0.00 / 0.0 / 0.26, 0.34 / 0.00 | 0.52 / 1.09 / 38.5 / 0.34 / 0.00 | 0.00 | False |
+| F | cylinder | ON | 5 | 0.00 / 0.0 / 0.45, 0.54 / 0.00 | 0.52 / 1.11 / 39.3 / 0.54 / 0.00 | 0.01 | False |
+| F | cube | OFF | 2 | 0.00 / 0.0 / 0.42, 0.49 / 0.00 | 0.52 / 70.98 / 23.0 / 5.86 / 0.29 | 0.07 | False |
+| F | cube | OFF | 5 | 0.00 / 0.0 / 0.60, 0.69 / 0.00 | 0.88 / 105.52 / 31.2 / 7.02 / 0.78 | 0.09 | False |
+| F | cube | ON | 2 | 0.00 / 0.0 / 0.14, 0.19 / 0.00 | 0.53 / 1.59 / 30.3 / 0.34 / 0.00 | 0.01 | False |
+| F | cube | ON | 5 | 0.00 / 0.0 / 0.29, 0.39 / 0.00 | 0.53 / 2.49 / 27.7 / 0.63 / 0.00 | 0.01 | False |
+| W | ball | OFF | 2 | 0.51 / 0.2 / 0.28, 0.33 / 0.00 | 0.52 / 0.61 / 18.7 / 0.50 / 0.00 | 0.01 | False |
+| W | ball | OFF | 5 | 1.12 / 0.3 / 0.54, 0.61 / 0.00 | 0.52 / 0.99 / 15.9 / 0.69 / 0.00 | 0.01 | False |
+| W | ball | ON | 2 | 0.51 / 0.2 / 0.28, 0.33 / 0.00 | 0.52 / 0.61 / 18.7 / 0.50 / 0.00 | 0.01 | False |
+| W | ball | ON | 5 | 1.12 / 0.3 / 0.54, 0.61 / 0.00 | 0.52 / 0.99 / 15.9 / 0.69 / 0.00 | 0.01 | False |
+| W | cylinder | OFF | 2 | 0.98 / 0.7 / 0.20, 0.25 / 0.00 | 0.51 / 1.17 / 37.5 / 0.28 / 0.00 | 0.00 | False |
+| W | cylinder | OFF | 5 | 0.91 / 0.9 / 0.38, 0.48 / 0.00 | 0.53 / 2.11 / 42.3 / 0.58 / 0.00 | 0.00 | False |
+| W | cylinder | ON | 2 | 0.81 / 0.7 / 0.24, 0.28 / 0.00 | 0.54 / 2.04 / 42.2 / 0.32 / 0.00 | 0.00 | False |
+| W | cylinder | ON | 5 | 0.76 / 0.1 / 0.29, 0.34 / 0.00 | 0.52 / 1.52 / 39.3 / 0.49 / 0.00 | 0.01 | False |
+| W | cube | OFF | 2 | 0.94 / 0.8 / 0.22, 0.28 / 0.00 | 0.53 / 1.41 / 29.4 / 0.45 / 0.00 | 0.04 | False |
+| W | cube | OFF | 5 | 1.51 / 1.7 / 0.35, 0.45 / 0.00 | 0.53 / 1.43 / 24.8 / 0.65 / 0.00 | 0.03 | False |
+| W | cube | ON | 2 | 0.94 / 0.8 / 0.22, 0.28 / 0.00 | 0.53 / 1.45 / 29.3 / 0.45 / 0.00 | 0.03 | False |
+| W | cube | ON | 5 | 1.51 / 1.7 / 0.35, 0.45 / 0.00 | 0.53 / 1.63 / 25.0 / 0.64 / 0.00 | 0.03 | False |
+| bump | ball | OFF | 2 | 0.00 / 0.0 / 0.24, 0.32 / 0.00 | 0.52 / 0.70 / 19.1 / 0.49 / 0.00 | 0.00 | False |
+| bump | ball | OFF | 5 | 0.00 / 0.0 / 0.44, 0.53 / 0.00 | 0.52 / 0.80 / 19.4 / 0.69 / 0.00 | 0.01 | False |
+| bump | ball | ON | 2 | 0.00 / 0.0 / 0.24, 0.32 / 0.00 | 0.52 / 0.70 / 19.1 / 0.49 / 0.00 | 0.00 | False |
+| bump | ball | ON | 5 | 0.00 / 0.0 / 0.44, 0.53 / 0.00 | 0.52 / 0.80 / 19.4 / 0.69 / 0.00 | 0.01 | False |
+| bump | cylinder | OFF | 2 | 0.94 / 0.5 / 0.17, 0.17 / 0.00 | 0.52 / 1.79 / 38.3 / 0.18 / 0.00 | 0.01 | False |
+| bump | cylinder | OFF | 5 | 1.25 / 1.3 / 0.29, 0.38 / 0.00 | 0.51 / 2.11 / 41.0 / 0.41 / 0.00 | 0.01 | False |
+| bump | cylinder | ON | 2 | 0.94 / 0.5 / 0.17, 0.17 / 0.00 | 0.52 / 1.79 / 38.3 / 0.18 / 0.00 | 0.01 | False |
+| bump | cylinder | ON | 5 | 0.81 / 0.8 / 0.28, 0.32 / 0.00 | 0.52 / 1.95 / 39.8 / 0.45 / 0.00 | 0.01 | False |
+| bump | cube | OFF | 2 | 0.00 / 0.0 / 0.10, 0.13 / 0.00 | 0.54 / 1.50 / 31.1 / 0.36 / 0.00 | 0.01 | False |
+| bump | cube | OFF | 5 | 0.00 / 0.0 / 0.21, 0.29 / 0.00 | 0.54 / 1.75 / 30.7 / 0.48 / 0.00 | 0.03 | False |
+| bump | cube | ON | 2 | 0.00 / 0.0 / 0.10, 0.13 / 0.00 | 0.54 / 1.50 / 31.1 / 0.36 / 0.00 | 0.01 | False |
+| bump | cube | ON | 5 | 0.00 / 0.0 / 0.21, 0.29 / 0.00 | 0.54 / 1.75 / 30.7 / 0.48 / 0.00 | 0.03 | False |
+| flat | ball | OFF | 2 | 0.00 / 0.0 / 0.42, 0.49 / 0.00 | 0.52 / 0.54 / 19.1 / 0.49 / 0.00 | 0.00 | False |
+| flat | ball | OFF | 5 | 0.00 / 0.0 / 0.60, 0.69 / 0.00 | 0.52 / 0.55 / 19.3 / 0.69 / 0.00 | 0.01 | False |
+| flat | ball | ON | 2 | 0.00 / 0.0 / 0.42, 0.49 / 0.00 | 0.52 / 0.54 / 19.1 / 0.49 / 0.00 | 0.00 | False |
+| flat | ball | ON | 5 | 0.00 / 0.0 / 0.60, 0.69 / 0.00 | 0.52 / 0.55 / 19.3 / 0.69 / 0.00 | 0.01 | False |
+| flat | cylinder | OFF | 2 | 61.69 / 4.3 / 8.33, 3.66 / 0.79 | 0.29 / 49.05 / 50.4 / 6.54 / 1.00 | 0.01 | False |
+| flat | cylinder | OFF | 5 | 0.01 / 0.0 / 0.59, 0.69 / 0.00 | 0.53 / 4.04 / 38.3 / 0.69 / 0.00 | 0.01 | False |
+| flat | cylinder | ON | 2 | 0.00 / 0.0 / 0.26, 0.34 / 0.00 | 0.52 / 1.09 / 38.5 / 0.34 / 0.00 | 0.00 | False |
+| flat | cylinder | ON | 5 | 0.00 / 0.0 / 0.45, 0.54 / 0.00 | 0.52 / 1.11 / 39.3 / 0.54 / 0.00 | 0.01 | False |
+| flat | cube | OFF | 2 | 0.00 / 0.0 / 0.14, 0.19 / 0.00 | 0.52 / 1.54 / 30.1 / 0.35 / 0.00 | 0.01 | False |
+| flat | cube | OFF | 5 | 0.00 / 0.0 / 0.29, 0.39 / 0.00 | 0.53 / 2.37 / 27.9 / 0.56 / 0.00 | 0.01 | False |
+| flat | cube | ON | 2 | 0.00 / 0.0 / 0.14, 0.19 / 0.00 | 0.52 / 1.54 / 30.1 / 0.35 / 0.00 | 0.01 | False |
+| flat | cube | ON | 5 | 0.00 / 0.0 / 0.29, 0.39 / 0.00 | 0.53 / 2.37 / 27.9 / 0.56 / 0.00 | 0.01 | False |

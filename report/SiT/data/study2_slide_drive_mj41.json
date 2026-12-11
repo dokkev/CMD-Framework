@@ -1,0 +1,118 @@
+{
+ "_meta": {
+  "mujoco": "4.1.0",
+  "script": "sim/study2/slide_drive.py"
+ },
+ "flat|velocity kv3000|v5": {
+  "support_lost": 0.0,
+  "height_range_mm": 0.3386129872675167,
+  "drive_over_F": 1.2895068131756364,
+  "speed_mean_mm_s": 4.569948190298038,
+  "speed_std_mm_s": 0.02286610888861391
+ },
+ "flat|velocity kv3000|v20": {
+  "support_lost": 0.059027777777777776,
+  "height_range_mm": 0.625929704235833,
+  "drive_over_F": 0.7805227413285064,
+  "speed_mean_mm_s": 19.7405524671597,
+  "speed_std_mm_s": 0.15197306506279437
+ },
+ "flat|position kp2000 kv60|v5": {
+  "support_lost": 0.016493055555555556,
+  "height_range_mm": 0.6725576200685615,
+  "drive_over_F": 0.5305853507898415,
+  "speed_mean_mm_s": 5.087747136492663,
+  "speed_std_mm_s": 5.788633827034657
+ },
+ "flat|position kp2000 kv60|v20": {
+  "support_lost": 0.05555555555555555,
+  "height_range_mm": 0.5910624649178303,
+  "drive_over_F": 0.7554099111665243,
+  "speed_mean_mm_s": 19.969749523152874,
+  "speed_std_mm_s": 7.357127560457894
+ },
+ "flat|position kp200 kv6|v5": {
+  "support_lost": 0.0,
+  "height_range_mm": 0.1543404483485494,
+  "drive_over_F": 1.156735534682921,
+  "speed_mean_mm_s": 3.7495750514110315,
+  "speed_std_mm_s": 2.1542155287396167
+ },
+ "flat|position kp200 kv6|v20": {
+  "support_lost": 0.04861111111111111,
+  "height_range_mm": 0.9014014576083759,
+  "drive_over_F": 1.149533968849899,
+  "speed_mean_mm_s": 16.956336116140157,
+  "speed_std_mm_s": 27.361615796732533
+ },
+ "flat|position kp50 kv1|v5": {
+  "support_lost": 0.0,
+  "height_range_mm": 4.192993114174315e-07,
+  "drive_over_F": 0.6315312231498422,
+  "speed_mean_mm_s": 0.00418216583633958,
+  "speed_std_mm_s": 0.0022940990620866847
+ },
+ "flat|position kp50 kv1|v20": {
+  "support_lost": 0.0,
+  "height_range_mm": 0.06176184510009312,
+  "drive_over_F": 0.7285989646199365,
+  "speed_mean_mm_s": 0.05083457760655873,
+  "speed_std_mm_s": 0.38512204545815326
+ },
+ "C|velocity kv3000|v5": {
+  "support_lost": 0.0,
+  "height_range_mm": 0.3386447691686216,
+  "drive_over_F": 1.289507113281064,
+  "speed_mean_mm_s": 4.56994809540774,
+  "speed_std_mm_s": 0.02286605104664411
+ },
+ "C|velocity kv3000|v20": {
+  "support_lost": 0.059027777777777776,
+  "height_range_mm": 0.6259098401100195,
+  "drive_over_F": 0.7805216161954946,
+  "speed_mean_mm_s": 19.740552868092,
+  "speed_std_mm_s": 0.15197276293325035
+ },
+ "C|position kp2000 kv60|v5": {
+  "support_lost": 0.016493055555555556,
+  "height_range_mm": 0.6746312530179538,
+  "drive_over_F": 0.5298588353532693,
+  "speed_mean_mm_s": 5.087280958259285,
+  "speed_std_mm_s": 5.7865514728137075
+ },
+ "C|position kp2000 kv60|v20": {
+  "support_lost": 0.05555555555555555,
+  "height_range_mm": 0.5877695524151381,
+  "drive_over_F": 0.755463929691678,
+  "speed_mean_mm_s": 19.969111429336408,
+  "speed_std_mm_s": 7.357602516694469
+ },
+ "C|position kp200 kv6|v5": {
+  "support_lost": 0.0,
+  "height_range_mm": 0.15434964605341614,
+  "drive_over_F": 1.1571543754050633,
+  "speed_mean_mm_s": 3.7512593381626695,
+  "speed_std_mm_s": 2.1531291199900604
+ },
+ "C|position kp200 kv6|v20": {
+  "support_lost": 0.04861111111111111,
+  "height_range_mm": 0.6942923042476947,
+  "drive_over_F": 1.152692054632384,
+  "speed_mean_mm_s": 16.371603955300152,
+  "speed_std_mm_s": 27.070864781057548
+ },
+ "C|position kp50 kv1|v5": {
+  "support_lost": 0.0,
+  "height_range_mm": 1.3906900479289386e-08,
+  "drive_over_F": 0.6319470908310274,
+  "speed_mean_mm_s": 0.0041848967626665805,
+  "speed_std_mm_s": 0.00229409595866199
+ },
+ "C|position kp50 kv1|v20": {
+  "support_lost": 0.0,
+  "height_range_mm": 0.06406381368138112,
+  "drive_over_F": 0.7290128318528866,
+  "speed_mean_mm_s": 0.05276468318180988,
+  "speed_std_mm_s": 0.39836196915811944
+ }
+}

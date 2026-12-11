@@ -255,11 +255,33 @@ Multi-CCD off never lodges (0.3–0.7 mm at 20 N for 8–16 ms), nor does an obj
 stiffness sits within 5% of the onset. Calibrated W (13.2 ms) under multi-CCD gives 0.79 mm held-out error, against
 0.14 mm with it off.
 
-**Reading for the hand designer.** Multi-CCD is the better choice for smooth curved pads (C, F): it restores the
-object dependence a single hull loses and costs no sliding reliability that the pads did not already lack. For a wave
-pad it is a liability: W gains nothing statically from it and acquires a lodging failure close to the training
-stiffness. Sliding faster than a few mm/s is unreliable in this contact model on every pad tested, so the pad's shape
-cannot fix it; whether learned manipulation slides that fast decides whether it matters.
+**Squeezed between two pads, single-contact faces fail; multi-CCD fixes C and F, W and bump never fail.** With an
+object held between two identical pads (2 and 5 N) and then rolled by moving the upper pad, multi-CCD off lets a cube
+on C, a cylinder on F or on the flat box, and a cube under shear on F spin at 49–106 rad/s and sink 4.8–8.3 mm, through the
+4 mm pad and onto the backing. With multi-CCD on, C, F and the flat box hold every object (spin at most 2.5 rad/s,
+penetration at most 0.63 mm, no backing contact) and roll it at the expected half speed. W and bump hold every object
+with either setting (spin at most 2.1 rad/s, penetration at most 0.69 mm).
+
+**The tilted task cylinder: bump is the only pad that holds it with either setting.** The walk policy's failure
+state (cylinder tilted 24°, its rim 2 mm from the pad's edge) falls through F and the flat box at 5 N with multi-CCD
+off or on, sinks 3.5–3.6 mm into C (of 4 mm) either way, and is held by W (1.0–1.3 mm) only with multi-CCD off; with it
+on, W lets it fall through. Bump holds it at 1.1–1.3 mm either way.
+
+**Sudden loads.** A ball or cube hit by 5 N at once dips 3.1–4.2 mm on every pad, as before. Afterwards a cube
+stays lodged on bump (2.9 mm) either way and on W with multi-CCD on (4.0 mm, on the backing 46–60% of the time).
+
+**The sliding result does not hang on the drive.** Driven by position servos instead of the velocity actuator, the
+cylinder loses support 5–6% of the time whenever it actually slides at 20 mm/s; only a servo too weak to overcome
+friction avoids it, by not sliding at all.
+
+**Reading for the hand designer.** For smooth curved pads (C, F) the training engine should run with multi-CCD on:
+it restores object-dependent static contact and removes the squeeze failure that a single contact point allows
+(spinning, pad-through penetration), at 10–15% extra step time. It does not save C or F from the tilted rim. A
+sine-wave pad should not be trained with multi-CCD on: it gains nothing statically and acquires two failures (flat
+faces lodging near the training stiffness, the tilted rim falling through). Bump is the most robust in every
+controlled test except a sudden load on a flat face. Sliding faster than a few mm/s is unreliable in this contact
+model on every pad, so the pad's shape cannot fix it; whether learned manipulation slides that fast decides whether
+it matters (Study 3).
 
 ## 4. Consolidated evidence (earlier, Newton collision)
 

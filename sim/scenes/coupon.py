@@ -22,6 +22,8 @@ class ObjectSpec:
     mass: float = 0.030
     inertia: tuple[float, float, float] | None = None
     yaw_deg: float = 0.0
+    tilt_deg: float = 0.0
+    """Rotation about the pad's length axis (x), applied after ``yaw_deg`` (as the Newton scenes' ``tilt_deg``)."""
     gap_above: float = 0.3 * MM
 
     def bottom_offset(self) -> float:
@@ -41,8 +43,18 @@ class CouponScene:
     narrow_backing: bool = True
     backing_thickness: float = 10 * MM
     obj_xy: tuple[float, float] = (0.0, 0.0)
+    obj_z: float | None = None
+    """The object's centre height above the pad's top; None: resting ``gap_above`` over it (untilted)."""
     physics: ContactModel = TRAINING
     actuator_kv: float = 3000.0
+    opposing: bool = False
+    """A second, identical pad facing down from ``top_z`` (its face's height), on a body with x driven (position
+    actuator ``top_px``, ``top_kp`` / ``top_kv``; a stiff velocity actuator launched the held object, S2-24) and z (joint ``top_z``, positive down: the body is turned 180 deg about x) loaded by the
+    experiment."""
+    top_z: float = 0.0
+    top_mass: float = 0.05
+    top_kp: float = 2000.0
+    top_kv: float = 60.0
 
     def backing_half_extents(self) -> tuple[float, float, float]:
         g = self.pad.geometry
