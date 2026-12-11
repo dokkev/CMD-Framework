@@ -1,9 +1,6 @@
-# Shared instructions
+# Papers
 
-The working principles (pstack) and the paper-writing reading order load from `~/.claude/CLAUDE.md`, linked from
-[claude-common](https://github.com/dokkev/claude-common) (its `setup.sh`), shared with every project. This repository's
-papers: `paper-rss/` (Keep in Touch, RSS 2027) and `paper-iros/` (Stay in Touch, IROS 2027); their claims are never
-mixed. The general paper guideline is the shared one, `~/workspace/claude-common/paper/general-paper-guideline.md`.
+`paper-rss/` (Keep in Touch, RSS 2027) and `paper-iros/` (Stay in Touch, IROS 2027); their claims are never mixed.
 
 # Code rules (design/)
 
