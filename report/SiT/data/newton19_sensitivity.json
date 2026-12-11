@@ -1,0 +1,357 @@
+{
+ "C2_point_sphere_n1_F20|dt0.5": {
+  "lost": false,
+  "depth_mm": 4.5396833419799805,
+  "depth_std_mm": 0.0,
+  "contacts": 2.0,
+  "fn_sum_N": 20.294269561767578,
+  "drift_mm": 0.0,
+  "tilt_deg": 0.0,
+  "wall_s": 5.784722405485809
+ },
+ "C2_point_sphere_n2_F5_seam_side|dt0.5": {
+  "lost": true,
+  "wall_s": 5.737713777460158
+ },
+ "C2_point_cylinder_n2_F20_seam|dt0.5": {
+  "lost": false,
+  "depth_mm": 5.108313147226969,
+  "depth_std_mm": 0.0022149219698457357,
+  "contacts": 9.0,
+  "fn_sum_N": 106.17551333109537,
+  "drift_mm": -2.3628757617188967e-07,
+  "tilt_deg": 0.8462445418387438,
+  "wall_s": 5.888412163592875
+ },
+ "C2_point_sphere_n2_traverse|dt0.5": {
+  "lost": false,
+  "depth_mean_mm": 1.2730277734332613,
+  "depth_range_mm": 0.10791420936584473,
+  "depth_jump_max_mm": 0.0026030540466308594,
+  "drive_mean_N": -0.0009499959482087029,
+  "drive_std_N": 0.05570759196923006,
+  "contacts_min": 1,
+  "contacts_max": 2,
+  "fn_sum_std_N": 0.009431381877896628,
+  "tilt_max_deg": 47.92722281075819,
+  "wall_s": 11.426597584038973
+ },
+ "C2_hydro_sphere_n1_F20|dt0.5": {
+  "lost": false,
+  "depth_mm": 0.6798656503359477,
+  "depth_std_mm": 0.011881957375504642,
+  "contacts": 38.0,
+  "fn_sum_N": 16.833200136820476,
+  "drift_mm": -1.4161522388458252,
+  "tilt_deg": 8.301364341664797,
+  "wall_s": 8.19122335407883
+ },
+ "C2_hydro_sphere_n8_F20|dt0.5": {
+  "lost": false,
+  "depth_mm": 0.6560048719247182,
+  "depth_std_mm": 0.010173710305184408,
+  "contacts": 118.0,
+  "fn_sum_N": 16.868454710642496,
+  "drift_mm": -0.26880836486816406,
+  "tilt_deg": 5.119825460685653,
+  "wall_s": 8.340287474915385
+ },
+ "A6_point_box4_tilt24_F20|dt0.5": {
+  "lost": false,
+  "pad_overlap_mm": 4.541199747209477,
+  "local_thickness_mm": 4.0,
+  "ratio": 1.1352999368023693,
+  "backing_overlap_mm": 0.5411997472094775,
+  "deepest_y_mm": -0.15611903716591935,
+  "tilt_end_deg": 17.51542891928991,
+  "contacts": 2
+ },
+ "A6_point_box6_tilt24_F20|dt0.5": {
+  "lost": false,
+  "pad_overlap_mm": 4.902415227264558,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.817069204544093,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.16433159082585025,
+  "tilt_end_deg": 17.50432313566485,
+  "contacts": 2
+ },
+ "C2_point_sphere_n1_F20|base": {
+  "lost": false,
+  "depth_mm": 4.539681434631348,
+  "depth_std_mm": 0.0,
+  "contacts": 2.0,
+  "fn_sum_N": 20.29430481592814,
+  "drift_mm": 0.0,
+  "tilt_deg": 0.0,
+  "wall_s": 5.6328553622588515
+ },
+ "C2_point_sphere_n2_F5_seam_side|base": {
+  "lost": true,
+  "wall_s": 5.656935593113303
+ },
+ "C2_point_cylinder_n2_F20_seam|base": {
+  "lost": true,
+  "wall_s": 5.839915604330599
+ },
+ "C2_point_sphere_n2_traverse|base": {
+  "lost": false,
+  "depth_mean_mm": 1.0708068774806128,
+  "depth_range_mm": 0.5412036180496216,
+  "depth_jump_max_mm": 0.005440771579742432,
+  "drive_mean_N": -0.01087585985660553,
+  "drive_std_N": 0.25227431655145977,
+  "contacts_min": 1,
+  "contacts_max": 2,
+  "fn_sum_std_N": 0.028339432693064142,
+  "tilt_max_deg": 96.70874599956662,
+  "wall_s": 11.215548690408468
+ },
+ "C2_hydro_sphere_n1_F20|base": {
+  "lost": false,
+  "depth_mm": 0.803108063340187,
+  "depth_std_mm": 0.003818200360244265,
+  "contacts": 44.0,
+  "fn_sum_N": 20.386092058817546,
+  "drift_mm": -2.4709906578063965,
+  "tilt_deg": 14.244314419858268,
+  "wall_s": 8.074324232526124
+ },
+ "C2_hydro_sphere_n8_F20|base": {
+  "lost": false,
+  "depth_mm": 0.819299253821373,
+  "depth_std_mm": 0.006016039211741207,
+  "contacts": 134.0,
+  "fn_sum_N": 19.076936435699462,
+  "drift_mm": -0.4033997058868408,
+  "tilt_deg": 10.516140082526677,
+  "wall_s": 8.122768159024417
+ },
+ "A6_point_box4_tilt24_F20|base": {
+  "lost": false,
+  "pad_overlap_mm": 4.539853676004347,
+  "local_thickness_mm": 4.0,
+  "ratio": 1.1349634190010864,
+  "backing_overlap_mm": 0.5398536760043461,
+  "deepest_y_mm": -0.1696418675320062,
+  "tilt_end_deg": 17.514129379465746,
+  "contacts": 2
+ },
+ "A6_point_box6_tilt24_F20|base": {
+  "lost": false,
+  "pad_overlap_mm": 4.902183992574971,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.8170306654291618,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.18752653716755732,
+  "tilt_end_deg": 17.50228944275546,
+  "contacts": 2
+ },
+ "C2_point_sphere_n1_F20|dt2": {
+  "lost": false,
+  "depth_mm": 4.539680624008179,
+  "depth_std_mm": 2.1851423716334533e-07,
+  "contacts": 2.0,
+  "fn_sum_N": 20.294309266408284,
+  "drift_mm": 0.0,
+  "tilt_deg": 0.0,
+  "wall_s": 5.617928770370781
+ },
+ "C2_point_sphere_n2_F5_seam_side|dt2": {
+  "lost": true,
+  "wall_s": 5.664416764862835
+ },
+ "C2_point_cylinder_n2_F20_seam|dt2": {
+  "lost": true,
+  "wall_s": 5.766989895142615
+ },
+ "C2_point_sphere_n2_traverse|dt2": {
+  "lost": false,
+  "depth_mean_mm": 1.1725995537969802,
+  "depth_range_mm": 0.5412148833274841,
+  "depth_jump_max_mm": 0.01089555025100708,
+  "drive_mean_N": -0.03399022834493179,
+  "drive_std_N": 0.18168920141472356,
+  "contacts_min": 1,
+  "contacts_max": 2,
+  "fn_sum_std_N": 0.02327334067563632,
+  "tilt_max_deg": 145.72905064530394,
+  "wall_s": 11.369736621156335
+ },
+ "C2_hydro_sphere_n1_F20|dt2": {
+  "lost": false,
+  "depth_mm": 0.8231104960044225,
+  "depth_std_mm": 1.8434109345851353e-05,
+  "contacts": 43.0,
+  "fn_sum_N": 21.171735445658367,
+  "drift_mm": -2.466019630432129,
+  "tilt_deg": 14.263944725585018,
+  "wall_s": 8.433774765580893
+ },
+ "C2_hydro_sphere_n8_F20|dt2": {
+  "lost": true,
+  "wall_s": 8.147008761763573
+ },
+ "A6_point_box4_tilt24_F20|dt2": {
+  "lost": false,
+  "pad_overlap_mm": 4.539312388933806,
+  "local_thickness_mm": 4.0,
+  "ratio": 1.1348280972334515,
+  "backing_overlap_mm": 0.5393123889338054,
+  "deepest_y_mm": -0.24288657586865256,
+  "tilt_end_deg": 17.508083978865223,
+  "contacts": 2
+ },
+ "A6_point_box6_tilt24_F20|dt2": {
+  "lost": false,
+  "pad_overlap_mm": 4.902296650819152,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.8170494418031921,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.28947488780211444,
+  "tilt_end_deg": 17.492811396572108,
+  "contacts": 2
+ },
+ "C2_point_sphere_n1_F20|iter0.5": {
+  "lost": false,
+  "depth_mm": 4.539681434631348,
+  "depth_std_mm": 0.0,
+  "contacts": 2.0,
+  "fn_sum_N": 20.29430481592814,
+  "drift_mm": 0.0,
+  "tilt_deg": 0.0,
+  "wall_s": 7.343677599914372
+ },
+ "C2_point_sphere_n2_F5_seam_side|iter0.5": {
+  "lost": true,
+  "wall_s": 5.639041963033378
+ },
+ "C2_point_cylinder_n2_F20_seam|iter0.5": {
+  "lost": true,
+  "wall_s": 5.827894787304103
+ },
+ "C2_point_sphere_n2_traverse|iter0.5": {
+  "lost": false,
+  "depth_mean_mm": 1.0708068774806128,
+  "depth_range_mm": 0.5412036180496216,
+  "depth_jump_max_mm": 0.005440771579742432,
+  "drive_mean_N": -0.01087585985660553,
+  "drive_std_N": 0.25227431655145977,
+  "contacts_min": 1,
+  "contacts_max": 2,
+  "fn_sum_std_N": 0.028339432693064142,
+  "tilt_max_deg": 96.70874599956662,
+  "wall_s": 11.316349209286273
+ },
+ "C2_hydro_sphere_n1_F20|iter0.5": {
+  "lost": false,
+  "depth_mm": 0.8031011293331782,
+  "depth_std_mm": 0.0038203479301670102,
+  "contacts": 44.0,
+  "fn_sum_N": 20.33529043197632,
+  "drift_mm": -2.4709744453430176,
+  "tilt_deg": 14.243994025153029,
+  "wall_s": 7.984154086560011
+ },
+ "C2_hydro_sphere_n8_F20|iter0.5": {
+  "lost": false,
+  "depth_mm": 0.8185018281141917,
+  "depth_std_mm": 0.006840366882253638,
+  "contacts": 134.5,
+  "fn_sum_N": 19.089458465576172,
+  "drift_mm": -0.37473130226135254,
+  "tilt_deg": 11.016302149260602,
+  "wall_s": 8.152160257101059
+ },
+ "A6_point_box4_tilt24_F20|iter0.5": {
+  "lost": false,
+  "pad_overlap_mm": 4.539897662827929,
+  "local_thickness_mm": 4.0,
+  "ratio": 1.1349744157069823,
+  "backing_overlap_mm": 0.539897662827929,
+  "deepest_y_mm": -0.1701454253759012,
+  "tilt_end_deg": 17.51412167574775,
+  "contacts": 2
+ },
+ "A6_point_box6_tilt24_F20|iter0.5": {
+  "lost": false,
+  "pad_overlap_mm": 4.902183992574971,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.8170306654291618,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.18752653716755732,
+  "tilt_end_deg": 17.50228944275546,
+  "contacts": 2
+ },
+ "C2_point_sphere_n1_F20|iter2.5": {
+  "lost": false,
+  "depth_mm": 4.539681434631348,
+  "depth_std_mm": 0.0,
+  "contacts": 2.0,
+  "fn_sum_N": 20.29430481592814,
+  "drift_mm": 0.0,
+  "tilt_deg": 0.0,
+  "wall_s": 7.0379057778045535
+ },
+ "C2_point_sphere_n2_F5_seam_side|iter2.5": {
+  "lost": true,
+  "wall_s": 5.660821464844048
+ },
+ "C2_point_cylinder_n2_F20_seam|iter2.5": {
+  "lost": true,
+  "wall_s": 5.744314587675035
+ },
+ "C2_point_sphere_n2_traverse|iter2.5": {
+  "lost": false,
+  "depth_mean_mm": 1.0708068774806128,
+  "depth_range_mm": 0.5412036180496216,
+  "depth_jump_max_mm": 0.005440771579742432,
+  "drive_mean_N": -0.01087585985660553,
+  "drive_std_N": 0.25227431655145977,
+  "contacts_min": 1,
+  "contacts_max": 2,
+  "fn_sum_std_N": 0.028339432693064142,
+  "tilt_max_deg": 96.70874599956662,
+  "wall_s": 11.406193546019495
+ },
+ "C2_hydro_sphere_n1_F20|iter2.5": {
+  "lost": false,
+  "depth_mm": 0.803048308690389,
+  "depth_std_mm": 0.00382582406747012,
+  "contacts": 44.0,
+  "fn_sum_N": 20.35991277694702,
+  "drift_mm": -2.4709157943725586,
+  "tilt_deg": 14.244371916540858,
+  "wall_s": 8.189955806359649
+ },
+ "C2_hydro_sphere_n8_F20|iter2.5": {
+  "lost": false,
+  "depth_mm": 0.8201787879069646,
+  "depth_std_mm": 0.006772164132840463,
+  "contacts": 132.0,
+  "fn_sum_N": 19.305252520243325,
+  "drift_mm": -0.396679162979126,
+  "tilt_deg": 10.034733791797295,
+  "wall_s": 7.734006132930517
+ },
+ "A6_point_box4_tilt24_F20|iter2.5": {
+  "lost": false,
+  "pad_overlap_mm": 4.5398600172416765,
+  "local_thickness_mm": 4.0,
+  "ratio": 1.1349650043104191,
+  "backing_overlap_mm": 0.5398600172416765,
+  "deepest_y_mm": -0.16962156435332276,
+  "tilt_end_deg": 17.51411885765276,
+  "contacts": 2
+ },
+ "A6_point_box6_tilt24_F20|iter2.5": {
+  "lost": false,
+  "pad_overlap_mm": 4.902183992574971,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.8170306654291618,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.18752653716755732,
+  "tilt_end_deg": 17.50228944275546,
+  "contacts": 2
+ }
+}
