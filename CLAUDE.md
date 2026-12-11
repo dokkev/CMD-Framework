@@ -2,6 +2,20 @@
 
 `paper-rss/` (Keep in Touch, RSS 2027) and `paper-iros/` (Stay in Touch, IROS 2027); their claims are never mixed.
 
+# Simulation workflow (sim/)
+
+Understand on CPU, explore on GPU, verify on CPU (user, 2026-12-11):
+
+1. **CPU (MuJoCo):** build the rig and validate the metrics on representative conditions, one world at a time.
+2. **GPU (MuJoCo-Warp / Newton):** sweep many conditions as parallel worlds; reduce the metrics on the GPU (Warp
+   kernels or array ops) and copy only the results at the end. Copying state to the host every physics step
+   (`.numpy()`) synchronizes the device and forfeits the parallel speed-up.
+3. **CPU:** analyse the instabilities and boundaries the sweep found, condition by condition.
+
+A single world is about 40× faster on CPU MuJoCo than on MuJoCo-Warp (3–4 µs vs 130–160 µs per step); 4,096 parallel
+worlds on the GPU are about 5–6× an estimated 8-core CPU (SiT Study 2, plain MJCF scene). CPU MuJoCo and MuJoCo-Warp
+4.1 gave identical results on the same MJCF. No check enforces this; it is a planning rule.
+
 # Code rules (design/)
 
 Rules live in structure. A rule appears here only with what enforces it, or with why nothing can.
