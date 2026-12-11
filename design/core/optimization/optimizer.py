@@ -86,12 +86,15 @@ class Optimizer(ABC):
 
 def initial_population(problem, warm_start: np.ndarray, settings: OptimizerSettings) -> np.ndarray:
     """The warm-start designs (at most half the population, so the rest still
-    explores), then a Latin hypercube, all on the grid."""
+    explores: more are thinned evenly over the whole list, so a start listed
+    last is not dropped for the ones before it), then a Latin hypercube, all on
+    the grid."""
 
     from pymoo.operators.sampling.lhs import LHS
 
     seeds = np.clip(np.asarray(warm_start).reshape(-1, problem.n_var), problem.xl, problem.xu)
-    seeds = seeds[: settings.population_size // 2]
+    if len(seeds) > settings.population_size // 2:
+        seeds = seeds[np.linspace(0, len(seeds) - 1, settings.population_size // 2).round().astype(int)]
     lhs = LHS().do(problem, settings.population_size - len(seeds),
                    random_state=np.random.default_rng(settings.seed)).get("X")
     return np.vstack((seeds, np.round(lhs)))
