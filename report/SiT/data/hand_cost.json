@@ -1,0 +1,80 @@
+{
+ "hand_cost_V1B_1024": {
+  "task": "CoDe-Finger-Walk-V1B-Eval",
+  "num_envs": 1024,
+  "decimation": 4,
+  "sim_dt": 0.008333333333333333,
+  "build_s": 7.6332676680758595,
+  "warmup100_s": 8.674042918719351,
+  "ms_per_control_step": 75.10176472676297,
+  "env_steps_per_s": 13634.832732966279,
+  "contacts_per_env": 62.29455078125,
+  "gpu_mem_MB": 3328.0,
+  "torch_max_alloc_MB": 10.501953125
+ },
+ "hand_cost_V1B_4096": {
+  "task": "CoDe-Finger-Walk-V1B-Eval",
+  "num_envs": 4096,
+  "decimation": 4,
+  "sim_dt": 0.008333333333333333,
+  "build_s": 10.996072635985911,
+  "warmup100_s": 20.941516753286123,
+  "ms_per_control_step": 188.4411961802592,
+  "env_steps_per_s": 21736.22372934762,
+  "contacts_per_env": 63.9923681640625,
+  "gpu_mem_MB": 12132.0,
+  "torch_max_alloc_MB": 17.5947265625
+ },
+ "hand_cost_V1CB_1024": {
+  "task": "CoDe-Finger-Walk-V1CB-Eval",
+  "num_envs": 1024,
+  "decimation": 4,
+  "sim_dt": 0.008333333333333333,
+  "build_s": 8.010002069175243,
+  "warmup100_s": 8.539770945906639,
+  "ms_per_control_step": 72.92726718510191,
+  "env_steps_per_s": 14041.387255070349,
+  "contacts_per_env": 57.4787109375,
+  "gpu_mem_MB": 3328.0,
+  "torch_max_alloc_MB": 10.501953125
+ },
+ "hand_cost_V1CB_4096": {
+  "task": "CoDe-Finger-Walk-V1CB-Eval",
+  "num_envs": 4096,
+  "decimation": 4,
+  "sim_dt": 0.008333333333333333,
+  "build_s": 11.661517203785479,
+  "warmup100_s": 20.564224240370095,
+  "ms_per_control_step": 183.4662977109353,
+  "env_steps_per_s": 22325.626292702276,
+  "contacts_per_env": 58.9402294921875,
+  "gpu_mem_MB": 12196.0,
+  "torch_max_alloc_MB": 17.5947265625
+ },
+ "hand_cost_V1RB_1024": {
+  "task": "CoDe-Finger-Walk-V1RB-Eval",
+  "num_envs": 1024,
+  "decimation": 4,
+  "sim_dt": 0.008333333333333333,
+  "build_s": 7.405185223557055,
+  "warmup100_s": 6.381587130948901,
+  "ms_per_control_step": 53.87916412825386,
+  "env_steps_per_s": 19005.49157671549,
+  "contacts_per_env": 44.12029296875,
+  "gpu_mem_MB": 3260.0,
+  "torch_max_alloc_MB": 10.287109375
+ },
+ "hand_cost_V1RB_4096": {
+  "task": "CoDe-Finger-Walk-V1RB-Eval",
+  "num_envs": 4096,
+  "decimation": 4,
+  "sim_dt": 0.008333333333333333,
+  "build_s": 10.555267944931984,
+  "warmup100_s": 13.118833716958761,
+  "ms_per_control_step": 117.56096936141451,
+  "env_steps_per_s": 34841.49562775191,
+  "contacts_per_env": 44.5870947265625,
+  "gpu_mem_MB": 11872.0,
+  "torch_max_alloc_MB": 16.7353515625
+ }
+}
