@@ -2,6 +2,8 @@
 
 Direction: [North Star](../../paper-iros/north-star.md). The current study numbering is the report organization; older SiT 0–5 identifiers remain historical manuscript/experiment references until explicitly reconciled.
 
+`report/KiT/` has its own Study 0–4. Outside this folder, and in any document that could mean either paper, write "SiT Study N" or "KiT Study N"; a bare "Study N" is only for text inside one paper's folder.
+
 | Study | Question | Status |
 |---|---|---|
 | [Study 0](study0/study0.md) — Contact mechanics and numerical representation | How does MuJoCo/MJWarp generate and resolve contacts? | Formal analytical foundation; implementation-specific diagnostic closure pending |
