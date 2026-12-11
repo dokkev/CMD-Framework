@@ -1,0 +1,2361 @@
+{
+ "_meta": {
+  "collision": "mujoco",
+  "contact_model": "train",
+  "substeps_point": 1,
+  "newton": "1.9.0",
+  "mujoco_warp": "4.1.0"
+ },
+ "C": {
+  "hydro": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.23668861389160156,
+     "std_mm": 0.003112796461209655,
+     "contacts": 28.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.42912769317626953,
+     "std_mm": 0.00585542805492878,
+     "contacts": 28.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8257665634155273,
+     "std_mm": 0.010105441324412823,
+     "contacts": 39.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.2744479179382324,
+     "std_mm": 0.0005212133401073515,
+     "contacts": 43.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.40633058547973633,
+     "std_mm": 0.0019892053678631783,
+     "contacts": 43.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.780977725982666,
+     "std_mm": 0.005840600933879614,
+     "contacts": 59.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.11955404281616211,
+     "std_mm": 0.00018769444432109594,
+     "contacts": 49.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.18406343460083008,
+     "std_mm": 0.0029184294398874044,
+     "contacts": 53.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.414858341217041,
+     "std_mm": 0.011498607695102692,
+     "contacts": 57.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.09376096725463867,
+     "std_mm": 6.155694427434355e-05,
+     "contacts": 44.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.1535205841064453,
+     "std_mm": 0.0014177857665345073,
+     "contacts": 49.5
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.36110448837280273,
+     "std_mm": 0.005364705342799425,
+     "contacts": 61.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.10938405990600586,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 43.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.183074951171875,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 43.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.40057897567749023,
+     "std_mm": 0.0017606760375201702,
+     "contacts": 53.0
+    }
+   ]
+  },
+  "nominal": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.41822147369384766,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980710983276367,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779825210571289,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.4182295799255371,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980777740478516,
+     "std_mm": 1.202332242655757e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779891967773438,
+     "std_mm": 1.202332242655757e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.4183163642883301,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5981950759887695,
+     "std_mm": 5.828522375850298e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9781532287597656,
+     "std_mm": 3.896001885550504e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.41822052001953125,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980691909790039,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779839515686035,
+     "std_mm": 4.957342980560497e-07,
+     "contacts": 2.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.41822052001953125,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980691909790039,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779844284057617,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 2.0
+    }
+   ]
+  },
+  "ke_calibrated": 14805.436915382108,
+  "calibrated": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.24983787536621094,
+     "std_mm": 1.862645149230957e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.4361543655395508,
+     "std_mm": 1.862645149230957e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.730647087097168,
+     "std_mm": 1.3170889587854617e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.24984359741210938,
+     "std_mm": 5.509778588930203e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.4361605644226074,
+     "std_mm": 2.5505320877527993e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.730654239654541,
+     "std_mm": 3.80210849471041e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.25002145767211914,
+     "std_mm": 4.733586820293567e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.4363412857055664,
+     "std_mm": 5.951241064394708e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.7309284210205078,
+     "std_mm": 8.373275477424613e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.24983644485473633,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.43615198135375977,
+     "std_mm": 3.896001885550504e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.730647087097168,
+     "std_mm": 1.2437021723599173e-06,
+     "contacts": 2.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.24983644485473633,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.43615198135375977,
+     "std_mm": 2.819719213675853e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.730647087097168,
+     "std_mm": 1.1246788744756486e-06,
+     "contacts": 2.0
+    }
+   ]
+  },
+  "calibrated_x0.5": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.40360450744628906,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5842514038085938,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9403629302978516,
+     "std_mm": 5.890200895919406e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.40361499786376953,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.584259033203125,
+     "std_mm": 3.2927223969636543e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.940371036529541,
+     "std_mm": 3.80210849471041e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.40369272232055664,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5843687057495117,
+     "std_mm": 3.705837059442274e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9405670166015625,
+     "std_mm": 7.06210300904786e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.40360450744628906,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5842504501342773,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9403634071350098,
+     "std_mm": 3.505370784750994e-07,
+     "contacts": 2.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.40360450744628906,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5842504501342773,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9403634071350098,
+     "std_mm": 3.80210849471041e-07,
+     "contacts": 2.0
+    }
+   ]
+  },
+  "calibrated_x2": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.13568973541259766,
+     "std_mm": 1.3170889587854617e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.27948474884033203,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5750932693481445,
+     "std_mm": 1.472550252401561e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.1356959342956543,
+     "std_mm": 6.906873295520199e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.27949094772338867,
+     "std_mm": 3.400709545076097e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5750999450683594,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.13593053817749023,
+     "std_mm": 9.467173640587134e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.27968692779541016,
+     "std_mm": 9.037508448273002e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5753178596496582,
+     "std_mm": 1.283739607060852e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.13568878173828125,
+     "std_mm": 1.0412503570478293e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.2794818878173828,
+     "std_mm": 5.951241064394708e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5750908851623535,
+     "std_mm": 6.362143949445453e-07,
+     "contacts": 2.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.13568878173828125,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.2794818878173828,
+     "std_mm": 7.06210300904786e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5750913619995117,
+     "std_mm": 5.509778588930203e-07,
+     "contacts": 2.0
+    }
+   ]
+  }
+ },
+ "F": {
+  "hydro": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.1816568374633789,
+     "std_mm": 0.0005824652034789324,
+     "contacts": 32.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.3530559539794922,
+     "std_mm": 0.012703935615718365,
+     "contacts": 33.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.7539119720458984,
+     "std_mm": 0.008161180652678013,
+     "contacts": 44.5
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.11769866943359375,
+     "std_mm": 0.00014149179332889616,
+     "contacts": 41.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.20474624633789062,
+     "std_mm": 4.369720772956498e-05,
+     "contacts": 43.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.49114131927490234,
+     "std_mm": 0.00026224899920634925,
+     "contacts": 45.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.10820198059082031,
+     "std_mm": 0.00012702587991952896,
+     "contacts": 48.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.16993474960327148,
+     "std_mm": 0.0030715351458638906,
+     "contacts": 51.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.3964991569519043,
+     "std_mm": 0.009017161093652248,
+     "contacts": 58.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.02409982681274414,
+     "std_mm": 0.0,
+     "contacts": 39.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.055049896240234375,
+     "std_mm": 0.00019783985044341534,
+     "contacts": 48.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.19488191604614258,
+     "std_mm": 0.0016425972571596503,
+     "contacts": 73.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.02242565155029297,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 49.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.05069303512573242,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 49.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.1769413948059082,
+     "std_mm": 0.0,
+     "contacts": 43.0
+    }
+   ]
+  },
+  "nominal": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.41822147369384766,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980701446533203,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779825210571289,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.41822004318237305,
+     "std_mm": 9.156689770861703e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980687141418457,
+     "std_mm": 1.3576242281487794e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779810905456543,
+     "std_mm": 2.444906385790091e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.4184579849243164,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5983109474182129,
+     "std_mm": 3.400709545076097e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9782342910766602,
+     "std_mm": 1.9865788090100978e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.41822052001953125,
+     "std_mm": 5.171426664674073e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980677604675293,
+     "std_mm": 1.3576242281487794e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779825210571289,
+     "std_mm": 9.390515174345637e-07,
+     "contacts": 2.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.41822052001953125,
+     "std_mm": 8.373275477424613e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980677604675293,
+     "std_mm": 1.6768117347965017e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779820442199707,
+     "std_mm": 6.247501573852787e-07,
+     "contacts": 2.0
+    }
+   ]
+  },
+  "ke_calibrated": 20974.2400546231,
+  "calibrated": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.18594837188720703,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.35637378692626953,
+     "std_mm": 1.862645149230957e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.6504945755004883,
+     "std_mm": 1.2495003147705575e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.18594932556152344,
+     "std_mm": 1.1310872878311784e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.3563709259033203,
+     "std_mm": 1.174968474515481e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.6504921913146973,
+     "std_mm": 1.4427987480303273e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.1861586570739746,
+     "std_mm": 4.9360318371327594e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.35660600662231445,
+     "std_mm": 5.766183335254027e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.6505637168884277,
+     "std_mm": 7.784170156810433e-05,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.18594837188720703,
+     "std_mm": 4.809328970623028e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.3563709259033203,
+     "std_mm": 6.011661071170238e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.6504931449890137,
+     "std_mm": 1.0166642141484772e-06,
+     "contacts": 2.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.18594646453857422,
+     "std_mm": 1.964627017514431e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.3563704490661621,
+     "std_mm": 1.6086108871604665e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.6504931449890137,
+     "std_mm": 2.2493577489512973e-06,
+     "contacts": 2.0
+    }
+   ]
+  },
+  "calibrated_x0.5": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.3238029479980469,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5104684829711914,
+     "std_mm": 1.862645149230957e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8188095092773438,
+     "std_mm": 5.890200895919406e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.3238029479980469,
+     "std_mm": 6.748073246853892e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5104703903198242,
+     "std_mm": 7.508562589464418e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.818809986114502,
+     "std_mm": 8.753111160331173e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.3240361213684082,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5106973648071289,
+     "std_mm": 3.822395592578687e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8188672065734863,
+     "std_mm": 3.6328445276012644e-05,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.3238029479980469,
+     "std_mm": 1.7003547725380486e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5104708671569824,
+     "std_mm": 1.0412503570478293e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8188095092773438,
+     "std_mm": 8.957173918133776e-07,
+     "contacts": 2.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.32380247116088867,
+     "std_mm": 5.309355515237257e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5104694366455078,
+     "std_mm": 4.5783448854308517e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8188085556030273,
+     "std_mm": 1.58826230745035e-06,
+     "contacts": 2.0
+    }
+   ]
+  },
+  "calibrated_x2": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.45252418518066406,
+     "std_mm": 0.4557761251926422,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21064281463623047,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5016298294067383,
+     "std_mm": 1.613097992958501e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.45252132415771484,
+     "std_mm": 0.4557763338088989,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21064233779907227,
+     "std_mm": 1.0166642141484772e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5016250610351562,
+     "std_mm": 3.3233125122933416e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.45272207260131836,
+     "std_mm": 0.455766886472702,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21087121963500977,
+     "std_mm": 2.660117615960189e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5018672943115234,
+     "std_mm": 1.1310872878311784e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.45251893997192383,
+     "std_mm": 0.45577624440193176,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21063566207885742,
+     "std_mm": 4.792768322658958e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5016241073608398,
+     "std_mm": 4.831072146771476e-06,
+     "contacts": 2.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.4525165557861328,
+     "std_mm": 0.45577651262283325,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21063518524169922,
+     "std_mm": 6.261946964514209e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5016140937805176,
+     "std_mm": 2.425837556074839e-05,
+     "contacts": 2.0
+    }
+   ]
+  }
+ },
+ "W": {
+  "hydro": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.6272878646850586,
+     "std_mm": 0.022571394219994545,
+     "contacts": 186.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.8582839965820312,
+     "std_mm": 0.006421032827347517,
+     "contacts": 246.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 1.060624122619629,
+     "std_mm": 0.0159462857991457,
+     "contacts": 290.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.6377763748168945,
+     "std_mm": 8.061141852522269e-05,
+     "contacts": 330.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.6569900512695312,
+     "std_mm": 0.002027971902862191,
+     "contacts": 326.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.7667655944824219,
+     "std_mm": 0.009549308568239212,
+     "contacts": 358.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.4881277084350586,
+     "std_mm": 0.0007297145784832537,
+     "contacts": 209.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.6253633499145508,
+     "std_mm": 0.006747966166585684,
+     "contacts": 274.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.945277214050293,
+     "std_mm": 0.013940906152129173,
+     "contacts": 321.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.38442373275756836,
+     "std_mm": 0.00015707792772445828,
+     "contacts": 135.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.44595813751220703,
+     "std_mm": 0.005938585381954908,
+     "contacts": 136.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.7086520195007324,
+     "std_mm": 0.01684044860303402,
+     "contacts": 172.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.3276805877685547,
+     "std_mm": 0.029333464801311493,
+     "contacts": 323.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.40181446075439453,
+     "std_mm": 0.0017469872254878283,
+     "contacts": 328.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5449681282043457,
+     "std_mm": 0.010206525214016438,
+     "contacts": 480.0
+    }
+   ]
+  },
+  "nominal": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.6503887176513672,
+     "std_mm": 2.3471669919672422e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.8121919631958008,
+     "std_mm": 0.0002181676827603951,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 1.0889396667480469,
+     "std_mm": 0.0011541360290721059,
+     "contacts": 27.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.4288182258605957,
+     "std_mm": 0.000972812355030328,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5041990280151367,
+     "std_mm": 0.0013539609499275684,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8111996650695801,
+     "std_mm": 0.0019804041367024183,
+     "contacts": 27.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.2631826400756836,
+     "std_mm": 1.260959470528178e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.450991153717041,
+     "std_mm": 3.8413621950894594e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.7477612495422363,
+     "std_mm": 0.00014140635903459042,
+     "contacts": 27.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.18369293212890625,
+     "std_mm": 6.507006037281826e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.2914714813232422,
+     "std_mm": 0.0002730736741796136,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5687971115112305,
+     "std_mm": 0.000944386119954288,
+     "contacts": 27.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.11672306060791016,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21727705001831055,
+     "std_mm": 9.943877375917509e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.4502124786376953,
+     "std_mm": 0.0007265195017680526,
+     "contacts": 27.0
+    }
+   ]
+  },
+  "ke_calibrated": 5725.075869181922,
+  "calibrated": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.6929636001586914,
+     "std_mm": 2.244081588287372e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.8409481048583984,
+     "std_mm": 0.0003044320619665086,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 1.1470623016357422,
+     "std_mm": 0.00128210021648556,
+     "contacts": 27.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.4589376449584961,
+     "std_mm": 0.000999754760414362,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.554588794708252,
+     "std_mm": 0.0007484473171643913,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8477749824523926,
+     "std_mm": 0.0019112376030534506,
+     "contacts": 27.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.3045825958251953,
+     "std_mm": 1.7768908946891315e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.49289655685424805,
+     "std_mm": 3.811336137005128e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.7964992523193359,
+     "std_mm": 0.00011077438102802262,
+     "contacts": 27.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.21140146255493164,
+     "std_mm": 0.00017323793144896626,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.31790590286254883,
+     "std_mm": 0.000343193270964548,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.612267017364502,
+     "std_mm": 0.0008927617454901338,
+     "contacts": 27.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.14005804061889648,
+     "std_mm": 3.0488074571621837e-06,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.23650741577148438,
+     "std_mm": 0.00016687573224771768,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.49276065826416016,
+     "std_mm": 0.0007014893926680088,
+     "contacts": 27.0
+    }
+   ]
+  },
+  "calibrated_x0.5": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.8289861679077148,
+     "std_mm": 7.255056698340923e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.9687652587890625,
+     "std_mm": 0.0006221950170584023,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 1.4422531127929688,
+     "std_mm": 0.0019206569995731115,
+     "contacts": 27.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.607304573059082,
+     "std_mm": 0.000922190782148391,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.6927719116210938,
+     "std_mm": 0.0011603378225117922,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9910836219787598,
+     "std_mm": 0.0016344713512808084,
+     "contacts": 27.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.4618706703186035,
+     "std_mm": 1.6459880498587154e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.6411490440368652,
+     "std_mm": 3.4420318115735427e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 1.118492603302002,
+     "std_mm": 0.0008999395067803562,
+     "contacts": 27.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.35883283615112305,
+     "std_mm": 0.0013726274482905865,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.46014928817749023,
+     "std_mm": 0.0004504250828176737,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.7759971618652344,
+     "std_mm": 0.0006620910135097802,
+     "contacts": 27.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.2562260627746582,
+     "std_mm": 0.005251189693808556,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.3475918769836426,
+     "std_mm": 0.0004926828551106155,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.6495680809020996,
+     "std_mm": 0.0006052723038010299,
+     "contacts": 27.0
+    }
+   ]
+  },
+  "calibrated_x2": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.5384283065795898,
+     "std_mm": 2.6723711926024407e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.7235517501831055,
+     "std_mm": 6.0270798712735996e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9813423156738281,
+     "std_mm": 0.0003330088802613318,
+     "contacts": 27.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.36295557022094727,
+     "std_mm": 0.0005041028489358723,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.4258842468261719,
+     "std_mm": 0.0011187493801116943,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.7031068801879883,
+     "std_mm": 0.0021637105382978916,
+     "contacts": 27.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.1723184585571289,
+     "std_mm": 4.476738104131073e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.3369622230529785,
+     "std_mm": 4.948440982843749e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.6325321197509766,
+     "std_mm": 0.00013960726209916174,
+     "contacts": 27.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.11792850494384766,
+     "std_mm": 1.0820990610227454e-06,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.22402334213256836,
+     "std_mm": 7.435630686813965e-05,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.45946264266967773,
+     "std_mm": 0.0010417149169370532,
+     "contacts": 27.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.07187318801879883,
+     "std_mm": 4.733586820293567e-07,
+     "contacts": 27.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.15985774993896484,
+     "std_mm": 1.560718146720319e-06,
+     "contacts": 27.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.3451871871948242,
+     "std_mm": 0.0006845702882856131,
+     "contacts": 27.0
+    }
+   ]
+  }
+ },
+ "flat": {
+  "hydro": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.188812255859375,
+     "std_mm": 4.053696829942055e-05,
+     "contacts": 32.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.3583250045776367,
+     "std_mm": 0.011004743166267872,
+     "contacts": 35.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.7539091110229492,
+     "std_mm": 0.007950319908559322,
+     "contacts": 45.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.10836362838745117,
+     "std_mm": 0.00011086073936894536,
+     "contacts": 48.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.17011785507202148,
+     "std_mm": 0.0030733011662960052,
+     "contacts": 51.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.3967103958129883,
+     "std_mm": 0.009001065045595169,
+     "contacts": 58.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.10839700698852539,
+     "std_mm": 0.0001103031900129281,
+     "contacts": 48.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.17017126083374023,
+     "std_mm": 0.003069001715630293,
+     "contacts": 51.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.3966660499572754,
+     "std_mm": 0.009010725654661655,
+     "contacts": 58.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.02437305450439453,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 39.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.05539274215698242,
+     "std_mm": 0.00017589966591913253,
+     "contacts": 47.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.19527244567871094,
+     "std_mm": 0.0016021552728489041,
+     "contacts": 72.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.016838550567626953,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 48.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.03772401809692383,
+     "std_mm": 4.6566128730773926e-07,
+     "contacts": 49.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.12776470184326172,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 43.0
+    }
+   ]
+  },
+  "nominal": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.41822147369384766,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980701446533203,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779825210571289,
+     "std_mm": 0.0,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.418241024017334,
+     "std_mm": 4.061240906594321e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980691909790039,
+     "std_mm": 2.68849657913961e-06,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779829978942871,
+     "std_mm": 3.2927223969636543e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.4182267189025879,
+     "std_mm": 1.3224288522906136e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5980877876281738,
+     "std_mm": 2.58825584751321e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.9779911041259766,
+     "std_mm": 1.446726037102053e-05,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.1440296173095703,
+     "std_mm": 5.443790769277257e-07,
+     "contacts": 5.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.2932443618774414,
+     "std_mm": 0.0,
+     "contacts": 5.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5888509750366211,
+     "std_mm": 8.198812793125398e-07,
+     "contacts": 5.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.1440296173095703,
+     "std_mm": 5.443790769277257e-07,
+     "contacts": 5.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.2932443618774414,
+     "std_mm": 0.0,
+     "contacts": 5.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5888509750366211,
+     "std_mm": 8.198812793125398e-07,
+     "contacts": 5.0
+    }
+   ]
+  },
+  "ke_calibrated": 20476.654923469185,
+  "calibrated": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.18993663787841797,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.3618888854980469,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.6558637619018555,
+     "std_mm": 1.6660004575896892e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.18996191024780273,
+     "std_mm": 4.973071918357164e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.3618917465209961,
+     "std_mm": 7.508562589464418e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.6558637619018555,
+     "std_mm": 1.6441646266684984e-06,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.18995332717895508,
+     "std_mm": 2.803652205329854e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.36208105087280273,
+     "std_mm": 5.703162742065615e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.656059741973877,
+     "std_mm": 8.997430995805189e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.050472259521484375,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 5.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.11429691314697266,
+     "std_mm": 0.0,
+     "contacts": 5.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.352109432220459,
+     "std_mm": 8.330002287948446e-07,
+     "contacts": 5.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.050472259521484375,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 5.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.11429691314697266,
+     "std_mm": 0.0,
+     "contacts": 5.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.352109432220459,
+     "std_mm": 8.330002287948446e-07,
+     "contacts": 5.0
+    }
+   ]
+  },
+  "calibrated_x0.5": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.3292198181152344,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.515472412109375,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8255834579467773,
+     "std_mm": 7.213993740151636e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.3292875289916992,
+     "std_mm": 5.100355338072404e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.5155701637268066,
+     "std_mm": 8.666377107147127e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8255858421325684,
+     "std_mm": 7.362751262007805e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.3292236328125,
+     "std_mm": 1.2265262739674654e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.515472412109375,
+     "std_mm": 6.41869803530426e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.8255939483642578,
+     "std_mm": 3.4320848499191925e-05,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.09962177276611328,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 5.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21500349044799805,
+     "std_mm": 0.0,
+     "contacts": 5.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5066084861755371,
+     "std_mm": 2.6884967496698664e-07,
+     "contacts": 5.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.09962177276611328,
+     "std_mm": 9.313225746154785e-07,
+     "contacts": 5.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21500349044799805,
+     "std_mm": 0.0,
+     "contacts": 5.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5066084861755371,
+     "std_mm": 2.6884967496698664e-07,
+     "contacts": 5.0
+    }
+   ]
+  },
+  "calibrated_x2": {
+   "sphere": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.46267223358154297,
+     "std_mm": 0.45113280415534973,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21500396728515625,
+     "std_mm": 4.809328970623028e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5066089630126953,
+     "std_mm": 7.60421698942082e-07,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_across": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.46270227432250977,
+     "std_mm": 0.451156884431839,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.21503591537475586,
+     "std_mm": 5.7460038078716025e-05,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5066533088684082,
+     "std_mm": 0.00013615762873087078,
+     "contacts": 2.0
+    }
+   ],
+   "cylinder_along": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.46272706985473633,
+     "std_mm": 0.4511258900165558,
+     "contacts": 2.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.2151932716369629,
+     "std_mm": 6.130716201369069e-07,
+     "contacts": 2.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 0.5067906379699707,
+     "std_mm": 8.16788524389267e-05,
+     "contacts": 2.0
+    }
+   ],
+   "cube": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.42107200622558594,
+     "std_mm": 0.44394996762275696,
+     "contacts": 5.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.8325896263122559,
+     "std_mm": 1.0252243280410767,
+     "contacts": 5.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 9.020648002624512,
+     "std_mm": 2.282848754475708e-06,
+     "contacts": 8.0
+    }
+   ],
+   "bar": [
+    {
+     "F": 2.0,
+     "lost": false,
+     "depth_mm": 0.42107200622558594,
+     "std_mm": 0.44394996762275696,
+     "contacts": 5.0
+    },
+    {
+     "F": 5.0,
+     "lost": false,
+     "depth_mm": 0.8325896263122559,
+     "std_mm": 1.0252243280410767,
+     "contacts": 5.0
+    },
+    {
+     "F": 20.0,
+     "lost": false,
+     "depth_mm": 9.020647048950195,
+     "std_mm": 2.0615705125237582e-06,
+     "contacts": 8.0
+    }
+   ]
+  }
+ }
+}

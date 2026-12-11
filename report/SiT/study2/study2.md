@@ -92,6 +92,30 @@ Readings:
   (and the flat primitive box for box-shaped objects). Object dependence is not yet better manipulation: whether W's
   response is the right one (against H and coupons) and whether it helps the hand hold, push and roll objects is open.
 
+### 3.1 Can the simulated hand tell a ball from a bar? (calibration generalization, P4.1 vs H4.1)
+
+**Finding.** On a single convex-hull pad, the training engine cannot tell objects apart: pressed with the same force,
+a ball, a cylinder, a cube and a 70 mm bar all sink the same (C 0.44 mm, F 0.36 mm at 5 N), while the hydroelastic
+reference says the bar should sink 2–7 times less than the ball. Fitting the contact stiffness does not fix it: one
+fit matches the ball and misses every other object, and halving or doubling the fit keeps the objects identical. On
+the sine-wave pad the simulated hand keeps the objects in the right order (ball > cylinder > cube > bar) with errors
+of 0.13–0.16 mm on every object, and it is already closest at the untuned training stiffness.
+
+| Pad | Error after one fit, all objects [mm] | Ball | Cube / bar | Depth at 5 N, ball → bar: point / hydroelastic [mm] |
+|---|---|---|---|---|
+| C half-ellipse | 0.20 | 0.06 | 0.28 / 0.25 | 0.44 → 0.44 / 0.43 → 0.18 |
+| F rounded flat | 0.24 | 0.06 | 0.33 / 0.34 | 0.36 → 0.36 / 0.35 → 0.05 |
+| W sine-wave | 0.13 | 0.06 | 0.14 / 0.15 | 0.84 → 0.24 / 0.86 → 0.40 |
+| flat box (control) | 0.15 | 0.06 | 0.10 / 0.14 | 0.36 → 0.11 / 0.36 → 0.04 |
+
+Raw tables and setup: [experimental/study2_controlled.md S2-2](../experimental/study2_controlled.md).
+
+**Why it is interesting for a hand designer.** The pads of our training hand are single convex hulls, so in training
+every object feels like a ball to every pad, whatever its section. A surface built from several pieces restores the
+object dependence without changing the contact model or its cost class. **Limits:** model agreement, not physical
+fidelity (coupons pending); static indentation only; object dependence is not yet shown to change grasping, pushing
+or rolling; the flat box at doubled stiffness drives the cube and bar past the pad (to be examined).
+
 ## 4. Consolidated evidence (earlier, Newton collision)
 
 Provider for every result below: Newton collision + MuJoCo solver (point) or Newton hydroelastic, Newton 1.9

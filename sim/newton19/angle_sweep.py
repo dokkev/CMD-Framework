@@ -58,9 +58,11 @@ def contact_force_on_object(solver, g2s, obj_shape):
     return F, N, n, back
 
 
-def run(pname, oname, theta, F, plane, mode, dt=1 / 240, sub=4, ramp=60, hold=240):
+def run(pname, oname, theta, F, plane, mode, dt=1 / 240, sub=None, ramp=60, hold=240):
     prof = cv.PROFILES[pname]; obj, yaw = OBJECTS[oname]
-    ke = CAL[pname]["ke_calibrated"] if mode == "point" else cv.KE0
+    if cv.CONTACT_MODEL == "train": ke = cv.TRAIN_KE  # the training model's own stiffness (what RL uses)
+    else: ke = CAL[pname]["ke_calibrated"] if mode == "point" else cv.KE0
+    if sub is None: sub = 4 if mode == "hydro" else cv.SUBSTEPS
     model, pipe, solver, R = cv.scene(prof, obj, mode, ke, yaw, 0.0, inertia=HELD_INERTIA)
     s0, s1, ctl = model.state(), model.state(), model.control(); con = pipe.contacts()
     g2s = solver.mjc_geom_to_newton_shape.numpy(); g2s = g2s[0] if g2s.ndim == 2 else g2s
