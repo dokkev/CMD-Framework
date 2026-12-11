@@ -208,6 +208,79 @@ CoDe 최고 설계의 세 손 (`visualize.finger`):
 ![CoDe 10](figures/joint_5v10_refine_bestcode_code_10_2026-12-11.png)
 ![Skeleton 10](figures/joint_5v10_refine_bestcode_skeleton_10_2026-12-11.png)
 
+### 7.1 제작 파라미터 (Onshape용)
+
+CoDe 최고 설계(refine seed 0)의 세 손이다. 좌표는 모두 **q = 0(펴진 자세)**, proximal 좌표계다: 원점 O = MCP servo 축, +x distal, +z dorsal, 단위 mm. 이 좌표대로 side-view 스케치를 그리면 된다. 출처는 `report/research/data/joint_5v10_refine_bestcode_params.json`이고, `design/scripts/research/hardware/build_params.py`로 만들었다.
+
+**몸체 구성** (교차 four-bar A–B′–B–A′):
+- palm: MCP servo, 축 O.
+- proximal: O, A, A′, PIP servo body, proximal pad.
+- bar A′–B: PIP servo horn에 A′에서 고정하고, B에서 pin으로 잇는다.
+- bar A–B′: A와 B′ 모두 pin이다.
+- distal: B, B′, C, distal pad.
+
+**점 (q = 0)**
+
+| 항목 | O 5 | CoDe 10 | Skeleton 10 |
+|---|---|---|---|
+| A (proximal, bar A–B′ pin) | (39.40, 0.00) | (37.20, -3.00) | (38.20, -0.30) |
+| A′ (proximal, PIP servo 축) | (41.70, 14.60) | (37.20, 10.80) | (40.50, 16.40) |
+| B (distal, bar A′–B pin) | (69.06, 0.03) | (71.62, 2.53) | (71.54, 0.01) |
+| B′ (distal, bar A–B′ pin) | (61.56, 11.13) | (60.12, 8.63) | (62.04, 13.01) |
+| C (fingertip, distal 링크선 끝) | (97.66, 0.03) | (98.42, 2.53) | (97.74, 0.01) |
+| bar A–B′ 호 중점 | (50.93, 4.67) | (49.11, 1.92) | (50.12, 6.35) |
+| bar A′–B 호 중점 | (56.79, 9.96) | (54.64, 7.64) | (56.95, 9.97) |
+
+- 가공 치수는 0.1 mm grid에 있다. 대상은 A, A′(O 기준), bar 길이 \|A′B\|와 \|AB′\|, distal 링크의 B′ − B와 \|BC\|다. B와 B′은 이 치수로 다시 조립해 구한 값이라 grid 밖에 있다. 스케치에서는 위 치수를 주고, distal 링크선 B–C를 q = 0에서 수평으로 구속하면 B와 B′이 이 값으로 정해진다.
+- 휨이 0이 아닌 bar는 호(arc)다. 끝점 두 개와 호 중점, 즉 3-point arc로 그린다. bar 폭은 6 mm다.
+
+**길이와 각도**
+
+| 항목 | O 5 | CoDe 10 | Skeleton 10 |
+|---|---|---|---|
+| \|OA\| | 39.40 | 37.32 | 38.20 |
+| \|OA′\| | 44.18 | 38.74 | 43.69 |
+| \|AA′\| | 14.78 | 13.80 | 16.86 |
+| bar \|A′B\| (PIP servo horn에 고정) | 31.00 | 35.40 | 35.10 |
+| bar \|AB′\| | 24.80 | 25.70 | 27.30 |
+| B′ − B (distal 링크, x, z) | (−7.5, 11.1) | (−11.5, 6.1) | (−9.5, 13.0) |
+| \|BB′\| | 13.40 | 13.02 | 16.10 |
+| \|BC\| | 28.60 | 26.80 | 26.20 |
+| \|B′C\| | 37.77 | 38.78 | 37.99 |
+| L_f = \|OC\| | 97.66 | 98.45 | 97.74 |
+| bar A–B′ 휨 (sagitta, A→B′ 왼쪽 +) | -1 | -1 | +0 |
+| bar A′–B 휨 (sagitta, A′→B 왼쪽 +) | +3 | +1 | +2 |
+| PIP servo tilt (°, dorsal) | 20 | 20 | 25 |
+
+**Pad** (링크선에 flush, extension 0, 측면 사각형)
+
+| 항목 | O 5 | CoDe 10 | Skeleton 10 |
+|---|---|---|---|
+| pad 두께 | 5 | 10 | 10 |
+| proximal pad | x 9.50–43.40, z -5.00–0.00 | x 9.50–41.20, z -10.00–0.00 | x 9.50–42.20, z -10.00–0.00 |
+| distal pad | x 65.06–97.66, z -4.97–0.03 | x 67.62–98.42, z -7.47–2.53 | x 67.54–97.74, z -9.99–0.01 |
+
+- proximal pad는 x = 9.5(MCP servo 반지름)에서 A″까지, distal pad는 B″에서 C까지다. 윗면이 링크선이다. proximal은 z = 0, distal은 z = B_z다.
+- pad가 자기 몸체의 pin housing(proximal: A, A′, distal: B, B′)과 겹치는 부분은 파낸다. 상대 몸체의 pin과는 굽히는 동안 충돌하지 않는다(검사함).
+
+**Pin과 servo** (세 손 같음)
+- pivot clearance 지름: A, A′, B, B′ 모두 8 mm.
+- PIP servo body: 축 A′을 중심으로 한 반지름 9.5 mm의 반원과, 축에서 뒤로 25.5 mm 뻗는 D-shape 단면이다. 깊이(측면 방향)는 22 mm다. 뒤쪽은 −x 방향을 tilt만큼 dorsal로 든 쪽이다.
+- MCP servo: 같은 D-shape이고, O를 중심으로 뒤쪽이 +z다.
+
+**검증용 값** (Onshape 모델을 이 값과 맞춰 보면 된다)
+
+| 항목 | O 5 | CoDe 10 | Skeleton 10 |
+|---|---|---|---|
+| C̄_pad | 0.700 | 0.651 | 0.647 |
+| MA_wc | 0.41 | 0.46 | 0.42 |
+| q_max (°) | 178 | 177 | 120 |
+| γ 범위 (°) | 42–97 | 62–125 | 43–97 |
+| bar A–B′ ↔ PIP servo 최소 간격 (mm) | 0.39 | 0.48 | 0.96 |
+| pad 사이 최소 간격 (mm) | 5.19 | 4.35 | 0.07 |
+
+- 모델에 없는 것: bar와 pad의 측면 배치(층), pad 폭, 나사와 베어링. 측면에서 다른 층에 있는 부품끼리는 충돌 검사를 하지 않았다.
+
 ## 8. 재현
 
 ```
@@ -218,6 +291,7 @@ python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml -
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset ma_convergence --workers 6
 python scripts/research/hardware/joint.py scripts/research/hardware/joint_5v10.yaml --preset search
 python scripts/research/hardware/joint.py scripts/research/hardware/joint_5v10.yaml --preset refine
+python scripts/research/hardware/build_params.py scripts/research/hardware/joint_5v10.yaml output/research/hardware/joint_5v10/refine/front.csv ../report/research/data/joint_5v10_refine_bestcode_params.json
 ```
 
 코드: `fb2e5d1`(목표). 수렴 런의 출발점 옵션은 그 다음 커밋이다.
