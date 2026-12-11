@@ -126,7 +126,9 @@ The first contribution is not a claim of novelty in RL auditing or stress testin
 
 ## Study priorities
 
-Keep SiT 0–5 and existing track records for traceability. The following is the revised priority order, not a renumbering of completed experiments.
+**Study 1 — Continuous contact coverage and load paths** is now a formal study ([report](../report/SiT/study1/study1.md), [formulation](../report/SiT/study1/formulation.md)). It addresses where contact occurs: rigid exposure, mixed support, load-conditioned results, computational cost and mechanical realization. The core simulation evidence is consolidated; bridge loading, fair remote-revolute cover comparison and physical validation remain open. It does not establish that continuous coverage alone provides faithful or stable learned contact.
+
+The next exploratory work addresses how contact is represented (surface geometry, calibration, sparse contact representation and dynamic stability), followed by learning-driven discovery and validation. Promote these to formal studies only after their evidence is consolidated. Keep historical SiT 0–5 identifiers and track records for traceability; the current report numbering does not silently renumber the manuscript. The following priorities apply to the remaining research.
 
 | Priority | Work |
 |---|---|

@@ -1,5 +1,7 @@
 # Track D — 기구적 구현 가능성 (2026-12-10)
 
+> D3/D3b는 [Study 1](../study1/study1.md#6-mechanical-realization)의 정식 근거로 승격했다. 이 문서는 원본 해석 기록이며 남은 기구 검증은 Study 1 closure로 관리한다.
+
 ## D3. 브리지가 받아들여야 하는 운동
 
 ### 질문

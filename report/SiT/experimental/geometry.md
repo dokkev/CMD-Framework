@@ -1,5 +1,7 @@
 # Track A — 접촉 형상과 rigid 노출 (2026-12-10)
 
+> A1–A4의 coverage/load-path 결과는 [Study 1](../study1/study1.md)로 승격했다. 이 파일은 원본 기록이며 A5–A6의 contact representation 및 failure diagnosis는 계속 탐색 중이다.
+
 측정값의 전체 표는 `findings.md`(1–4절)에 있다. 이 문서는 Track A의 질문별로 무엇을 쟀고, 무엇이 나왔고, 다른
 설명이 무엇이며, 다음에 무엇을 잴지를 적는다.
 
