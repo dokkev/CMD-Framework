@@ -1,159 +1,162 @@
 # Stay in Touch — North Star
 
-These files follow the manuscript (`../Stay-in-Touch-IROS2027`, commit `7a20668`). How the manuscript is written is in [writing-rules.md](writing-rules.md).
-Content that is not in the paper lives in `report/SiT/` (the hypothesis register, the decision log, the research charter, the first penetration specification) and in `docs/experimental/stay_in_touch/` (the experiment write-ups).
-
-This file gives the direction the paper pursues. The mathematics and what each experiment verifies are in [SSoT.md](SSoT.md).
+Revised 2026-12-11. This file defines the research direction, not the current manuscript's established claims. The manuscript snapshot (Stay-in-Touch-IROS2027, commit 7a20668) and [SSoT.md](SSoT.md) remain unchanged. Follow [writing-rules.md](writing-rules.md). Experimental evidence and unresolved hypotheses live in the existing report/SiT/ and docs/experimental/stay_in_touch/ records.
 
 ## In one sentence
 
-We exploit the space freed by contact-centric articulation to construct a continuous contact interface that shields rigid finger structures from objects, reducing their exposure to numerical contact errors.
+Design contact interfaces that make physically invalid manipulation difficult to discover and execute in a computationally inexpensive contact simulator, while preserving useful manipulation in the real hand.
 
-The design philosophy behind it: the mechanism inside a finger may be complex; the object does not have to experience that complexity.
-
-## The argument (2026-12-10)
-
-Stay in Touch is a hardware design paper. Its chain:
-
-| Step | Claim |
-|---|---|
-| Premise | A hand acts on an object through its contact surface |
-| Problem | Existing joint structures limit the space the contact surface should occupy |
-| Insight | Separating the actuator from the joint, and the joint's centre of rotation from the joint's place, gives a contact structure both space and kinematic freedom |
-| Design | The empty space of the CFL is used for a compliant interface |
-| Consequence | The object has fewer chances to reach rigid structure that the simulator represents inaccurately |
-
-- **Two things are kept apart: remote actuation frees the space; polycentric articulation makes the space usable.** A remote-actuated revolute joint (belt) also frees the space, and Keep in Touch already uses it as a baseline. Three articulations are therefore compared: the direct-drive revolute joint (2R-DD), the remote-actuated revolute joint (2R-remote) and the CFL.
-- **Keep in Touch freed the space; Stay in Touch shows what the space is for.**
-- **The cause and the result are different measures.** Exposed rigid geometry (a physical design problem) leads to off-pad contact (geometric exposure to numerical error), which leads to nonphysical penetration and erroneous contact forces (a simulation fidelity problem). The paper changes the first by physical design and measures how much the last improves. The final message is never only that the object stays on the pad.
+The mechanism inside a finger may be complex; the object does not have to experience that complexity.
 
 ## The problem
 
-- Reinforcement learning in simulation treats the hand's geometry as a fixed input and closes the reality gap from the simulator side: contact models, time steps, randomization, filtering of episodes with interpenetration.
-- The hand's collision geometry is whatever the mechanism leaves exposed: pads on links, the gap a joint needs to flex, and the housings and bars around that gap.
-- Task success does not check whether a trajectory was physically admissible. A policy can succeed through contacts that no physical hand produces.
-- A simulator must handle every geometry it is given, but a designer chooses the geometry.
+A learned policy can succeed in simulation through contacts that a physical hand cannot produce. Better contact models, calibration, numerical settings and learning safeguards can help. But the physical geometry is also a design choice, not merely an input to the simulator.
 
-## The question
+Large-scale learning creates a practical incentive to use inexpensive contact models. The question is not whether point contact is universally sufficient, but which physical contact interfaces can be represented faithfully enough by a fixed, inexpensive model.
 
-Can a physically realizable contact morphology remove the contacts a simulator gets wrong, without changing the hand's kinematics, the simulator or the learning algorithm, and without making the manipulation less useful? And what does a continuous interface cost mechanically on each articulation?
+Keep in Touch provides the freedom to redesign the contact interface. Stay in Touch asks how to use that freedom.
 
-## Contact fidelity (2026-12-10)
+## The research question
 
-The paper's measure is contact fidelity, not stability: a simulation can be numerically stable and physically wrong, and a contact that switches surface is not wrong by itself (real objects change contact points, and force directions change at real edges).
+Can we redesign a physically realizable contact interface so that useful manipulation learned with point contact remains physically admissible, without requiring a more expensive contact model or sacrificing mechanical capability?
 
-| Priority | Metric | What it evaluates |
-|---|---|---|
-| Primary | Nonphysical rigid intrusion | A contact that is impossible in reality |
-| Primary | Contact force direction error | A force transmitted wrongly |
-| Secondary | Off-pad contact | Exposure to numerically fragile contact |
-| Secondary | Through-pad contact | The error that remains through the cover |
-| Secondary | Parameter sensitivity | Numerical robustness |
+The original continuous-interface hypothesis remains important, but is one candidate solution, not the thesis. Rigid shielding, pad shape, local thickness, material distribution, and the collision representation that a physical surface admits are design variables.
 
-- Off-pad contact is close to the cause; nonphysical rigid intrusion is close to the result.
-- **What "good for sim-to-real" means here**: fewer contacts in the simulation that cannot happen in reality, and the morphology that produces them identified. It is not shown by the simulated and the real state being similar (trajectory repeatability, a state error against hardware); the evidence can be complete in simulation.
-- **A pad is meant to be pressed in.** A round pad deforms under load, so a pad's overlap is judged against the pad's own thickness where the object presses, not against a constant.
-- **Depth alone measures the contact model**: with a contact model that tells rigid from compliant, the overlap with rigid parts all but vanishes on every surface. Rigid intrusion is therefore stated for the training simulator, against a reference, and next to the measures of where the load goes.
+## The argument
 
-## Names (2026-12-10)
-
-The three joint surfaces are called **pad-void-pad**, **pad-joint-pad** and **continuous pad**, in every reply, report and figure. Hand keys (V1, V1C, V1R, V1B, V1CB, V1RB) stay in code and file names. The manuscript still says pad-rigid-pad and pad-pad-pad (SSoT.md §9).
-
-| Name | What it is |
+| Step | Claim or question |
 |---|---|
-| pad-void-pad | CoDe v1 as built: nothing between the proximal pad and the distal pad over the PIP |
-| pad-joint-pad | A fixed-axis finger with its PIP servo housing between the two pads (the 2R-DD baseline) |
-| continuous pad | CoDe v1 with the pad carried across the PIP: the hypothesis. It was proposed because it should remove the places where non-ideal contact starts |
+| Observation | Task success does not establish physical admissibility; learned policies reveal contact configurations that scripted tests can miss. |
+| Diagnosis | Separate physical exposure to fragile contacts, contact generation errors, and inaccurate force/deformation responses. |
+| Design | Change the physical interface to reduce those errors under a fixed inexpensive model. |
+| Realization | Use contact-centric articulation where it makes the desired interface mechanically feasible. |
+| Validation | Demonstrate improved contact fidelity and fewer invalid learned contacts while maintaining useful manipulation. |
 
-The articulations are named apart from the surfaces: 2R-DD (direct-drive revolute), 2R-remote (remote-actuated revolute, belt), CFL. The pad-joint-pad surface so far is the 2R-DD finger's; a 2R-remote finger is not in the simulated hand set yet.
+Do not tell a retrospective story in which every discovery originated from RL. Some were discovered in scripted and isolated contact tests. Use the actual sequence of observations.
 
-## The evidence the paper stands on (2026-12-10)
+## Evidence and design hypotheses
 
-- **Scripted motions, the same on every hand**: a grasp cycle, a full-torque squeeze and pinch, a tilted hand, with cylinders, balls and angular objects (bars). Angular objects placed over the joint separate the three surfaces far more than round ones.
-- **One finger's section is the unit**: the three fingers move as one with the object across them.
-- **Learned policies have two roles and no other.** (i) Motivation: the existing policy of the audited prior hand, run zero-shot on that hand with its contact interface modified, walks 516 mm on the original hand, 530 mm with pad extensions only, and 362, 292 and -13 mm with 0.5, 1 and 2 mm bar covers. It shows how sensitive an existing policy is to the contact geometry and that it may have relied on rigid intrusion; it is not evidence that a continuous pad manipulates better, and the failure may also come from the changed shape and friction, which is said. (ii) Newly trained policies only check that manipulation capability is kept. The hardware contribution does not rest on RL results, and the comparisons of policies across the hand set stay set aside (the policy's influence was larger than the surface's).
-- **The training simulator is the main one** (MuJoCo-Warp point contact in Isaac Lab, Newton 1.6.1). Newton 1.9's hydroelastic contact is used apart from it, in standalone scenes, as a check of what a better contact model changes; the main environment is not upgraded.
-- **A better morphology than the continuous pad may be looked for**, from a contact-mechanics hypothesis stated before the test, never by random search.
+The following is a working synthesis of the exploratory reports, not a list of final contributions.
 
-## The philosophy
+| Observation | Design implication and limitation |
+|---|---|
+| Continuous PIP coverage removes nearly all rigid load transfer in the relevant scripted conditions, including comparisons within common load bins. | Control the load path by shielding exposed rigid structures. Load bins are not controlled-load experiments. MCP exposure remains. Legitimate off-pad contact is not itself a numerical error. |
+| Identical surfaces with different collider decompositions produce different point-contact stiffness, normals and motion. | Favor physical surfaces that admit faithful, simple collision representations. Physical continuity is not numerical continuity. Artificial seams and true physical edges must be distinguished. |
+| Flat pads show good held-out indentation agreement with hydroelastic after fitting one stiffness; domes often give the same one-point representation to different objects. | Test whether a useful morphology preserves object-dependent contact mechanics in sparse contact representations. Contact count as a proxy for physical patch area is a hypothesis, not a universal law. |
+| Several one-direction crowns and half-elliptical sections suffer through-pad or lost-object failures. | Separate suspected contact-generation failures from calibration error. Confirm mechanisms with contact-level records; do not rank these large errors as ordinary calibration residuals. |
+| Texture increases contact count but has not consistently beaten a calibrated smooth baseline. | More contacts are not inherently better. Test torsional/rolling benefits only when justified; no broad texture optimization without evidence. |
+| Load-driven through-pad intrusion occurs even with one collider. Thicker pads can prevent backing intrusion without improving indentation error. | Treat local thickness as a physical tolerance, not a fidelity improvement. Test calibrated stiffness and realistic loading before attributing this failure to seams or articulation. |
+| The continuous-pad walk policy has persistent severe penetration across checkpoints and tested relaxation times. | Coverage is insufficient; mine and isolate remaining failures. One seed and counterfactual performance changes do not establish causal exploitation. The actual edge-failure reproduction and successful fidelity-improving redesign remain open. |
+| Hydroelastic is comparatively insensitive to decomposition in static tests and some successful dynamic tests, but also loses objects in some configurations. | Use it for diagnosis and model comparison, not as ground truth. Physical measurements are needed to establish fidelity. |
 
-- Keep the hand fixed and redesign the contact: same hand, same simulator, same learning algorithm, different contact surface.
-- Do not solve difficult contacts in the solver. Design them out.
-- A more complex mechanism can produce simpler contacts. Continuity comes from the kinematics; compliance is used only where it is necessary.
-- Design contacts for learning, not merely for manipulation.
-- The mechanism inside a finger may be complex. The object does not have to experience that complexity.
+The human-like half-elliptical pad remains the existing prototype reference, not a mandated final shape. Flat, shallow dome, rounded-flat and other physically useful candidates should be compared at matched mechanical requirements. The potential conflict between simulatability and manipulability is central, not something to hide.
 
-## Contributions
+## What is measured
 
-As the manuscript states them (Sec. I):
+Distinguish these quantities rather than treating reduced penetration as synonymous with accuracy.
 
-1. **An audit.** A learned dexterous policy is audited with a simulator-independent checker; every episode passes through rigid hand parts, located at the joint.
-2. **An analysis of the soft-constraint contact model.** It ties these contacts to discontinuities of the contact interface: an object leaving the pads (off-pad), rigid contacts that start deep, and an object sinking through a pad under load.
-3. **A comparison of three joint surfaces.** Pad-rigid-pad, pad-void-pad and pad-pad-pad are compared in four simulators against finite-element and stiff-contact references; only the continuous surface removes off-pad contact, and the CFL, unlike a fixed axis, makes it realizable.
-4. **A continuous joint cover for a full hand,** evaluated with independently trained policies. The evaluation is a placeholder in the manuscript (SSoT.md §6).
+| Quantity | Meaning |
+|---|---|
+| Physical validity | Rigid intrusion and deformation beyond a physically justified allowance; judge pad overlap against local thickness and, where possible, measured load-dependent compression. |
+| Contact generation and retention | Missing, lost or spurious contacts; report failures separately from conditional response errors. |
+| Contact fidelity | Force–indentation, force direction, resultant wrench and motion relative to a validated physical reference. |
+| Calibration generalization | Held-out error after a limited calibration; freeze parameters across loads, objects and orientations. |
+| Numerical robustness | Response variation with legitimate numerical settings and equivalent collision representations. Do not confuse numerical uncertainty with real material/friction variation. |
+| Load path | Rigid impulse, mixed support and location of contacts; measures exposure, not physical error by itself. |
+| Capability and cost | Useful grasp/manipulation, ROM, bridge mechanics, throughput and memory. |
 
-Where they are going (2026-12-10; the manuscript is not changed yet, SSoT.md §9):
+Report unconditional failures and conditional errors together. Do not claim fidelity from agreement between two unvalidated simulators. A physically valid trajectory is necessary, not sufficient, for successful sim-to-real transfer.
 
-- Items 1 and 2 stay as the motivation and the analysis.
-- **New: the mechanical realizability of a continuous interface, compared across the three articulations** (2R-DD, 2R-remote, CFL) at the same finger length, pad thickness, mounting depth, material and target range of motion. Metrics: maximum achievable flexion (range lost to the continuous pad), maximum bridge strain (material deformation the motion needs), parasitic articulation torque (the pad's added load on the actuator), object-accessible rigid surface, and normal contact stiffness (whether the bridge works as a contact surface). Two comparisons matter: at the same range of motion, which structure realizes the interface with less strain and resistance; under the same constraint on the compliant structure, which keeps more range. A revolute joint is allowed a properly optimized compliant cover.
-- Item 3 becomes the contact fidelity of the three joint surfaces; item 4's learned policies become a check of capability.
+## The role of learning
+
+RL is both an evaluation tool and a way to discover morphology failure modes.
+
+1. Train or reuse a task policy under the existing point-contact pipeline.
+2. Audit trajectories independently of the simulator contact list.
+3. Locate recurring invalid contact configurations and record the preceding states, loads and actions.
+4. Reproduce a representative failure in a minimal contact scene and distinguish competing causes.
+5. Redesign the physical interface, test the intervention in the minimal scene, then re-evaluate useful manipulation with a fresh policy.
+
+This is a research loop, not a completed result. A policy encountering invalid contacts is not proof that it needs them to succeed. Changed morphology or contact stiffness also changes legitimate dynamics.
+
+As a bounded exploratory extension, use RL-based adversarial morphology stress testing: an ordinary PPO policy with a failure-discovery objective (e.g., rigid intrusion or contact loss under load), subject to realistic actuator, load and task-relevant state constraints. Compare against scripted and random exploration if making a discovery-efficiency claim. Do not reward trivial crushing or contact avoidance. Validate discovered states offline. No new adversarial learning algorithm, automated morphology optimization or general-purpose stress-testing methodology is required for this paper.
+
+The primary morphology comparison uses task rewards unchanged, equal training budgets and independent seeds. Keep the earlier policy audit as motivation; the old bar-cover experiment is a sensitivity result, not proof that shielding improves manipulation.
+
+## Simulator roles and computational budget
+
+- Main training environment: Isaac Lab / Newton 1.6.1 / MuJoCo-Warp point contact, unless a documented implementation change is justified.
+- Newton 1.9 hydroelastic and other reference solvers: isolated contact diagnosis, controlled comparisons and selected trajectory/state replay. Full hydroelastic PPO training is not required.
+- Compare common point-contact settings and reasonably calibrated per-morphology settings; the distinction matters.
+- Preserve the computational-budget motivation with measured throughput, memory and supported batch size under controlled configurations. Report hardware, scene, timestep, buffer, warm-up and synchronization. Recent throughput numbers must be tied to the measured configuration and committed data before use as manuscript evidence.
+- Use physical coupon measurements or validated FEM to establish physical fidelity. Hydroelastic alone establishes model agreement.
+
+## Hardware realization
+
+CoDe v1 (8 mm pivots, pad extension 0, convergence run_004) is the current reference hand. Maintain the fingertip wrap and existing MCP housing decision unless explicitly changed; disclose remaining MCP exposure. V1/B and other existing hand IDs remain in code and data, not as substitute names for physical configurations.
+
+Use the three joint-surface names pad-void-pad, pad-joint-pad and continuous pad. Keep the articulation names separate: 2R-DD, 2R-remote and CFL.
+
+Remote actuation frees space; polycentric articulation can make that space usable over a larger range. The bridge comparison must allow a properly designed revolute cover, matched finger length, material, thickness, mounting and ROM requirements. Compare strain, parasitic torque, outward bulging, load-bearing stiffness, accessible rigid area and achieved ROM. The current elastica results support some mechanical advantages, not universally smaller strain. External contact loading and a properly optimized remote-revolute baseline remain important.
+
+The CFL is an enabling mechanism, not a new contribution. Do not optimize a complicated bridge before deciding what contact surface is worth realizing.
+
+## Candidate contributions (targets, not established results)
+
+1. **Failure diagnosis.** Show how learned manipulation exposes contact-model and morphology failure modes, and explain representative cases with controlled contact mechanics.
+2. **Contact morphology design principles.** Determine how physical geometry, load path and collision representation affect point-contact fidelity and calibration generalization, including the trade-off with manipulation capability.
+3. **Hardware realization and validation.** Implement a mechanically feasible interface and demonstrate that at least one diagnosis-driven redesign improves physical fidelity and reduces invalid learned contacts at comparable useful manipulation capability and computational budget.
+
+The first contribution is not a claim of novelty in RL auditing or stress testing itself. The second is not a claim that flat pads or continuous skins are new. The third must be supported by actual redesign and validation, not simply a thicker pad crossing a different threshold.
+
+## Study priorities
+
+Keep SiT 0–5 and existing track records for traceability. The following is the revised priority order, not a renumbering of completed experiments.
+
+| Priority | Work |
+|---|---|
+| P0 | Correct contact-generation diagnostics and depth measurement in curved/off-center cases. Reproduce the actual tilted-cylinder edge failure under controlled support. |
+| P0 | Physical pad coupons: flat, shallow dome, directional crown, half-ellipse, rounded-flat. Fit on one sphere/load and test held-out indenters, loads and orientations. Include moment/rolling data where feasible. |
+| P0 | Demonstrate at least one mechanism-driven morphology intervention that improves fidelity beyond increasing allowable thickness; compare against calibrated baselines. |
+| P1 | Evaluate selected morphologies in the full hand with controlled/scripted loads, moving seams and relevant manipulation capability tests. |
+| P1 | Retrain a small number of point-contact task policies; audit independent seeds and held-out states. A limited adversarial stress-test pilot is optional supporting evidence. |
+| P1 | Complete the mechanical realization comparison and verified computational benchmark. |
+| Reach | Hardware manipulation and actual sim-to-real transfer; separate from coupon validation. |
+
+Do not pursue every experimental branch. The decisive result is a physically useful interface whose response is more faithfully represented by the inexpensive simulator, with a corresponding reduction in invalid learned contact. If that result fails, revise the design hypothesis or narrow the claim.
 
 ## What is not claimed
 
-- That a revolute joint cannot carry a continuous pad. What is shown is the relative design cost under the same packaging and mechanical requirements.
-
-- No novelty of rounded collision geometry, continuous skins, the CFL, penetration detection, policies exploiting simulators, or of morphology affecting simulation fidelity in general. No first-ever claims. The manuscript says that physical contact continuity is not new.
-- No new hand, simulator, contact solver or learning algorithm, and no optimization of the bridge.
-- No real-world claim without hardware data. Without SiT 5 the paper claims simulation fidelity and realizability, not transfer.
-- Continuity does not remove through-pad contact; it is a property of the contact model and the manuscript states it as a limit.
+- No new simulator, solver, learning algorithm, hand architecture, universal morphology optimization method or first-ever claim.
+- No proof that continuous coverage alone solves physical validity, that flat pads are universally superior, or that contact count is physical contact area.
+- No claim that revolute joints cannot carry continuous pads.
+- No claim that hydroelastic is exact or that a reduction in simulator discrepancy establishes physical accuracy.
+- No causal claim of policy exploitation without an intervention that distinguishes it from changes in legitimate dynamics.
+- No real-world manipulation or transfer claim without corresponding hardware evidence.
 
 ## Relation to Keep in Touch
 
-Keep in Touch (RSS 2027, `paper-rss/`, submitted manuscript `de2f6c0`) is a separate paper with its own manuscript and claims. The two find different scientific value in the same CFL and are never mixed.
+Keep in Touch (RSS 2027, paper-rss/, submitted manuscript de2f6c0) remains a separate paper.
 
 | | Keep in Touch | Stay in Touch |
 |---|---|---|
-| Research problem | The disturbance an interface redesign causes to manipulation | The error a contact morphology causes in simulation |
-| What is designed | The articulation | The continuous contact interface |
-| Core principle | Contact motion preservation | Concealment of rigid structure |
-| Role of the freed space | Accommodating various pads | Accommodating a compliant bridge |
-| Main evaluation | Interface effect distortion | Contact fidelity |
-| Use of policies | The same policy is reused | Trained per morphology, or an existing policy audited |
+| Question | How can interfaces be redesigned without disrupting learned contact motion? | Which interfaces are compatible with reliable inexpensive simulation and physically valid learned manipulation? |
+| Contribution | Contact-centric articulation and design freedom | Simulation-aware contact design and validation |
+| Role of learning | Policy reuse after interface redesign | Failure discovery and evaluation |
+| Role of CFL | Main architectural contribution | Enabling platform |
 
-- Keep in Touch already claims: the palmar space freed by an off-joint servo, pad clearance improved by pole placement, the accommodation of a thick interface, and policy reuse through contact motion preservation. Stay in Touch cites these and does not claim remote actuation or the CFL's smaller gap as new.
-- The CFL is an enabling mechanism here, not a contribution. Keep in Touch's gap equation is not repeated as a result.
-- New here: the comparison of what a continuous interface costs mechanically, and its consequence for contact fidelity.
-- Keep in Touch's walking policy and hand appear only as the audited prior work.
-
-## The hand
-
-CoDe v1: the current prototype (pivots 8 mm, pad extension 0, convergence run_004), with driver links on both sides and the coupler in the middle. The simulated studies and the hardware studies use this one hand, and only its contact surface changes.
-
-Pads (2026-12-10): like a human finger's.
-- **Section**: a half-ellipse across the width, with no flat.
-- **Along the finger**: the height is constant, from the proximal pad over the joint to the distal pad. A dome along the finger is the wrong direction.
-- **Fingertip**: the distal pad continues round the fingertip, as in the Onshape v1 finger (the double-support linkage).
-- **MCP servo housing**: no pad on it.
-
-## Study structure
-
-The studies are named SiT 0-5 to keep them apart from Keep in Touch's studies; their write-ups are in `docs/experimental/stay_in_touch/studies.md`.
-
-| Study | What it is for |
-|---|---|
-| SiT 0 | Contact mechanics and the simulator's mathematics: why a soft-constraint simulator gets contact wrong where the interface is discontinuous |
-| SiT 1 | Three joint surfaces in a planar section, four simulators, two references: whether a continuous surface removes the unrealistic contacts |
-| SiT 2 | The full hand: one hand with the three joint surfaces and the same audit. Scripted motions carry it for now; independently trained policies are set aside (2026-12-10) |
-| SiT 3 | Sensitivity: whether the benefit survives changes of the simulation settings, and what remains for the contact model |
-| SiT 4 | Hardware: fabrication, operation over the flexion range, and the measured pad compression curve. No transfer claim |
-| SiT 5 | Reach goal: sim-to-real transfer. If it is not reached, transfer is stated as future work |
+Cite the existing results on remote actuation, pole placement, pad clearance and contact motion preservation; do not reclaim them as new. The broader learning-driven morphology discovery methodology may become a separate study if justified, but SiT only needs a bounded demonstration of its value in contact design.
 
 ## What would challenge the thesis
 
-Each of these is pursued, not avoided: unrealistic contact mostly away from the joint; edge rounding alone sufficing; a bridge that is unnecessary or harmful; smaller time steps removing the differences; the collision representation explaining more than the geometry; less penetration only through less capability; effects specific to one simulator.
+Calibration alone suffices for all relevant morphologies; a numerical representation change removes the problem without hardware redesign; improvements are obtained only by reducing manipulation capability; the physical reference contradicts simulator agreement; the redesigned interface cannot be built or loaded; failures remain unchanged after redesign; findings do not generalize beyond a particular configuration. Pursue these tests explicitly.
 
-## Open decisions (2026-12-10)
+## Open decisions
 
-1. **The MCP end.** The MCP servo housing stands proud of the proximal pad's face where the pad starts, on every hand, and carries the object that gets there. With no pad on the housing, whether the pad is thickened, the housing lowered, or the paper states it as what remains. Concealment is claimed for the joint until this is settled.
-2. **The reference for the two primary metrics.** Nonphysical rigid intrusion and force direction error need a reference on the corrected hands (finger-like pads). Candidates: the FEM pad and the stiff reference of the planar section study, or Newton 1.9's hydroelastic contact after calibration.
-3. **Hydroelastic contact's place.** Proposed: the main results stay with the training simulator's point contact; the hydroelastic check is supporting evidence that where the load goes does not change with the contact model while the depth does.
+- Which surface offers the best simulatability–manipulability trade-off?
+- Which contact-generation failures are implementation-specific and which are robust design concerns?
+- Can a targeted redesign improve fidelity and prevent the actual RL edge failures, rather than merely shielding a backing surface?
+- What is the smallest useful RL stress-testing demonstration?
+- How should the MCP termination and bridge be physically implemented once the target surface is selected?
+
+Keep the paper focused: make pads that learned policies cannot easily use in physically impossible ways. Let the experiments determine which pad design achieves that goal.
