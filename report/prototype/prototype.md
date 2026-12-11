@@ -142,6 +142,98 @@ Design vector (`variable_names` 순서, mm·deg): `a_x 35.8, b_x 65.5, b_z 0, ap
 - A–B′와 servo body 간격이 0.01 mm다(§3의 0.20 mm보다 작다). 실물 공차를 생각하면 여유 간격을 따로 두고 다시 돌리는 것이 좋다.
 - q_req(150°) 근처에서 두 pad 사이 간격이 0.1 mm 아래다. 157.7°에서 맞닿는다.
 
+## 3c. 수렴 런: pad 8 mm flush, bar 휨 6 mm (2026-12-11)
+
+`design/output/linkage/config_pad8_bow6/convergence/` (`run_001`–`run_006`, `portfolio_001`). 이 런은 `scripts/optimize/prototype/config.yaml`(§3b)에서 다음만 바꿨다.
+- pad 두께 8 mm. pad는 링크선에 flush로 붙고, 자기 body의 pin과 겹치는 부분은 파낸다.
+- bar 휨 6 mm 이하(설정 파일은 5 mm).
+- 출발점: §3b의 seeds와 `config_pad8_bow6/search`의 portfolio.
+
+pivot은 8 mm, e = 0, MA ≥ 0.4, q_req 150°, L_f 89–91 mm, PIP servo tilt 15°로 고정이다. GA와 NSGA-II를 seed 0–2로 돌렸다.
+
+| 역할 | run | C̄_pad | MA_wc | q_max | L_f (mm) | pad P + D (mm) | pad 간격 | bound |
+|---|---|---|---|---|---|---|---|---|
+| most_coverage; balanced | convergence/run_001 (GA, seed 0) | **0.666** | 0.403 | 155° | 91.0 | 30.5 + 29.4 | 0.07 mm | finger_length:high |
+
+- **수렴:** 여섯 run 모두 같은 설계(C̄ 0.6658)로 끝났다.
+- **CoDe v1(§3b run_004)과 사실상 같은 손가락이다.** CoDe v1은 pad 4 mm를 링크선 4 mm 아래에 달았다. contact face 깊이는 8 mm로 같다. 설계 변수 차이는 0.3 mm 이하(A_x 35.8 → 36.0, B′_z 7.8 → 8.1 등)이고, C̄는 0.6658로 같다.
+- **binding 조건:** L_f가 상한 91 mm에 닿았다. 155°에서 pad끼리 닿는다(distal_pad/proximal_pad).
+
+![prototype pad8 bow6](figures/prototype_pad8_bow6_run001_2026-12-11.png)
+
+### 3c.1 제작 파라미터 (Onshape용)
+
+모든 좌표는 **q = 0(펴진 자세)**, proximal 좌표계다: 원점 O = MCP servo 축, +x distal, +z dorsal, 단위 mm. 출처는 `report/prototype/data/prototype_pad8_bow6_run001_params.json`이고, `design/scripts/research/hardware/build_params.py run ...`로 만들었다(§5).
+
+**몸체 구성** (교차 four-bar A–B′–B–A′):
+- palm: MCP servo, 축 O.
+- proximal: O, A, A′, PIP servo body, proximal pad.
+- bar A′–B: PIP servo horn에 A′에서 고정하고, B에서 pin으로 잇는다.
+- bar A–B′: A와 B′ 모두 pin이다.
+- distal: B, B′, C, distal pad.
+
+**점 (q = 0)**
+
+| 항목 | 값 |
+|---|---|
+| A (proximal, bar A–B′ pin) | (36.00, 0.00) |
+| A′ (proximal, PIP servo 축) | (38.40, 13.30) |
+| B (distal, bar A′–B pin) | (65.60, -0.06) |
+| B′ (distal, bar A–B′ pin) | (58.30, 8.04) |
+| C (fingertip, distal 링크선 끝) | (91.00, -0.06) |
+| bar A–B′ 호 중점 | (47.83, 2.14) |
+| bar A′–B 호 중점 | (53.32, 9.31) |
+
+- 가공 치수는 0.1 mm grid에 있다. 대상은 A, A′(O 기준), bar 길이 \|A′B\|와 \|AB′\|, distal 링크의 B′ − B와 \|BC\|다. B와 B′은 이 치수로 다시 조립해 구한 값이라 grid 밖에 있다. 스케치에서는 위 치수를 주고, distal 링크선 B–C를 q = 0에서 수평으로 구속하면 B와 B′이 이 값으로 정해진다.
+- 휨이 0이 아닌 bar는 호(arc)다. 끝점 두 개와 호 중점, 즉 3-point arc로 그린다. bar 폭은 6 mm다.
+
+**길이와 각도**
+
+| 항목 | 값 |
+|---|---|
+| \|OA\| | 36.00 |
+| \|OA′\| | 40.64 |
+| \|AA′\| | 13.51 |
+| bar \|A′B\| (PIP servo horn에 고정) | 30.30 |
+| bar \|AB′\| | 23.70 |
+| B′ − B (distal 링크, x, z) | (-7.3, 8.1) |
+| \|BB′\| | 10.90 |
+| \|BC\| | 25.40 |
+| \|B′C\| | 33.69 |
+| L_f = \|OC\| | 91.00 |
+| bar A–B′ 휨 (sagitta, A→B′ 왼쪽 +) | -2 |
+| bar A′–B 휨 (sagitta, A′→B 왼쪽 +) | +3 |
+| PIP servo tilt (°, dorsal) | 15 |
+
+**Pad** (링크선에 flush, extension 0, 측면 사각형)
+
+| 항목 | 값 |
+|---|---|
+| pad 두께 | 8 |
+| proximal pad | x 9.50–40.00, z -8.00–0.00 |
+| distal pad | x 61.60–91.00, z -8.06–-0.06 |
+
+- proximal pad는 x = 9.5(MCP servo 반지름)에서 A″까지, distal pad는 B″에서 C까지다. 윗면이 링크선이다. proximal은 z = 0, distal은 z = B_z다.
+- pad가 자기 몸체의 pin housing(proximal: A, A′, distal: B, B′)과 겹치는 부분은 파낸다. 상대 몸체의 pin과는 굽히는 동안 충돌하지 않는다(검사함).
+
+**Pin과 servo**
+- pivot clearance 지름: A, A′, B, B′ 모두 8 mm.
+- PIP servo body: 축 A′을 중심으로 한 반지름 9.5 mm의 반원과, 축에서 뒤로 25.5 mm 뻗는 D-shape 단면이다. 깊이(측면 방향)는 22 mm다. 뒤쪽은 −x 방향을 tilt만큼 dorsal로 든 쪽이다.
+- MCP servo: 같은 D-shape이고, O를 중심으로 뒤쪽이 +z다.
+
+**검증용 값** (Onshape 모델을 이 값과 맞춰 보면 된다)
+
+| 항목 | 값 |
+|---|---|
+| C̄_pad | 0.666 |
+| MA_wc | 0.403 |
+| q_max (°) | 155 |
+| γ 범위 (°) | 41–112 |
+| bar A–B′ ↔ PIP servo 최소 간격 (mm) | 0.60 |
+| pad 사이 최소 간격 (mm) | 0.07 |
+
+- 모델에 없는 것: bar와 pad의 측면 배치(층), pad 폭, 나사와 베어링. 측면에서 다른 층에 있는 부품끼리는 충돌 검사를 하지 않았다.
+
 ## 4. 계산 속도
 
 휜 bar를 넣자 설계 하나 평가하는 시간이 6.2 ms에서 22.7 ms로 늘었다. 거의 전부 bar가 pad를 얼마나 가리는지 휨 후보마다 다시 계산하는 데서 왔다. 세 가지로 줄였다.
@@ -177,6 +269,10 @@ study CFL에서는 시간의 대부분이 mounting 깊이 탐색이었다. 설�
 ```
 cd design
 python scripts/optimize/run.py scripts/optimize/prototype/config.yaml   # §3b, preset convergence
+python scripts/optimize/run.py scripts/optimize/prototype/config.yaml --tag pad8_bow6 --append \
+  --set goal.pads.proximal.height_mm=8 --set goal.pads.distal.height_mm=8 --set goal.loss.linkage_bar_sagitta_max_mm=6   # §3c (warm start: §3b seeds, pad8_bow6 search)
+python scripts/research/hardware/build_params.py run output/linkage/config_pad8_bow6/convergence/portfolio_001/seeds.csv balanced \
+  ../report/prototype/data/prototype_pad8_bow6_run001_params.json   # §3c.1
 python scripts/optimize/run.py scripts/optimize/prototype/config.yaml --set solver.optimizer.preset=search \
   --set goal.collision.param.pivot_diameter_mm.a=6 --set goal.collision.param.pivot_diameter_mm.a_prime=6 \
   --set goal.collision.param.pivot_diameter_mm.b=6 --set goal.collision.param.pivot_diameter_mm.b_prime=6 \

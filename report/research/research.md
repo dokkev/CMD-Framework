@@ -291,7 +291,7 @@ python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml -
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset ma_convergence --workers 6
 python scripts/research/hardware/joint.py scripts/research/hardware/joint_5v10.yaml --preset search
 python scripts/research/hardware/joint.py scripts/research/hardware/joint_5v10.yaml --preset refine
-python scripts/research/hardware/build_params.py scripts/research/hardware/joint_5v10.yaml output/research/hardware/joint_5v10/refine/front.csv ../report/research/data/joint_5v10_refine_bestcode_params.json
+python scripts/research/hardware/build_params.py joint scripts/research/hardware/joint_5v10.yaml output/research/hardware/joint_5v10/refine/front.csv ../report/research/data/joint_5v10_refine_bestcode_params.json
 ```
 
 코드: `fb2e5d1`(목표). 수렴 런의 출발점 옵션은 그 다음 커밋이다.
