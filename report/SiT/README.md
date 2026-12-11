@@ -12,6 +12,7 @@ Direction: [North Star](../../paper-iros/north-star.md). The current study numbe
 | [Study 3](study3/study3.md) — Learning-driven contact reliability | How much can we trust the contact? | Planned; exploratory policy audits available |
 | [Study 4](study4/study4.md) — Manipulation capability | Can we still manipulate effectively? | Planned; simulation-based RL |
 
+- **Every study ends in a robot-facing result** (north-star, "Study priorities"): what the hand, its pads or its learned behaviour do differently, stated in hand terms. Contact-level quantities explain the result; they are not the result.
 - [Study 0 formulation](study0/formulation.md)
 - [Study 1 formulation](study1/formulation.md)
 - [Study 2 formulation](study2/formulation.md), [Study 2 evidence inventory](study2/evidence_inventory.md)

@@ -185,6 +185,18 @@ and overflow, the largest tested parallelization. A configuration that gains thr
 not an improvement (E1: shrunken hydroelastic buffers drop contacts silently). Isolated-scene throughput is not RL
 training throughput.
 
+## 5b. Robot-facing results
+
+Study 2 is reported in hand terms, with contact-level data as the explanation:
+
+- **Object discrimination:** does the simulated pad respond differently to a sphere, a cylinder, a cube and a bar
+  pressed with the same force, as a real pad does (E2.1–E2.2)?
+- **Holding under a sideways push:** does a pressed object stay where it is, creep or slip at the push angles a real
+  pad would hold (E2.3)?
+- **Contact near the pad's edge:** does an object pressed near the edge stay on the pad or pass through it (E2.4)?
+- **Rolling and twisting an object on the pad:** smooth, or catching and jumping (E2.7–E2.8)?
+- **Cost to the robot learner:** how many hands fit on one GPU, and does the surface overflow contact buffers (E2.9)?
+
 ## 6. Analysis: morphology × contact model
 
 - Does morphology change P more than H (interaction)?
