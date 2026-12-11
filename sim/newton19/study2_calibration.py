@@ -18,7 +18,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curvature as cv
 
-PADS = {"C": "half-ellipse (ellipse 4)", "F": "rounded flat (ellipse 6)", "W": "sine-wave (V1W)", "flat": "flat (box)"}
+PADS = {"C": "half-ellipse (ellipse 4)", "F": "rounded flat (ellipse 6)", "W": "sine-wave (V1W)", "flat": "flat (box)", "bump": "bump"}
 OBJECTS = {"sphere": ("sphere", 0.0), "cylinder_across": ("cylinder", 0.0), "cylinder_along": ("cylinder", 90.0),
            "cube": ("flat", 0.0), "bar": ("bar10", 0.0)}
 LOADS = (2.0, 5.0, 20.0)

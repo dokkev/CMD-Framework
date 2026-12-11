@@ -128,6 +128,51 @@ reference is the less physical one here: it holds a cube on C and a ball on F at
 Raw table: [experimental/study2_controlled.md S2-3](../experimental/study2_controlled.md). **Open:** the angles near
 the friction limit (45–55°) are where a shape effect would show; this pass had none there.
 
+### 3.3 Contact near the pad's edge, and the walk policy's failure state
+
+**Finding.** A ball or a cube pressed 2 mm from the pad's edge stays on every pad with no rigid contact, in both
+models. The walk policy's failure state is different: a 70 mm cylinder tilted 24° with its rim 2 mm from the edge
+(the state mined from the policy) stops 1.5–2 mm into the sine-wave and bump pads, reaches 3.9 mm of the 4 mm convex
+pad, and falls through the rounded-flat pad and the flat box at 20 N in the training engine. Distributed surfaces
+(W, bump) keep this load off the rigid structure; single-piece pads do not reliably. Hydroelastic agrees for C, W,
+bump and F, and holds on the flat box. ([S2-5, S2-6](../experimental/study2_controlled.md))
+
+### 3.4 Can the hand roll and slide an object smoothly across the pad?
+
+**Finding.** In the training engine a ball or the task's cylinder rolls smoothly over C and the flat box (height
+change ≤ 0.02 mm, drive force ≤ 0.05 N). W and bump make rolling bumpy in proportion to their relief (0.03–0.44 mm,
+drive force peaks 0.3–1.4 N), as a real textured surface would. A flat box split into four colliders, which has no
+physical relief, makes the cylinder bump just as much (0.43 mm, 0.77 N): an artificial seam. On F the rolling
+cylinder dips 1.07 mm, unexplained. Hydroelastic is the less stable model here: on W and bump the rolling object
+jumps (up to 4.4 mm and 1 m/s) and loses contact 7–16 times per second. ([S2-7](../experimental/study2_controlled.md))
+
+### 3.5 Can the pad take a sudden contact?
+
+**Finding.** In the training engine any pad lets an object dip 3.1–3.4 mm into a 4 mm pad when 5 N arrives at once or
+at 0.3 m/s (2.4 mm at 0.1 m/s), then settle to 0.3–0.8 mm within 40–80 ms; no rigid contact. The dip is the contact
+model's, not the shape's: it is the same on every pad. One shape-specific failure: on the bump pad a cube hit
+suddenly stays 2.9 mm deep (it passes the bumps and lodges in the base), while pressed slowly it rests at 0.3 mm.
+Hydroelastic dips 0.3–1.8 mm. Making the pad stiffer to reduce the dip backfires: at doubled stiffness the flat box
+under a cube oscillates (up to 0.6 m/s) and is pushed through the pad with a 2,467 N spike on the rigid backing.
+([S2-8, S2-10](../experimental/study2_controlled.md))
+
+### 3.6 Is the pad suitable for large-scale RL?
+
+**Finding.** All pads are affordable with point contact: at 4,096 parallel hands-worth of contact scenes the flat
+box runs 8.0 M world-steps/s, C and F 7.7–8.0 M, bump 6.3 M and W 4.8 M. Convex-hull pads (C, F, W) take about 4×
+the memory of primitive pads (2.3 vs 0.55–0.68 GB at 4,096 worlds). The practical limit is the contact buffer: W and
+bump report 27 and 52 candidate contacts per object within the training gap (10 mm) while only 2–4 carry force; the
+training hand budgets 70 contacts per environment for the whole hand, so W or bump on every pad needs a larger
+buffer or a smaller gap (the V1W hand overflowed). Hydroelastic is not an RL option: 6–25× slower per step and out of
+GPU memory for bump at 128 worlds. ([S2-9](../experimental/study2_controlled.md))
+
+### 3.7 Contact-count correction
+
+Earlier contact counts in this report (§3.0b, §3.1: "27 contacts" on W) were MuJoCo-Warp's reported contacts, which
+include inactive candidates within the 10 mm gap. With force-carrying contacts only, a held sphere at 5 N has 1
+active contact on C, F and the flat box, 1–4 on W and 2 on bump. The depth-based conclusions of §3.0b and §3.1 do not
+change.
+
 ## 4. Consolidated evidence (earlier, Newton collision)
 
 Provider for every result below: Newton collision + MuJoCo solver (point) or Newton hydroelastic, Newton 1.9

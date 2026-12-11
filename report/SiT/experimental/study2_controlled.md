@@ -141,3 +141,185 @@ Cell: outcome, sliding distance [mm], contact retention, median contacts; for ru
 | W sine-wave | sphere | held, 0.02, 1.00, 27 | held, 0.15, 1.00, 253 | held, 0.16, 1.00, 27 | held, 0.18, 1.00, 242 | left pad, 67.93, 0.96, 27 | left pad at 3.5 N |
 | W sine-wave | cylinder | held, 0.00, 1.00, 27 | held, 0.01, 1.00, 264 | held, 0.15, 1.00, 27 | held, 0.42, 1.00, 269 | left pad at 4.0 N | left pad at 4.4 N |
 | W sine-wave | block | held, 0.01, 1.00, 27 | held, 0.00, 1.00, 156 | held, 0.14, 1.00, 27 | held, 0.09, 1.00, 153 | left pad, 70.01, 0.83, 14 | left pad, 76.47, 0.89, 123 |
+
+## S2-4. Bump static baseline (2026-12-11)
+
+Same protocol as S2-2. Bump: box base (top 0.8 mm below the face) + 50 sphere primitives R1.5 mm on a 4 mm grid (x −18…18, y −8…8 mm), tops at the face. Calibrated ke 5157 N/m.
+
+| Object | H | P nominal | P calibrated | contacts reported (P cal, 5 N) |
+|---|---|---|---|---|
+| sphere | 0.591 / 0.685 / 0.951 | 0.485 / 0.610 / 0.916 | 0.559 / 0.674 / 0.972 | 52 |
+| cylinder_across | 0.418 / 0.445 / 0.525 | 0.425 / 0.428 / 0.660 | 0.463 / 0.467 / 0.730 | 52 |
+| cylinder_along | 0.379 / 0.491 / 0.868 | 0.144 / 0.293 / 0.589 | 0.189 / 0.360 / 0.654 | 52 |
+| cube | 0.517 / 0.496 / 0.569 | 0.098 / 0.212 / 0.476 | 0.130 / 0.270 / 0.532 | 52 |
+| bar | 0.357 / 0.368 / 0.505 | 0.059 / 0.134 / 0.387 | 0.080 / 0.176 / 0.436 | 52 |
+
+## Contact logging (from S2-5 on)
+
+`study2_contacts.contact_state`: a contact is active when its normal constraint force exceeds 1e-4 N. MuJoCo-Warp reports every contact within the 10 mm gap, so reported counts (S2-1, S2-2: "contacts") include inactive ones. Active contacts on a held sphere at 5 N: C, F, flat 1; W 1–4; bump 2.
+
+## S2-5. Contact location (2026-12-11)
+
+`study2_dynamic.py location`; data `study2_dynamic_mjw41.json`. Held indenter; object centre at y = 0 (centre), 6 mm, 7.5 mm (2 mm from the 9.5 mm edge); loads 2 / 5 / 20 N. Point: MuJoCo-Warp 4.1 collision, training model, 1/240 s; H: 4 substeps. Cell: depth from the undeformed face at y [mm] / median active contacts / fraction of steps with an active backing contact. On curved pads a block's depth is from the face height under its centre, so it can be negative (the block rests on the crown's sides).
+
+| Pad | Object | Position | point | hydroelastic |
+|---|---|---|---|---|
+| C | sphere | centre | 0.42/1/0.0 ; 0.60/1/0.0 ; 0.98/1/0.0 | 0.23/16/0.0 ; 0.43/16/0.0 ; 0.83/27/0.0 |
+| C | sphere | off6 | 0.12/1/0.0 ; 0.30/1/0.0 ; 0.66/1/0.0 | 0.05/12/0.0 ; 0.16/15/0.0 ; 0.54/22/0.0 |
+| C | sphere | edge2 | -0.19/1/0.0 ; -0.01/1/0.0 ; 0.34/1/0.0 | 1.11/11/0.0 ; 1.21/16/0.0 ; 1.60/17/0.0 |
+| C | cube | centre | 0.42/1/0.0 ; 0.60/1/0.0 ; 0.98/1/0.0 | 0.09/24/0.0 ; 0.15/25/0.0 ; 0.36/37/0.0 |
+| C | cube | off6 | -0.44/1/0.0 ; -0.26/1/0.0 ; 0.13/1/0.0 | -0.65/23/0.0 ; -0.60/24/0.0 ; -0.33/28/0.0 |
+| C | cube | edge2 | -0.96/1/0.0 ; -0.78/1/0.0 ; -0.40/1/0.0 | -1.12/22/0.0 ; -1.06/21/0.0 ; -0.78/29/0.0 |
+| F | sphere | centre | 0.42/1/0.0 ; 0.60/1/0.0 ; 0.98/1/0.0 | 0.17/16/0.0 ; 0.35/17/0.0 ; 0.75/29/0.0 |
+| F | sphere | off6 | 0.42/1/0.0 ; 0.60/1/0.0 ; 0.98/1/0.0 | 0.16/16/0.0 ; 0.39/11/0.0 ; 0.85/21/0.0 |
+| F | sphere | edge2 | 0.12/1/0.0 ; 0.30/1/0.0 ; 0.67/1/0.0 | 0.09/11/0.0 ; 0.29/11/0.0 ; 0.70/22/0.0 |
+| F | cube | centre | 0.42/1/0.0 ; 0.60/1/0.0 ; 0.98/1/0.0 | 0.02/25/0.0 ; 0.06/34/0.0 ; 0.19/44/0.0 |
+| F | cube | off6 | 0.42/1/0.0 ; 0.60/1/0.0 ; 0.98/1/0.0 | 0.04/16/0.0 ; 0.09/25/0.0 ; 0.30/32/0.0 |
+| F | cube | edge2 | 0.10/1/0.0 ; 0.28/1/0.0 ; 0.66/1/0.0 | -0.26/20/0.0 ; -0.20/22/0.0 ; 0.04/31/0.0 |
+| W | sphere | centre | 0.65/1/0.0 ; 0.81/4/0.0 ; 1.09/4/0.0 | 0.79/44/0.0 ; 0.87/76/0.0 ; 1.06/109/0.0 |
+| W | sphere | off6 | 0.71/2/0.0 ; 0.81/3/0.0 ; 1.11/3/0.0 | 0.78/61/0.0 ; 0.84/82/0.0 ; 1.06/91/0.0 |
+| W | sphere | edge2 | 0.65/1/0.0 ; 0.82/3/0.0 ; 1.11/3/0.0 | 0.78/43/0.0 ; 0.88/61/0.0 ; 1.13/82/0.0 |
+| W | cube | centre | 0.18/4/0.0 ; 0.29/6/0.0 ; 0.57/6/0.0 | 0.38/52/0.0 ; 0.45/52/0.0 ; 0.71/80/0.0 |
+| W | cube | off6 | 0.25/4/0.0 ; 0.34/5/0.0 ; 0.63/6/0.0 | 0.42/45/0.0 ; 0.47/54/0.0 ; 0.70/72/0.0 |
+| W | cube | edge2 | 0.25/4/0.0 ; 0.36/4/0.0 ; 0.66/4/0.0 | 0.42/41/0.0 ; 0.50/46/0.0 ; 0.79/59/0.0 |
+| flat | sphere | centre | 0.42/1/0.0 ; 0.60/1/0.0 ; 0.98/1/0.0 | 0.29/13/0.0 ; 0.38/21/0.0 ; 0.75/29/0.0 |
+| flat | sphere | off6 | 0.42/1/0.0 ; 0.60/1/0.0 ; 0.98/1/0.0 | 0.25/18/0.0 ; 0.38/21/0.0 ; 0.76/29/0.0 |
+| flat | sphere | edge2 | 0.42/1/0.0 ; 0.60/1/0.0 ; 0.98/1/0.0 | 0.26/18/0.0 ; 0.41/14/0.0 ; 0.82/24/0.0 |
+| flat | cube | centre | 0.14/4/0.0 ; 0.29/4/0.0 ; 0.59/4/0.0 | 0.02/25/0.0 ; 0.06/34/0.0 ; 0.19/44/0.0 |
+| flat | cube | off6 | 0.14/4/0.0 ; 0.29/4/0.0 ; 0.59/4/0.0 | 0.03/26/0.0 ; 0.07/31/0.0 ; 0.23/39/0.0 |
+| flat | cube | edge2 | 0.14/4/0.0 ; 0.29/4/0.0 ; 0.59/4/0.0 | 0.04/22/0.0 ; 0.08/28/0.0 ; 0.27/36/0.0 |
+| bump | sphere | centre | 0.49/2/0.0 ; 0.61/2/0.0 ; 0.92/7/0.0 | 0.59/50/0.0 ; 0.68/63/0.0 ; 0.95/129/0.0 |
+| bump | sphere | off6 | 0.56/4/0.0 ; 0.61/4/0.0 ; 0.92/5/0.0 | 0.80/119/0.0 ; 0.82/130/0.0 ; 0.95/151/0.0 |
+| bump | sphere | edge2 | 0.50/2/0.0 ; 0.62/2/0.0 ; 0.90/5/0.0 | 0.51/43/0.0 ; 0.63/52/0.0 ; 0.89/119/0.0 |
+| bump | cube | centre | 0.10/6/0.0 ; 0.21/6/0.0 ; 0.48/12/0.0 | 0.52/212/0.0 ; 0.50/206/0.0 ; 0.57/250/0.0 |
+| bump | cube | off6 | 0.14/4/0.0 ; 0.29/4/0.0 ; 0.54/10/0.0 | 0.63/192/0.0 ; 0.61/186/0.0 ; 0.68/219/0.0 |
+| bump | cube | edge2 | 0.14/4/0.0 ; 0.29/4/0.0 ; 0.56/8/0.0 | 0.41/92/0.0 ; 0.50/128/0.0 ; 0.63/180/0.0 |
+
+## S2-6. The walk policy's tilted-cylinder state (2026-12-11)
+
+Cylinder R15 × 70 mm (the walk task's object), tilted 24° about the pad's length axis, its lowest rim 2 mm from the pad's lateral edge (A6's mined state); held indenter; backing no wider than the pad (`narrow_backing`). Loads 5 / 20 N, 120 steps each. Cell: status, sink from the start height [mm] (start 0.5 mm above first contact), median active contacts, mean backing force [N], deepest active penetration [mm]. A first run with a 60 × 40 mm backing (wider than the pad) is kept in `study2_dynamic_mjw41_rig_v1.json`; there the cylinder rested on the exposed backing beside the pad.
+
+| Pad | point 5 N | point 20 N | H 5 N | H 20 N |
+|---|---|---|---|---|
+| C | held, 3.42, 1, 0.00, 0.54 | held, 3.87, 1, 0.00, 0.85 | held, 3.42, 17, 0.00, 0.38 | held, 4.05, 22, 0.00, 0.75 |
+| F | held, 14.04, 2, 0.63, 0.49 | fell_through | held, 10.36, 16, 0.00, 0.12 | fell_through |
+| W | held, 1.49, 2, 0.00, 0.57 | held, 2.01, 3, 0.00, 0.89 | held, 1.35, 27, 0.00, 0.48 | held, 2.03, 62, 0.00, 0.68 |
+| flat | held, 8.86, 1, 0.00, 0.51 | fell_through | held, 7.92, 17, 0.00, 0.23 | held, 8.83, 16, 0.00, 0.36 |
+| bump | held, 1.59, 3, 0.00, 0.42 | held, 2.06, 3, 0.00, 0.68 | held, 1.10, 60, 0.00, 0.37 | held, 1.56, 73, 0.00, 0.60 |
+
+## S2-7. Rolling and sliding (2026-12-11)
+
+`study2_dynamic.py roll`. Object free to rotate, dragged along the pad's length by a spring on its centre (300 N/m, 3 N·s/m; a 3000 N/m spring diverges at 1/240 s with 30 g) from x = −12 to +12 mm at 8 mm/s under 5 N (ramped over 60 steps), lateral guide 300 N/m. Sphere R10; cylinder R15 × 70 mm across the width (rolls along the length). split4: the flat box in 4 colliders (seams at x = −10, 0, 10 mm). Metrics over the traverse at physics-step resolution. An R5 × 16 mm cylinder free to rotate sinks through a flat box from the start in MuJoCo-Warp collision (held, it does not; `rig_v1` file); it was replaced by the task's cylinder.
+
+| Pad | Object | Model | depth range [mm] | drive force std / peak [N] | normal force std [N] | active-count changes /s | contact-loss events /s | backing frac | peak |vz| [mm/s] | active (median) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| C | sphere | point | 0.023 | 0.002 / 0.02 | 0.000 | 0.0 | 0.0 | 0.00 | 1 | 1 |
+| C | sphere | hydro | 0.553 | 0.123 / 0.46 | 0.281 | 133.8 | 1.9 | 0.00 | 232 | 18 |
+| C | cylinder R15 | point | 0.019 | 0.013 / 0.05 | 0.002 | 0.0 | 0.0 | 0.00 | 2 | 1 |
+| C | cylinder R15 | hydro | 0.009 | 0.025 / 0.11 | 0.000 | 33.9 | 0.0 | 0.00 | 0 | 15 |
+| F | sphere | point | 0.000 | 0.002 / 0.02 | 0.000 | 0.0 | 0.0 | 0.00 | 0 | 1 |
+| F | sphere | hydro | 1.088 | 0.110 / 0.41 | 0.387 | 166.7 | 2.9 | 0.00 | 296 | 20 |
+| F | cylinder R15 | point | 1.068 | 0.010 / 0.03 | 0.262 | 0.0 | 0.0 | 0.00 | 67 | 1 |
+| F | cylinder R15 | hydro | 0.017 | 0.092 / 0.16 | 0.000 | 426.2 | 0.0 | 0.00 | 0 | 18 |
+| W | sphere | point | 0.363 | 0.390 / 0.95 | 0.019 | 3.5 | 0.0 | 0.00 | 43 | 5 |
+| W | sphere | hydro | 33.580 | 0.643 / 6.14 | 3.409 | 546.9 | 17.6 | 0.05 | 3290 | 71 |
+| W | cylinder R15 | point | 0.097 | 0.127 / 0.30 | 0.002 | 5.4 | 0.0 | 0.00 | 3 | 5 |
+| W | cylinder R15 | hydro | 4.404 | 0.251 / 2.12 | 1.485 | 791.0 | 16.3 | 0.00 | 1076 | 74 |
+| flat | sphere | point | 0.000 | 0.002 / 0.02 | 0.000 | 0.0 | 0.0 | 0.00 | 0 | 1 |
+| flat | sphere | hydro | 0.435 | 0.103 / 0.42 | 0.251 | 144.0 | 1.9 | 0.00 | 114 | 20 |
+| flat | cylinder R15 | point | 0.012 | 0.013 / 0.05 | 0.014 | 0.0 | 0.0 | 0.00 | 3 | 1 |
+| flat | cylinder R15 | hydro | 0.015 | 0.082 / 0.16 | 0.000 | 347.8 | 0.0 | 0.00 | 0 | 17 |
+| bump | sphere | point | 0.066 | 0.119 / 0.31 | 0.002 | 3.8 | 0.0 | 0.00 | 2 | 2 |
+| bump | sphere | hydro | 1.396 | 0.264 / 1.38 | 0.760 | 806.1 | 6.1 | 0.00 | 477 | 52 |
+| bump | cylinder R15 | point | 0.034 | 0.162 / 0.36 | 0.002 | 3.8 | 0.0 | 0.00 | 3 | 10 |
+| bump | cylinder R15 | hydro | 1.153 | 0.216 / 0.91 | 0.669 | 874.2 | 7.0 | 0.00 | 429 | 106 |
+| split4 | sphere | point | 0.155 | 0.208 / 0.38 | 0.001 | 1.3 | 0.0 | 0.00 | 3 | 2 |
+| split4 | sphere | hydro | 0.753 | 0.122 / 0.39 | 0.557 | 618.9 | 7.0 | 0.00 | 250 | 26 |
+| split4 | cylinder R15 | point | 0.429 | 0.326 / 0.77 | 0.316 | 5.1 | 0.0 | 0.00 | 36 | 3 |
+| split4 | cylinder R15 | hydro | 0.022 | 0.038 / 0.13 | 0.000 | 193.0 | 0.0 | 0.00 | 0 | 36 |
+
+## S2-8. Transient loading (2026-12-11)
+
+`study2_dynamic.py transient`. Held indenter. step: 5 N applied at once on an object 0.3 mm above the face; 0.1 / 0.3: the object starts 2 mm above moving down at that speed under the same 5 N (set through the free joint's coordinates). 240 steps. Cell: peak depth / final depth [mm], overshoot, settling time to within 0.02 mm of final [ms], backing fraction, peak contact force [N].
+
+| Pad | Object | Start | point | hydroelastic |
+|---|---|---|---|---|
+| C | sphere | step | 3.40 / 0.60, 2.80, 58, 0.00, 9.5 | 1.05 / 0.45, 0.60, 228, 0.00, 11.7 |
+| C | sphere | 0.1 | 2.42 / 0.60, 1.82, 50, 0.00, 9.7 | 1.11 / 0.45, 0.66, 374, 0.00, 17.2 |
+| C | sphere | 0.3 | 3.38 / 0.60, 2.79, 58, 0.00, 10.9 | 1.06 / 0.46, 0.61, 325, 0.00, 16.0 |
+| C | cube | step | 3.40 / 0.60, 2.80, 58, 0.00, 9.5 | 0.39 / 0.16, 0.23, 147, 0.00, 12.8 |
+| C | cube | 0.1 | 2.42 / 0.60, 1.82, 50, 0.00, 9.7 | 0.59 / 0.16, 0.43, 162, 0.00, 22.3 |
+| C | cube | 0.3 | 3.38 / 0.60, 2.79, 58, 0.00, 10.9 | 0.55 / 0.16, 0.39, 217, 0.00, 20.0 |
+| F | sphere | step | 3.40 / 0.60, 2.80, 58, 0.00, 9.5 | 0.77 / 0.41, 0.36, 35, 0.00, 10.7 |
+| F | sphere | 0.1 | 2.42 / 0.60, 1.82, 50, 0.00, 9.7 | 1.18 / 0.41, 0.77, 43, 0.00, 15.7 |
+| F | sphere | 0.3 | 3.38 / 0.60, 2.79, 58, 0.00, 10.9 | 0.98 / 0.41, 0.57, 258, 0.00, 17.0 |
+| F | cube | step | 3.40 / 0.60, 2.80, 58, 0.00, 9.5 | 0.27 / 0.06, 0.22, 108, 0.00, 16.3 |
+| F | cube | 0.1 | 2.42 / 0.60, 1.82, 50, 0.00, 9.7 | 0.33 / 0.06, 0.28, 122, 0.00, 30.4 |
+| F | cube | 0.3 | 3.38 / 0.60, 2.79, 58, 0.00, 10.9 | 0.39 / 0.06, 0.33, 173, 0.00, 21.5 |
+| W | sphere | step | 3.27 / 0.81, 2.46, 42, 0.00, 9.7 | 1.25 / 1.00, 0.26, 106, 0.00, 13.4 |
+| W | sphere | 0.1 | 2.41 / 0.81, 1.60, 42, 0.00, 9.7 | 1.54 / 1.02, 0.52, 71, 0.00, 19.5 |
+| W | sphere | 0.3 | 3.31 / 0.81, 2.50, 42, 0.00, 11.0 | 1.81 / 0.97, 0.84, 106, 0.00, 23.0 |
+| W | cube | step | 3.81 / 0.34, 3.47, 367, 0.00, 9.2 | 0.64 / 0.56, 0.08, 225, 0.00, 15.8 |
+| W | cube | 0.1 | 2.70 / 0.33, 2.37, 142, 0.00, 9.5 | 0.68 / 0.57, 0.11, 454, 0.00, 19.6 |
+| W | cube | 0.3 | 3.92 / 0.34, 3.58, 375, 0.00, 10.7 | 0.96 / 0.63, 0.33, 740, 0.00, 30.5 |
+| flat | sphere | step | 3.40 / 0.60, 2.80, 58, 0.00, 9.5 | 0.77 / 0.41, 0.36, 218, 0.00, 10.2 |
+| flat | sphere | 0.1 | 2.42 / 0.60, 1.82, 50, 0.00, 9.7 | 1.18 / 0.41, 0.77, 339, 0.00, 15.7 |
+| flat | sphere | 0.3 | 3.38 / 0.60, 2.79, 58, 0.00, 10.9 | 1.00 / 0.41, 0.59, 100, 0.00, 17.0 |
+| flat | cube | step | 3.36 / 0.29, 3.06, 79, 0.00, 9.6 | 0.27 / 0.06, 0.22, 107, 0.00, 16.3 |
+| flat | cube | 0.1 | 2.35 / 0.29, 2.06, 75, 0.00, 9.8 | 0.33 / 0.06, 0.28, 122, 0.00, 30.4 |
+| flat | cube | 0.3 | 3.34 / 0.29, 3.04, 79, 0.00, 11.0 | 0.39 / 0.06, 0.33, 168, 0.00, 21.5 |
+| bump | sphere | step | 3.13 / 0.64, 2.49, 83, 0.00, 10.0 | 0.87 / 0.85, 0.01, 999, 0.00, 9.9 |
+| bump | sphere | 0.1 | 2.36 / 0.64, 1.72, 142, 0.00, 9.8 | 0.95 / 0.70, 0.25, 1000, 0.00, 16.1 |
+| bump | sphere | 0.3 | 3.25 / 0.64, 2.61, 104, 0.00, 11.1 | 1.75 / 0.89, 0.86, 598, 0.00, 23.8 |
+| bump | cube | step | 3.95 / 2.88, 1.07, 721, 0.00, 9.0 | 0.67 / 0.53, 0.15, 739, 0.00, 14.7 |
+| bump | cube | 0.1 | 2.57 / 0.22, 2.35, 767, 0.00, 9.7 | 1.00 / 0.80, 0.20, 655, 0.00, 24.8 |
+| bump | cube | 0.3 | 3.81 / 2.88, 0.93, 721, 0.00, 10.8 | 0.95 / 0.78, 0.18, 625, 0.00, 30.4 |
+
+## S2-9. Computational cost in the training setting (2026-12-11)
+
+`study2_cost.py`; data `study2_cost_mjw41.json`. Held sphere at 5 N per world, replicated; point: MuJoCo-Warp 4.1 collision, training model, 1 step of 1/240 s, nconmax 96 / njmax 768 per world; hydroelastic: 4 substeps, 512 / 3072. 100 warm-up steps, 300 steps replayed as a CUDA graph. GPU alone; CPU load average 1.6 at start (other sessions' CPU jobs).
+
+| Pad | Model | Worlds | ms / physics step | world-steps /s | memory [MB] | contacts reported / active per world | buffer use |
+|---|---|---|---|---|---|---|---|
+| C | point | 1 | 0.171 | 5845 | 1 | 2.0 / 1.0 | 0.02 |
+| C | point | 128 | 0.197 | 650839 | 71 | 2.0 / 1.0 | 0.02 |
+| C | point | 1024 | 0.267 | 3833636 | 569 | 2.0 / 1.0 | 0.02 |
+| C | point | 4096 | 0.534 | 7669434 | 2275 | 2.0 / 1.0 | 0.02 |
+| C | hydro | 1 | 1.321 | 757 | 94 | 30.0 / 18.0 | 0.06 |
+| C | hydro | 128 | 2.933 | 43639 | 3498 | 30.1 / 18.1 | 0.06 |
+| F | point | 1 | 0.183 | 5476 | 1 | 2.0 / 1.0 | 0.02 |
+| F | point | 128 | 0.211 | 605658 | 71 | 2.0 / 1.0 | 0.02 |
+| F | point | 1024 | 0.271 | 3776469 | 569 | 2.0 / 1.0 | 0.02 |
+| F | point | 4096 | 0.515 | 7961116 | 2275 | 2.0 / 1.0 | 0.02 |
+| F | hydro | 1 | 1.368 | 731 | 94 | 38.0 / 22.0 | 0.07 |
+| F | hydro | 128 | 3.118 | 41053 | 3498 | 37.5 / 21.5 | 0.07 |
+| W | point | 1 | 0.193 | 5191 | 1 | 27.0 / 4.0 | 0.28 |
+| W | point | 128 | 0.250 | 512865 | 73 | 27.0 / 4.0 | 0.28 |
+| W | point | 1024 | 0.355 | 2882042 | 585 | 27.0 / 4.0 | 0.28 |
+| W | point | 4096 | 0.848 | 4833020 | 2337 | 27.0 / 4.0 | 0.28 |
+| W | hydro | 1 | 1.953 | 512 | 139 | 274.0 / 101.0 | 0.54 |
+| W | hydro | 128 | 13.213 | 9687 | 9339 | 273.6 / 96.6 | 0.53 |
+| flat | point | 1 | 0.153 | 6535 | 0 | 2.0 / 1.0 | 0.02 |
+| flat | point | 128 | 0.176 | 728746 | 17 | 2.0 / 1.0 | 0.02 |
+| flat | point | 1024 | 0.260 | 3939485 | 138 | 2.0 / 1.0 | 0.02 |
+| flat | point | 4096 | 0.512 | 7994025 | 552 | 2.0 / 1.0 | 0.02 |
+| flat | hydro | 1 | 1.272 | 786 | 93 | 38.0 / 22.0 | 0.07 |
+| flat | hydro | 128 | 3.156 | 40555 | 3498 | 37.4 / 21.4 | 0.07 |
+| bump | point | 1 | 0.153 | 6516 | 0 | 52.0 / 2.0 | 0.54 |
+| bump | point | 128 | 0.184 | 695857 | 21 | 52.0 / 2.0 | 0.54 |
+| bump | point | 1024 | 0.285 | 3595688 | 169 | 52.0 / 2.0 | 0.54 |
+| bump | point | 4096 | 0.649 | 6315882 | 675 | 52.0 / 2.0 | 0.54 |
+| bump | hydro | 1 | 2.044 | 489 | 797 | 299.0 / 107.0 | 0.58 |
+| bump | hydro | 128 | out of GPU memory | | | | |
+
+## S2-10. Doubled-stiffness instability (2026-12-11)
+
+Flat box, 10 mm cube, held indenter, point (MuJoCo-Warp 4.1, training model), ke = 20,477 (calibrated) and 40,954 N/m:
+
+| ke | 2 N | 5 N | 20 N |
+|---|---|---|---|
+| × 1 | depth 0.050, std 0, 4 active | 0.114, std 0 | 0.352, std 0, no backing |
+| × 2 | 0.421, std 0.444, vz up to 270 mm/s | 0.833, std 1.025, vz up to 624 mm/s | 9.02 (through the pad), 4 backing contacts, backing force 2,467 N |
+
+The training model fixes kd = 2/0.012, so doubling ke keeps the solref time constant at 12 ms (above 2 dt = 8.3 ms) and lowers the damping ratio from 1 to about 0.41; the stiffness time scale τζ = 1/√ke drops to 4.9 ms, near the 4.2 ms step. The cube has 4 active contacts whose stiffnesses add; a sphere at the same doubled stiffness (S2-2) was stable. The mechanism (under-damping, contact multiplicity, step size) is not separated further.
+
