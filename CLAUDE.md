@@ -16,6 +16,20 @@ A single world is about 40× faster on CPU MuJoCo than on MuJoCo-Warp (3–4 µs
 worlds on the GPU are about 5–6× an estimated 8-core CPU (SiT Study 2, plain MJCF scene). CPU MuJoCo and MuJoCo-Warp
 4.1 gave identical results on the same MJCF. No check enforces this; it is a planning rule.
 
+## One physical design, several collision representations, independent engines
+
+Pad geometry is a design element: `design/core/contact_surface` owns it (`PadGeometry`: the physical pad;
+`CollisionSpec`: how a simulator represents it; `collision_shapes`: boxes, spheres, hulls in the pad frame).
+Simulator contact parameters (stiffness, damping, solver friction, gap, margin, multi-CCD) live in `sim/`
+(`sim/scenes/physics.py`). Exporters (`sim/scenes/mjcf.py`, `sim/scenes/newton_pad.py`) place those shapes and
+generate no geometry; experiment scripts generate none either.
+
+| Rule | Enforced by |
+|---|---|
+| Collision shapes stay inside the physical envelope and follow the intended face within a per-profile tolerance | `design/tests/test_contact_surface.py` |
+| MJCF and Newton place exactly the spec's shapes (kind, size, placement, hull vertices, count) | `sim/scenes/tests/test_cross_engine.py` (Isaac Lab env; also passes on Newton 1.9 / MuJoCo 4.1) |
+| The spec reproduces the earlier generators (`contact_interface.pad_mesh`, `newton19/wave_pad.py`) | same file |
+
 # Code rules (design/)
 
 Rules live in structure. A rule appears here only with what enforces it, or with why nothing can.
