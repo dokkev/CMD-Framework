@@ -23,7 +23,7 @@ def run(surface, obj, F, mode, kh_pad=1e9, kh_rigid=1e11, steps=480, dt=1 / 240,
     def cfg(kind):
         c = newton.ModelBuilder.ShapeConfig(mu=1.3 if kind == "pad" else 0.5, ke=6.9e3, kd=1.7e2, gap=0.001, margin=0.0, density=1.0)
         if hydro:
-            c.is_hydroelastic = True; c.kh = kh_pad if kind != "rigid" else kh_rigid; c.sdf_max_resolution = 64; c.sdf_narrow_band_range = (-0.006, 0.006)
+            c.is_hydroelastic = True; c.kh = kh_pad if kind == "pad" else kh_rigid; c.sdf_max_resolution = 64; c.sdf_narrow_band_range = (-0.006, 0.006)
         return c
     boxes = []  # (kind, centre, half)
     def add(kind, x0, x1, z0, z1, w=W):
@@ -80,7 +80,7 @@ def run(surface, obj, F, mode, kh_pad=1e9, kh_rigid=1e11, steps=480, dt=1 / 240,
 
 if __name__ == "__main__":
     out = {}
-    MODES = ("point", "hydro", "hydro10", "hydro_sub16")
+    MODES = ("hydro", "hydro10")
     print("surface object  F[N] | " + " | ".join(f"{m:>24s}" for m in MODES) + "    (rigid overlap end/max ; pad overlap end/max [mm])")
     for obj in ("bar5", "cyl5", "sph10"):
         for surface in ("void", "rigid", "cont"):

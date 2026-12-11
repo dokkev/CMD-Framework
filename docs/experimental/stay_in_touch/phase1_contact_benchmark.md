@@ -1397,3 +1397,20 @@ pads, mm; data `report/SiT/data/newton19_joint_press.json`:
   instead of 1e11 and 16 substeps instead of 4 do not cure it). (ii) The object was given the pad's stiffness, so
   the rigid overlaps under hydroelastic contact (0.04 to 0.83 mm) are the object's own softness, not a property of
   the housing; a rigid object needs the rigid stiffness. (iii) No calibration, a box section, no finger motion.
+
+**Rerun with a rigid object** (the object at the rigid stiffness 1e11 Pa/m, pads 1e9; hydroelastic; steady overlap
+with rigid parts / with pads, mm; data `report/SiT/data/newton19_joint_press_rigid_object.json`). This replaces
+caveats (i) and (ii) above for a rigid stiffness of 1e11: all 18 runs are stable (one of 18 loses the object at 1e10).
+
+| surface | sphere R 10 mm, 5 / 20 N | cylinder R 5 mm, 5 / 20 N | bar 10 mm, 5 / 20 N |
+|---|---|---|---|
+| void | 0.06 / 0 ; 0.11 / 0.39 | 0.04 / 0 ; 0.06 / 0 | 0.00 / 0 ; 0.01 / 0 |
+| rigid joint | 0.06 / 0 ; 0.11 / 0 | 0.04 / 0 ; 0.06 / 0 | 0.00 / 0 ; 0.02 / 0 |
+| continuous | 0 / 0.41 ; 0 / 0.82 | 0 / 0.19 ; 0 / 0.50 | 0 / 0.03 ; 0 / 0.12 |
+
+- **With a contact model that tells rigid from compliant, the overlap with rigid parts all but vanishes on every
+  surface** (0.11 mm at most at 20 N, against 1.2 to 4.9 mm with point contact): counted by depth, the void and the
+  rigid joint would now look as clean as the continuous pad.
+- **What stays is where the load goes**: on the void and the rigid joint the object is carried by a rigid part, on
+  the continuous surface by a pad (0.03 to 0.82 mm of pad deformation). A depth criterion measures the contact
+  model; the load path measures the morphology.
