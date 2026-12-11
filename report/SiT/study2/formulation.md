@@ -197,6 +197,10 @@ Study 2 is reported in hand terms, with contact-level data as the explanation:
 - **Rolling and twisting an object on the pad:** smooth, or catching and jumping (E2.7–E2.8)?
 - **Cost to the robot learner:** how many hands fit on one GPU, and does the surface overflow contact buffers (E2.9)?
 
+The practical question these answer is the SiT README's: should a hand use a convex, rounded-flat or wave pad, under
+what conditions, and why. An object-dependent response, more contacts or hydroelastic agreement is not by itself
+better manipulation; it counts only through these hand-level outcomes and, for fidelity, against a physical reference.
+
 ## 6. Analysis: morphology × contact model
 
 - Does morphology change P more than H (interaction)?

@@ -89,7 +89,8 @@ Readings:
   2 N).
 - So H1 (F generalizes a single calibration better than C) does **not** hold in the training engine for this test:
   F and C are indistinguishable there. A morphology whose response is object-dependent in the training engine is W
-  (and the flat primitive box for box-shaped objects).
+  (and the flat primitive box for box-shaped objects). Object dependence is not yet better manipulation: whether W's
+  response is the right one (against H and coupons) and whether it helps the hand hold, push and roll objects is open.
 
 ## 4. Consolidated evidence (earlier, Newton collision)
 
