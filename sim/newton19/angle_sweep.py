@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curvature as cv
 
 CAL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "curvature.json")))
-PROFILES = ["flat (box)", "rounded flat (ellipse 6)", "half-ellipse (ellipse 4)"]
+PROFILES = ["flat (box)", "rounded flat (ellipse 6)", "half-ellipse (ellipse 4)", "sine-wave (V1W)"]
 OBJECTS = {"sphere": ("sphere", 0.0), "cylinder": ("cylinder", 90.0), "block": ("flat", 0.0)}  # (curvature object, yaw)
 ANGLES = (0, 15, 30, 45, 60)
 LOADS = (5.0, 20.0)
@@ -107,8 +107,10 @@ def angle(a, b):
 
 if __name__ == "__main__":
     path = sys.argv[1]; out = json.load(open(path)) if os.path.exists(path) else {}
+    only = sys.argv[2].split(",") if len(sys.argv) > 2 else None
     for plane in PLANES:
         for pname in PROFILES:
+            if only and pname not in only: continue
             for oname in OBJECTS:
                 for F in LOADS:
                     for theta in ANGLES:

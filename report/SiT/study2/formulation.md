@@ -33,9 +33,9 @@ Collision representation, recorded with every result:
 |---|---|---|
 | C | one convex hull (`contact_interface.pad_mesh`) | same hull with an SDF (64, narrow band ±6 mm) |
 | F | one convex hull | same hull with an SDF |
-| W | base box + one convex dome hull per crest (exists only in the full hand; a standalone coupon is to be built from the same generator) | the same pieces, one SDF each |
+| W | base box (3.2 mm) + one convex dome hull per crest, 25 crests on 10 × 5 cells of 4.0 × 3.8 mm (`sim/newton19/wave_pad.py`, the full hand's generator and crest profile) | the same pieces, one SDF each (crest SDF resolution 32) |
 
-C and F are single convex pieces; W is a decomposition by necessity (the troughs cannot be hollow in a convex
+W's collider surface deviates from the intended face 2a max(0, sin sin) on the fitted cells by RMS 0.043 mm (max 0.17 mm); its top is at the nominal face (0 mm) and its troughs 0.8 mm below. The pad centre lies on a cell corner (trough level), as in the hand. Depths on W are measured from the nominal face for both P and H. C and F are single convex pieces; W is a decomposition by necessity (the troughs cannot be hollow in a convex
 collider). Numerical effects of W's decomposition are separated from its physical morphology using C2/C2b (split
 flat boxes) as the reference for decomposition alone.
 

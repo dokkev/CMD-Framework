@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curvature as cv
 
 PROFILES = ["flat (box)", "dome 0.5x0.5", "dome 1x1", "transverse 1", "transverse 3", "longitudinal 1",
-            "rounded flat (ellipse 6)", "half-ellipse (ellipse 4)"]
+            "rounded flat (ellipse 6)", "half-ellipse (ellipse 4)", "sine-wave (V1W)"]
 CAL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "curvature.json")))
 
 
@@ -57,7 +57,9 @@ def run(profile, case, ke, mode="point", dt=1 / 240, sub=4, hold=90):
 
 if __name__ == "__main__":
     path = sys.argv[1]; out = json.load(open(path)) if os.path.exists(path) else {}
+    only = sys.argv[2].split(",") if len(sys.argv) > 2 else None
     for pname in PROFILES:
+        if only and pname not in only: continue
         prof = cv.PROFILES[pname]; ke0 = CAL[pname]["ke_calibrated"]
         for kf in (1.0, 0.5, 2.0):
             for case in cv.CASES:

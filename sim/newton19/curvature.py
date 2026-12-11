@@ -10,7 +10,7 @@ the training stiffness (common parameters) and with one stiffness per profile ca
 R10, 5 N, at the pad centre), then frozen and evaluated on held-out loads, objects, orientations and locations.
 
 Run with Newton 1.9 (/home/dk/workspace/newton_latest/.venv/bin/python curvature.py out.json)."""
-import json, sys, time
+import json, os, sys, time
 import numpy as np, warp as wp, newton
 from newton.geometry import HydroelasticSDF
 from scipy.spatial import ConvexHull
@@ -38,6 +38,7 @@ PROFILES = {  # name: PadProfile or None (box)
     "ellipsoidal 0.5x2": ci.PadProfile("e", crown_mm=0.5, crown_wid_mm=2.0, dome_grid=(11, 5)),
     "rounded flat (ellipse 6)": ci.PadProfile("r", ellipse_mm=6.0, across_width=True),
     "half-ellipse (ellipse 4)": ci.PadProfile("h", ellipse_mm=4.0, across_width=True),
+    "sine-wave (V1W)": "wave",  # SiT Study 2 morphology W: base box + one dome hull per crest (wave_pad.py)
 }
 CASES = {  # name: (object, load list, lateral offset [m], yaw [deg])
     "sphere centre": ("sphere", (1.0, 2.0, 5.0, 10.0, 20.0), 0.0, 0.0),
@@ -65,7 +66,10 @@ def scene(profile, obj, mode, ke, yaw, y_off, inertia=None):
             c.is_hydroelastic = True; c.kh = 1e9 if kind == "pad" else 1e11
             if not mesh: c.sdf_max_resolution = 64; c.sdf_narrow_band_range = (-0.006, 0.006)
         return c
-    if profile is None:
+    if profile == "wave":
+        import wave_pad
+        wave_pad.add(b, cfg, hydro)
+    elif profile is None:
         b.add_shape_box(-1, xform=wp.transform((0, 0, -HALF[1]), wp.quat_identity()), hx=HALF[0], hy=HALF[2], hz=HALF[1], cfg=cfg("pad"))
     else:
         m = pad_mesh(profile)
@@ -104,7 +108,7 @@ def indent(profile, case, mode, ke=KE0, dt=1 / 240, sub=4, hold=90):
     return {"points": out, "wall_s": time.perf_counter() - t0, "R_mm": R * 1e3}
 
 def surface_height(profile, y_off):  # the undeformed surface height under the object centre [mm], for depth
-    if profile is None: return 0.0
+    if profile is None or profile == "wave": return 0.0  # W: the nominal face (crest tops), the same reference for P and H
     if profile.ellipse_mm or profile.across_width or profile.dome:
         hz = HALF[2]; y = abs(y_off)
         if profile.ellipse_mm:
@@ -121,9 +125,11 @@ def depths(r, profile, case):
     return d
 
 if __name__ == "__main__":
-    out = {}
+    out = json.load(open(sys.argv[1])) if os.path.exists(sys.argv[1]) else {}
+    only = sys.argv[2].split(",") if len(sys.argv) > 2 else None
     for pname, prof in PROFILES.items():
-        res = {"profile": None if prof is None else {"crown_mm": prof.crown_mm, "crown_wid_mm": prof.crown_wid_mm, "across_width": prof.across_width, "ellipse_mm": prof.ellipse_mm}}
+        if pname in out or (only and pname not in only): continue
+        res = {"profile": None if prof is None else ("wave" if prof == "wave" else {"crown_mm": prof.crown_mm, "crown_wid_mm": prof.crown_wid_mm, "across_width": prof.across_width, "ellipse_mm": prof.ellipse_mm})}
         ref = {c: indent(prof, c, "hydro") for c in CASES}
         res["hydro"] = {c: {"depth_mm": depths(ref[c], prof, c), "contacts": [p["contacts"] if p else None for p in ref[c]["points"]]} for c in CASES}
         pd = {c: indent(prof, c, "point") for c in CASES}

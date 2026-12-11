@@ -47,9 +47,9 @@ Categories: **Primary** feeds a cell of the 2 × 3 comparison directly; **Suppor
 
 In order; each step reuses the scenes above.
 
-1. **W coupon in the standalone scene.** Build the sine-wave pad from `make_v1_hand.wave` and the env's crest
-   profile on the shared 40 × 19 × 4 mm envelope; verify crest count, heights and hull vertex limits; check point
-   and hydroelastic represent the same surface (envelope deviation).
+1. **W coupon in the standalone scene.** Done (2026-12-11): `sim/newton19/wave_pad.py`, 25 crest hulls of 29
+   vertices (limit 64) on a 3.2 mm base, collider surface within RMS 0.043 mm (max 0.17 mm) of the intended face;
+   point and hydroelastic use the same pieces. First press: 9 point contacts vs 182–242 hydroelastic at 1–5 N.
 2. **E2.1–E2.2 for W**, nominal and calibrated against H-W, with stiffness × 0.5/2 (A5/A7 protocol, contact-level
    records).
 3. **E2.3 for W** (add to the angle sweep); review C/F when the running sweep finishes.
