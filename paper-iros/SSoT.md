@@ -155,3 +155,7 @@ The manuscript predates the decisions below. This file is not updated ahead of i
 - **Tasks.** The manuscript plans only the finger walk for learned policies. The tasks are walk, ball rolling and Baoding (`studies.md` SiT 2d-2f).
 - **Hardware.** The manuscript has no hardware section and says its evidence is in simulation. SiT 4 (fabrication, operation, the measured pad curve) and SiT 5 (transfer, a reach goal) are decided (`studies.md`, `report/SiT/decisions.md`).
 - **Sensitivity.** The manuscript has no section for SiT 3, and its results are spread over Sec. IV to Sec. VI. The proposed order of the paper has a short sensitivity section (`studies.md`, SiT 3 and the proposed order).
+- **Names.** The manuscript says pad-rigid-pad and pad-pad-pad. The names are pad-void-pad, pad-joint-pad and continuous pad (north-star.md, "Names").
+- **Pad shape.** The manuscript's full-hand pads are the audited hand's. The pads are finger-like: a half-ellipse across the width, constant height along the finger, a pad round the fingertip, none on the MCP servo housing (north-star.md, "The hand"; `phase1_contact_benchmark.md` §33).
+- **Learned policies.** Sec. VIII's evaluation with independently trained policies is set aside; the full-hand evidence is the scripted audit (`phase1_contact_benchmark.md` §31, §33, §35).
+- **Definition of unrealistic contact.** §1 above defines it by overlap. That is under review: overlap measures the contact model, the load path measures the morphology (north-star.md, "Open decisions"; `phase1_contact_benchmark.md` §34, §35).
