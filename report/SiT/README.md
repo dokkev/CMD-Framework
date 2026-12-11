@@ -6,11 +6,13 @@ Direction: [North Star](../../paper-iros/north-star.md). The current study numbe
 |---|---|---|
 | [Study 0](study0/study0.md) — Contact mechanics and numerical representation | How does MuJoCo/MJWarp generate and resolve contacts? | Formal analytical foundation; implementation-specific diagnostic closure pending |
 | [Study 1](study1/study1.md) — Continuous contact coverage and load paths | Where should contact occur? | Formal study; core simulation evidence consolidated, mechanical closure pending |
-| Planned Study 2 — Contact representation | How should contact be represented faithfully and stably with sparse point contact? | Exploratory; not yet promoted |
-| Learning-driven validation | Can a learned policy still discover physically invalid or numerically unstable contacts? | Exploratory; not yet promoted |
+| [Study 2](study2/study2.md) — Contact morphology and representation | How should contact be represented? | Planned; exploratory evidence available |
+| [Study 3](study3/study3.md) — Learning-driven contact reliability | How much can we trust the contact? | Planned; exploratory policy audits available |
+| [Study 4](study4/study4.md) — Physical realization and validation | Does the interface behave as intended in the real hand? | Planned |
 
 - [Study 0 formulation](study0/formulation.md)
 - [Study 1 formulation](study1/formulation.md)
+- Studies 2–4 contain research questions and desired observations only; protocols and conclusions remain open.
 - [Experimental records](experimental/): original track reports and ongoing exploratory work. Study 1 results are promoted into its own folder; source records remain for traceability, not as the canonical study report.
 - [Data](data/) and [figures](figures/): shared canonical assets. Keep original paths for scripts and reproducibility.
 - [Decisions](decisions.md), [hypotheses](hypotheses.md), [charter](charter.md).

@@ -130,7 +130,13 @@ The first contribution is not a claim of novelty in RL auditing or stress testin
 
 **Study 1 — Continuous contact coverage and load paths** is now a formal study ([report](../report/SiT/study1/study1.md), [formulation](../report/SiT/study1/formulation.md)). It addresses where contact occurs: rigid exposure, mixed support, load-conditioned results, computational cost and mechanical realization. The core simulation evidence is consolidated; bridge loading, fair remote-revolute cover comparison and physical validation remain open. It does not establish that continuous coverage alone provides faithful or stable learned contact.
 
-The next exploratory work (planned Study 2) addresses how contact is represented (surface geometry, calibration, sparse contact representation and dynamic stability), followed by learning-driven discovery and validation. Promote these to formal studies only after their evidence is consolidated. Keep historical SiT 0–5 identifiers and track records for traceability; the current report numbering does not silently renumber the manuscript. The following priorities apply to the remaining research.
+**Study 2 — Contact morphology and representation** ([plan](../report/SiT/study2/study2.md)): how should contact be represented faithfully and stably by inexpensive point contact?
+
+**Study 3 — Learning-driven contact reliability** ([plan](../report/SiT/study3/study3.md)): how much can we trust the designed contact under learned-policy exploration?
+
+**Study 4 — Physical realization and validation** ([plan](../report/SiT/study4/study4.md)): does the designed interface behave as intended in the real hand? Physical reference tests can inform earlier studies; actual policy transfer remains a reach goal.
+
+Studies 2–4 are short research plans, not formalized results or fixed protocols. Keep historical SiT 0–5 identifiers and track records for traceability; the current report numbering does not silently renumber the manuscript. The following priorities apply to the remaining research.
 
 | Priority | Work |
 |---|---|
