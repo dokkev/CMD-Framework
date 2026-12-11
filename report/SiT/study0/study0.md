@@ -163,3 +163,20 @@ Evidence snapshot: `4d30d86ab08ade5d5383a60cb365f001fdeac0cc`. No experiments we
 - [Track A](../experimental/geometry.md), [Track C](../experimental/collision_representation.md), [Track B](../experimental/texture.md), [Track E](../experimental/numerical_benchmark.md).
 - [mech_chatter.json](../data/mech_chatter.json), [mech_pad_curves.json](../data/mech_pad_curves.json), [newton19_sensitivity.json](../data/newton19_sensitivity.json), [newton19_decomposition.json](../data/newton19_decomposition.json), [newton19_dynamic_seams.json](../data/newton19_dynamic_seams.json).
 - [Formal Study 1](../study1/study1.md).
+
+## Interpretations moved from the experimental records (2026-12-11)
+
+Verbatim from the track reports, where these readings first appeared; the raw tables stay in [experimental/](../experimental/). They are earlier readings, kept for traceability; where this study's main text differs, the main text holds.
+
+### E3 — 읽기 (from `experimental/numerical_benchmark.md`)
+
+- 반복 수(10–50)는 어떤 조건도 바꾸지 않았다. 풀이가 10회 안에 수렴한다.
+- 정지 깊이(구 4.54 mm, A6의 pad 관통과 뒤판 접촉, 6 mm pad의 뒤판 접촉 없음)는 시간 간격과 관계없다. 점 접촉의
+  깊이는 강성과 하중이 정하는 평형값이다.
+- 이음매 효과는 시간 간격에 일부 좌우된다. substep을 절반으로 줄이면 이음매 위 원통을 잃지 않고(대신 4 mm pad보다
+  깊은 5.11 mm), 가로지르기의 깊이 변동이 0.54에서 0.11 mm로 줄어든다. 이음매 옆 구는 모든 설정에서 잃는다.
+- hydroelastic은 substep 절반에서 깊이가 0.80에서 0.68 mm로 바뀌고, 2배에서는 상자 8개 장면이 물체를 잃는다.
+  hydroelastic의 분할 불변성(상자 하나 대 8개)은 기준과 절반 substep에서는 유지된다.
+- 따라서 Track A의 관통 결론과 두께 결론은 수치 설정과 관계없고, Track C의 이음매 효과 크기는 시간 간격에 따라
+  달라진다(있고 없음은 그대로).
+

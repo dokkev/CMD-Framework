@@ -22,7 +22,8 @@ and position. The contact resultant comes from the object's momentum balance, F_
 in the window mean and independent of how the solver stores its rows; the solver's own normal rows give only the
 force-weighted contact normal (a diagnostic). Summaries: contact retention (fraction of loaded
 substeps with contact), deepest pad overlap and backing contact, the hold-window resultant and force-weighted normal
-direction, sliding distance, contact on/off switches. Run with Newton 1.9 (angle_sweep.py out.json)."""
+direction, sliding distance, contact on/off switches. Run with Newton 1.9 (angle_sweep.py out.json [profiles]; subsets via SWEEP_PLANES, SWEEP_OBJECTS, SWEEP_LOADS,
+SWEEP_ANGLES, comma-separated)."""
 import json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -107,13 +108,15 @@ def angle(a, b):
 
 if __name__ == "__main__":
     path = sys.argv[1]; out = json.load(open(path)) if os.path.exists(path) else {}
-    only = sys.argv[2].split(",") if len(sys.argv) > 2 else None
-    for plane in PLANES:
+    only = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else None
+    pick = lambda name, default: [type(default[0])(v) for v in os.environ[name].split(",")] if os.environ.get(name) else list(default)
+    planes, objects, loads, angles = pick("SWEEP_PLANES", PLANES), pick("SWEEP_OBJECTS", list(OBJECTS)), pick("SWEEP_LOADS", LOADS), pick("SWEEP_ANGLES", ANGLES)
+    for plane in planes:
         for pname in PROFILES:
             if only and pname not in only: continue
-            for oname in OBJECTS:
-                for F in LOADS:
-                    for theta in ANGLES:
+            for oname in objects:
+                for F in loads:
+                    for theta in angles:
                         for mode in ("point", "hydro"):
                             k = f"{plane}|{pname}|{oname}|F{F:g}|{theta}|{mode}"
                             if k in out: continue

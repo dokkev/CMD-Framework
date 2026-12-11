@@ -71,14 +71,7 @@ Python에서 substep마다 호출하면 모든 point contact 조건이 W = 1–4
 
 ### 읽기
 
-- 같은 세계 수(128)에서 hydroelastic은 point contact보다 substep당 4–8배 느리다(상자 0.85 대 0.18 ms, 상자 8개
-  1.50 대 0.19 ms).
-- 더 큰 차이는 메모리다. 16 GB에서 hydroelastic은 세계 128개(질감은 16개)가 한계이고, point contact는 4,096개에서도
-  0.4–0.6 GB다. 최대로 돌린 세계 수에서의 처리량은 point contact 상자 920만, hydroelastic 상자 15만 세계-substep/s로
-  약 60배 차이다.
-- 버퍼를 줄여 메모리를 맞추면 세계가 여럿일 때 hydroelastic 접촉이 경고 없이 빠지고 물체가 통과한다. 이 설정은
-  쓸 수 없다.
-- point contact 안에서는 pad 형상의 비용 차이가 작다. W4096에서 상자 0.44, 반타원 0.50, 상자 8개 0.54, 질감 0.73 ms.
+> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ## E2. 손 환경의 계산 비용 (2026-12-11)
 
@@ -105,11 +98,7 @@ Python에서 substep마다 호출하면 모든 point contact 조건이 W = 1–4
 
 ### 읽기
 
-- continuous pad는 pad-void-pad와 비용이 같다(4096 환경에서 3% 빠름, 접촉 8% 적음).
-- pad-joint-pad는 1.6배 빠르고 접촉이 30% 적다. 이 동작에서 물체가 pad와 하우징 사이에서 접촉하는 방식이 다른
-  것으로 보이나, 접촉이 어디서 생기는지는 따로 세지 않았다.
-- 손 환경의 메모리(4096 환경에서 12 GB)는 세 손이 같다. 이 손을 hydroelastic으로 바꾸면 E1의 세계당 27 MB 이상이
-  더해지므로, 같은 GPU에서 4096 환경 학습은 할 수 없다.
+> 해석은 [SiT Study 1](../study1/study1.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ## E3. 시간 간격과 풀이 반복 수 (2026-12-11)
 
@@ -139,15 +128,7 @@ Track A·C의 핵심 결론이 시간 간격이나 풀이 반복 수에 좌우�
 
 ### 읽기
 
-- 반복 수(10–50)는 어떤 조건도 바꾸지 않았다. 풀이가 10회 안에 수렴한다.
-- 정지 깊이(구 4.54 mm, A6의 pad 관통과 뒤판 접촉, 6 mm pad의 뒤판 접촉 없음)는 시간 간격과 관계없다. 점 접촉의
-  깊이는 강성과 하중이 정하는 평형값이다.
-- 이음매 효과는 시간 간격에 일부 좌우된다. substep을 절반으로 줄이면 이음매 위 원통을 잃지 않고(대신 4 mm pad보다
-  깊은 5.11 mm), 가로지르기의 깊이 변동이 0.54에서 0.11 mm로 줄어든다. 이음매 옆 구는 모든 설정에서 잃는다.
-- hydroelastic은 substep 절반에서 깊이가 0.80에서 0.68 mm로 바뀌고, 2배에서는 상자 8개 장면이 물체를 잃는다.
-  hydroelastic의 분할 불변성(상자 하나 대 8개)은 기준과 절반 substep에서는 유지된다.
-- 따라서 Track A의 관통 결론과 두께 결론은 수치 설정과 관계없고, Track C의 이음매 효과 크기는 시간 간격에 따라
-  달라진다(있고 없음은 그대로).
+> 해석은 [SiT Study 0](../study0/study0.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ## 수치 실패 목록 (버리지 않고 기록)
 
