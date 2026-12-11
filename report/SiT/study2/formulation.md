@@ -66,9 +66,14 @@ in native MJWarp (§7).
 
 | | Newton 1.6.1 (training environment) | Newton 1.9 |
 |---|---|---|
-| MuJoCo-Warp point contact (MuJoCo-Warp collision) | **Primary** (MuJoCo-Warp 3.12) | Cross-validation (MuJoCo-Warp 4.1) |
+| MuJoCo-Warp point contact (MuJoCo-Warp collision, training contact model) | Training-engine check on representative conditions (MuJoCo-Warp 3.12) | **Primary** (MuJoCo-Warp 4.1) |
 | Newton point contact (Newton collision, MuJoCo-Warp solver) | not used | Collision-provider sensitivity |
 | Newton hydroelastic | excluded (wrong results in this environment) | **Primary reference** |
+
+The primary comparison P4.1 vs H4.1 runs in one version, one process and one scene, so a difference is a contact-model
+difference. P4.1 stands in for the training engine where the version check covers the condition; representative
+conditions of each experiment are repeated in MuJoCo-Warp 3.12 (2026-12-11 decision: the P–H comparison needs both
+models in one version, and hydroelastic runs only in Newton 1.9).
 
 Each pair answers one question:
 
