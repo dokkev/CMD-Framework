@@ -120,7 +120,7 @@ The CFL is an enabling mechanism, not a new contribution. Do not optimize a comp
 
 1. **Failure diagnosis.** Show how learned manipulation exposes contact-model and morphology failure modes, and explain representative cases with controlled contact mechanics.
 2. **Contact morphology design principles.** Determine how physical geometry, load path and collision representation affect point-contact fidelity and calibration generalization, including the trade-off with manipulation capability.
-3. **Hardware realization and validation.** Implement a mechanically feasible interface and demonstrate that at least one diagnosis-driven redesign improves physical fidelity and reduces invalid learned contacts and numerical contact failures at comparable useful manipulation capability and computational budget.
+3. **Realization and learning validation.** Verify mechanical feasibility and physical pad response in Studies 1–2, and demonstrate in simulation that at least one diagnosis-driven redesign reduces invalid learned contacts and numerical contact failures while preserving useful manipulation capability at comparable computational budget (Studies 3–4).
 
 The first contribution is not a claim of novelty in RL auditing or stress testing itself. The second is not a claim that flat pads or continuous skins are new. The third must be supported by actual redesign and validation, not simply a thicker pad crossing a different threshold.
 
@@ -134,7 +134,9 @@ The first contribution is not a claim of novelty in RL auditing or stress testin
 
 **Study 3 — Learning-driven contact reliability** ([plan](../report/SiT/study3/study3.md)): how much can we trust the designed contact under learned-policy exploration?
 
-**Study 4 — Physical realization and validation** ([plan](../report/SiT/study4/study4.md)): does the designed interface behave as intended in the real hand? Physical reference tests can inform earlier studies; actual policy transfer remains a reach goal.
+**Study 4 — Manipulation capability** ([plan](../report/SiT/study4/study4.md)): can we still manipulate effectively? Compare RL task performance, learning curves and held-out manipulation conditions under comparable training budgets, alongside contact reliability and computation. Study 3 addresses reliability and Study 4 addresses utility; they may share training and evaluation trajectories.
+
+Physical verification belongs to Study 1 (fabricated bridge, loading and ROM) and Study 2 (measured pad response and physical fidelity). Study 4 is simulation-based; hardware manipulation and actual policy transfer remain reach goals. Simulation success does not establish real-world manipulation.
 
 Studies 2–4 are short research plans, not formalized results or fixed protocols. Keep historical SiT 0–5 identifiers and track records for traceability; the current report numbering does not silently renumber the manuscript. The following priorities apply to the remaining research.
 
@@ -144,8 +146,8 @@ Studies 2–4 are short research plans, not formalized results or fixed protocol
 | P0 | Physical pad coupons: flat, shallow dome, directional crown, half-ellipse, rounded-flat. Fit on one sphere/load and test held-out indenters, loads and orientations. Include moment/rolling data where feasible. |
 | P0 | Demonstrate at least one mechanism-driven morphology intervention that improves fidelity beyond increasing allowable thickness; compare against calibrated baselines. |
 | P1 | Evaluate selected morphologies in the full hand with controlled/scripted loads, moving seams and relevant manipulation capability tests. |
-| P1 | Retrain a small number of point-contact task policies; audit independent seeds and held-out states. A limited adversarial stress-test pilot is optional supporting evidence. |
-| P1 | Complete the mechanical realization comparison and verified computational benchmark. |
+| P1 | Studies 3–4: retrain a small number of point-contact task policies; audit contact reliability, task performance and learning curves across independent seeds and held-out conditions at comparable budgets. Share trajectories where appropriate. A limited adversarial stress-test pilot is optional supporting evidence. |
+| P1 | Study 1: complete the mechanical realization comparison, bridge fabrication/loading/ROM verification and verified computational benchmark. |
 | Reach | Hardware manipulation and actual sim-to-real transfer; separate from coupon validation. |
 
 Do not pursue every experimental branch. The decisive result is a physically useful interface whose response is more faithfully represented by the inexpensive simulator, with a corresponding reduction in invalid learned contact and contact-induced numerical instability. If that result fails, revise the design hypothesis or narrow the claim.

@@ -14,3 +14,5 @@ Test whether the interfaces selected in Studies 1 and 2 remain physically admiss
 - Optionally, whether bounded adversarial RL discovers additional meaningful failure modes. Keep stress-test discoveries separate from task failure rates.
 
 Do not infer exploitation from penetration or performance differences alone.
+
+Study 3 emphasizes contact reliability; [Study 4](../study4/study4.md) emphasizes manipulation capability and learning performance. They may share trajectories and training runs. Keep numerical failures in the evaluation denominator and do not treat contact avoidance as reliability.

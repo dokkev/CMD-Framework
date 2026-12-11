@@ -1,15 +1,18 @@
-# Study 4: Physical realization and validation
+# Study 4: Manipulation capability
 
-**Status: Planned.** No hardware outcome is assumed.
+**Status: Planned.** Simulation-based RL evaluation; no physical manipulation or policy transfer outcome is assumed.
 
-**Question — Does the designed contact interface behave as intended in the real hand?**
+**Question — Can we still manipulate effectively?**
 
-Verify that the design principles from Studies 1–3 can be realized physically and that the inexpensive contact model captures the relevant measured response.
+Study 3 asks whether learned contacts are reliable. Study 4 asks whether the redesigned contact interface remains useful for dexterous manipulation. Avoiding contact or restricting motion is not a successful design.
 
 ## What we want to see
 
-- Fabricated contact interfaces and bridge that preserve the required motion, withstand relevant loads and remain useful for manipulation.
-- Measured force–deformation and, where feasible, dynamic and wrench responses of baseline and redesigned pads; test held-out conditions after limited calibration.
-- Whether the selected design reduces physical-model discrepancy without sacrificing useful mechanical capability.
+- Task performance and learning curves under comparable training budgets, ordinary task rewards and independent training seeds.
+- Useful manipulation across relevant tasks, object shapes and held-out conditions.
+- Whether the redesigned interface preserves or improves task performance while reducing physically invalid contacts and numerical failures; report ordinary task success alongside success satisfying the Study 3 validity criteria.
+- The trade-off between manipulation capability, contact reliability and computational cost.
 
-Physical coupons and bridge tests may begin earlier to inform Studies 1 and 2. Actual learned-policy sim-to-real transfer remains a reach goal, not a prerequisite or an established claim of Study 4.
+Studies 3 and 4 may share policy training and evaluation trajectories; they answer different questions. Task selection, baselines and detailed protocols remain open.
+
+Physical bridge fabrication and operation belong to Study 1; measured pad response and physical-reference validation belong to Study 2. Study 4 can be completed in simulation. Actual hardware manipulation and learned-policy sim-to-real transfer remain reach goals, not claims supported by simulation alone.
