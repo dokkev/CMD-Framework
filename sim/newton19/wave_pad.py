@@ -44,19 +44,19 @@ def intended_face(x, y):
     return RELIEF * np.maximum(0.0, np.sin(np.pi * (x + L / 2) / cx) * np.sin(np.pi * (y + W / 2) / cy)) - RELIEF
 
 
-def add(builder, cfg, hydro):
+def add(builder, cfg, hydro, body=-1):
     """Add the W pad to a Newton builder (static, body -1). ``cfg(kind, mesh=False)`` makes shape configs."""
     import newton, warp as wp
     from scipy.spatial import ConvexHull
     base_h = T - RELIEF
-    builder.add_shape_box(-1, xform=wp.transform((0, 0, -RELIEF - base_h / 2), wp.quat_identity()), hx=L / 2, hy=W / 2, hz=base_h / 2, cfg=cfg("pad"))
+    builder.add_shape_box(body, xform=wp.transform((0, 0, -RELIEF - base_h / 2), wp.quat_identity()), hx=L / 2, hy=W / 2, hz=base_h / 2, cfg=cfg("pad"))
     cs, _ = cells()
     for (x0, y0, cx, cy) in cs:
         p = crest_points(cx, cy) + np.array([x0, y0, 0.0])
         h = ConvexHull(p)
         m = newton.Mesh(p.astype(np.float32), h.simplices.astype(np.int32).ravel())
         if hydro: m.build_sdf(max_resolution=32, narrow_band_range=(-0.003, 0.003), margin=0.002)
-        builder.add_shape_convex_hull(-1, mesh=m, cfg=cfg("pad", mesh=True))
+        builder.add_shape_convex_hull(body, mesh=m, cfg=cfg("pad", mesh=True))
     return 1 + len(cs)
 
 

@@ -9,9 +9,12 @@ Categories: **Primary** feeds a cell of the 2 × 3 comparison directly; **Suppor
 
 ## 1. Existing records
 
+Note (2026-12-11): A5–A7 and the angle sweep used Newton collision, the scenes' own contact parameters and free object rotation with the sphere's inertia for every object. Their failure counts on curved sections may include rig instability (an unheld cube or small cylinder tipping or rolling); they are kept as Newton-collision evidence and are not used as failure evidence until rerun with the held indenter.
+
 | Record | Data / script | Provider | Morphologies | Category | Use in Study 2 | Status |
 |---|---|---|---|---|---|---|
 | A5 curvature sweep (14 sections, nominal and calibrated, 5 tests) | `data/newton19_curvature.json`, `sim/newton19/curvature.py` | N, H | C (half-ellipse 4), F (rounded flat 6), flat box, domes, crowns | Primary for E2.1–E2.2 (C, F) | nominal vs calibrated force–depth, held-out objects | reuse; read with A7's failure split; the off-centre column is invalid on curved sections |
+| Constrained indentation across implementations (held indenter, training contact model) | `data/study2_held_indent_{mjw312,mjw41,newton}.json`, `sim/newton19/held_indent.py`; training model dump `data/study2_training_mjw_model_V1CB.json` | MuJoCo-Warp 3.12 (training), 4.1, N | C, F, W, flat box | Primary for E2.1–E2.2 | object dependence per implementation | done 2026-12-11 |
 | A7 contact-level split (8 sections, stiffness × 0.5/1/2) | `data/newton19_contact_count.json`, `sim/newton19/contact_count.py`, `contact_count_table.py` | N, H | C, F, flat box, domes, crowns | Primary for E2.1–E2.2 (C, F); supporting for H2 | failure counts with denominators, conditional RMS, contact counts, stiffness sensitivity | reuse |
 | A6 tilted-cylinder rim (minimal scene of the RL failure) | `data/newton19_rim.json`, `sim/newton19/rim.py`; mining `data/failure_states_walk_*` | N, H | C, F, flat 4/6/8 mm, two-way dome | Primary for E2.4 centre; exploratory for the edge | through-pad at the centre is load × stiffness; thickness removes backing contact | edge (2 mm) lost the object in point contact under weak support: rerun with the lateral position held |
 | Load-angle sweep | `sim/newton19/angle_sweep.py` (`angle_sweep.json` when complete) | N, H | C, F, flat box (control) | Primary for E2.3 (C, F) | retention, sliding, momentum-balance force direction, per-substep measurands; free object, orientation held by inertia | running (2026-12-11); W to add |

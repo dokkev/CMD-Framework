@@ -35,7 +35,63 @@ All share the 40 × 19 mm envelope, 4 mm maximum thickness and the backing. Hydr
 comparison model, not physical ground truth; physical fidelity comes from coupons (formulation §8). Definitions,
 controls, calibration, the experimental suite (E2.1–E2.9) and the acceptance criteria are in the formulation.
 
-## 3. Consolidated evidence
+## 3. Matching the training engine and the first cross-implementation result (2026-12-11)
+
+### 3.0 What changed
+
+The standalone scenes of A5–A7 and the angle sweep differed from the training environment in three ways:
+
+1. **Collision detection.** They used Newton's CollisionPipeline (`use_mujoco_contacts=False`); training uses
+   MuJoCo-Warp's own collision (`use_mujoco_contacts=True`, the Isaac Lab default). The solver is MuJoCo-Warp in both.
+2. **Engine version.** Newton 1.9 ships MuJoCo-Warp 4.1.0; the training environment (Newton 1.6.1) ships 3.12.0.
+3. **Contact model and objects.** The scenes used kd = 2√(0.03 ke) (6 × lower than training), MuJoCo's default solimp,
+   condim 3, impratio 10, 1/960 s steps, geom gap 1 mm, 20 iterations, and the sphere's inertia formula for every
+   object. Training (`pad13_condim4_v1`, dumped from the running environment:
+   `data/study2_training_mjw_model_V1CB.json`): kd = 2/τ, solimp (0.95, 0.99, 1 mm), condim 4 with torsional friction
+   0.003 m on pads and object, impratio 1000, 1/240 s, gap 10 mm, 100 iterations, the objects' own inertia.
+
+The scenes now take `SIT_COLLISION=mujoco|newton`, `SIT_CONTACT_MODEL=train` and `SIT_SUBSTEPS`; the point-contact
+cells of the 2 × 3 matrix are run with the training engine (Isaac Lab's Python: Newton 1.6.1, MuJoCo-Warp 3.12), with
+MuJoCo-Warp 4.1 and Newton collision as representative cross-checks.
+
+**A false alarm on the way.** With free object rotation and tiny objects (cylinder R5 × 16 mm, 10 mm cube), MuJoCo-Warp
+collision lost the objects on most pads; the walk task's cylinder (R15 × 70 mm) and a held indenter did not. On the
+half-ellipse even a sphere rolls off when nothing holds it, which is physics. These were rig failures, not collision
+failures. **Consequence for A5–A7:** those scenes also left the object's rotation free with the sphere's inertia for
+every object, so part of their "tipped" and "fell through" counts on curved sections may be rig instability rather
+than contact generation; their failure counts are not used as evidence until rerun with the held indenter.
+
+### 3.0b Constrained indentation across three implementations
+
+Held indenter (lateral position guided, orientation held), training contact model, depth from the nominal face
+[mm] at 2 / 5 / 20 N, with contact counts (`sim/newton19/held_indent.py`; data `data/study2_held_indent_{mjw312,mjw41,newton}.json`).
+
+| Pad | Object | MuJoCo-Warp 3.12 (training) | MuJoCo-Warp 4.1 | Newton collision |
+|---|---|---|---|---|
+| F rounded flat | sphere | 0.42 / 0.60 / 0.98 (2) | same | same |
+| F | cylinder across / along | same as sphere (2) | same | 0.26 / 0.45 / 0.75 (4) |
+| F | 10 mm cube, 70 mm bar | same as sphere (2) | same | 0.15 / 0.29 / 0.59 (8) |
+| C half-ellipse | sphere, cylinders, cube, bar | all equal the sphere (2) | same | all equal the sphere (3–5) |
+| flat box | cylinders | same as sphere (2) | same | 0.26 / 0.45 / 0.75 (4) |
+| flat box | cube, bar | 0.14 / 0.29 / 0.59 (5) | same | 0.15 / 0.29 / 0.59 (8) |
+| W sine-wave | sphere / cylinder across / along / cube / bar | 0.65 / 0.43 / 0.26 / 0.18 / 0.12 at 2 N (27) | same within 0.002 | within 0.01 (27–35) |
+
+Contact counts include inactive contacts within the 10 mm gap (e.g. the backing).
+
+Readings:
+
+- **MuJoCo-Warp 3.12 and 4.1 agree to within 0.002 mm everywhere.** The version change does not matter here.
+- **In the training engine, a convex-hull pad (C or F) gives every object the same single-point response.** A sphere,
+  a cylinder, a cube and a 70 mm bar sink identically. The object-dependent response that A5/A7 credited to F exists
+  only under Newton collision, which makes line and face contacts on F's flat region (4 and 8 contacts).
+- **Primitive boxes keep face contact for boxes but not for cylinders** in MuJoCo-Warp; **W keeps an object-dependent
+  response in all three implementations** (27–35 contacts; sphere 0.65, cylinder 0.43–0.26, cube 0.18, bar 0.12 mm at
+  2 N).
+- So H1 (F generalizes a single calibration better than C) does **not** hold in the training engine for this test:
+  F and C are indistinguishable there. A morphology whose response is object-dependent in the training engine is W
+  (and the flat primitive box for box-shaped objects).
+
+## 4. Consolidated evidence (earlier, Newton collision)
 
 Provider for every result below: Newton collision + MuJoCo solver (point) or Newton hydroelastic, Newton 1.9
 standalone, unless marked native MJWarp. Categories follow the evidence inventory.
@@ -101,19 +157,20 @@ W has no standalone coupon yet.
   timestep ([E3](../experimental/numerical_benchmark.md)).
 - Point-contact depth scales with load and inversely with object mass (SiT Study 0 §3); not yet measured per morphology.
 
-## 4. Observations so far, qualified
+## 5. Observations so far, qualified
 
-- **H1 (calibratability):** under vertical loading at the pad centre, F generalizes one calibration across object
-  shapes with no failures and C does not. Not yet tested under directional loading, off-centre/edge contact, mass
-  changes or in native MJWarp.
+- **H1 (calibratability):** under Newton collision F separated objects and C did not; in the training engine
+  (MuJoCo-Warp collision, 3.12 and 4.1) both hull pads collapse every object to one point (§3.0b). H1 is not supported
+  in the training engine for static indentation.
 - **H2 (contact generation):** C's failures are geometric (stable across stiffness) and appear where a block or
   cylinder meets the crown along a line. Whether they come from Newton's hull narrowphase, the contact reduction or
   the solver is not established; native MJWarp is untested.
-- **H3 (multiplicity):** decomposition and caps change stiffness and motion; whether W adds useful contact information
-  is untested in the standalone scene.
+- **H3 (multiplicity):** W is the only morphology whose static response stays object-dependent in all three
+  implementations (§3.0b). Whether that is useful information or only added stiffness is the next question
+  (calibration against H-W, wrench, directional loading).
 - **H4 (trade-off):** the expected benefit of C, accommodating load from several directions, is what §3.3 tests.
 
-## 5. Limitations and alternative explanations
+## 6. Limitations and alternative explanations
 
 - All standalone results use Newton's collision pipeline; the training environment uses native MJWarp collision.
 - Hydroelastic is a model reference; it also drifts sideways under pure normal load (sphere 2.2 mm) and holds beyond
@@ -123,20 +180,21 @@ W has no standalone coupon yet.
 - Calibration is one stiffness on one condition; other parameters (damping, impedance) are untouched.
 - The flat box control and the morphologies share friction 1.3; a real TPU pad's friction depends on its texture.
 
-## 6. Design implications (provisional)
+## 7. Design implications (provisional)
 
-Under vertical loading, a broad flat region with rounded transitions admits a transferable sparse representation,
-and a full convex section does not. Whether that holds when objects push from different directions, at the pad's
+In the training engine a single convex-hull pad, flat-topped or not, represents every object by one point; only a
+surface made of several pieces (W) or a primitive box (for box-shaped objects) keeps an object-dependent response.
+Under Newton collision a flat region also separates objects. Whether that holds when objects push from different directions, at the pad's
 edge and at other masses, decides whether the B set's half-ellipse should change. No morphology is selected.
 
-## 7. Closure
+## 8. Closure
 
 The ordered list of remaining experiments is in [evidence_inventory.md §3](evidence_inventory.md): the W coupon and
 its static, object and directional tests first; then contact location with the lateral position held, mass,
 transient, rolling/sliding, torsion and cost for C, F, W; the native MJWarp cross-check; the Track B reanalysis; and
 the physical coupons.
 
-## 8. Stability criteria from controlled experiments
+## 9. Stability criteria from controlled experiments
 
 Numerical instability is judged first where the physical response is known, not in RL trajectories. Each experiment
 of formulation §4 states its expected response, measures the SiT Study 0 §9 quantities per physics substep,
