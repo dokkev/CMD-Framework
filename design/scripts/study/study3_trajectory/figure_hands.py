@@ -61,7 +61,7 @@ def designs(flexion: float, to: float):
 def draw_finger(ax, x, config, thickness: float, color: str, q_req: float) -> None:
     finger = decode(x, config.link_length_resolution_mm)
     joint = finger.joint
-    mount = float(x[12]) if len(x) > 12 else 3.0
+    mount, distal_mount = finger.pad_offsets_mm if len(x) > 12 else (3.0, 3.0)
     a, ap = np.array([joint.a.x_mm, joint.a.z_mm]), np.array([joint.ap.x_mm, joint.ap.z_mm])
     # proximal pad (fixed in this frame)
     p0, p1 = finger.proximal.start_mm, finger.proximal.end_mm
@@ -76,8 +76,9 @@ def draw_finger(ax, x, config, thickness: float, color: str, q_req: float) -> No
         n = np.array([d[1], -d[0]])  # palmar normal of the distal segment
         alpha = 0.35 + 0.65 * (i + 1) / len(qs)
         s0, s1 = finger.distal.start_mm, finger.distal.end_mm
-        corners = [b + s0 * d - mount * n, b + s1 * d - mount * n, b + s1 * d - (mount + thickness) * n,
-                   b + s0 * d - (mount + thickness) * n]
+        m = distal_mount
+        corners = [b + s0 * d + m * n, b + s1 * d + m * n, b + s1 * d + (m + thickness) * n,
+                   b + s0 * d + (m + thickness) * n]
         ax.fill(*np.array(corners).T, color=color, alpha=0.18 * alpha, lw=0)
         ax.plot([a[0], bp[0]], [a[1], bp[1]], color=color, lw=0.8, alpha=alpha)        # driver A-B'
         ax.plot([ap[0], b[0]], [ap[1], b[1]], color=color, lw=0.8, alpha=alpha, ls=":")  # coupler A'-B

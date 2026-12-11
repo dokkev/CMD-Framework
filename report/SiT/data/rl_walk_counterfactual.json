@@ -1,0 +1,74 @@
+[
+ {
+  "walked_mm": 405.15618896484375,
+  "rigid_gt1_steps": 0.08778503372229954,
+  "through_pad_steps": 0.05095814152660315,
+  "early": 0.03125,
+  "hand": "V1",
+  "contact": "12 ms (trained)"
+ },
+ {
+  "walked_mm": 344.1228942871094,
+  "rigid_gt1_steps": 0.11836204094897627,
+  "through_pad_steps": 0.0815729606759831,
+  "early": 0.40625,
+  "hand": "V1",
+  "contact": "6 ms (stiff)"
+ },
+ {
+  "walked_mm": 98.21099853515625,
+  "rigid_gt1_steps": 0.06584448160535117,
+  "through_pad_steps": 0.04222408026755853,
+  "early": 0.0,
+  "hand": "V1",
+  "contact": "24 ms (soft)"
+ },
+ {
+  "walked_mm": 511.3006896972656,
+  "rigid_gt1_steps": 0.5225493850167723,
+  "through_pad_steps": 0.547947393642511,
+  "early": 0.125,
+  "hand": "V1C",
+  "contact": "12 ms (trained)"
+ },
+ {
+  "walked_mm": 347.9656066894531,
+  "rigid_gt1_steps": 0.46841673502871206,
+  "through_pad_steps": 0.4931016481467671,
+  "early": 0.640625,
+  "hand": "V1C",
+  "contact": "6 ms (stiff)"
+ },
+ {
+  "walked_mm": 339.26446533203125,
+  "rigid_gt1_steps": 0.5500052692591422,
+  "through_pad_steps": 0.5970070608072505,
+  "early": 0.015625,
+  "hand": "V1C",
+  "contact": "24 ms (soft)"
+ },
+ {
+  "walked_mm": 149.23245239257812,
+  "rigid_gt1_steps": 0.0584764233693052,
+  "through_pad_steps": 0.08675774812609643,
+  "early": 0.03125,
+  "hand": "V1R",
+  "contact": "12 ms (trained)"
+ },
+ {
+  "walked_mm": 94.41554260253906,
+  "rigid_gt1_steps": 0.054957176226317156,
+  "through_pad_steps": 0.0345185569685959,
+  "early": 0.28125,
+  "hand": "V1R",
+  "contact": "6 ms (stiff)"
+ },
+ {
+  "walked_mm": 21.027999877929688,
+  "rigid_gt1_steps": 0.06866638795986622,
+  "through_pad_steps": 0.10263377926421405,
+  "early": 0.0,
+  "hand": "V1R",
+  "contact": "24 ms (soft)"
+ }
+]

@@ -304,8 +304,9 @@ def _static_constraints(finger: Finger, footprint: ServoFootprint, config: Linka
     spans = pad_spans(finger, packaging)
     proximal, distal = spans["proximal_pad"], spans["distal_pad"]
     if packaging.pads_off_pins:  # each pad clear of its own body's pin housings, wherever it ends
-        topology = (short(("proximal_pad", "a_pin"), ("proximal_pad", "ap_pin")),
-                    short(("distal_pad", "b_pin"), ("distal_pad", "bp_pin")))
+        topology = ((short(("proximal_pad", "a_pin"), ("proximal_pad", "ap_pin")),
+                     short(("distal_pad", "b_pin"), ("distal_pad", "bp_pin"))) if packaging.pad_own_pin_check
+                    else (0.0, 0.0))  # (off: each pad cut away around its own housings)
         icr_x = linkage_icr_x(finger)
         if config.proximal_pad_past_icr_max_mm is not None and icr_x is not None:  # not past the fold
             topology = (max(topology[0], finger.proximal.end_mm - icr_x - config.proximal_pad_past_icr_max_mm),

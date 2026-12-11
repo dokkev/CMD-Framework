@@ -32,8 +32,10 @@ goal:
     joint_axes: true
     contact_faces: true
 
-  # The contact pads (C): a block mount_offset_mm below its link line (O-A,
-  # B-C), height_mm thick; its length and ends are searched.
+  # The contact pads (C): a block height_mm thick flush on its link line (O-A,
+  # B-C; 2026-12-10, before a searched depth below it), cut away in hardware
+  # around its own body's pin housings (goal.collision.check.pads_and_own_pins);
+  # its length and outer end are searched.
   pads:
     extend_past_pivots: true      # A'' at or past A (+X), B'' at or past B (-X)
     # Pad extension e: A'' = A + r_A + e, B'' = B - r_B - e (r: the pivot's
@@ -44,12 +46,12 @@ goal:
     proximal:
       length_mm: [0, null]        # [least, most] (null most: the finger's). No least: the cylinder
                                   # coverage keeps the pads matched; the front shows what each length costs
-      mount_offset_mm: [0, 10]    # searched depth of the mounting surface
+      mount_offset_mm: [0, 0]     # flush on the link line (2026-12-10; was searched in [0, 10])
       height_mm: 4
       pivot_gap_max_mm: 15        # most |A''_x - A_x| extended (CAD 7.6; optional)
     distal:
       length_mm: [0, null]
-      mount_offset_mm: [0, 10]
+      mount_offset_mm: [0, 0]
       height_mm: 4
       pivot_gap_max_mm: 15        # most |B''_x - B_x| extended (CAD 7.4; optional)
 
@@ -89,6 +91,9 @@ goal:
       # The bar A-B' shares the PIP servo's layer (2026-12-06): it must clear
       # the servo body over [0, q_req], bowed (goal.loss) whichever way does.
       a_b_prime_bar_and_pip_servo: true
+      # Each pad is cut away in hardware around its own body's pin housings
+      # (2026-12-10): those pairs unchecked; the other body's pins still are.
+      pads_and_own_pins: false
 
   # The crossing bars A-B' and A'-B hide the faces they pass in front of
   # (2026-12-06): each 6 mm wide, an arc bowed up to 5 mm either way off its

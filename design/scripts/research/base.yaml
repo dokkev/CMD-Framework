@@ -9,7 +9,13 @@
 #     user: far easier to build; it costs about 0.01 of O's C_pad and 0.04-0.05
 #     of the redesigns' in the joint design's quick runs, accepted; before,
 #     searched in [0, 12], then with no cap);
-#   - every pivot's clearance diameter 6 mm (A' too; the study's is 10).
+#   - every pivot's clearance diameter 6 mm (A' too; the study's is 10);
+#   - each pad flush on its link line (mounting depth 0) and cut away in
+#     hardware around its own body's pin housings, so those pairs are not
+#     checked; the other body's pins still are (2026-12-10, user: the contact face's depth below the joint axes
+#     line is then the pad's thickness; before, each pad sat as deep as its
+#     own pin housings needed, 3 mm with these pivots). The pads stay checked
+#     against each other and the servos.
 #
 # The crossing bars' occlusion of the contact faces is counted, the bars
 # 6 mm wide and each an arc bowed off its chord up to 10 mm either way
@@ -42,30 +48,26 @@ goal:
     joint_axes: true
     contact_faces: false
 
-  # The contact pads: a block below its link line (O-A, B-C), its outer end
-  # searched, its inner end up to extension_mm past its own pin housing.
+  # The contact pads: a block on its link line (O-A, B-C), its outer end
+  # searched, its inner end extension_mm past its own pin housing.
   pads:
     on_links: false
     # A'' = A + r_A + e, B'' = B - r_B - e; 0: just over the housing (r: the
     # pivot's clearance radius below). A number: e held; [low, high]: e
     # searched within it ([low, null]: no cap); null: the ends searched freely.
     extension_mm: 0
-    # Each pad's mounting depth set, not searched: 0 when the pad does not
-    # reach its own joint hardware (case A), else the least depth that clears
-    # it, no deeper than that hardware reaches below the line on the pad's own
-    # body (case B: the CFL's pin housings and, for the proximal pad, its PIP
-    # servo; the 2R-DD's servo for its proximal pad; the RCJ's rollers and its
-    # servo for the proximal pad); deeper needs a spacer and is no design
-    # (case C, core.optimization.mounting). The two depths are independent.
-    mount_policy: shallowest_supported
+    # Each pad flush on its link line: its mounting depth held at 0
+    # (2026-12-10; before, shallowest_supported: the least depth clearing its
+    # own pin housings).
+    mount_policy: searched
     proximal:
       length_mm: [20, null]
-      mount_offset_mm: [0, 10]    # the most depth allowed
+      mount_offset_mm: [0, 0]
       height_mm: 5
       past_icr_max_mm: null
     distal:
       length_mm: [25, null]
-      mount_offset_mm: [0, 10]
+      mount_offset_mm: [0, 0]
       height_mm: 5
 
   # The finger's size: |OC| extended; no anatomical proportions (the segments
@@ -116,6 +118,7 @@ goal:
       mcp_servo_and_proximal_pad: true    # the proximal pad starts at the MCP servo's shaft disk
       a_pin_and_b_pin: false
       a_pin_and_mcp_servo: true           # A's housing off the MCP servo body (2026-11-20)
+      pads_and_own_pins: false            # each pad cut away around its own pin housings (2026-12-10)
 
   # The crossing bars A-B' and A'-B hide the faces they pass in front of.
   loss:

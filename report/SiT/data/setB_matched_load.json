@@ -1,0 +1,280 @@
+{
+ "runs": [
+  "cyl10",
+  "bar10",
+  "bar10edge",
+  "bar20",
+  "squeeze_bar10",
+  "squeeze_bar20",
+  "squeeze_cyl10",
+  "pinch_cyl15",
+  "pinch_cyl10",
+  "down10_cyl15",
+  "cyl15"
+ ],
+ "hands": {
+  "V1B": "pad-void-pad",
+  "V1RB": "pad-joint-pad",
+  "V1CB": "continuous pad"
+ },
+ "bins": {
+  "V1B": [
+   {
+    "bin_N": [
+     0.5,
+     2
+    ],
+    "steps": 11475,
+    "load_mean_N": 1.0449735829791296,
+    "rigid_share": 0.18546515915243825,
+    "steps_rigid_loaded": 0.2859259259259259,
+    "rigid_overlap_p95_mm": 0.5592278242111206,
+    "rigid_overlap_gt0.5": 0.06989106753812636,
+    "pad_overlap_p50_mm": 0.24331101775169373,
+    "pad_overlap_p95_mm": 1.3754756450653076
+   },
+   {
+    "bin_N": [
+     2,
+     5
+    ],
+    "steps": 9142,
+    "load_mean_N": 3.3107226061803776,
+    "rigid_share": 0.14581644317155393,
+    "steps_rigid_loaded": 0.26810325968059506,
+    "rigid_overlap_p95_mm": 0.7509841918945312,
+    "rigid_overlap_gt0.5": 0.08269525267993874,
+    "pad_overlap_p50_mm": 0.3642117381095886,
+    "pad_overlap_p95_mm": 1.5950243473052979
+   },
+   {
+    "bin_N": [
+     5,
+     10
+    ],
+    "steps": 11463,
+    "load_mean_N": 7.437865632565,
+    "rigid_share": 0.13248816744363734,
+    "steps_rigid_loaded": 0.28779551600802583,
+    "rigid_overlap_p95_mm": 0.5622990131378174,
+    "rigid_overlap_gt0.5": 0.07310477187472739,
+    "pad_overlap_p50_mm": 0.47808972001075745,
+    "pad_overlap_p95_mm": 1.471435546875
+   },
+   {
+    "bin_N": [
+     10,
+     20
+    ],
+    "steps": 17617,
+    "load_mean_N": 14.723961613342942,
+    "rigid_share": 0.045464100769629714,
+    "steps_rigid_loaded": 0.13384798773911563,
+    "rigid_overlap_p95_mm": 0.49595674872398376,
+    "rigid_overlap_gt0.5": 0.0485894306635636,
+    "pad_overlap_p50_mm": 0.5659487247467041,
+    "pad_overlap_p95_mm": 1.417155385017395
+   },
+   {
+    "bin_N": [
+     20,
+     50
+    ],
+    "steps": 9954,
+    "load_mean_N": 28.07036313069656,
+    "rigid_share": 0.03731007391540924,
+    "steps_rigid_loaded": 0.12186055856941932,
+    "rigid_overlap_p95_mm": 0.8612625598907471,
+    "rigid_overlap_gt0.5": 0.08599557966646575,
+    "pad_overlap_p50_mm": 0.687411904335022,
+    "pad_overlap_p95_mm": 1.8891639709472656
+   },
+   {
+    "bin_N": [
+     50,
+     1000
+    ],
+    "steps": 57870,
+    "load_mean_N": 178.91947507768282,
+    "rigid_share": 0.03229637553017334,
+    "steps_rigid_loaded": 0.20646276136167271,
+    "rigid_overlap_p95_mm": 0.8659961223602295,
+    "rigid_overlap_gt0.5": 0.2217902194574045,
+    "pad_overlap_p50_mm": 1.9436249732971191,
+    "pad_overlap_p95_mm": 3.2900848388671875
+   }
+  ],
+  "V1RB": [
+   {
+    "bin_N": [
+     0.5,
+     2
+    ],
+    "steps": 14486,
+    "load_mean_N": 0.7537035115372224,
+    "rigid_share": 0.3271168948302019,
+    "steps_rigid_loaded": 0.8576556675410741,
+    "rigid_overlap_p95_mm": 0.41428887844085693,
+    "rigid_overlap_gt0.5": 0.03803672511390308,
+    "pad_overlap_p50_mm": 0.1233510822057724,
+    "pad_overlap_p95_mm": 0.7213471531867981
+   },
+   {
+    "bin_N": [
+     2,
+     5
+    ],
+    "steps": 3234,
+    "load_mean_N": 3.340996699744357,
+    "rigid_share": 0.030683364262394857,
+    "steps_rigid_loaded": 0.19851576994434136,
+    "rigid_overlap_p95_mm": 0.3914966285228729,
+    "rigid_overlap_gt0.5": 0.016697588126159554,
+    "pad_overlap_p50_mm": 0.36198025941848755,
+    "pad_overlap_p95_mm": 0.9825798273086548
+   },
+   {
+    "bin_N": [
+     5,
+     10
+    ],
+    "steps": 4986,
+    "load_mean_N": 7.441952658052998,
+    "rigid_share": 0.007464766863595423,
+    "steps_rigid_loaded": 0.062174087444845566,
+    "rigid_overlap_p95_mm": 0.2549043595790863,
+    "rigid_overlap_gt0.5": 0.011432009626955475,
+    "pad_overlap_p50_mm": 0.47902458906173706,
+    "pad_overlap_p95_mm": 1.2559077739715576
+   },
+   {
+    "bin_N": [
+     10,
+     20
+    ],
+    "steps": 12695,
+    "load_mean_N": 14.063728600484255,
+    "rigid_share": 0.013997042402264412,
+    "steps_rigid_loaded": 0.1447026388341867,
+    "rigid_overlap_p95_mm": 0.23195722699165344,
+    "rigid_overlap_gt0.5": 0.0015754233950374162,
+    "pad_overlap_p50_mm": 0.5281029939651489,
+    "pad_overlap_p95_mm": 0.8943172097206116
+   },
+   {
+    "bin_N": [
+     20,
+     50
+    ],
+    "steps": 4287,
+    "load_mean_N": 29.007791450651812,
+    "rigid_share": 0.005784411406087549,
+    "steps_rigid_loaded": 0.05574994168416142,
+    "rigid_overlap_p95_mm": 0.21375766396522522,
+    "rigid_overlap_gt0.5": 0.003965477023559599,
+    "pad_overlap_p50_mm": 0.677316427230835,
+    "pad_overlap_p95_mm": 1.8037818670272827
+   },
+   {
+    "bin_N": [
+     50,
+     1000
+    ],
+    "steps": 30496,
+    "load_mean_N": 224.61793758255217,
+    "rigid_share": 0.011452293298777061,
+    "steps_rigid_loaded": 0.05643363064008394,
+    "rigid_overlap_p95_mm": 0.5368913412094116,
+    "rigid_overlap_gt0.5": 0.06459863588667367,
+    "pad_overlap_p50_mm": 2.0924246311187744,
+    "pad_overlap_p95_mm": 2.958987236022949
+   }
+  ],
+  "V1CB": [
+   {
+    "bin_N": [
+     0.5,
+     2
+    ],
+    "steps": 6517,
+    "load_mean_N": 0.9898358393858989,
+    "rigid_share": 0.0,
+    "steps_rigid_loaded": 0.0,
+    "rigid_overlap_p95_mm": 0.0,
+    "rigid_overlap_gt0.5": 0.0,
+    "pad_overlap_p50_mm": 0.2742232084274292,
+    "pad_overlap_p95_mm": 1.2450252771377563
+   },
+   {
+    "bin_N": [
+     2,
+     5
+    ],
+    "steps": 4411,
+    "load_mean_N": 3.4139435742484174,
+    "rigid_share": 0.0,
+    "steps_rigid_loaded": 0.0,
+    "rigid_overlap_p95_mm": 0.0,
+    "rigid_overlap_gt0.5": 0.0,
+    "pad_overlap_p50_mm": 0.36698272824287415,
+    "pad_overlap_p95_mm": 1.3413342237472534
+   },
+   {
+    "bin_N": [
+     5,
+     10
+    ],
+    "steps": 6054,
+    "load_mean_N": 7.351948170022253,
+    "rigid_share": 0.0,
+    "steps_rigid_loaded": 0.0,
+    "rigid_overlap_p95_mm": 0.0,
+    "rigid_overlap_gt0.5": 0.0,
+    "pad_overlap_p50_mm": 0.4711275100708008,
+    "pad_overlap_p95_mm": 1.2510149478912354
+   },
+   {
+    "bin_N": [
+     10,
+     20
+    ],
+    "steps": 9341,
+    "load_mean_N": 13.939602896113058,
+    "rigid_share": 0.0,
+    "steps_rigid_loaded": 0.0,
+    "rigid_overlap_p95_mm": 0.0,
+    "rigid_overlap_gt0.5": 0.0,
+    "pad_overlap_p50_mm": 0.5933659076690674,
+    "pad_overlap_p95_mm": 1.2003486156463623
+   },
+   {
+    "bin_N": [
+     20,
+     50
+    ],
+    "steps": 4679,
+    "load_mean_N": 29.00985511753592,
+    "rigid_share": 0.0,
+    "steps_rigid_loaded": 0.0,
+    "rigid_overlap_p95_mm": 0.0,
+    "rigid_overlap_gt0.5": 0.0,
+    "pad_overlap_p50_mm": 0.6658931374549866,
+    "pad_overlap_p95_mm": 1.3675345182418823
+   },
+   {
+    "bin_N": [
+     50,
+     1000
+    ],
+    "steps": 25831,
+    "load_mean_N": 136.94277411714054,
+    "rigid_share": 0.0,
+    "steps_rigid_loaded": 0.0,
+    "rigid_overlap_p95_mm": 0.0,
+    "rigid_overlap_gt0.5": 0.0,
+    "pad_overlap_p50_mm": 1.2800483703613281,
+    "pad_overlap_p95_mm": 1.7387278079986572
+   }
+  ]
+ }
+}

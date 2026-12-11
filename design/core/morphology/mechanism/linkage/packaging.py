@@ -118,6 +118,12 @@ class LinkagePackaging(Packaging):
     """``True``: the ``B`` pin envelope keeps the body clearance from the PIP
     servo body over the motion (the pin rule). ``False``: it may pass through
     it (2026-12-07)."""
+    pad_own_pin_check: bool = True
+    """``True``: each pad is kept off its own body's pin housings
+    (``pads_off_pins``). ``False``: a pad is cut away in hardware around its
+    own body's housings it overlaps (they move with it), so those pairs are
+    not checked (2026-12-10). The other body's pins, which move against the
+    pad, stay checked over the motion either way."""
     driver_link_servo_check: bool = False
     """``True``: the bar ``A-B'`` (its width and bow the goal's crossing bars')
     shares the PIP servo's layer and must clear its body over ``[0, q_req]``;
@@ -281,7 +287,7 @@ def layout(packaging: LinkagePackaging) -> Layout:
     if packaging.pip_servo_pad_check:
         keep_outs.append(KeepOut("pip_servo", "proximal_pad"))
     keep_outs = [keep for keep in keep_outs if not {keep.first, keep.second} & set(servo_parts)]
-    if packaging.pads_off_pins:
+    if packaging.pads_off_pins and packaging.pad_own_pin_check:
         keep_outs += [KeepOut("proximal_pad", "a_pin"), KeepOut("proximal_pad", "ap_pin"),
                       KeepOut("distal_pad", "b_pin"), KeepOut("distal_pad", "bp_pin")]
     return Layout(parts, JOINTS, tuple(keep_outs), frozenset(unchecked))

@@ -271,3 +271,17 @@ continuous pad 손에 pad-void-pad 정책 3.7%. 그 스텝에서 원통 축의 �
 
 2R-remote 손가락, MCP를 푼 동작, 손 자세 변경, 올바른 pad에서의 힘 방향 오차, FEM 또는 보정된 hydroelastic 기준 해,
 실물.
+
+## 11. 2026-12-10 밤에 추가된 데이터 (트랙별 문서에 표가 있음)
+
+| 데이터 | 트랙 | 문서 |
+|---|---|---|
+| `setB_matched_load.json` | A | `geometry.md` |
+| `articulation_bridge.json` | D | `mechanical_realizability.md` |
+| `newton19_decomposition.json` | C | `collision_representation.md` |
+| `newton19_texture.json`, `newton19_texture_calibration.json` | B | `texture.md` |
+| `rl_walk_checkpoints.json` | F | `learning.md` |
+| `newton19_curvature.json` | A (A5) | `geometry.md` |
+| `failure_states_walk_V1C_s20.json`, `failure_states_walk_V1_s20.json`, `newton19_rim.json` | A (A6) | `geometry.md` |
+| `newton19_dynamic_seams.json` | C (C2b) | `collision_representation.md` |
+
