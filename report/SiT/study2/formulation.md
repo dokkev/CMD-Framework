@@ -1,0 +1,177 @@
+# SiT Study 2 formulation — Contact morphology and representation
+
+2026-12-11. Formal protocol for [SiT Study 2](study2.md). It fixes the variables, controls, calibration, measurands
+and acceptance criteria before the remaining experiments; it does not pre-register numerical thresholds, which are
+set from the controlled experiments (§6) and frozen before the final SiT Study 3 comparison. Direction:
+[North Star](../../../paper-iros/north-star.md). Mechanics and measurands: [SiT Study 0](../study0/study0.md).
+
+## Research question
+
+How does contact morphology affect how faithfully and reliably physical contact can be represented by a
+computationally inexpensive contact model?
+
+The aim is not the most accurate contact model. It is the physical contact interfaces that inexpensive point
+contact represents faithfully and reliably, while they keep useful physical contact properties.
+
+## 1. Factors
+
+### Factor A — Contact morphology
+
+All three share the pad envelope (40 mm long, 19 mm wide), the maximum thickness 4 mm, the rigid backing and the
+mounting. What differs is the morphology itself (section, local thickness, surface area, number of features); these
+are documented, not equalized.
+
+| Code | Morphology | Implementation | Section across the width | Design hypothesis |
+|---|---|---|---|---|
+| C | Convex | B set, `PadProfile(ellipse_mm=4, across_width=True)` | full half-ellipse, 4 mm at the centre to 0 at the edges, no flat; extruded along the length | contact from diverse directions is accommodated |
+| F | Rounded flat | `PadProfile(ellipse_mm=6, across_width=True)` | min(4 mm, 6 mm·√(1−(y/9.5 mm)²)): flat over the central 74.5% of the width (14.2 mm), elliptical shoulders to 0 at the edges | a broad flat region with rounded transitions gives reliable, transferable sparse contact |
+| W | Sine-wave | V1W, `make_v1_hand.wave` (λ 8 mm, amplitude 0.4 mm) with the crest profile of `finger_walk/env_cfg.py` | flat base at trough level (3.2 mm) and a checkerboard of 0.8 mm crest domes on cells of at most 4 × 4 mm fitted to the pad (crest tops at 4 mm) | distributed features give several spatially separated contacts |
+
+Collision representation, recorded with every result:
+
+| Code | Point contact | Hydroelastic |
+|---|---|---|
+| C | one convex hull (`contact_interface.pad_mesh`) | same hull with an SDF (64, narrow band ±6 mm) |
+| F | one convex hull | same hull with an SDF |
+| W | base box + one convex dome hull per crest (exists only in the full hand; a standalone coupon is to be built from the same generator) | the same pieces, one SDF each |
+
+C and F are single convex pieces; W is a decomposition by necessity (the troughs cannot be hollow in a convex
+collider). Numerical effects of W's decomposition are separated from its physical morphology using C2/C2b (split
+flat boxes) as the reference for decomposition alone.
+
+### Factor B — Contact model
+
+- **Point contact (P):** Newton CollisionPipeline + SolverMuJoCo (`use_mujoco_contacts=False`), MuJoCo Newton solver,
+  elliptic cone. The model intended for RL training.
+- **Hydroelastic (H):** Newton HydroelasticSDF, pad kh 1e9 Pa/m, object and backing 1e11 Pa/m. A distributed-contact
+  comparison model, **not physical ground truth**.
+
+### Matrix
+
+| Contact model | C | F | W |
+|---|---|---|---|
+| Point | P-C | P-F | P-W |
+| Hydroelastic | H-C | H-F | H-W |
+
+A flat box pad is kept as a control where earlier data use it (A5/A7, angle sweep), not as a fourth morphology.
+
+### Collision provider
+
+Every result names its provider: native MJWarp collision (the training environment, Isaac Lab / Newton 1.6.1),
+Newton collision with the MuJoCo solver (the standalone scenes, Newton 1.9), or Newton hydroelastic generation.
+Newton-specific collision behaviour is not generalized to native MJWarp; representative failures are cross-checked
+in native MJWarp (§7).
+
+## 2. Controls
+
+Matched across the six configurations: pad envelope and maximum thickness; backing geometry and mounting; object
+geometry, mass (30 g) and inertia; friction (pad 1.3, others 0.5; MuJoCo resolves the pair as the maximum, 1.3);
+external loads, load directions and commanded motions; initial and boundary conditions; dt 1/240 s with 4
+substeps; observation per physics substep; hardware (RTX 4070 Ti SUPER 16 GB).
+
+Loads are external forces on a fixed-mass object, not object weight (point-contact depth scales with 1/mass, SiT
+Study 0 §3), except in the mass experiment.
+
+Fixtures:
+
+- **Constrained indentation:** the indenter's lateral position is held (stiff guide), its normal translation is
+  free. Answers: force–deformation and calibration.
+- **Free-object retention:** no lateral guide; the object's orientation is held by a large rotational inertia
+  (so the solver itself treats rotation as blocked; resetting it after each step discards the friction impulse);
+  translation is free and only contact resists the tangential load. Answers: retention, sliding, force direction.
+  A guide spring must never carry the applied tangential load.
+
+## 3. Calibration
+
+- **Nominal:** the training contact parameters (ke 6.9e3 effective, no morphology-specific change).
+- **Calibrated:** one stiffness per configuration, fitted on the reference condition sphere R10, centre, 5 N, to the
+  same morphology's hydroelastic depth (5 iterations), then frozen. W is calibrated against H-W, not the smooth
+  pad's hydroelastic.
+- **Held out:** loads 1–20 N, cylinder (across, along), block, off-centre and edge locations, load angles, masses.
+- **Sensitivity:** the calibrated stiffness × 0.5 and × 2; and the timestep (× 0.5, × 2) where a dynamic result is
+  claimed. A failure present across this range is not a calibration problem.
+- No tuning per object, load, direction or location.
+
+## 4. Experimental suite
+
+Representative conditions, not a full Cartesian product. E2.1–E2.8 are the primary suite; E2.7b–E2.8c are the remaining stability-criteria experiments (SiT Study 0 §9), run once the primary suite shows which morphologies need them.
+
+| Experiment | Variables | Fixture | Primary observations |
+|---|---|---|---|
+| E2.1 Static indentation | 1, 2, 5, 10, 20 N | constrained | force–deformation, equilibrium |
+| E2.2 Object geometry | sphere R10, cylinder R5 across/along, 10 mm block | constrained | calibration generalization, contact representation |
+| E2.3 Directional loading | 0, 15, 30, 45, 60° across the width and along the length; 5, 20 N | free | retention, sliding, force direction, wrench |
+| E2.4 Contact location | centre, 6 mm off-centre, 2 mm from the edge | constrained (lateral position held) | contact generation, local thickness |
+| E2.5 Mass | 10, 30, 100 g at matched external load | constrained | mass-dependent numerical compliance |
+| E2.6 Transient | step load; approach at 0.1, 0.3 m/s | constrained | overshoot, settling, instability |
+| E2.7 Rolling and sliding | constant-velocity drag and roll across and along | free normal, driven tangential | continuity, chatter, force fluctuation |
+| E2.8 Torsion | torque ramp about the normal | constrained | resistance moment, contact wrench |
+| E2.7b Seam traversal | W's crest boundaries and split colliders (C2/C2b reference) | free normal, driven tangential | contact loss, artificial force spikes |
+| E2.8b Opposing contacts | the object squeezed between two pads of the same morphology | constrained | multi-contact instability |
+| E2.8c Moving articulation | contact across a pad whose collider moves (bridge/pad seam, C5) | driven joint | stability of a moving contact interface |
+| E2.9 Computation | 1, 128, 1024, 4096 worlds, CUDA graph | — | step time, throughput, memory, contacts, buffer use |
+
+## 5. Measurands
+
+### R1 — Fidelity and calibration generalization
+
+Force–deformation; held-out error after calibration; resultant contact force and wrench (from the object's
+momentum balance, F_c = m dv/dt − F_applied − m g, exact in window means); contact location and force-weighted
+normal; sensitivity to object, mass, load, location. Model-to-model agreement (P vs H) is reported separately from
+physical accuracy (coupons, §8).
+
+Conditional errors (RMS over valid comparisons) are always reported with their failure counts and denominators;
+failures are never silently excluded.
+
+### R2 — Reliability and numerical stability
+
+The measurands of SiT Study 0 §9, per physics substep: contact generation failure (no contact while loaded; object
+passing the pad or the backing), excessive penetration (pad overlap over local thickness, backing contact), force
+fluctuation in settled loading, contact chatter, unintended contact loss, force and velocity spikes, divergence.
+
+Outcome classes per run: held, left the pad (slid off), fell through, diverged (non-finite), tipped.
+
+A contact count change, a force spike or object motion is not a failure by itself. Each experiment first states
+its physically expected response (e.g. a flat face holds an object for tan θ < 1.3, θ < 52°); a deviation is
+called a numerical artifact only when it is absent from the physical reference, changes with timestep or solver
+settings at fixed physics, or contradicts the expected response.
+
+### R3 — Computation
+
+Physics-step time and throughput (CUDA graph), GPU memory, active contacts and constraint rows, buffer utilization
+and overflow, the largest tested parallelization. A configuration that gains throughput by dropping contacts is
+not an improvement (E1: shrunken hydroelastic buffers drop contacts silently). Isolated-scene throughput is not RL
+training throughput.
+
+## 6. Analysis: morphology × contact model
+
+- Does morphology change P more than H (interaction)?
+- Which morphologies admit transferable point-contact calibration?
+- Do failures persist across the calibration and timestep sensitivity range?
+- Does contact multiplicity (W) add useful information (wrench, retention, force direction) or only stiffness and
+  cost?
+- Do numerical gains cost physical contact utility (e.g. retention under directional load)?
+
+The P–H discrepancy is analysed per morphology; contact-level records (location, normal, force, penetration,
+active constraints) explain differences, not aggregates alone.
+
+## 7. Hypotheses and acceptance
+
+| Hypothesis | Supported if | Rejected if |
+|---|---|---|
+| H1 Morphology-dependent calibratability: F generalizes a single calibration better than C | F's held-out error and failure count stay below C's across objects, load angle, location and mass, in both providers | the advantage disappears under directional loading, off-centre/edge contact or mass changes, or in native MJWarp |
+| H2 Geometry-dependent contact generation | C's failures reproduce with substep logging, persist across the stiffness and timestep range, and are traced to collision detection, resolution or their interaction | they vanish with a provider change or a solver setting at fixed physics (then they are implementation issues, not design principles) |
+| H3 Multiplicity is useful | W improves retention, force direction or wrench over F beyond what the same constraint count gives a split flat pad (C2/C2b) | W only stiffens the response and raises cost (Track B pattern) |
+| H4 Utility vs compatibility trade-off | C retains objects better under directional load while F is easier to represent, or W adds information at measurable cost | no morphology shows a utility advantage the others lack |
+
+The thresholds that classify numerical artifacts are fixed from E2.1–E2.8 and frozen before SiT Study 3.
+
+## 8. Physical validation
+
+Coupons of C, F and W (TPU, same envelope and backing): normal force–deformation; directional loading; contact
+location; wrench or dynamic response where feasible. Fit point contact on one condition, test held-out conditions
+against the coupon. Physical-fidelity claims are made only for morphologies with a coupon reference. The scope
+follows the final claims; not every simulated condition is measured.
+
+Out of scope: VBD or other solvers in the primary matrix; RL training; full-hand manipulation; sim-to-real policy
+transfer.

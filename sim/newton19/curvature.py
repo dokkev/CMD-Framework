@@ -54,7 +54,9 @@ def pad_mesh(profile):
     pts[:, 2] -= pts[:, 2].max()
     h = ConvexHull(pts); return newton.Mesh(pts.astype(np.float32), h.simplices.astype(np.int32).ravel())
 
-def scene(profile, obj, mode, ke, yaw, y_off):
+def scene(profile, obj, mode, ke, yaw, y_off, inertia=None):
+    """``inertia``: override the object's rotational inertia [kg m^2] (a large value holds its orientation, as an
+    indenter guided on a load frame)."""
     hydro = mode == "hydro"
     b = newton.ModelBuilder(gravity=(0.0, 0.0, -9.81))
     def cfg(kind, mesh=False):
@@ -76,7 +78,7 @@ def scene(profile, obj, mode, ke, yaw, y_off):
     if obj == "sphere": b.add_shape_sphere(body, radius=R, cfg=oc)
     elif obj == "cylinder": b.add_shape_cylinder(body, xform=wp.transform((0, 0, 0), wp.quat_from_axis_angle(wp.vec3(1, 0, 0), np.pi / 2)), radius=R, half_height=8 * MM, cfg=oc)
     else: b.add_shape_box(body, hx=R, hy=R, hz=R, cfg=oc)
-    m_ = 0.030; I = 0.4 * m_ * R * R
+    m_ = 0.030; I = 0.4 * m_ * R * R if inertia is None else inertia
     b.body_mass[body] = m_; b.body_inv_mass[body] = 1 / m_; b.body_inertia[body] = wp.mat33(I, 0, 0, 0, I, 0, 0, 0, I); b.body_inv_inertia[body] = wp.mat33(1 / I, 0, 0, 0, 1 / I, 0, 0, 0, 1 / I)
     model = b.finalize()
     pipe = newton.CollisionPipeline(model, **(dict(sdf_hydroelastic_config=HydroelasticSDF.Config()) if hydro else {}))
