@@ -46,3 +46,5 @@
   - SiT 4 covers fabrication and operation plus the measured pad compression. The pads are fabricated anyway.
   - SiT 5 is sim-to-real transfer, as a reach goal.
   - Without SiT 5, the paper claims simulation fidelity and realizability, not transfer.
+
+- **2026-12-11 — Study 1 promoted (user).** Continuous contact coverage and load paths (formerly Part I) is a formal study in `study1/`. Core scripted simulation, load-conditioned and controlled-load results, hand computational cost and mechanical bridge analysis are consolidated. Original experimental records and shared data remain intact. Mechanical closure is still pending; this is not a claim of completed physical validation or RL fidelity. Contact representation and learning-driven validation remain exploratory. Historical SiT 0–5 names remain traceable; manuscript and SSoT are unchanged.

@@ -1,5 +1,7 @@
 # Track E — 수치 충실도, 강건성, 계산 비용 (2026-12-10, 2026-12-11 갱신)
 
+> E2의 full-hand surface cost 결과는 [Study 1](../study1/study1.md#5-computational-cost)로 승격했다. 나머지 E 결과와 원본 측정 기록은 유지한다.
+
 ## 지금 있는 것
 
 | 항목 | 상태 | 위치 |

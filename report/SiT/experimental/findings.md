@@ -1,5 +1,7 @@
 # Stay in Touch: 실험 데이터 (2026-12-10)
 
+> §1–7의 coverage/load-path 관련 결과는 [Study 1](../study1/study1.md)로 승격했다. 이 파일은 원본 측정 표이며 §8–9 등의 후속 탐색 결과도 보존한다.
+
 측정값만 모은다. 해석과 방향은 `paper-iros/north-star.md`, 실험별 기록은
 `docs/experimental/stay_in_touch/phase1_contact_benchmark.md` §23–§35에 있다. 각 표의 원본은 `report/SiT/data/`의
 해당 JSON이고, 표는 그 파일에서 생성했다.
