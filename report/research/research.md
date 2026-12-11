@@ -7,11 +7,11 @@
 | 항목 | 값 |
 |---|---|
 | 메커니즘 | CFL, q_req 120°, PIP servo tilt [0, 45]° (`hardware/cfl_hw.yaml`) |
-| pivot 지름 | 6 mm (A, A′, B, B′) |
+| pivot 지름 | **8 mm (A, A′, B, B′), prototype과 같다(2026-12-11, 사용자).** §3–6은 6 mm |
 | pad extension e | **0**: A″ = A + r_A, B″ = B − r_B. 실물 제작이 훨씬 쉬워서 정했다(사용자) |
 | pad 장착 | **링크 선에 붙인다(장착 깊이 0, 2026-12-10, 사용자).** contact face의 깊이가 곧 pad 두께다. pad가 자기 body의 pin housing과 겹치는 부분은 하드웨어에서 파내므로 그 쌍은 검사하지 않는다. 상대 body의 pin은 굽히는 동안 검사한다. 이전(아래 결과 전부)에는 자기 pin housing을 피하는 가장 얕은 깊이(6 mm pivot이면 3 mm)에 달았다 |
-| crossing bar | 폭 6 mm, 양쪽으로 최대 10 mm 휨, 가림이 가장 적은 휨 |
-| 충돌 | linkage(A, B, B′ pin, A′ 축, bar A–B′)와 PIP servo는 검사하지 않는다(사용자). pad와 PIP servo, MCP servo, pad끼리는 검사한다. pad와 자기 body의 pin housing은 2026-12-10부터 검사하지 않는다(상대 body의 pin은 검사) |
+| crossing bar | 폭 6 mm, 가림이 가장 적은 휨. 2026-12-11부터 양쪽으로 최대 6 mm(prototype pad8_bow6과 같다). §3–6은 10 mm |
+| 충돌 | **2026-12-11부터 prototype과 같이** A, B, B′ pin housing과 bar A–B′을 PIP servo body와 검사하고, A와 B끼리도 검사한다(사용자). §3–6에서는 linkage와 PIP servo를 검사하지 않았다. pad와 PIP servo, MCP servo, pad끼리는 검사한다. pad와 자기 body의 pin housing은 2026-12-10부터 검사하지 않는다(상대 body의 pin은 검사) |
 | 손 | O(pad 3 mm)와 두께 5, 7, 9 mm마다 CoDe와 Skeleton 재설계, 모두 7개 |
 | L_f | **모든 손 85–100 mm** (O 포함, 사용자). 이전에는 O 90 mm, 재설계 85–95 mm |
 | 재설계의 pivot 높이 | A, B를 링크선 밖으로 둘 수 있다(`redesign.FREE_HEIGHTS`) |
@@ -161,7 +161,54 @@ uv run python research_e.py --out logs/research_e_pullout.json
 uv run python research_tasks.py --out logs/research_tasks.json
 ```
 
-## 7. 재현
+## 7. Prototype 설정에서 O 5 mm 대 10 mm (2026-12-11)
+
+설정을 prototype에 맞췄다: pivot 8 mm, linkage와 PIP servo 충돌 검사, bar 휨 6 mm 이하(§1). pad는 링크 선에 붙이고 e = 0이다. 손은 O(pad 5 mm)와 두께 10 mm의 CoDe, Skeleton 세 개다(`hardware/joint_5v10.yaml`). 목표는 §2와 같다: CoDe는 max(Δprox, Δbase), Skeleton은 Δskel을 0.1 mm 단위로 줄이고, coverage는 그 다음이다. 모든 손이 L_f 85–100 mm, q_req 120°이다.
+
+먼저 O 5 mm에 10, 15 mm 재설계로 시도했다(`joint_5_10_15.yaml`, refine3까지 수렴). 15 mm 손은 coverage가 0.34–0.41에 그치고 distal 마디가 블록처럼 되어 쓸 수 없다고 판단해 뺐다(사용자). 그 런은 §1의 이전 pin 설정이다.
+
+**런.** 무작위 시작으로는 quick(200 × 300)에서 실현 가능한 설계가 나오지 않았다. 그래서 손마다 따로 quick을 돌려(`cfl_hw_pins8_h5`, `_h10`) 세 손 조합을 출발점으로 넣었다(`joint_5v10/starts/front.csv`).
+
+| 단계 | 설정 | seed | 시간 | front |
+|---|---|---|---|---|
+| search | 300 × 1000, 출발점 + quick front | 0–2 | seed당 12–13분 | 112 |
+| refine | 300 × 1500, search front에서 시작 | 0–2 | 17, 124, 68분 (seed 0, 1, 2) | 126 |
+
+`design/output/research/hardware/joint_5v10/{search,refine}/front.csv`. seed별 최솟값:
+
+| 단계 | seed | max C_O | min CoDe 점수 | min Skeleton 점수 | min Δ CoDe 10 (mm) | min Δskel Skeleton 10 (mm) |
+|---|---|---|---|---|---|---|
+| search | 0 | 0.711 | 25.337 | 0.304 | 2.646 | 0.141 |
+| search | 1 | 0.709 | 25.334 | 0.305 | 2.646 | 0.147 |
+| search | 2 | 0.709 | 25.337 | 0.303 | 2.648 | 0.145 |
+| refine | 0 | 0.719 | 25.325 | 0.298 | 2.640 | 0.147 |
+| refine | 1 | 0.719 | 25.330 | 0.300 | 2.645 | 0.143 |
+| refine | 2 | 0.722 | 25.328 | 0.302 | 2.638 | 0.149 |
+
+세 seed의 차이는 CoDe 점수 0.005, Skeleton 점수 0.004이고, search에서 refine으로 0.01 이하로 줄었다. 수렴했다고 본다.
+
+**최고 설계** (refine, seed 0, 재평가에서도 실현 가능):
+
+| 설계 | 손 | C̄_pad | MA_wc | q_max | L_f (mm) | Δprox (mm) | Δskel (mm) |
+|---|---|---|---|---|---|---|---|
+| CoDe 최고 | O 5 | 0.700 | 0.41 | 178° | 97.7 | — | — |
+| | CoDe 10 | 0.651 | 0.46 | 177° | 98.5 | 2.61 | 6.27 |
+| | Skeleton 10 | 0.647 | 0.42 | 120° | 97.7 | 8.66 | 0.61 |
+| Skeleton 최고 | O 5 | 0.716 | 0.40 | 179° | 97.1 | — | — |
+| | CoDe 10 | 0.616 | 0.47 | 177° | 98.4 | 2.80 | 6.14 |
+| | Skeleton 10 | 0.687 | 0.43 | 120° | 97.2 | 8.51 | 0.15 |
+
+- **고정축 하한과의 비교.** 축을 그대로 두고 두께만 δ 바꾸면 접촉 경로는 120°에서 적어도 2·sin(60°)·δ = 8.7 mm(δ = 5 mm) 움직인다. Skeleton 10은 8.5–8.7 mm로 이 하한에 있다. CoDe 10은 2.6 mm로 하한의 30%다. 대신 fingertip 경로는 6.3 mm 바뀐다.
+- **Coverage.** 5/10/15 런의 O(C̄ 0.55)보다 높다(0.70–0.72). 15 mm 손과 O를 공유하지 않게 된 것이 주된 차이다. 이 해석은 두 런의 O를 직접 비교해 확인하지 않았다.
+- **MA.** 모든 손에 MA_wc ≥ 0.4 제약을 둔다(`base.yaml`, §5와 같다).
+
+CoDe 최고 설계의 세 손 (`visualize.finger`):
+
+![O 5](figures/joint_5v10_refine_bestcode_o_2026-12-11.png)
+![CoDe 10](figures/joint_5v10_refine_bestcode_code_10_2026-12-11.png)
+![Skeleton 10](figures/joint_5v10_refine_bestcode_skeleton_10_2026-12-11.png)
+
+## 8. 재현
 
 ```
 cd design
@@ -169,6 +216,8 @@ python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml -
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset convergence
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset ma_quick --workers 6
 python scripts/research/hardware/joint.py scripts/research/hardware/joint.yaml --preset ma_convergence --workers 6
+python scripts/research/hardware/joint.py scripts/research/hardware/joint_5v10.yaml --preset search
+python scripts/research/hardware/joint.py scripts/research/hardware/joint_5v10.yaml --preset refine
 ```
 
 코드: `fb2e5d1`(목표). 수렴 런의 출발점 옵션은 그 다음 커밋이다.
