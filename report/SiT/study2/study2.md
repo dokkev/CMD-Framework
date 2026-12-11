@@ -116,6 +116,18 @@ object dependence without changing the contact model or its cost class. **Limits
 fidelity (coupons pending); static indentation only; object dependence is not yet shown to change grasping, pushing
 or rolling; the flat box at doubled stiffness drives the cube and bar past the pad (to be examined).
 
+### 3.2 Does a pressed object stay put when pushed sideways? (directional loading, sparse)
+
+**Finding.** In the training engine every pad behaves as friction predicts: at 0° and 30° from the normal the
+object stays (it creeps 0.14–0.16 mm while the load builds), at 60° it slides off, on C, F and W alike and for a
+ball, a cylinder and a cube. At this sparse resolution the pad's shape does not change whether a sideways-pushed
+object is held. The convex pad's expected advantage under multidirectional load did not appear. The hydroelastic
+reference is the less physical one here: it holds a cube on C and a ball on F at 60°, beyond the friction cone
+(tan 60° = 1.73 > 1.3), and lets the others go.
+
+Raw table: [experimental/study2_controlled.md S2-3](../experimental/study2_controlled.md). **Open:** the angles near
+the friction limit (45–55°) are where a shape effect would show; this pass had none there.
+
 ## 4. Consolidated evidence (earlier, Newton collision)
 
 Provider for every result below: Newton collision + MuJoCo solver (point) or Newton hydroelastic, Newton 1.9

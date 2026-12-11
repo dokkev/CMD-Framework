@@ -123,3 +123,21 @@ RMS of P − H [mm] over the three loads (valid pairs; 15 per row):
 
 Note: flat box, calibrated × 2, cube and bar reach about 5 mm at 20 N (beyond the 4 mm pad); not yet examined.
 
+
+## S2-3. Directional loading, free object, training model (2026-12-11)
+
+`angle_sweep.py` with `SIT_COLLISION=mujoco SIT_CONTACT_MODEL=train SIT_SUBSTEPS=1 SWEEP_PLANES=width SWEEP_LOADS=5 SWEEP_ANGLES=0,30,60`; data `study2_angle_train_mjw41.json` (MuJoCo-Warp 4.1). Load tilted θ from the pad normal across the width, ramped to 5 N over 60 steps, held 240 steps (1/240 s; point 1 substep, hydroelastic 4); no lateral guide; orientation held by rotational inertia 10 kg·m²; point at the training stiffness (no calibration). Expected (pad friction 1.3): hold for θ < 52°, slide beyond.
+
+Cell: outcome, sliding distance [mm], contact retention, median contacts; for runs that left the pad before the hold, the load reached when they did.
+
+| Pad | Object | point 0° | H 0° | point 30° | H 30° | point 60° | H 60° |
+|---|---|---|---|---|---|---|---|
+| C half-ellipse | sphere | held, 0.00, 1.00, 2 | held, 0.00, 1.00, 28 | held, 0.16, 1.00, 2 | held, 0.13, 1.00, 27 | left pad at 3.2 N | left pad, 72.43, 0.95, 26 |
+| C half-ellipse | cylinder | held, 0.01, 1.00, 2 | held, 0.01, 1.00, 52 | held, 0.15, 1.00, 2 | held, 0.09, 1.00, 53 | left pad at 3.0 N | left pad, 71.46, 0.84, 42 |
+| C half-ellipse | block | held, 0.00, 1.00, 2 | held, 0.00, 1.00, 50 | held, 0.15, 1.00, 2 | held, 0.09, 1.00, 51 | left pad at 3.8 N | held, 2.11, 1.00, 40 |
+| F rounded flat | sphere | held, 0.00, 1.00, 2 | held, 0.00, 1.00, 37 | held, 0.16, 1.00, 2 | held, 0.13, 1.00, 36 | left pad at 3.8 N | held, 0.32, 1.00, 32 |
+| F rounded flat | cylinder | held, 0.00, 1.00, 2 | held, 0.01, 1.00, 51 | held, 0.15, 1.00, 2 | held, 0.09, 1.00, 52 | left pad at 3.8 N | left pad, 60.96, 0.90, 43 |
+| F rounded flat | block | held, 0.00, 1.00, 2 | held, 0.01, 1.00, 47 | held, 0.14, 1.00, 2 | held, 0.10, 1.00, 46 | left pad at 3.9 N | left pad, 69.69, 0.90, 24 |
+| W sine-wave | sphere | held, 0.02, 1.00, 27 | held, 0.15, 1.00, 253 | held, 0.16, 1.00, 27 | held, 0.18, 1.00, 242 | left pad, 67.93, 0.96, 27 | left pad at 3.5 N |
+| W sine-wave | cylinder | held, 0.00, 1.00, 27 | held, 0.01, 1.00, 264 | held, 0.15, 1.00, 27 | held, 0.42, 1.00, 269 | left pad at 4.0 N | left pad at 4.4 N |
+| W sine-wave | block | held, 0.01, 1.00, 27 | held, 0.00, 1.00, 156 | held, 0.14, 1.00, 27 | held, 0.09, 1.00, 153 | left pad, 70.01, 0.83, 14 | left pad, 76.47, 0.89, 123 |
