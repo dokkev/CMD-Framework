@@ -1,0 +1,962 @@
+{
+ "flat (box)|point|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.270864224509491,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.3177160561273727,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.237626740179097,
+  "tilt_end_deg": 2.010971776788154,
+  "contacts": 1
+ },
+ "flat (box)|point|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 419348.77062085405,
+  "local_thickness_mm": 4.0,
+  "ratio": 104837.19265521351,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.5000563263959155,
+  "tilt_end_deg": NaN,
+  "contacts": 0
+ },
+ "flat (box)|point|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.644953331879897,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.16123833296997425,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.76205206828633,
+  "tilt_end_deg": 1.650161733445483,
+  "contacts": 3
+ },
+ "flat (box)|point|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.431189346878838,
+  "local_thickness_mm": 4.0,
+  "ratio": 1.1077973367197096,
+  "backing_overlap_mm": 0.43118934687883836,
+  "deepest_y_mm": 8.460474748371974,
+  "tilt_end_deg": 6.231830442228565,
+  "contacts": 2
+ },
+ "flat (box)|point|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2788277040076192,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.3197069260019048,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.485836480759081,
+  "tilt_end_deg": 22.45194459273964,
+  "contacts": 1
+ },
+ "flat (box)|point|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 381432.2660106716,
+  "local_thickness_mm": 4.0,
+  "ratio": 95358.0665026679,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.499823474932804,
+  "tilt_end_deg": 23.99999455666487,
+  "contacts": 0
+ },
+ "flat (box)|point|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2817740509899442,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.32044351274748606,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.005226325865432396,
+  "tilt_end_deg": 22.45268041193418,
+  "contacts": 1
+ },
+ "flat (box)|point|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.539868277008266,
+  "local_thickness_mm": 4.0,
+  "ratio": 1.1349670692520666,
+  "backing_overlap_mm": 0.5398682770082659,
+  "deepest_y_mm": -0.16958836747506256,
+  "tilt_end_deg": 17.514116558061787,
+  "contacts": 2
+ },
+ "flat (box)|hydro|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.5049279663168691,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.12623199157921725,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.321444710005371,
+  "tilt_end_deg": 2.0866798137208975,
+  "contacts": 20
+ },
+ "flat (box)|hydro|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.0856854067534167,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.2714213516883542,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.300778791922108,
+  "tilt_end_deg": 8.377792452381918,
+  "contacts": 25
+ },
+ "flat (box)|hydro|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.32683432487738523,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.08170858121934631,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.120437790928968,
+  "tilt_end_deg": 1.7037203116221087,
+  "contacts": 33
+ },
+ "flat (box)|hydro|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.8907370936761232,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.2226842734190308,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.7529318349963,
+  "tilt_end_deg": 6.691681261627882,
+  "contacts": 42
+ },
+ "flat (box)|hydro|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.44902021191918495,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.11225505297979624,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.748989994481814,
+  "tilt_end_deg": 22.483178269472088,
+  "contacts": 24
+ },
+ "flat (box)|hydro|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.07865795100515,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.2696644877512875,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.569795755053458,
+  "tilt_end_deg": 17.65595985348743,
+  "contacts": 29
+ },
+ "flat (box)|hydro|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.5963577337110143,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.14908943342775358,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.07052628344944925,
+  "tilt_end_deg": 22.473329001208505,
+  "contacts": 34
+ },
+ "flat (box)|hydro|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.9226880037571938,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.23067200093929846,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.11613674181151432,
+  "tilt_end_deg": 17.62309173902122,
+  "contacts": 50
+ },
+ "two-way dome 1x1 (walk hands)|point|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 111393.58299784696,
+  "local_thickness_mm": 3.379325730472681,
+  "ratio": 32963.25713540075,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.500030249356707,
+  "tilt_end_deg": NaN,
+  "contacts": 0
+ },
+ "two-way dome 1x1 (walk hands)|point|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 430735.3253884375,
+  "local_thickness_mm": 3.379246032471691,
+  "ratio": 127464.9200589232,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.500060051668887,
+  "tilt_end_deg": 0.0,
+  "contacts": 0
+ },
+ "two-way dome 1x1 (walk hands)|point|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.3129543129664114,
+  "local_thickness_mm": 3.969232656504482,
+  "ratio": 0.3307829060649392,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 1.6752789864572724,
+  "tilt_end_deg": 2.133137768769315,
+  "contacts": 1
+ },
+ "two-way dome 1x1 (walk hands)|point|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.041084595833352,
+  "local_thickness_mm": 3.740364217009382,
+  "ratio": 1.080398688837958,
+  "backing_overlap_mm": 0.7369357423888285,
+  "deepest_y_mm": 4.860370558220619,
+  "tilt_end_deg": 7.151280227885765,
+  "contacts": 2
+ },
+ "two-way dome 1x1 (walk hands)|point|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.3511272683574098,
+  "local_thickness_mm": 3.3923462066577335,
+  "ratio": 0.398286963077566,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.421533160311827,
+  "tilt_end_deg": 22.45215075909461,
+  "contacts": 1
+ },
+ "two-way dome 1x1 (walk hands)|point|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 388700.56641060725,
+  "local_thickness_mm": 3.379341571153983,
+  "ratio": 115022.57413945674,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.499896404015476,
+  "tilt_end_deg": 24.000013548055993,
+  "contacts": 0
+ },
+ "two-way dome 1x1 (walk hands)|point|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2794743888528832,
+  "local_thickness_mm": 3.9999541526744946,
+  "ratio": 0.3198722635351674,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.06465007592175095,
+  "tilt_end_deg": 22.44942378484038,
+  "contacts": 1
+ },
+ "two-way dome 1x1 (walk hands)|point|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.548966380930105,
+  "local_thickness_mm": 3.998534121706126,
+  "ratio": 1.137658512462341,
+  "backing_overlap_mm": 0.5504322592239791,
+  "deepest_y_mm": -0.29523126676719513,
+  "tilt_end_deg": 17.4855425154275,
+  "contacts": 2
+ },
+ "two-way dome 1x1 (walk hands)|hydro|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.6790225134282561,
+  "local_thickness_mm": 3.335119351920445,
+  "ratio": 0.20359766526414053,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.760686282001404,
+  "tilt_end_deg": 2.0856316928829974,
+  "contacts": 21
+ },
+ "two-way dome 1x1 (walk hands)|hydro|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 430972.08188856,
+  "local_thickness_mm": 3.379325771518903,
+  "ratio": 127531.97265585058,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.500052601089803,
+  "tilt_end_deg": 0.0,
+  "contacts": 0
+ },
+ "two-way dome 1x1 (walk hands)|hydro|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.39549753054984005,
+  "local_thickness_mm": 3.9624120502518743,
+  "ratio": 0.09981231773326045,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 1.8516144762076858,
+  "tilt_end_deg": 1.9687909025933135,
+  "contacts": 29
+ },
+ "two-way dome 1x1 (walk hands)|hydro|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.6090917725939063,
+  "local_thickness_mm": 3.697150439034517,
+  "ratio": 0.1647462776096734,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 5.248171477698301,
+  "tilt_end_deg": 7.252517564442385,
+  "contacts": 36
+ },
+ "two-way dome 1x1 (walk hands)|hydro|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.8298480452710519,
+  "local_thickness_mm": 3.058248214601305,
+  "ratio": 0.27134751237948057,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.202444706717193,
+  "tilt_end_deg": 22.60121749003993,
+  "contacts": 20
+ },
+ "two-way dome 1x1 (walk hands)|hydro|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.1636702604151914,
+  "local_thickness_mm": 3.3679565821262103,
+  "ratio": 0.34551225113494777,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.532510120853778,
+  "tilt_end_deg": 17.641866968735883,
+  "contacts": 27
+ },
+ "two-way dome 1x1 (walk hands)|hydro|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.7828580101704798,
+  "local_thickness_mm": 3.9889521595165114,
+  "ratio": 0.19625655532187875,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 1.0024381770824577,
+  "tilt_end_deg": 22.576319312110805,
+  "contacts": 32
+ },
+ "two-way dome 1x1 (walk hands)|hydro|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.993017486546538,
+  "local_thickness_mm": 3.999328086634255,
+  "ratio": 0.24829608000033807,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.02718923219121802,
+  "tilt_end_deg": 17.63527137303519,
+  "contacts": 47
+ },
+ "half-ellipse (set B)|point|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.249881565520593,
+  "local_thickness_mm": 2.6210256003301056,
+  "ratio": 0.4768673626702374,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.176362189585866,
+  "tilt_end_deg": 2.1287764000001457,
+  "contacts": 2
+ },
+ "half-ellipse (set B)|point|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 275548.51556636114,
+  "local_thickness_mm": 2.455131345684262,
+  "ratio": 112233.7165588849,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.500011622109046,
+  "tilt_end_deg": NaN,
+  "contacts": 0
+ },
+ "half-ellipse (set B)|point|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.263922179951477,
+  "local_thickness_mm": 3.999966867565217,
+  "ratio": 0.3159831623107487,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.038666457395454545,
+  "tilt_end_deg": 2.079133740798274,
+  "contacts": 1
+ },
+ "half-ellipse (set B)|point|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.637607010108919,
+  "local_thickness_mm": 3.7282045427063655,
+  "ratio": 0.43924816660411903,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 3.4421042130764814,
+  "tilt_end_deg": 7.800342056996396,
+  "contacts": 4
+ },
+ "half-ellipse (set B)|point|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.282210905071792,
+  "local_thickness_mm": 2.551055942229629,
+  "ratio": 0.502619673620774,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.317202550156398,
+  "tilt_end_deg": 22.45444945375808,
+  "contacts": 2
+ },
+ "half-ellipse (set B)|point|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 54972.359307865016,
+  "local_thickness_mm": 2.456244463074807,
+  "ratio": 22380.654749262547,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.497955547054541,
+  "tilt_end_deg": 23.999987604474242,
+  "contacts": 0
+ },
+ "half-ellipse (set B)|point|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.278537772576892,
+  "local_thickness_mm": 3.9999680862565303,
+  "ratio": 0.31963699334747525,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.03794867493294579,
+  "tilt_end_deg": 22.44905723168313,
+  "contacts": 1
+ },
+ "half-ellipse (set B)|point|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.539814085370121,
+  "local_thickness_mm": 3.999630599452156,
+  "ratio": 1.13505834413607,
+  "backing_overlap_mm": 0.5401904854101247,
+  "deepest_y_mm": -0.12910627413108972,
+  "tilt_end_deg": 17.511073089457206,
+  "contacts": 2
+ },
+ "half-ellipse (set B)|hydro|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.6395144445345956,
+  "local_thickness_mm": 2.4558503793597386,
+  "ratio": 0.26040448144130124,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.498683642840363,
+  "tilt_end_deg": 2.1243870769094784,
+  "contacts": 20
+ },
+ "half-ellipse (set B)|hydro|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.216702197376923,
+  "local_thickness_mm": 2.4371749806977534,
+  "ratio": 0.4992264433260291,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.532973660596485,
+  "tilt_end_deg": 8.387870120000605,
+  "contacts": 27
+ },
+ "half-ellipse (set B)|hydro|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.43358623195813034,
+  "local_thickness_mm": 3.999832153490315,
+  "ratio": 0.10840110667638299,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.08702824161905404,
+  "tilt_end_deg": 2.0214354378956956,
+  "contacts": 31
+ },
+ "half-ellipse (set B)|hydro|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.678283260385889,
+  "local_thickness_mm": 3.725078215828023,
+  "ratio": 0.1820856425252585,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 3.4611437218082934,
+  "tilt_end_deg": 7.750263156689369,
+  "contacts": 42
+ },
+ "half-ellipse (set B)|hydro|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.9753189035355903,
+  "local_thickness_mm": 2.274085905584357,
+  "ratio": 0.4288839314031846,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.815349999302404,
+  "tilt_end_deg": 22.47249522711141,
+  "contacts": 24
+ },
+ "half-ellipse (set B)|hydro|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.3494690852064832,
+  "local_thickness_mm": 2.325531393789836,
+  "ratio": 0.5802841831377306,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.729486206319504,
+  "tilt_end_deg": 17.567153819218703,
+  "contacts": 30
+ },
+ "half-ellipse (set B)|hydro|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.7534792628112827,
+  "local_thickness_mm": 3.9828421438860095,
+  "ratio": 0.189181302093013,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.8789696821391371,
+  "tilt_end_deg": 22.555821339226593,
+  "contacts": 39
+ },
+ "half-ellipse (set B)|hydro|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.094785866798332,
+  "local_thickness_mm": 3.999111431255895,
+  "ratio": 0.273757279740145,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.20023039478899926,
+  "tilt_end_deg": 17.663994990555555,
+  "contacts": 47
+ },
+ "rounded flat (ellipse 6)|point|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.1978730528663974,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.29946826321659936,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.061365563343171,
+  "tilt_end_deg": 2.131713780211611,
+  "contacts": 1
+ },
+ "rounded flat (ellipse 6)|point|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 160717.1201352502,
+  "local_thickness_mm": 3.68266070204999,
+  "ratio": 43641.57687559579,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.500056326381628,
+  "tilt_end_deg": NaN,
+  "contacts": 0
+ },
+ "rounded flat (ellipse 6)|point|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.6541213829675662,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.16353034574189154,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.01346678928734,
+  "tilt_end_deg": 1.7877192925826428,
+  "contacts": 3
+ },
+ "rounded flat (ellipse 6)|point|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.338596829627223,
+  "local_thickness_mm": 4.0,
+  "ratio": 1.0846492074068057,
+  "backing_overlap_mm": 0.5447507915980181,
+  "deepest_y_mm": 6.697730814696351,
+  "tilt_end_deg": 6.765281941118645,
+  "contacts": 2
+ },
+ "rounded flat (ellipse 6)|point|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2310365409550157,
+  "local_thickness_mm": 3.9948413278298567,
+  "ratio": 0.308156554899706,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.088179047586119,
+  "tilt_end_deg": 22.435977903967984,
+  "contacts": 1
+ },
+ "rounded flat (ellipse 6)|point|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 230109.11668591978,
+  "local_thickness_mm": 3.683980346062319,
+  "ratio": 62462.09128989398,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.498431437986893,
+  "tilt_end_deg": 23.999999870994177,
+  "contacts": 0
+ },
+ "rounded flat (ellipse 6)|point|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2802992288373887,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.32007480720934717,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.00875347812925864,
+  "tilt_end_deg": 22.452265413375795,
+  "contacts": 1
+ },
+ "rounded flat (ellipse 6)|point|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.54022074723371,
+  "local_thickness_mm": 4.0,
+  "ratio": 1.1350551868084275,
+  "backing_overlap_mm": 0.5402207472337099,
+  "deepest_y_mm": -0.17052798359380728,
+  "tilt_end_deg": 17.513956281793245,
+  "contacts": 2
+ },
+ "rounded flat (ellipse 6)|hydro|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.0183388852894708,
+  "local_thickness_mm": 3.958086979591609,
+  "ratio": 0.25728057279694794,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.1396830353788605,
+  "tilt_end_deg": 2.1240761285641407,
+  "contacts": 17
+ },
+ "rounded flat (ellipse 6)|hydro|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.3955464828914084,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.3488866207228521,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.043009077880337,
+  "tilt_end_deg": 8.420747494036284,
+  "contacts": 24
+ },
+ "rounded flat (ellipse 6)|hydro|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.35027934857416454,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.08756983714354113,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.06977075253996,
+  "tilt_end_deg": 1.8036474253098511,
+  "contacts": 35
+ },
+ "rounded flat (ellipse 6)|hydro|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.9147595292664842,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.22868988231662105,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 6.99659241402463,
+  "tilt_end_deg": 7.088906013960406,
+  "contacts": 38
+ },
+ "rounded flat (ellipse 6)|hydro|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.8486963394092133,
+  "local_thickness_mm": 3.837865271507737,
+  "ratio": 0.22113760629116508,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.302375587089935,
+  "tilt_end_deg": 22.443342919754738,
+  "contacts": 22
+ },
+ "rounded flat (ellipse 6)|hydro|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.4424515038591015,
+  "local_thickness_mm": 3.4015870440569054,
+  "ratio": 0.42405250407432193,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.8257690494445695,
+  "tilt_end_deg": 17.515400314894748,
+  "contacts": 24
+ },
+ "rounded flat (ellipse 6)|hydro|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.6970749230111907,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.17426873075279767,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 1.1381132106466247,
+  "tilt_end_deg": 22.58593885668821,
+  "contacts": 32
+ },
+ "rounded flat (ellipse 6)|hydro|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.038469131187894,
+  "local_thickness_mm": 4.0,
+  "ratio": 0.2596172827969735,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.49993618099532233,
+  "tilt_end_deg": 17.755239861552194,
+  "contacts": 50
+ },
+ "flat (box) 6 mm|point|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2708589437222009,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.21180982395370013,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.237623140595625,
+  "tilt_end_deg": 2.010971254733463,
+  "contacts": 1
+ },
+ "flat (box) 6 mm|point|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 419347.6409615211,
+  "local_thickness_mm": 6.0,
+  "ratio": 69891.27349358684,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.500056326396956,
+  "tilt_end_deg": 8.537736462515939e-07,
+  "contacts": 0
+ },
+ "flat (box) 6 mm|point|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.6449607575083807,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.10749345958473011,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.762017533014816,
+  "tilt_end_deg": 1.6501651481865676,
+  "contacts": 3
+ },
+ "flat (box) 6 mm|point|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.797644340847117,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.7996073901411861,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.457975888385802,
+  "tilt_end_deg": 6.22676620106099,
+  "contacts": 2
+ },
+ "flat (box) 6 mm|point|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2788240823746015,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.2131373470624336,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.487459918845689,
+  "tilt_end_deg": 22.45194489243356,
+  "contacts": 1
+ },
+ "flat (box) 6 mm|point|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 381297.86603758525,
+  "local_thickness_mm": 6.0,
+  "ratio": 63549.644339597544,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.499574679587874,
+  "tilt_end_deg": 23.999994991160357,
+  "contacts": 0
+ },
+ "flat (box) 6 mm|point|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2822936484400902,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.21371560807334836,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.0033561236917924175,
+  "tilt_end_deg": 22.452826661067906,
+  "contacts": 1
+ },
+ "flat (box) 6 mm|point|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.902183992574971,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.8170306654291618,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.18752653716755732,
+  "tilt_end_deg": 17.50228944275546,
+  "contacts": 2
+ },
+ "flat (box) 6 mm|hydro|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.43059203146969016,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.0717653385782817,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.79647129658162,
+  "tilt_end_deg": 2.0921724293877157,
+  "contacts": 20
+ },
+ "flat (box) 6 mm|hydro|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.1362137733633635,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.18936896222722724,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.251407648456695,
+  "tilt_end_deg": 8.361178973340529,
+  "contacts": 22
+ },
+ "flat (box) 6 mm|hydro|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.3165648047789623,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.052760800796493715,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.80791194161341,
+  "tilt_end_deg": 1.7127599950029533,
+  "contacts": 25
+ },
+ "flat (box) 6 mm|hydro|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.8847747488881473,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.14746245814802456,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.708647984383612,
+  "tilt_end_deg": 6.633690533261479,
+  "contacts": 33
+ },
+ "flat (box) 6 mm|hydro|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.6273070313837191,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.10455117189728652,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.502798818706934,
+  "tilt_end_deg": 22.476829486867008,
+  "contacts": 23
+ },
+ "flat (box) 6 mm|hydro|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.081675646168144,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.18027927436135732,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.554931410229896,
+  "tilt_end_deg": 17.646659213977056,
+  "contacts": 28
+ },
+ "flat (box) 6 mm|hydro|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.5392507995717437,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.08987513326195729,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.02022048644640534,
+  "tilt_end_deg": 22.466405489159015,
+  "contacts": 26
+ },
+ "flat (box) 6 mm|hydro|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.9815034352808026,
+  "local_thickness_mm": 6.0,
+  "ratio": 0.16358390588013377,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.06030478762543423,
+  "tilt_end_deg": 17.688726626644794,
+  "contacts": 39
+ },
+ "flat (box) 8 mm|point|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2708615595067445,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.15885769493834306,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.237597372164396,
+  "tilt_end_deg": 2.0109699746137015,
+  "contacts": 1
+ },
+ "flat (box) 8 mm|point|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 419348.4955943057,
+  "local_thickness_mm": 8.0,
+  "ratio": 52418.56194928821,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.500056326393959,
+  "tilt_end_deg": 0.0,
+  "contacts": 0
+ },
+ "flat (box) 8 mm|point|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.64497671406041,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.08062208925755125,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.762020330198434,
+  "tilt_end_deg": 1.6501701635864767,
+  "contacts": 3
+ },
+ "flat (box) 8 mm|point|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.797365886789773,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.5996707358487217,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.455543266427092,
+  "tilt_end_deg": 6.226253118912441,
+  "contacts": 1
+ },
+ "flat (box) 8 mm|point|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2788281033563296,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.1598535129195412,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.487501118660887,
+  "tilt_end_deg": 22.451948581237097,
+  "contacts": 1
+ },
+ "flat (box) 8 mm|point|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 380738.5024570046,
+  "local_thickness_mm": 8.0,
+  "ratio": 47592.31280712558,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.496502060259532,
+  "tilt_end_deg": 24.000005308081448,
+  "contacts": 0
+ },
+ "flat (box) 8 mm|point|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 1.2828427547651142,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.16035534434563928,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.0011450467874256354,
+  "tilt_end_deg": 22.4530780187663,
+  "contacts": 1
+ },
+ "flat (box) 8 mm|point|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 4.9020055763258,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.612750697040725,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": -0.1884658891255775,
+  "tilt_end_deg": 17.5023011094604,
+  "contacts": 1
+ },
+ "flat (box) 8 mm|hydro|tilt0|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.5204897472792739,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.06506121840990924,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.32581786646995,
+  "tilt_end_deg": 2.081069367793866,
+  "contacts": 15
+ },
+ "flat (box) 8 mm|hydro|tilt0|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.1518946376214196,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.14398682970267745,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 9.352004581608384,
+  "tilt_end_deg": 8.372702648047408,
+  "contacts": 25
+ },
+ "flat (box) 8 mm|hydro|tilt0|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.3149815447853026,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.03937269309816282,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.791906188315657,
+  "tilt_end_deg": 1.7084174991325634,
+  "contacts": 25
+ },
+ "flat (box) 8 mm|hydro|tilt0|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.8985634718502531,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.11232043398128164,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 8.773969783017556,
+  "tilt_end_deg": 6.664393920771387,
+  "contacts": 31
+ },
+ "flat (box) 8 mm|hydro|tilt24|edge2|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.6296572122001693,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.07870715152502117,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.500243536109505,
+  "tilt_end_deg": 22.475454883647167,
+  "contacts": 21
+ },
+ "flat (box) 8 mm|hydro|tilt24|edge2|F20": {
+  "lost": false,
+  "pad_overlap_mm": 1.0912323182095014,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.13640403977618767,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 7.5461961046133545,
+  "tilt_end_deg": 17.644103733310924,
+  "contacts": 28
+ },
+ "flat (box) 8 mm|hydro|tilt24|edge9.5|F5": {
+  "lost": false,
+  "pad_overlap_mm": 0.5587256990345901,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.06984071237932377,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.028647302805485247,
+  "tilt_end_deg": 22.467194552491268,
+  "contacts": 24
+ },
+ "flat (box) 8 mm|hydro|tilt24|edge9.5|F20": {
+  "lost": false,
+  "pad_overlap_mm": 0.9784011010542971,
+  "local_thickness_mm": 8.0,
+  "ratio": 0.12230013763178714,
+  "backing_overlap_mm": 0.0,
+  "deepest_y_mm": 0.05739138202623395,
+  "tilt_end_deg": 17.67392707859338,
+  "contacts": 37
+ }
+}

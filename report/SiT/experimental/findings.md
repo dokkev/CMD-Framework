@@ -281,4 +281,7 @@ continuous pad 손에 pad-void-pad 정책 3.7%. 그 스텝에서 원통 축의 �
 | `newton19_decomposition.json` | C | `collision_representation.md` |
 | `newton19_texture.json`, `newton19_texture_calibration.json` | B | `texture.md` |
 | `rl_walk_checkpoints.json` | F | `learning.md` |
+| `newton19_curvature.json` | A (A5) | `geometry.md` |
+| `failure_states_walk_V1C_s20.json`, `failure_states_walk_V1_s20.json`, `newton19_rim.json` | A (A6) | `geometry.md` |
+| `newton19_dynamic_seams.json` | C (C2b) | `collision_representation.md` |
 

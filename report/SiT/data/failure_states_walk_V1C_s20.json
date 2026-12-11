@@ -1,0 +1,4931 @@
+{
+ "base": "logs/stay_in_touch/walk_V1C/audit_walk_V1C_s20",
+ "steps": 9897,
+ "configs": [
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 2,
+   "pad_kinds": "proximal",
+   "rigid": "rigid",
+   "steps": 3195,
+   "onsets": 113
+  },
+  {
+   "deepest_pad": "ring_proximal",
+   "fingers": 2,
+   "pad_kinds": "proximal",
+   "rigid": "rigid",
+   "steps": 2260,
+   "onsets": 179
+  },
+  {
+   "deepest_pad": "index_proximal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 787,
+   "onsets": 58
+  },
+  {
+   "deepest_pad": "middle_proximal",
+   "fingers": 2,
+   "pad_kinds": "proximal",
+   "rigid": "rigid",
+   "steps": 775,
+   "onsets": 51
+  },
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 586,
+   "onsets": 15
+  },
+  {
+   "deepest_pad": "ring_proximal",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 266,
+   "onsets": 55
+  },
+  {
+   "deepest_pad": "index_proximal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 248,
+   "onsets": 96
+  },
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 204,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "index_proximal_bridge",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 196,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "ring_distal",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 170,
+   "onsets": 16
+  },
+  {
+   "deepest_pad": "ring_proximal",
+   "fingers": 1,
+   "pad_kinds": "proximal",
+   "rigid": "rigid",
+   "steps": 132,
+   "onsets": 17
+  },
+  {
+   "deepest_pad": "ring_proximal_bridge",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 107,
+   "onsets": 5
+  },
+  {
+   "deepest_pad": "index_distal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 95,
+   "onsets": 42
+  },
+  {
+   "deepest_pad": "ring_distal",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 70,
+   "onsets": 32
+  },
+  {
+   "deepest_pad": "ring_proximal_bridge",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 67,
+   "onsets": 26
+  },
+  {
+   "deepest_pad": "ring_distal_bridge",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 66,
+   "onsets": 30
+  },
+  {
+   "deepest_pad": "ring_distal",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 58,
+   "onsets": 8
+  },
+  {
+   "deepest_pad": "middle_proximal",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 56,
+   "onsets": 4
+  },
+  {
+   "deepest_pad": "ring_proximal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 44,
+   "onsets": 4
+  },
+  {
+   "deepest_pad": "middle_proximal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 43,
+   "onsets": 3
+  },
+  {
+   "deepest_pad": "ring_proximal",
+   "fingers": 1,
+   "pad_kinds": "proximal",
+   "rigid": "no rigid",
+   "steps": 42,
+   "onsets": 13
+  },
+  {
+   "deepest_pad": "ring_distal",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 41,
+   "onsets": 5
+  },
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 2,
+   "pad_kinds": "proximal",
+   "rigid": "no rigid",
+   "steps": 29,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 1,
+   "pad_kinds": "proximal",
+   "rigid": "rigid",
+   "steps": 28,
+   "onsets": 8
+  },
+  {
+   "deepest_pad": "middle_proximal",
+   "fingers": 3,
+   "pad_kinds": "proximal",
+   "rigid": "rigid",
+   "steps": 27,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "ring_distal",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 26,
+   "onsets": 14
+  },
+  {
+   "deepest_pad": "ring_distal",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 23,
+   "onsets": 16
+  },
+  {
+   "deepest_pad": "ring_distal",
+   "fingers": 1,
+   "pad_kinds": "distal",
+   "rigid": "no rigid",
+   "steps": 22,
+   "onsets": 15
+  },
+  {
+   "deepest_pad": "middle_proximal",
+   "fingers": 2,
+   "pad_kinds": "proximal",
+   "rigid": "no rigid",
+   "steps": 20,
+   "onsets": 5
+  },
+  {
+   "deepest_pad": "index_proximal_bridge",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 19,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "middle_proximal",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 18,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "ring_distal",
+   "fingers": 1,
+   "pad_kinds": "distal",
+   "rigid": "rigid",
+   "steps": 18,
+   "onsets": 5
+  },
+  {
+   "deepest_pad": "index_distal_bridge",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 17,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "ring_proximal",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 16,
+   "onsets": 3
+  },
+  {
+   "deepest_pad": "middle_proximal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 16,
+   "onsets": 12
+  },
+  {
+   "deepest_pad": "ring_proximal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 14,
+   "onsets": 8
+  },
+  {
+   "deepest_pad": "middle_proximal",
+   "fingers": 1,
+   "pad_kinds": "proximal",
+   "rigid": "rigid",
+   "steps": 13,
+   "onsets": 4
+  },
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 1,
+   "pad_kinds": "proximal",
+   "rigid": "no rigid",
+   "steps": 11,
+   "onsets": 8
+  },
+  {
+   "deepest_pad": "ring_distal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 8,
+   "onsets": 4
+  },
+  {
+   "deepest_pad": "middle_proximal_bridge",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 7,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "ring_proximal_bridge",
+   "fingers": 1,
+   "pad_kinds": "proximal",
+   "rigid": "rigid",
+   "steps": 7,
+   "onsets": 2
+  },
+  {
+   "deepest_pad": "middle_proximal_bridge",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 5,
+   "onsets": 2
+  },
+  {
+   "deepest_pad": "ring_proximal_bridge",
+   "fingers": 1,
+   "pad_kinds": "proximal",
+   "rigid": "no rigid",
+   "steps": 5,
+   "onsets": 5
+  },
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 3,
+   "pad_kinds": "distal+palm+proximal",
+   "rigid": "rigid",
+   "steps": 5,
+   "onsets": 2
+  },
+  {
+   "deepest_pad": "ring_distal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 4,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "ring_distal_bridge",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "rigid",
+   "steps": 4,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "middle_proximal",
+   "fingers": 1,
+   "pad_kinds": "proximal",
+   "rigid": "no rigid",
+   "steps": 4,
+   "onsets": 2
+  },
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 3,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 3,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "ring_proximal",
+   "fingers": 3,
+   "pad_kinds": "palm+proximal",
+   "rigid": "rigid",
+   "steps": 3,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "middle_distal",
+   "fingers": 1,
+   "pad_kinds": "distal",
+   "rigid": "rigid",
+   "steps": 3,
+   "onsets": 2
+  },
+  {
+   "deepest_pad": "ring_proximal",
+   "fingers": 2,
+   "pad_kinds": "proximal",
+   "rigid": "no rigid",
+   "steps": 2,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 2,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "ring_proximal",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 2,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "index_distal_bridge",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 1,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "index_proximal_bridge",
+   "fingers": 2,
+   "pad_kinds": "proximal",
+   "rigid": "rigid",
+   "steps": 1,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "middle_distal_bridge",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 1,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "index_distal",
+   "fingers": 1,
+   "pad_kinds": "distal",
+   "rigid": "rigid",
+   "steps": 1,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "index_proximal",
+   "fingers": 3,
+   "pad_kinds": "palm+proximal",
+   "rigid": "rigid",
+   "steps": 1,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "middle_distal",
+   "fingers": 4,
+   "pad_kinds": "distal+palm+proximal",
+   "rigid": "rigid",
+   "steps": 1,
+   "onsets": 1
+  },
+  {
+   "deepest_pad": "middle_proximal_bridge",
+   "fingers": 1,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 1,
+   "onsets": 0
+  },
+  {
+   "deepest_pad": "middle_proximal",
+   "fingers": 2,
+   "pad_kinds": "distal+proximal",
+   "rigid": "no rigid",
+   "steps": 1,
+   "onsets": 1
+  }
+ ],
+ "tilt_p50": 24.35575797458269,
+ "examples": [
+  {
+   "step": 2,
+   "env": 2,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.061518669128418,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_distal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 10.075550003042126,
+   "speed_mm_s": 127.37777709960938,
+   "where_local_mm": [
+    25.649999618530273,
+    -0.5299999713897705,
+    -7.880000114440918
+   ]
+  },
+  {
+   "step": 8,
+   "env": 3,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.534109592437744,
+   "touching_pads": [
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal",
+    "ring_distal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 17.59938408067221,
+   "speed_mm_s": 187.4665069580078,
+   "where_local_mm": [
+    31.18000030517578,
+    2.7699999809265137,
+    -7.53000020980835
+   ]
+  },
+  {
+   "step": 9,
+   "env": 52,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.592236518859863,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 18.46117140455067,
+   "speed_mm_s": 123.71723937988281,
+   "where_local_mm": [
+    27.200000762939453,
+    1.9800000190734863,
+    -7.760000228881836
+   ]
+  },
+  {
+   "step": 11,
+   "env": 3,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.961705207824707,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 19.582058904323226,
+   "speed_mm_s": 111.20667266845703,
+   "where_local_mm": [
+    24.31999969482422,
+    8.4399995803833,
+    -7.110000133514404
+   ]
+  },
+  {
+   "step": 11,
+   "env": 60,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.967130184173584,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 19.79035739252922,
+   "speed_mm_s": 108.84264373779297,
+   "where_local_mm": [
+    24.31999969482422,
+    8.4399995803833,
+    -7.110000133514404
+   ]
+  },
+  {
+   "step": 12,
+   "env": 49,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.290983200073242,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.30784028974667,
+   "speed_mm_s": 78.31559753417969,
+   "where_local_mm": [
+    20.899999618530273,
+    2.7699999809265137,
+    -7.849999904632568
+   ]
+  },
+  {
+   "step": 13,
+   "env": 38,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.943051815032959,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 22.226113392072374,
+   "speed_mm_s": 56.73062515258789,
+   "where_local_mm": [
+    21.229999542236328,
+    6.730000019073486,
+    -7.429999828338623
+   ]
+  },
+  {
+   "step": 14,
+   "env": 26,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.668551921844482,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 22.20088152788903,
+   "speed_mm_s": 80.02790069580078,
+   "where_local_mm": [
+    21.170000076293945,
+    9.5,
+    -6.869999885559082
+   ]
+  },
+  {
+   "step": 15,
+   "env": 13,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.735749244689941,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 22.43488282239861,
+   "speed_mm_s": 59.66823196411133,
+   "where_local_mm": [
+    21.170000076293945,
+    9.5,
+    -6.869999885559082
+   ]
+  },
+  {
+   "step": 15,
+   "env": 62,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.268049240112305,
+   "touching_pads": [
+    "middle_distal",
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 12.619788909912812,
+   "speed_mm_s": 3.8588924407958984,
+   "where_local_mm": [
+    22.219999313354492,
+    3.1700000762939453,
+    -7.809999942779541
+   ]
+  },
+  {
+   "step": 16,
+   "env": 47,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 8.29639720916748,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 25.165984465326225,
+   "speed_mm_s": 86.55868530273438,
+   "where_local_mm": [
+    19.899999618530273,
+    8.710000038146973,
+    -7.130000114440918
+   ]
+  },
+  {
+   "step": 17,
+   "env": 32,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 8.928011894226074,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 24.842095902234508,
+   "speed_mm_s": 61.137596130371094,
+   "where_local_mm": [
+    15.039999961853027,
+    -6.329999923706055,
+    -7.429999828338623
+   ]
+  },
+  {
+   "step": 18,
+   "env": 17,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.719711780548096,
+   "touching_pads": [
+    "middle_distal",
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule"
+   ],
+   "tilt_deg": 18.81383973870296,
+   "speed_mm_s": 17.950143814086914,
+   "where_local_mm": [
+    22.84000015258789,
+    9.5,
+    -6.960000038146973
+   ]
+  },
+  {
+   "step": 19,
+   "env": 2,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 9.527639389038086,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 30.14786817228353,
+   "speed_mm_s": 10.035099983215332,
+   "where_local_mm": [
+    13.600000381469727,
+    -6.730000019073486,
+    -7.329999923706055
+   ]
+  },
+  {
+   "step": 19,
+   "env": 51,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 7.2812113761901855,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 23.186209356163452,
+   "speed_mm_s": 52.66599655151367,
+   "where_local_mm": [
+    15.050000190734863,
+    -9.5,
+    -6.929999828338623
+   ]
+  },
+  {
+   "step": 20,
+   "env": 38,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.458993434906006,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 22.172755173355156,
+   "speed_mm_s": 25.55375099182129,
+   "where_local_mm": [
+    21.829999923706055,
+    9.5,
+    -6.920000076293945
+   ]
+  },
+  {
+   "step": 21,
+   "env": 23,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.9205498695373535,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 21.710217836732127,
+   "speed_mm_s": 40.654605865478516,
+   "where_local_mm": [
+    22.020000457763672,
+    9.5,
+    -6.960000038146973
+   ]
+  },
+  {
+   "step": 22,
+   "env": 10,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 9.396206855773926,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 25.42361297108281,
+   "speed_mm_s": 73.97016906738281,
+   "where_local_mm": [
+    15.039999961853027,
+    -6.329999923706055,
+    -7.429999828338623
+   ]
+  },
+  {
+   "step": 22,
+   "env": 61,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 8.16734504699707,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 23.72684972566724,
+   "speed_mm_s": 27.436100006103516,
+   "where_local_mm": [
+    17.25,
+    -7.920000076293945,
+    -7.21999979019165
+   ]
+  },
+  {
+   "step": 23,
+   "env": 47,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 8.32561206817627,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 26.433150664743764,
+   "speed_mm_s": 66.77762603759766,
+   "where_local_mm": [
+    18.56999969482422,
+    7.920000076293945,
+    -7.239999771118164
+   ]
+  },
+  {
+   "step": 24,
+   "env": 33,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.723363399505615,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 19.35745428398898,
+   "speed_mm_s": 43.26552200317383,
+   "where_local_mm": [
+    23.8799991607666,
+    7.389999866485596,
+    -7.289999961853027
+   ]
+  },
+  {
+   "step": 25,
+   "env": 22,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.419132709503174,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 20.83868538069476,
+   "speed_mm_s": 30.138134002685547,
+   "where_local_mm": [
+    19.899999618530273,
+    8.710000038146973,
+    -7.130000114440918
+   ]
+  },
+  {
+   "step": 26,
+   "env": 11,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 8.140326499938965,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 23.062634133483716,
+   "speed_mm_s": 43.35869598388672,
+   "where_local_mm": [
+    18.56999969482422,
+    -9.5,
+    -6.960000038146973
+   ]
+  },
+  {
+   "step": 27,
+   "env": 6,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.738657474517822,
+   "touching_pads": [
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 16.661716508175992,
+   "speed_mm_s": 73.82190704345703,
+   "where_local_mm": [
+    29.190000534057617,
+    3.1700000762939453,
+    -7.610000133514404
+   ]
+  },
+  {
+   "step": 28,
+   "env": 12,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.0249342918396,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 25.797302478767822,
+   "speed_mm_s": 88.2740707397461,
+   "where_local_mm": [
+    21.229999542236328,
+    2.380000114440918,
+    -7.860000133514404
+   ]
+  },
+  {
+   "step": 29,
+   "env": 21,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.199812889099121,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 19.844188004799474,
+   "speed_mm_s": 56.05604553222656,
+   "where_local_mm": [
+    13.84000015258789,
+    9.5,
+    -6.889999866485596
+   ]
+  },
+  {
+   "step": 30,
+   "env": 40,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.7269978523254395,
+   "touching_pads": [
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 15.982518874328767,
+   "speed_mm_s": 83.34059143066406,
+   "where_local_mm": [
+    32.5,
+    0.4000000059604645,
+    -7.570000171661377
+   ]
+  },
+  {
+   "step": 32,
+   "env": 7,
+   "deepest_pad": "index_distal_bridge",
+   "depth_mm": 4.59125280380249,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 19.751080780892593,
+   "speed_mm_s": 78.56570434570312,
+   "where_local_mm": [
+    -8.09000015258789,
+    0.6600000262260437,
+    -7.0
+   ]
+  },
+  {
+   "step": 33,
+   "env": 24,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 6.131392955780029,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 30.608212813858348,
+   "speed_mm_s": 149.13804626464844,
+   "where_local_mm": [
+    42.61000061035156,
+    -6.409999847412109,
+    -7.0
+   ]
+  },
+  {
+   "step": 34,
+   "env": 44,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.397525787353516,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 24.625691589353476,
+   "speed_mm_s": 107.92571258544922,
+   "where_local_mm": [
+    22.110000610351562,
+    6.860000133514404,
+    -7.400000095367432
+   ]
+  },
+  {
+   "step": 36,
+   "env": 0,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 10.768497467041016,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 30.684183132417115,
+   "speed_mm_s": 103.91850280761719,
+   "where_local_mm": [
+    20.899999618530273,
+    -8.3100004196167,
+    -7.179999828338623
+   ]
+  },
+  {
+   "step": 37,
+   "env": 8,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 7.938556671142578,
+   "touching_pads": [
+    "middle_distal",
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 22.974530966467192,
+   "speed_mm_s": 23.307405471801758,
+   "where_local_mm": [
+    17.780000686645508,
+    -9.5,
+    -6.96999979019165
+   ]
+  },
+  {
+   "step": 38,
+   "env": 23,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.955685138702393,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 18.930620180647303,
+   "speed_mm_s": 9.151545524597168,
+   "where_local_mm": [
+    18.56999969482422,
+    9.5,
+    -6.989999771118164
+   ]
+  },
+  {
+   "step": 39,
+   "env": 27,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.4519500732421875,
+   "touching_pads": [
+    "middle_distal",
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 21.348391629974657,
+   "speed_mm_s": 46.81073760986328,
+   "where_local_mm": [
+    19.459999084472656,
+    9.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 40,
+   "env": 23,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.335231781005859,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 18.880191579908626,
+   "speed_mm_s": 42.73836898803711,
+   "where_local_mm": [
+    17.25,
+    8.970000267028809,
+    -7.059999942779541
+   ]
+  },
+  {
+   "step": 41,
+   "env": 17,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 8.484495162963867,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 25.394548089050506,
+   "speed_mm_s": 30.30449867248535,
+   "where_local_mm": [
+    17.780000686645508,
+    -9.5,
+    -6.96999979019165
+   ]
+  },
+  {
+   "step": 42,
+   "env": 8,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.526672840118408,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 22.895247806937412,
+   "speed_mm_s": 70.00312805175781,
+   "where_local_mm": [
+    21.229999542236328,
+    7.519999980926514,
+    -7.300000190734863
+   ]
+  },
+  {
+   "step": 42,
+   "env": 61,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.5705180168151855,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 21.439973143365275,
+   "speed_mm_s": 115.52997589111328,
+   "where_local_mm": [
+    19.899999618530273,
+    6.730000019073486,
+    -7.440000057220459
+   ]
+  },
+  {
+   "step": 43,
+   "env": 54,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.974756240844727,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 24.04897955147836,
+   "speed_mm_s": 50.950077056884766,
+   "where_local_mm": [
+    17.25,
+    8.970000267028809,
+    -7.059999942779541
+   ]
+  },
+  {
+   "step": 44,
+   "env": 46,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.390866279602051,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 18.531652370075676,
+   "speed_mm_s": 24.7568416595459,
+   "where_local_mm": [
+    16.360000610351562,
+    7.920000076293945,
+    -7.21999979019165
+   ]
+  },
+  {
+   "step": 45,
+   "env": 41,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.0799880027771,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 19.188109442791628,
+   "speed_mm_s": 63.046329498291016,
+   "where_local_mm": [
+    19.899999618530273,
+    2.7699999809265137,
+    -7.860000133514404
+   ]
+  },
+  {
+   "step": 46,
+   "env": 39,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.759744167327881,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 22.356061857866457,
+   "speed_mm_s": 13.332903861999512,
+   "where_local_mm": [
+    18.0,
+    9.5,
+    -6.960000038146973
+   ]
+  },
+  {
+   "step": 47,
+   "env": 44,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.661325931549072,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.426044597408385,
+   "speed_mm_s": 83.11187744140625,
+   "where_local_mm": [
+    22.8799991607666,
+    3.559999942779541,
+    -7.78000020980835
+   ]
+  },
+  {
+   "step": 48,
+   "env": 54,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.348573684692383,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.113553528670174,
+   "speed_mm_s": 73.27653503417969,
+   "where_local_mm": [
+    20.229999542236328,
+    0.4000000059604645,
+    -7.980000019073486
+   ]
+  },
+  {
+   "step": 50,
+   "env": 1,
+   "deepest_pad": "index_distal_bridge",
+   "depth_mm": 4.801926612854004,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal_bridge",
+    "middle_distal",
+    "middle_distal_bridge",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 21.888581374297864,
+   "speed_mm_s": 42.70153045654297,
+   "where_local_mm": [
+    -15.0,
+    -0.6600000262260437,
+    -7.0
+   ]
+  },
+  {
+   "step": 51,
+   "env": 26,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 7.110483646392822,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 31.614158892526397,
+   "speed_mm_s": 105.66609191894531,
+   "where_local_mm": [
+    48.75,
+    -2.869999885559082,
+    -7.0
+   ]
+  },
+  {
+   "step": 52,
+   "env": 51,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 6.365331649780273,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 20.72706153820319,
+   "speed_mm_s": 90.40620422363281,
+   "where_local_mm": [
+    45.939998626708984,
+    0.2199999988079071,
+    -7.0
+   ]
+  },
+  {
+   "step": 54,
+   "env": 15,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 11.392691612243652,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 32.69950636754077,
+   "speed_mm_s": 14.541332244873047,
+   "where_local_mm": [
+    17.579999923706055,
+    -4.75,
+    -7.730000019073486
+   ]
+  },
+  {
+   "step": 55,
+   "env": 51,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 7.20527458190918,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.187843055214234,
+   "speed_mm_s": 90.96592712402344,
+   "where_local_mm": [
+    44.400001525878906,
+    -1.5499999523162842,
+    -7.0
+   ]
+  },
+  {
+   "step": 57,
+   "env": 15,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 11.254953384399414,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 32.68946171831567,
+   "speed_mm_s": 28.959125518798828,
+   "where_local_mm": [
+    17.25,
+    -6.329999923706055,
+    -7.46999979019165
+   ]
+  },
+  {
+   "step": 58,
+   "env": 38,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 5.792597770690918,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 19.908988808266155,
+   "speed_mm_s": 59.451847076416016,
+   "where_local_mm": [
+    49.779998779296875,
+    -1.5499999523162842,
+    -7.0
+   ]
+  },
+  {
+   "step": 59,
+   "env": 46,
+   "deepest_pad": "index_distal_bridge",
+   "depth_mm": 4.92921257019043,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 19.971886496275815,
+   "speed_mm_s": 41.3702392578125,
+   "where_local_mm": [
+    -14.739999771118164,
+    1.100000023841858,
+    -7.0
+   ]
+  },
+  {
+   "step": 60,
+   "env": 57,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 7.6741766929626465,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 32.52187343371607,
+   "speed_mm_s": 23.281944274902344,
+   "where_local_mm": [
+    10.270000457763672,
+    -9.5,
+    -6.760000228881836
+   ]
+  },
+  {
+   "step": 61,
+   "env": 62,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.867122650146484,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 20.281889818334687,
+   "speed_mm_s": 103.45997619628906,
+   "where_local_mm": [
+    28.190000534057617,
+    4.75,
+    -7.579999923706055
+   ]
+  },
+  {
+   "step": 63,
+   "env": 5,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 4.7159905433654785,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 27.089149472833334,
+   "speed_mm_s": 104.09937286376953,
+   "where_local_mm": [
+    39.79999923706055,
+    2.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 64,
+   "env": 14,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 4.107674598693848,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 19.43165083903438,
+   "speed_mm_s": 110.57360076904297,
+   "where_local_mm": [
+    41.849998474121094,
+    3.309999942779541,
+    -7.0
+   ]
+  },
+  {
+   "step": 65,
+   "env": 22,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 4.038900852203369,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 25.426355289137426,
+   "speed_mm_s": 113.52444458007812,
+   "where_local_mm": [
+    40.81999969482422,
+    4.199999809265137,
+    -7.0
+   ]
+  },
+  {
+   "step": 66,
+   "env": 33,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.386716365814209,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 21.837740867227478,
+   "speed_mm_s": 44.71172332763672,
+   "where_local_mm": [
+    13.270000457763672,
+    2.640000104904175,
+    -7.739999771118164
+   ]
+  },
+  {
+   "step": 67,
+   "env": 56,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 5.931850910186768,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 24.255271441303904,
+   "speed_mm_s": 114.22251892089844,
+   "where_local_mm": [
+    45.16999816894531,
+    1.100000023841858,
+    -7.0
+   ]
+  },
+  {
+   "step": 69,
+   "env": 13,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 4.1629767417907715,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 27.589027362042206,
+   "speed_mm_s": 74.70909881591797,
+   "where_local_mm": [
+    39.79999923706055,
+    3.309999942779541,
+    -7.0
+   ]
+  },
+  {
+   "step": 70,
+   "env": 31,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.4286417961120605,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 20.68284279394148,
+   "speed_mm_s": 41.126853942871094,
+   "where_local_mm": [
+    12.819999694824219,
+    4.75,
+    -7.619999885559082
+   ]
+  },
+  {
+   "step": 71,
+   "env": 54,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 5.581972599029541,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 30.282380286324297,
+   "speed_mm_s": 92.11885070800781,
+   "where_local_mm": [
+    46.20000076293945,
+    -1.9900000095367432,
+    -7.0
+   ]
+  },
+  {
+   "step": 73,
+   "env": 9,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 8.908537864685059,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 23.473858770280778,
+   "speed_mm_s": 78.22698974609375,
+   "where_local_mm": [
+    40.060001373291016,
+    -6.849999904632568,
+    -7.0
+   ]
+  },
+  {
+   "step": 74,
+   "env": 26,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 9.587706565856934,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 28.26602566249741,
+   "speed_mm_s": 62.26596450805664,
+   "where_local_mm": [
+    44.65999984741211,
+    -7.730000019073486,
+    -7.0
+   ]
+  },
+  {
+   "step": 75,
+   "env": 43,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 9.106325149536133,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 27.525196150211645,
+   "speed_mm_s": 67.47657775878906,
+   "where_local_mm": [
+    40.29999923706055,
+    -9.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 76,
+   "env": 57,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 5.6187591552734375,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 31.636651799849897,
+   "speed_mm_s": 120.67231750488281,
+   "where_local_mm": [
+    39.79999923706055,
+    -3.0,
+    -7.0
+   ]
+  },
+  {
+   "step": 78,
+   "env": 19,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 5.72068452835083,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 24.74633355217714,
+   "speed_mm_s": 81.57246398925781,
+   "where_local_mm": [
+    48.75,
+    -1.5499999523162842,
+    -7.0
+   ]
+  },
+  {
+   "step": 79,
+   "env": 38,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 9.638280868530273,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 26.587535187226017,
+   "speed_mm_s": 75.99246978759766,
+   "where_local_mm": [
+    41.08000183105469,
+    -6.849999904632568,
+    -7.0
+   ]
+  },
+  {
+   "step": 80,
+   "env": 51,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.594958782196045,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 21.11507716726711,
+   "speed_mm_s": 96.1623764038086,
+   "where_local_mm": [
+    35.81999969482422,
+    -1.9800000190734863,
+    -7.260000228881836
+   ]
+  },
+  {
+   "step": 82,
+   "env": 4,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 7.534159183502197,
+   "touching_pads": [
+    "middle_distal",
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 22.858038709404802,
+   "speed_mm_s": 49.620643615722656,
+   "where_local_mm": [
+    11.609999656677246,
+    5.940000057220459,
+    -7.389999866485596
+   ]
+  },
+  {
+   "step": 83,
+   "env": 15,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 10.130073547363281,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 30.079868313043274,
+   "speed_mm_s": 4.3140482902526855,
+   "where_local_mm": [
+    11.9399995803833,
+    -7.920000076293945,
+    -7.090000152587891
+   ]
+  },
+  {
+   "step": 84,
+   "env": 37,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.491369724273682,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 29.247875685230074,
+   "speed_mm_s": 24.18648338317871,
+   "where_local_mm": [
+    9.289999961853027,
+    8.3100004196167,
+    -6.900000095367432
+   ]
+  },
+  {
+   "step": 86,
+   "env": 7,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 4.249875068664551,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 20.020766957043783,
+   "speed_mm_s": 36.50090408325195,
+   "where_local_mm": [
+    33.5,
+    6.730000019073486,
+    -6.960000038146973
+   ]
+  },
+  {
+   "step": 87,
+   "env": 46,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.301358699798584,
+   "touching_pads": [
+    "middle_distal",
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 21.025048493839464,
+   "speed_mm_s": 47.38935852050781,
+   "where_local_mm": [
+    8.619999885559082,
+    4.75,
+    -7.429999828338623
+   ]
+  },
+  {
+   "step": 89,
+   "env": 8,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 4.1257171630859375,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 23.420141995166507,
+   "speed_mm_s": 84.91372680664062,
+   "where_local_mm": [
+    46.20000076293945,
+    1.9900000095367432,
+    -7.0
+   ]
+  },
+  {
+   "step": 90,
+   "env": 16,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.076651573181152,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 21.56281083475071,
+   "speed_mm_s": 92.66893768310547,
+   "where_local_mm": [
+    34.81999969482422,
+    -3.9600000381469727,
+    -7.21999979019165
+   ]
+  },
+  {
+   "step": 91,
+   "env": 26,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 8.65499210357666,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 27.683995454380433,
+   "speed_mm_s": 97.60443115234375,
+   "where_local_mm": [
+    42.099998474121094,
+    -4.639999866485596,
+    -7.0
+   ]
+  },
+  {
+   "step": 92,
+   "env": 40,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 8.537936210632324,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 26.075534486601747,
+   "speed_mm_s": 74.05835723876953,
+   "where_local_mm": [
+    43.29999923706055,
+    -9.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 93,
+   "env": 52,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 8.557924270629883,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 23.795240501271888,
+   "speed_mm_s": 81.44622802734375,
+   "where_local_mm": [
+    39.79999923706055,
+    -7.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 95,
+   "env": 4,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 7.879482269287109,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 27.624797148417464,
+   "speed_mm_s": 103.40194702148438,
+   "where_local_mm": [
+    45.68000030517578,
+    -7.730000019073486,
+    -7.0
+   ]
+  },
+  {
+   "step": 96,
+   "env": 26,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 10.672348976135254,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 32.75457357507867,
+   "speed_mm_s": 142.80369567871094,
+   "where_local_mm": [
+    39.79999923706055,
+    -6.409999847412109,
+    -7.0
+   ]
+  },
+  {
+   "step": 97,
+   "env": 45,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 5.6122050285339355,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 20.896834059717847,
+   "speed_mm_s": 61.6149787902832,
+   "where_local_mm": [
+    37.810001373291016,
+    0.7900000214576721,
+    -7.139999866485596
+   ]
+  },
+  {
+   "step": 98,
+   "env": 60,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 6.058013439178467,
+   "touching_pads": [
+    "index_distal",
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 20.91125535892337,
+   "speed_mm_s": 97.37976837158203,
+   "where_local_mm": [
+    45.939998626708984,
+    -2.430000066757202,
+    -7.0
+   ]
+  },
+  {
+   "step": 100,
+   "env": 9,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 10.425682067871094,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 28.6301874143584,
+   "speed_mm_s": 100.46257019042969,
+   "where_local_mm": [
+    29.520000457763672,
+    -2.7699999809265137,
+    -7.610000133514404
+   ]
+  },
+  {
+   "step": 101,
+   "env": 25,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.781434059143066,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 25.695233606165495,
+   "speed_mm_s": 77.92487335205078,
+   "where_local_mm": [
+    26.200000762939453,
+    -5.539999961853027,
+    -7.519999980926514
+   ]
+  },
+  {
+   "step": 102,
+   "env": 38,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.38015365600586,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 23.51858255202127,
+   "speed_mm_s": 92.39848327636719,
+   "where_local_mm": [
+    35.81999969482422,
+    -2.7699999809265137,
+    -7.21999979019165
+   ]
+  },
+  {
+   "step": 103,
+   "env": 52,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 5.85923957824707,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 28.37412902270814,
+   "speed_mm_s": 43.66451644897461,
+   "where_local_mm": [
+    29.850000381469727,
+    4.75,
+    -7.489999771118164
+   ]
+  },
+  {
+   "step": 105,
+   "env": 5,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.789969444274902,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 19.930153328552144,
+   "speed_mm_s": 80.34473419189453,
+   "where_local_mm": [
+    23.549999237060547,
+    -5.150000095367432,
+    -7.650000095367432
+   ]
+  },
+  {
+   "step": 106,
+   "env": 10,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 8.260248184204102,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.028871654945547,
+   "speed_mm_s": 43.87929153442383,
+   "where_local_mm": [
+    46.45000076293945,
+    -4.199999809265137,
+    -7.0
+   ]
+  },
+  {
+   "step": 107,
+   "env": 16,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.288387298583984,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 17.97533237574912,
+   "speed_mm_s": 36.53059387207031,
+   "where_local_mm": [
+    20.559999465942383,
+    -3.1700000762939453,
+    -7.829999923706055
+   ]
+  },
+  {
+   "step": 108,
+   "env": 19,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.966973781585693,
+   "touching_pads": [
+    "middle_distal",
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 23.75618697037968,
+   "speed_mm_s": 26.02830696105957,
+   "where_local_mm": [
+    11.609999656677246,
+    8.3100004196167,
+    -7.010000228881836
+   ]
+  },
+  {
+   "step": 109,
+   "env": 20,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 4.433223724365234,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 17.152469570054052,
+   "speed_mm_s": 100.49491119384766,
+   "where_local_mm": [
+    26.649999618530273,
+    -9.5,
+    -6.849999904632568
+   ]
+  },
+  {
+   "step": 110,
+   "env": 25,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.904630661010742,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 25.9030911619418,
+   "speed_mm_s": 66.86355590820312,
+   "where_local_mm": [
+    26.860000610351562,
+    -6.730000019073486,
+    -7.309999942779541
+   ]
+  },
+  {
+   "step": 111,
+   "env": 31,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 7.036134719848633,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 17.98414763418333,
+   "speed_mm_s": 77.38420104980469,
+   "where_local_mm": [
+    44.65999984741211,
+    -2.430000066757202,
+    -7.0
+   ]
+  },
+  {
+   "step": 112,
+   "env": 37,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 8.257892608642578,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 23.74942437378122,
+   "speed_mm_s": 91.18890380859375,
+   "where_local_mm": [
+    39.79999923706055,
+    -4.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 113,
+   "env": 40,
+   "deepest_pad": "middle_proximal_bridge",
+   "depth_mm": 8.612500190734863,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider",
+    "middle_pip_servo_body_collider"
+   ],
+   "tilt_deg": 29.79945358168943,
+   "speed_mm_s": 84.63533020019531,
+   "where_local_mm": [
+    39.79999923706055,
+    9.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 114,
+   "env": 42,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 8.047904014587402,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.909762153535947,
+   "speed_mm_s": 42.43360900878906,
+   "where_local_mm": [
+    40.060001373291016,
+    -6.849999904632568,
+    -7.0
+   ]
+  },
+  {
+   "step": 115,
+   "env": 47,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 9.320475578308105,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 27.685521679631925,
+   "speed_mm_s": 89.90496063232422,
+   "where_local_mm": [
+    40.060001373291016,
+    -5.96999979019165,
+    -7.0
+   ]
+  },
+  {
+   "step": 116,
+   "env": 51,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.780444145202637,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 27.12567825975428,
+   "speed_mm_s": 81.83872985839844,
+   "where_local_mm": [
+    32.16999816894531,
+    -0.4000000059604645,
+    -7.599999904632568
+   ]
+  },
+  {
+   "step": 117,
+   "env": 60,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 9.956490516662598,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 26.952044253523077,
+   "speed_mm_s": 91.69281768798828,
+   "where_local_mm": [
+    39.79999923706055,
+    -9.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 118,
+   "env": 62,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.729237079620361,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "middle_fe_servo_body_collider",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 19.679547613012165,
+   "speed_mm_s": 33.05400466918945,
+   "where_local_mm": [
+    11.9399995803833,
+    6.860000133514404,
+    -7.260000228881836
+   ]
+  },
+  {
+   "step": 119,
+   "env": 63,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.275400638580322,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 32.0215396564446,
+   "speed_mm_s": 34.53985595703125,
+   "where_local_mm": [
+    26.200000762939453,
+    3.559999942779541,
+    -7.699999809265137
+   ]
+  },
+  {
+   "step": 120,
+   "env": 62,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.497381210327148,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 19.662217400932043,
+   "speed_mm_s": 45.14289093017578,
+   "where_local_mm": [
+    15.920000076293945,
+    4.75,
+    -7.710000038146973
+   ]
+  },
+  {
+   "step": 121,
+   "env": 62,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.98617696762085,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 19.682523727127993,
+   "speed_mm_s": 46.45625686645508,
+   "where_local_mm": [
+    15.260000228881836,
+    3.9600000381469727,
+    -7.730000019073486
+   ]
+  },
+  {
+   "step": 123,
+   "env": 2,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.63782787322998,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 23.177043054271465,
+   "speed_mm_s": 57.59994125366211,
+   "where_local_mm": [
+    18.56999969482422,
+    -7.920000076293945,
+    -7.239999771118164
+   ]
+  },
+  {
+   "step": 124,
+   "env": 3,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.89798641204834,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.87350932909439,
+   "speed_mm_s": 19.217578887939453,
+   "where_local_mm": [
+    26.860000610351562,
+    -1.190000057220459,
+    -7.809999942779541
+   ]
+  },
+  {
+   "step": 125,
+   "env": 11,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 7.54524564743042,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.19650106217008,
+   "speed_mm_s": 95.39550018310547,
+   "where_local_mm": [
+    41.33000183105469,
+    -0.6600000262260437,
+    -7.0
+   ]
+  },
+  {
+   "step": 126,
+   "env": 16,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.317829132080078,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 26.825201534657765,
+   "speed_mm_s": 99.58760833740234,
+   "where_local_mm": [
+    15.920000076293945,
+    -6.329999923706055,
+    -7.460000038146973
+   ]
+  },
+  {
+   "step": 127,
+   "env": 21,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 6.346419334411621,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 21.387611838433607,
+   "speed_mm_s": 158.37896728515625,
+   "where_local_mm": [
+    31.510000228881836,
+    -8.3100004196167,
+    -6.849999904632568
+   ]
+  },
+  {
+   "step": 128,
+   "env": 22,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.762600898742676,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 30.293046220562918,
+   "speed_mm_s": 127.23114776611328,
+   "where_local_mm": [
+    31.18000030517578,
+    1.190000057220459,
+    -7.610000133514404
+   ]
+  },
+  {
+   "step": 129,
+   "env": 26,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.294954776763916,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 26.53949757020992,
+   "speed_mm_s": 72.89984893798828,
+   "where_local_mm": [
+    31.18000030517578,
+    1.190000057220459,
+    -7.610000133514404
+   ]
+  },
+  {
+   "step": 130,
+   "env": 30,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.187161445617676,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 25.422443356648326,
+   "speed_mm_s": 109.52694702148438,
+   "where_local_mm": [
+    35.4900016784668,
+    -1.190000057220459,
+    -7.320000171661377
+   ]
+  },
+  {
+   "step": 131,
+   "env": 31,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.59497356414795,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 31.17271145101882,
+   "speed_mm_s": 45.76078796386719,
+   "where_local_mm": [
+    35.04999923706055,
+    -9.5,
+    -6.380000114440918
+   ]
+  },
+  {
+   "step": 132,
+   "env": 32,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.34407901763916,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 20.914994330505348,
+   "speed_mm_s": 76.61602783203125,
+   "where_local_mm": [
+    35.81999969482422,
+    -5.940000057220459,
+    -6.920000076293945
+   ]
+  },
+  {
+   "step": 133,
+   "env": 35,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.938103675842285,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.814893968767787,
+   "speed_mm_s": 51.156795501708984,
+   "where_local_mm": [
+    25.209999084472656,
+    -2.640000104904175,
+    -7.78000020980835
+   ]
+  },
+  {
+   "step": 134,
+   "env": 45,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.55915641784668,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 20.985291576108743,
+   "speed_mm_s": 65.82476806640625,
+   "where_local_mm": [
+    28.190000534057617,
+    -3.559999942779541,
+    -7.639999866485596
+   ]
+  },
+  {
+   "step": 135,
+   "env": 50,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.769882678985596,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule"
+   ],
+   "tilt_deg": 27.295739866039444,
+   "speed_mm_s": 74.60762023925781,
+   "where_local_mm": [
+    34.439998626708984,
+    -9.5,
+    -6.440000057220459
+   ]
+  },
+  {
+   "step": 136,
+   "env": 58,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 7.548516750335693,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 28.332470583204532,
+   "speed_mm_s": 87.89669036865234,
+   "where_local_mm": [
+    31.670000076293945,
+    9.5,
+    -6.619999885559082
+   ]
+  },
+  {
+   "step": 137,
+   "env": 56,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.146174430847168,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.492708884541855,
+   "speed_mm_s": 71.90482330322266,
+   "where_local_mm": [
+    32.16999816894531,
+    0.0,
+    -7.619999885559082
+   ]
+  },
+  {
+   "step": 138,
+   "env": 56,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.455171585083008,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.516344038748663,
+   "speed_mm_s": 64.63536834716797,
+   "where_local_mm": [
+    31.510000228881836,
+    1.5800000429153442,
+    -7.570000171661377
+   ]
+  },
+  {
+   "step": 139,
+   "env": 60,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 7.950043201446533,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 29.95959427007316,
+   "speed_mm_s": 83.63644409179688,
+   "where_local_mm": [
+    32.709999084472656,
+    9.5,
+    -6.579999923706055
+   ]
+  },
+  {
+   "step": 140,
+   "env": 63,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.727193832397461,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 33.05861207075507,
+   "speed_mm_s": 19.2402400970459,
+   "where_local_mm": [
+    23.8799991607666,
+    -0.5299999713897705,
+    -7.929999828338623
+   ]
+  },
+  {
+   "step": 142,
+   "env": 6,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 6.697608470916748,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 23.075602365447864,
+   "speed_mm_s": 32.135009765625,
+   "where_local_mm": [
+    28.860000610351562,
+    -2.380000114440918,
+    -7.670000076293945
+   ]
+  },
+  {
+   "step": 143,
+   "env": 7,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.264607429504395,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.39893885739406,
+   "speed_mm_s": 73.58220672607422,
+   "where_local_mm": [
+    28.190000534057617,
+    -3.559999942779541,
+    -7.639999866485596
+   ]
+  },
+  {
+   "step": 144,
+   "env": 7,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.823408126831055,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.39829229790995,
+   "speed_mm_s": 82.93437957763672,
+   "where_local_mm": [
+    25.8700008392334,
+    -4.75,
+    -7.650000095367432
+   ]
+  },
+  {
+   "step": 145,
+   "env": 3,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.944446563720703,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 30.326917919410466,
+   "speed_mm_s": 61.16257095336914,
+   "where_local_mm": [
+    18.56999969482422,
+    -7.920000076293945,
+    -7.239999771118164
+   ]
+  },
+  {
+   "step": 145,
+   "env": 61,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.89138412475586,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 29.765373489829937,
+   "speed_mm_s": 135.91311645507812,
+   "where_local_mm": [
+    37.810001373291016,
+    -7.119999885559082,
+    -6.559999942779541
+   ]
+  },
+  {
+   "step": 146,
+   "env": 56,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 6.89339017868042,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 23.255665788081842,
+   "speed_mm_s": 52.793556213378906,
+   "where_local_mm": [
+    31.84000015258789,
+    1.9800000190734863,
+    -7.539999961853027
+   ]
+  },
+  {
+   "step": 147,
+   "env": 55,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.447362422943115,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "capsule"
+   ],
+   "tilt_deg": 30.588349613995565,
+   "speed_mm_s": 103.21983337402344,
+   "where_local_mm": [
+    33.220001220703125,
+    -9.5,
+    -6.510000228881836
+   ]
+  },
+  {
+   "step": 148,
+   "env": 55,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.435588836669922,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 33.994109889613185,
+   "speed_mm_s": 138.34506225585938,
+   "where_local_mm": [
+    29.520000457763672,
+    -9.5,
+    -6.760000228881836
+   ]
+  },
+  {
+   "step": 149,
+   "env": 55,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 10.506087303161621,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 33.88410863784073,
+   "speed_mm_s": 89.79967498779297,
+   "where_local_mm": [
+    28.389999389648438,
+    -9.5,
+    -6.789999961853027
+   ]
+  },
+  {
+   "step": 150,
+   "env": 62,
+   "deepest_pad": "index_proximal_bridge",
+   "depth_mm": 8.425740242004395,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_distal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 25.043710677389377,
+   "speed_mm_s": 58.4223518371582,
+   "where_local_mm": [
+    42.36000061035156,
+    -6.849999904632568,
+    -7.0
+   ]
+  },
+  {
+   "step": 152,
+   "env": 3,
+   "deepest_pad": "ring_distal_bridge",
+   "depth_mm": 4.5003581047058105,
+   "touching_pads": [
+    "ring_distal",
+    "ring_distal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 26.47663038999505,
+   "speed_mm_s": 93.74010467529297,
+   "where_local_mm": [
+    -4.0,
+    -9.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 153,
+   "env": 11,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.176434516906738,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.188500455575575,
+   "speed_mm_s": 93.47230529785156,
+   "where_local_mm": [
+    30.18000030517578,
+    -0.4000000059604645,
+    -7.699999809265137
+   ]
+  },
+  {
+   "step": 154,
+   "env": 17,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.847805976867676,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 25.962044363316647,
+   "speed_mm_s": 95.35455322265625,
+   "where_local_mm": [
+    35.81999969482422,
+    -5.940000057220459,
+    -6.920000076293945
+   ]
+  },
+  {
+   "step": 155,
+   "env": 26,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 5.773280620574951,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 26.838769811957675,
+   "speed_mm_s": 55.93191909790039,
+   "where_local_mm": [
+    13.3100004196167,
+    -7.920000076293945,
+    -7.21999979019165
+   ]
+  },
+  {
+   "step": 156,
+   "env": 33,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 6.920257568359375,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_fe_servo_body_collider"
+   ],
+   "tilt_deg": 27.848281069384935,
+   "speed_mm_s": 45.39522171020508,
+   "where_local_mm": [
+    15.260000228881836,
+    -5.539999961853027,
+    -7.570000171661377
+   ]
+  },
+  {
+   "step": 157,
+   "env": 38,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 11.582477569580078,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 33.38771748053068,
+   "speed_mm_s": 84.04202270507812,
+   "where_local_mm": [
+    27.530000686645508,
+    -7.119999885559082,
+    -7.230000019073486
+   ]
+  },
+  {
+   "step": 158,
+   "env": 44,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 5.1403632164001465,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 18.70792637098933,
+   "speed_mm_s": 43.713218688964844,
+   "where_local_mm": [
+    34.4900016784668,
+    3.1700000762939453,
+    -7.289999961853027
+   ]
+  },
+  {
+   "step": 159,
+   "env": 50,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 6.397143840789795,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 18.557817651733778,
+   "speed_mm_s": 93.23579406738281,
+   "where_local_mm": [
+    23.0,
+    -5.809999942779541,
+    -7.550000190734863
+   ]
+  },
+  {
+   "step": 160,
+   "env": 61,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.820429801940918,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 27.620730382467258,
+   "speed_mm_s": 93.25899505615234,
+   "where_local_mm": [
+    34.15999984741211,
+    -4.75,
+    -7.230000019073486
+   ]
+  },
+  {
+   "step": 162,
+   "env": 5,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 4.822728157043457,
+   "touching_pads": [
+    "ring_distal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 8.972750506071034,
+   "speed_mm_s": 47.28436279296875,
+   "where_local_mm": [
+    13.640000343322754,
+    0.0,
+    -7.960000038146973
+   ]
+  },
+  {
+   "step": 163,
+   "env": 9,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 8.260415077209473,
+   "touching_pads": [
+    "ring_distal",
+    "ring_distal_bridge",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 18.785180028019532,
+   "speed_mm_s": 198.74623107910156,
+   "where_local_mm": [
+    4.289999961853027,
+    -7.340000152587891,
+    -7.150000095367432
+   ]
+  },
+  {
+   "step": 164,
+   "env": 7,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 5.849620819091797,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.7727776122885,
+   "speed_mm_s": 75.96497344970703,
+   "where_local_mm": [
+    21.559999465942383,
+    -2.380000114440918,
+    -7.860000133514404
+   ]
+  },
+  {
+   "step": 165,
+   "env": 6,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.114130973815918,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 32.90949243528328,
+   "speed_mm_s": 85.59159088134766,
+   "where_local_mm": [
+    24.399999618530273,
+    -9.5,
+    -6.929999828338623
+   ]
+  },
+  {
+   "step": 166,
+   "env": 10,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.289525032043457,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.291402873364,
+   "speed_mm_s": 21.197860717773438,
+   "where_local_mm": [
+    23.440000534057617,
+    -0.5299999713897705,
+    -7.940000057220459
+   ]
+  },
+  {
+   "step": 167,
+   "env": 18,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.90414810180664,
+   "touching_pads": [
+    "index_distal_bridge",
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 24.79383755494449,
+   "speed_mm_s": 113.68047332763672,
+   "where_local_mm": [
+    33.5,
+    -1.5800000429153442,
+    -7.440000057220459
+   ]
+  },
+  {
+   "step": 168,
+   "env": 26,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 10.923081398010254,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 33.79854703033545,
+   "speed_mm_s": 14.753317832946777,
+   "where_local_mm": [
+    20.559999465942383,
+    -3.1700000762939453,
+    -7.829999923706055
+   ]
+  },
+  {
+   "step": 169,
+   "env": 30,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 9.807673454284668,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal",
+    "ring_distal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 39.21058281677508,
+   "speed_mm_s": 213.0258026123047,
+   "where_local_mm": [
+    19.520000457763672,
+    -0.4300000071525574,
+    -7.619999885559082
+   ]
+  },
+  {
+   "step": 170,
+   "env": 36,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.864645957946777,
+   "touching_pads": [
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 18.43374105948255,
+   "speed_mm_s": 50.18513107299805,
+   "where_local_mm": [
+    15.229999542236328,
+    -9.5,
+    -6.909999847412109
+   ]
+  },
+  {
+   "step": 171,
+   "env": 45,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.100996017456055,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 25.356948872468358,
+   "speed_mm_s": 76.42657470703125,
+   "where_local_mm": [
+    25.8700008392334,
+    -4.75,
+    -7.650000095367432
+   ]
+  },
+  {
+   "step": 172,
+   "env": 59,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 5.340389251708984,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 17.5830203875196,
+   "speed_mm_s": 192.6052703857422,
+   "where_local_mm": [
+    24.760000228881836,
+    -3.690000057220459,
+    -7.739999771118164
+   ]
+  },
+  {
+   "step": 174,
+   "env": 8,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.115289688110352,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 28.152756130703402,
+   "speed_mm_s": 85.695068359375,
+   "where_local_mm": [
+    26.860000610351562,
+    -6.730000019073486,
+    -7.309999942779541
+   ]
+  },
+  {
+   "step": 175,
+   "env": 15,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 5.903951644897461,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.23685134131392,
+   "speed_mm_s": 60.9937744140625,
+   "where_local_mm": [
+    23.8799991607666,
+    -0.5299999713897705,
+    -7.929999828338623
+   ]
+  },
+  {
+   "step": 176,
+   "env": 22,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.569436073303223,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_fe_servo_body_collider"
+   ],
+   "tilt_deg": 27.89039795103341,
+   "speed_mm_s": 3.6078288555145264,
+   "where_local_mm": [
+    17.690000534057617,
+    -0.5299999713897705,
+    -7.949999809265137
+   ]
+  },
+  {
+   "step": 177,
+   "env": 31,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 11.209872245788574,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_fe_servo_body_collider",
+    "index_pip_servo_body_collider"
+   ],
+   "tilt_deg": 31.233164043518634,
+   "speed_mm_s": 90.77942657470703,
+   "where_local_mm": [
+    23.8799991607666,
+    -2.640000104904175,
+    -7.820000171661377
+   ]
+  },
+  {
+   "step": 178,
+   "env": 44,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.741364479064941,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.137725303695078,
+   "speed_mm_s": 71.37867736816406,
+   "where_local_mm": [
+    28.520000457763672,
+    -0.4000000059604645,
+    -7.789999961853027
+   ]
+  },
+  {
+   "step": 180,
+   "env": 14,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 10.296581268310547,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_fe_servo_body_collider"
+   ],
+   "tilt_deg": 25.922891141846698,
+   "speed_mm_s": 68.68605041503906,
+   "where_local_mm": [
+    21.559999465942383,
+    -2.380000114440918,
+    -7.860000133514404
+   ]
+  },
+  {
+   "step": 181,
+   "env": 40,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 6.6940388679504395,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule"
+   ],
+   "tilt_deg": 29.509597278481035,
+   "speed_mm_s": 99.61417388916016,
+   "where_local_mm": [
+    27.59000015258789,
+    -9.5,
+    -6.829999923706055
+   ]
+  },
+  {
+   "step": 182,
+   "env": 63,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.025922775268555,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 29.288587576955038,
+   "speed_mm_s": 41.034019470214844,
+   "where_local_mm": [
+    6.960000038146973,
+    -6.329999923706055,
+    -7.070000171661377
+   ]
+  },
+  {
+   "step": 184,
+   "env": 22,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 5.839266300201416,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_fe_servo_body_collider"
+   ],
+   "tilt_deg": 27.107247896106593,
+   "speed_mm_s": 108.21162414550781,
+   "where_local_mm": [
+    19.899999618530273,
+    -7.119999885559082,
+    -7.380000114440918
+   ]
+  },
+  {
+   "step": 185,
+   "env": 34,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 5.406424045562744,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 19.26947278767269,
+   "speed_mm_s": 95.20061492919922,
+   "where_local_mm": [
+    31.510000228881836,
+    -8.3100004196167,
+    -6.849999904632568
+   ]
+  },
+  {
+   "step": 186,
+   "env": 51,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 12.319962501525879,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal",
+    "ring_distal",
+    "ring_distal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule"
+   ],
+   "tilt_deg": 30.07241187688412,
+   "speed_mm_s": 119.08270263671875,
+   "where_local_mm": [
+    9.359999656677246,
+    2.5899999141693115,
+    -7.849999904632568
+   ]
+  },
+  {
+   "step": 188,
+   "env": 19,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 4.934409141540527,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 30.201762747711225,
+   "speed_mm_s": 95.2015151977539,
+   "where_local_mm": [
+    24.229999542236328,
+    -9.5,
+    -6.949999809265137
+   ]
+  },
+  {
+   "step": 189,
+   "env": 61,
+   "deepest_pad": "index_distal",
+   "depth_mm": 4.804620742797852,
+   "touching_pads": [
+    "index_distal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 11.065050802074799,
+   "speed_mm_s": 158.3357391357422,
+   "where_local_mm": [
+    18.450000762939453,
+    0.0,
+    -7.710000038146973
+   ]
+  },
+  {
+   "step": 191,
+   "env": 26,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.060171604156494,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 20.756362991048107,
+   "speed_mm_s": 36.88282775878906,
+   "where_local_mm": [
+    15.260000228881836,
+    -5.539999961853027,
+    -7.570000171661377
+   ]
+  },
+  {
+   "step": 192,
+   "env": 60,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 4.97111701965332,
+   "touching_pads": [
+    "ring_distal",
+    "ring_distal_bridge",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 13.190238985482889,
+   "speed_mm_s": 59.037696838378906,
+   "where_local_mm": [
+    3.6700000762939453,
+    -9.5,
+    -6.760000228881836
+   ]
+  },
+  {
+   "step": 194,
+   "env": 29,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 6.336914539337158,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 29.78167664106968,
+   "speed_mm_s": 103.05916595458984,
+   "where_local_mm": [
+    26.530000686645508,
+    -9.5,
+    -6.869999885559082
+   ]
+  },
+  {
+   "step": 196,
+   "env": 19,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 10.138331413269043,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 28.715019117984795,
+   "speed_mm_s": 74.83687591552734,
+   "where_local_mm": [
+    15.260000228881836,
+    -5.539999961853027,
+    -7.570000171661377
+   ]
+  },
+  {
+   "step": 198,
+   "env": 8,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 10.802940368652344,
+   "touching_pads": [
+    "ring_distal",
+    "ring_distal_bridge",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 21.719802588402974,
+   "speed_mm_s": 51.37666320800781,
+   "where_local_mm": [
+    4.289999961853027,
+    -4.75,
+    -7.559999942779541
+   ]
+  },
+  {
+   "step": 199,
+   "env": 51,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 7.14426326751709,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 38.16522125987018,
+   "speed_mm_s": 92.94368743896484,
+   "where_local_mm": [
+    13.930000305175781,
+    -5.539999961853027,
+    -7.53000020980835
+   ]
+  },
+  {
+   "step": 201,
+   "env": 33,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.738222599029541,
+   "touching_pads": [
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 19.08453623637816,
+   "speed_mm_s": 62.841861724853516,
+   "where_local_mm": [
+    31.84000015258789,
+    -9.5,
+    -6.639999866485596
+   ]
+  },
+  {
+   "step": 203,
+   "env": 26,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 7.742608547210693,
+   "touching_pads": [
+    "ring_distal",
+    "ring_distal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 18.88664479916594,
+   "speed_mm_s": 193.24588012695312,
+   "where_local_mm": [
+    5.510000228881836,
+    -9.5,
+    -6.849999904632568
+   ]
+  },
+  {
+   "step": 205,
+   "env": 7,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 9.76345443725586,
+   "touching_pads": [
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_pip_servo_body_collider"
+   ],
+   "tilt_deg": 26.64654913229136,
+   "speed_mm_s": 82.74699401855469,
+   "where_local_mm": [
+    34.15999984741211,
+    -1.9800000190734863,
+    -7.369999885559082
+   ]
+  },
+  {
+   "step": 206,
+   "env": 45,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.522503852844238,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 34.926470089017144,
+   "speed_mm_s": 44.09968185424805,
+   "where_local_mm": [
+    10.609999656677246,
+    -4.75,
+    -7.53000020980835
+   ]
+  },
+  {
+   "step": 208,
+   "env": 41,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.421441078186035,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.064854434559408,
+   "speed_mm_s": 68.54713439941406,
+   "where_local_mm": [
+    30.18000030517578,
+    -0.4000000059604645,
+    -7.699999809265137
+   ]
+  },
+  {
+   "step": 210,
+   "env": 53,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 4.093371868133545,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 8.3985282278802,
+   "speed_mm_s": 116.67740631103516,
+   "where_local_mm": [
+    15.59000015258789,
+    1.190000057220459,
+    -7.889999866485596
+   ]
+  },
+  {
+   "step": 213,
+   "env": 17,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 8.509129524230957,
+   "touching_pads": [
+    "index_proximal",
+    "index_proximal_bridge",
+    "middle_proximal",
+    "middle_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 24.97309321140513,
+   "speed_mm_s": 88.3397445678711,
+   "where_local_mm": [
+    25.8700008392334,
+    -4.75,
+    -7.650000095367432
+   ]
+  },
+  {
+   "step": 215,
+   "env": 44,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 9.210543632507324,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 25.330056753028206,
+   "speed_mm_s": 73.54003143310547,
+   "where_local_mm": [
+    24.31999969482422,
+    1.059999942779541,
+    -7.889999866485596
+   ]
+  },
+  {
+   "step": 218,
+   "env": 17,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 13.254434585571289,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal",
+    "ring_distal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule"
+   ],
+   "tilt_deg": 30.677906855380655,
+   "speed_mm_s": 109.29287719726562,
+   "where_local_mm": [
+    11.229999542236328,
+    3.890000104904175,
+    -7.789999961853027
+   ]
+  },
+  {
+   "step": 220,
+   "env": 20,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 7.686954975128174,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 21.25600715894013,
+   "speed_mm_s": 135.45387268066406,
+   "where_local_mm": [
+    21.229999542236328,
+    6.730000019073486,
+    -7.429999828338623
+   ]
+  },
+  {
+   "step": 222,
+   "env": 34,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 5.281440734863281,
+   "touching_pads": [
+    "ring_distal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 7.961877506167594,
+   "speed_mm_s": 109.13424682617188,
+   "where_local_mm": [
+    17.110000610351562,
+    -4.75,
+    -7.559999942779541
+   ]
+  },
+  {
+   "step": 225,
+   "env": 10,
+   "deepest_pad": "ring_distal_bridge",
+   "depth_mm": 7.015493869781494,
+   "touching_pads": [
+    "ring_distal",
+    "ring_distal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 28.187675326996654,
+   "speed_mm_s": 79.03414916992188,
+   "where_local_mm": [
+    -5.789999961853027,
+    -5.079999923706055,
+    -7.0
+   ]
+  },
+  {
+   "step": 227,
+   "env": 31,
+   "deepest_pad": "ring_proximal_bridge",
+   "depth_mm": 6.940959930419922,
+   "touching_pads": [
+    "ring_distal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 23.912651860568065,
+   "speed_mm_s": 113.39962005615234,
+   "where_local_mm": [
+    39.79999923706055,
+    -9.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 229,
+   "env": 31,
+   "deepest_pad": "ring_proximal_bridge",
+   "depth_mm": 7.320122241973877,
+   "touching_pads": [
+    "ring_distal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.73248483560925,
+   "speed_mm_s": 121.45655822753906,
+   "where_local_mm": [
+    39.79999923706055,
+    -9.5,
+    -7.0
+   ]
+  },
+  {
+   "step": 232,
+   "env": 18,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 5.474888801574707,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 11.908238948165291,
+   "speed_mm_s": 54.91582489013672,
+   "where_local_mm": [
+    21.670000076293945,
+    0.0,
+    -7.980000019073486
+   ]
+  },
+  {
+   "step": 234,
+   "env": 63,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.311817646026611,
+   "touching_pads": [
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 18.89799641463456,
+   "speed_mm_s": 19.974626541137695,
+   "where_local_mm": [
+    9.369999885559082,
+    -9.5,
+    -6.699999809265137
+   ]
+  },
+  {
+   "step": 237,
+   "env": 11,
+   "deepest_pad": "ring_distal_bridge",
+   "depth_mm": 5.465000629425049,
+   "touching_pads": [
+    "ring_distal",
+    "ring_distal_bridge",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 24.526510981131356,
+   "speed_mm_s": 58.700645446777344,
+   "where_local_mm": [
+    -4.0,
+    -6.0,
+    -7.0
+   ]
+  },
+  {
+   "step": 239,
+   "env": 42,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.453860282897949,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 19.771673732299078,
+   "speed_mm_s": 77.00778198242188,
+   "where_local_mm": [
+    11.279999732971191,
+    -5.940000057220459,
+    -7.369999885559082
+   ]
+  },
+  {
+   "step": 242,
+   "env": 18,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 6.71408224105835,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_distal",
+    "ring_distal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [],
+   "tilt_deg": 27.513852155735457,
+   "speed_mm_s": 167.10311889648438,
+   "where_local_mm": [
+    1.8799999952316284,
+    0.8600000143051147,
+    -7.599999904632568
+   ]
+  },
+  {
+   "step": 245,
+   "env": 0,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 6.1900787353515625,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 17.292510217443738,
+   "speed_mm_s": 136.11105346679688,
+   "where_local_mm": [
+    18.899999618530273,
+    7.920000076293945,
+    -7.239999771118164
+   ]
+  },
+  {
+   "step": 247,
+   "env": 8,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 10.427014350891113,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_pip_servo_body_collider"
+   ],
+   "tilt_deg": 30.587349338524838,
+   "speed_mm_s": 80.87950134277344,
+   "where_local_mm": [
+    26.979999542236328,
+    0.5299999713897705,
+    -7.840000152587891
+   ]
+  },
+  {
+   "step": 249,
+   "env": 27,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 4.290779113769531,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 21.417827684678766,
+   "speed_mm_s": 84.00204467773438,
+   "where_local_mm": [
+    23.8799991607666,
+    0.0,
+    -7.960000038146973
+   ]
+  },
+  {
+   "step": 252,
+   "env": 23,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.0196757316589355,
+   "touching_pads": [
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 20.609876252649364,
+   "speed_mm_s": 234.51022338867188,
+   "where_local_mm": [
+    18.84000015258789,
+    -9.5,
+    -6.989999771118164
+   ]
+  },
+  {
+   "step": 255,
+   "env": 27,
+   "deepest_pad": "ring_distal",
+   "depth_mm": 11.695563316345215,
+   "touching_pads": [
+    "middle_proximal",
+    "middle_proximal_bridge",
+    "ring_distal",
+    "ring_distal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 27.93094576871778,
+   "speed_mm_s": 126.45124053955078,
+   "where_local_mm": [
+    4.289999961853027,
+    1.7300000190734863,
+    -7.710000038146973
+   ]
+  },
+  {
+   "step": 259,
+   "env": 10,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 5.966463565826416,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 28.630330533048777,
+   "speed_mm_s": 33.2838134765625,
+   "where_local_mm": [
+    31.84000015258789,
+    -0.7900000214576721,
+    -7.599999904632568
+   ]
+  },
+  {
+   "step": 263,
+   "env": 7,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.428994178771973,
+   "touching_pads": [
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 18.85680773162377,
+   "speed_mm_s": 44.09191131591797,
+   "where_local_mm": [
+    7.960000038146973,
+    -9.5,
+    -6.619999885559082
+   ]
+  },
+  {
+   "step": 267,
+   "env": 15,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 4.527188777923584,
+   "touching_pads": [
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "ring_fe_servo_body_collider"
+   ],
+   "tilt_deg": 17.11971666246737,
+   "speed_mm_s": 106.2171630859375,
+   "where_local_mm": [
+    17.780000686645508,
+    -9.5,
+    -6.96999979019165
+   ]
+  },
+  {
+   "step": 273,
+   "env": 18,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.1667799949646,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_distal_bridge",
+    "ring_proximal",
+    "ring_proximal_bridge"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 22.092143379209112,
+   "speed_mm_s": 85.16767883300781,
+   "where_local_mm": [
+    37.47999954223633,
+    -4.75,
+    -6.960000038146973
+   ]
+  },
+  {
+   "step": 280,
+   "env": 1,
+   "deepest_pad": "index_proximal",
+   "depth_mm": 10.874593734741211,
+   "touching_pads": [
+    "index_proximal",
+    "middle_proximal"
+   ],
+   "touching_rigid": [
+    "capsule",
+    "capsule",
+    "index_fe_servo_body_collider",
+    "middle_fe_servo_body_collider"
+   ],
+   "tilt_deg": 36.25884389350704,
+   "speed_mm_s": 34.58109664916992,
+   "where_local_mm": [
+    11.9399995803833,
+    -2.380000114440918,
+    -7.71999979019165
+   ]
+  },
+  {
+   "step": 286,
+   "env": 32,
+   "deepest_pad": "middle_proximal",
+   "depth_mm": 6.785059452056885,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 17.32838050171191,
+   "speed_mm_s": 142.3355255126953,
+   "where_local_mm": [
+    22.549999237060547,
+    1.5800000429153442,
+    -7.889999866485596
+   ]
+  },
+  {
+   "step": 292,
+   "env": 41,
+   "deepest_pad": "ring_proximal",
+   "depth_mm": 6.241461277008057,
+   "touching_pads": [
+    "middle_proximal",
+    "ring_proximal"
+   ],
+   "touching_rigid": [
+    "capsule"
+   ],
+   "tilt_deg": 20.431936911912025,
+   "speed_mm_s": 65.772216796875,
+   "where_local_mm": [
+    26.860000610351562,
+    -4.75,
+    -7.619999885559082
+   ]
+  }
+ ]
+}

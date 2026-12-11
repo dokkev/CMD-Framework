@@ -112,3 +112,40 @@ def probe(n, obj, mode, F, x0, steps=120, dt=1 / 240, sub=4):
                "dist_mm": float(d.contact.dist.numpy()[k] * 1e3), "fn_N": float(fn[k]), "shapes": shape[k].tolist()} for k in range(nc)]
         rec.append({"step": i, "x_mm": float(q[0] * 1e3), "depth_mm": float((z0 - q[2]) * 1e3), "contacts": cs})
     return rec
+
+def roll(n, obj, mode, F=5.0, dt=1 / 240, sub=4):
+    """P0.2: the object dragged at its centre with the pads' friction (1.3), so a sphere or cylinder rolls across the
+    seams, forth and back (x from -12 to +12 mm and back at 8 mm/s). Normal force, drive force and height per step."""
+    model, pipe, solver, z0 = scene(n, obj, mode, -12 * MM)
+    s0, s1, ctl = model.state(), model.state(), model.control(); con = pipe.contacts(); rec = []
+    for i in range(900):
+        Fz = -min(F, F * (i + 1) / 60.0); u = max(0, i - 120) * dt * 8 * MM
+        xr = -12 * MM + (min(u, 24 * MM) if u <= 24 * MM else max(0.0, 48 * MM - u))
+        for _ in range(sub):
+            q = s0.body_q.numpy()[0]; v = s0.body_qd.numpy()[0]; fx = 3000.0 * (xr - 12 * MM * 0 - q[0]) - 30.0 * v[0]
+            s0.clear_forces(); s0.body_f.assign(np.array([[fx, 0.0, Fz, 0.0, 0.0, 0.0]], np.float32))
+            pipe.collide(s0, con); solver.step(s0, s1, ctl, con, dt / sub); s0, s1 = s1, s0
+        q = s0.body_q.numpy()[0]; nc, fsum, _ = contacts_now(solver); rec.append((q[0] * 1e3, (z0 - q[2]) * 1e3, nc, fsum, fx))
+    r = np.array(rec)
+    if not np.isfinite(r).all() or abs(r[-1, 1]) > 30: return {"lost": True}
+    s = r[150:]
+    return {"lost": False, "depth_range_mm": float(s[:, 1].max() - s[:, 1].min()), "drive_std_N": float(s[:, 4].std()), "drive_peak_N": float(np.abs(s[:, 4]).max()),
+            "fn_std_N": float(s[:, 3].std()), "contacts": [int(s[:, 2].min()), int(s[:, 2].max())], "x_trace": s[::6, 0].round(2).tolist(), "depth_trace": s[::6, 1].round(4).tolist(), "drive_trace": s[::6, 4].round(3).tolist()}
+
+def twist(n, mode, x0, F=5.0, rate=0.05, dt=1 / 240, sub=4):
+    """P0.2: a flat 10 mm block pressed at x0 (on a seam or a collider's middle) and twisted about the normal: the torque
+    at which it has turned 2 deg, as an arm T / (mu N)."""
+    model, pipe, solver, z0 = scene(n, "flat", mode, x0)
+    s0, s1, ctl = model.state(), model.state(), model.control(); con = pipe.contacts(); tr = []
+    for i in range(600):
+        Tz = 0.0 if i < 120 else rate * (i - 120) * dt
+        for _ in range(sub):
+            q = s0.body_q.numpy()[0]; v = s0.body_qd.numpy()[0]; fl = -300.0 * (q[:2] - np.array([x0, 0.0])) - 3.0 * v[:2]
+            s0.clear_forces(); s0.body_f.assign(np.array([[fl[0], fl[1], -min(F, F * (i + 1) / 60), 0.0, 0.0, Tz]], np.float32))
+            pipe.collide(s0, con); solver.step(s0, s1, ctl, con, dt / sub); s0, s1 = s1, s0
+        q = s0.body_q.numpy()[0]
+        if not np.isfinite(q).all(): return {"lost": True}
+        tr.append((Tz, np.degrees(Rn.from_quat(q[3:]).as_euler("xyz")[2]), contacts_now(solver)[0]))
+    tr = np.array(tr); mv = np.flatnonzero(np.abs(tr[:, 1]) > 2.0)
+    Tb = float(tr[mv[0], 0]) if len(mv) else None
+    return {"lost": False, "arm_mm": Tb / (1.3 * F) * 1e3 if Tb else None, "contacts": float(np.median(tr[100:120, 2]))}
