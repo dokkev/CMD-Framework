@@ -1346,3 +1346,54 @@ overlap [mm] / share of steps on a pad and a rigid part at once / reach.
   proximal pad's start, not the joint surface.
 - What is left on V1CB: the 20 mm bar and the tips-down 15 mm cylinder at the mounting face in 2 to 5% of the
   episodes (overlap 1.1 to 1.2 times the local thickness, at the half-ellipse's thin sides).
+
+## 34. Newton 1.9 hydroelastic contact: a pad press and a first joint press (2026-12-10, preliminary)
+
+After tactilesim.github.io (NVIDIA and Sharpa: Newton 1.9 SDF hydroelastic contact solved by MuJoCo-Warp, fingertip
+stiffness calibrated on 30,000 presses, zero-shot transfer reported; no paper yet), the user asked for the latest
+Newton. Newton 1.9.0 is installed apart from the project (`/home/dk/workspace/newton_latest`, uv venv); Isaac Lab
+stays on Newton 1.6.1, whose hydroelastic preset is not used. Standalone scenes, MuJoCo solver with Newton's
+contacts, a 30 g object loaded by an external force (a load given as mass does not work: MuJoCo's contact stiffness
+scales with mass). Scripts `sim/newton19/press.py`, `joint_press.py`.
+
+**Pad press** (a 40 x 19 x 4 mm box pad; steady overlap, mm):
+
+| object | force | point contact | hydroelastic 1e9 Pa/m | hydroelastic 1e10 Pa/m |
+|---|---|---|---|---|
+| sphere R 15 mm | 1 / 5 / 20 / 50 N | 0.50 / 1.28 / 4.90 / 12.15 | 0.24 / 0.48 / 0.95 / 1.50 | 0.08 / 0.15 / 0.30 / 0.47 |
+| cylinder R 15 mm | 1 / 5 / 20 / 50 N | 0.31 / 0.74 / 2.45 / falls through | 0.08 / 0.20 / 0.46 / 0.84 | 0.03 / 0.05 / 0.11 / 0.19 |
+| box | 1 / 5 / 20 / 50 N | 0.17 / 0.50 / 1.23 / 3.04 | 0.005 / 0.02 / 0.08 / 0.19 | 0.000 / 0.002 / 0.008 / 0.02 |
+
+Point contact: depth proportional to the force, 1 to 4 contacts, through a 4 mm pad from 20 N with a sphere.
+Hydroelastic: 17 to 103 contacts, depth growing as the square root of the force for a sphere (the patch widens),
+nearly none for a flat face, inside the pad at 50 N. The stiffness is not calibrated for our pads (1e9 Pa/m is
+inside the cited work's fitted range, 2.4e8 to 2.7e9).
+
+**Joint press** (a straight section: pad | void over a rigid floor 8 mm down, or a rigid housing 3.1 mm proud, or a
+bridge pad | pad; the object pushed down over the joint with 5 or 20 N). Steady overlap with rigid parts / with
+pads, mm; data `report/SiT/data/newton19_joint_press.json`:
+
+| surface | object | point, 5 N | point, 20 N | hydroelastic, 5 N | hydroelastic, 20 N |
+|---|---|---|---|---|---|
+| void | sphere R 10 mm | 1.28 / 0 | 4.90 / 0 | 0.41 / 0.25 | 0.83 / 0.56 |
+| rigid joint | sphere R 10 mm | 1.28 / 0 | 4.90 / 0 | 0.42 / 0 | 0.83 / 0 |
+| continuous | sphere R 10 mm | 0 / 1.28 | 0.54 / 3.88 | 0 / 0.59 | 0 / 1.17 |
+| void | cylinder R 5 mm | 0.74 / 0 | 2.43 / 0 | 0.20 / 0 | 0.44 / 0 |
+| rigid joint | cylinder R 5 mm | 0.74 / 0 | 2.45 / 0 | unstable | 0.44 / 0 |
+| continuous | cylinder R 5 mm | 0 / 0.74 | 0 / 2.43 | 0 / 0.29 | 0 / 0.80 |
+| void | bar 10 mm | 0.51 / 0 | 1.23 / 0 | 0.04 / 0 | 0.13 / 0 |
+| rigid joint | bar 10 mm | 0.50 / 0 | 1.23 / 0 | 0.04 / 0 | 0.13 / 0 |
+| continuous | bar 10 mm | 0 / 0.50 | 0 / 1.23 | unstable | 0 / 0.25 |
+
+- **Which surface carries the load does not depend on the contact model.** On the void and on the rigid joint the
+  object ends on a rigid part under either model; on the continuous surface it ends on a pad under either. The
+  model changes how deep, not where.
+- **Point contact sinks into a rigid part exactly as into a pad** (1.28 and 4.90 mm for the sphere on the housing,
+  on the floor and on the pad alike): rigid and compliant are not told apart.
+- **Hydroelastic contact keeps the continuous surface inside the pad** (1.17 mm at 20 N where point contact is
+  through the pad, 3.88 mm plus 0.54 mm into the backing).
+- **Not settled.** (i) The hydroelastic runs lose the object in several cases (the flat bar on the flat continuous
+  pad at 5 N in all three solver variants tried, the small cylinder on the housing; a rigid stiffness of 1e10
+  instead of 1e11 and 16 substeps instead of 4 do not cure it). (ii) The object was given the pad's stiffness, so
+  the rigid overlaps under hydroelastic contact (0.04 to 0.83 mm) are the object's own softness, not a property of
+  the housing; a rigid object needs the rigid stiffness. (iii) No calibration, a box section, no finger motion.
