@@ -14,7 +14,7 @@ from core.optimization.study import load_yaml
 ROOT = Path(__file__).resolve().parents[1] / "scripts" / "optimize"
 PINNED = (  # the hardware these tests were written for (pivots 6/10/6/6 mm, 5 mm pads)
     "goal.pads.proximal.mount_offset_mm=[0, 10]", "goal.pads.distal.mount_offset_mm=[0, 10]",
-    "goal.collision.check.pads_and_pins=true",  # before 2026-12-10: depth searched, pads kept off the pins
+    "goal.collision.check.pads_and_own_pins=true",  # before 2026-12-10: depth searched, pads kept off the pins
     "goal.pads.extend_past_pivots=false", 
     "goal.link.oa_ratio=[null, null]", "goal.link.bc_ratio=[null, null]", 
     "goal.collision.param.pivot_diameter_mm.a=6", "goal.collision.param.pivot_diameter_mm.a_prime=10", "goal.collision.param.pivot_diameter_mm.b=6", "goal.collision.param.pivot_diameter_mm.b_prime=6", "goal.pads.proximal.height_mm=5", "goal.pads.distal.height_mm=5", "goal.link.finger_length_mm=[90, 100]", "goal.alignment.contact_faces=false", "goal.pads.proximal.length_mm=[20, null]",

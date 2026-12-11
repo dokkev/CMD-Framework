@@ -37,7 +37,7 @@ required flexion."""
 
 PINNED = (  # the hardware these tests were written for (pivots 6/10/6/6 mm, 5 mm pads)
     "goal.pads.proximal.mount_offset_mm=[0, 10]", "goal.pads.distal.mount_offset_mm=[0, 10]",
-    "goal.collision.check.pads_and_pins=true",  # before 2026-12-10: depth searched, pads kept off the pins
+    "goal.collision.check.pads_and_own_pins=true",  # before 2026-12-10: depth searched, pads kept off the pins
     "goal.pads.extend_past_pivots=false", 
     "goal.link.oa_ratio=[null, null]", "goal.link.bc_ratio=[null, null]", 
     "goal.collision.param.pivot_diameter_mm.a=6", "goal.collision.param.pivot_diameter_mm.a_prime=10", "goal.collision.param.pivot_diameter_mm.b=6", "goal.collision.param.pivot_diameter_mm.b_prime=6", "goal.pads.proximal.height_mm=5", "goal.pads.distal.height_mm=5", "goal.link.finger_length_mm=[90, 110]", "goal.alignment.contact_faces=false", "goal.pads.proximal.length_mm=[20, null]",
@@ -1108,19 +1108,22 @@ def test_the_research_configs_check_no_linkage_part_against_the_pip_servo():
     assert ("a_pin", "pip_servo") in prototype and ("b_pin", "pip_servo") in prototype
 
 
-def test_research_and_prototype_pads_sit_flush_and_are_cut_around_the_pins():
+def test_research_and_prototype_pads_sit_flush_and_are_cut_around_their_own_pins():
     """2026-12-10 (user): in research and the prototype each pad is flush on its
-    link line (depth held at 0) and cut away in hardware around every pin
-    housing it overlaps: no pad-pin pair is checked or kept out, the pads still
-    against each other and the servos. A study config keeps the pins checked."""
+    link line (depth held at 0) and cut away in hardware around its own body's
+    pin housings (they move with it): those pairs are not kept out. The other
+    body's pins move against the pad and stay checked, as do the pads against
+    each other and the servos. A study config keeps its own pins kept out too."""
 
     import glob
 
     from core.morphology.mechanism.linkage.packaging import layout
 
     root = Path(__file__).resolve().parents[1]
-    pins = {"a_pin", "ap_pin", "b_pin", "bp_pin"}
-    pads = {"proximal_pad", "distal_pad"}
+    own = {tuple(sorted(pair)) for pair in (("proximal_pad", "a_pin"), ("proximal_pad", "ap_pin"),
+                                            ("distal_pad", "b_pin"), ("distal_pad", "bp_pin"))}
+    other = {tuple(sorted(pair)) for pair in (("proximal_pad", "b_pin"), ("proximal_pad", "bp_pin"),
+                                              ("distal_pad", "a_pin"), ("distal_pad", "ap_pin"))}
 
     def read(path):
         values = read_config_file(path, ())
@@ -1128,7 +1131,7 @@ def test_research_and_prototype_pads_sit_flush_and_are_cut_around_the_pins():
         values.pop("output", None)
         config = MECHANISM.config_from_mapping(MECHANISM.split_settings(values)[0])
         checked = layout(config.packaging)
-        return config, {p.key for p in (*checked.pairs, *checked.kept)}
+        return config, {tuple(sorted(p.key)) for p in (*checked.pairs, *checked.kept)}
 
     files = [root / "scripts/optimize/prototype/config.yaml", root / "scripts/research/base.yaml",
              root / "scripts/research/hardware/cfl_hw.yaml"]
@@ -1137,12 +1140,13 @@ def test_research_and_prototype_pads_sit_flush_and_are_cut_around_the_pins():
         assert config.bounds["proximal_mount_offset_mm"] == (0.0, 0.0), path.name
         assert config.bounds["distal_mount_offset_mm"] == (0.0, 0.0), path.name
         assert config.mount_policy == "searched", path.name
-        assert not any(set(key) & pads and set(key) & pins for key in pairs), (path.name, pairs)
+        assert not own & pairs, (path.name, own & pairs)
+        assert other <= pairs, (path.name, other - pairs)
         assert ("distal_pad", "proximal_pad") in pairs and ("distal_pad", "pip_servo") in pairs, path.name
     study = Path(sorted(glob.glob(str(root / "scripts/study/**/base.yaml"), recursive=True))[0])
     if read_config_file(study, ()).get("mechanism", "linkage") == "linkage":
         _, pairs = read(study)
-        assert any(set(key) & pads and set(key) & pins for key in pairs)
+        assert own <= pairs and other <= pairs
 
 
 def test_a_dorsal_bow_limit_lets_the_bars_bow_further_away_from_the_pads():

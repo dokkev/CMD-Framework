@@ -9,9 +9,9 @@
 | 메커니즘 | CFL, q_req 120°, PIP servo tilt [0, 45]° (`hardware/cfl_hw.yaml`) |
 | pivot 지름 | 6 mm (A, A′, B, B′) |
 | pad extension e | **0**: A″ = A + r_A, B″ = B − r_B. 실물 제작이 훨씬 쉬워서 정했다(사용자) |
-| pad 장착 | **링크 선에 붙인다(장착 깊이 0, 2026-12-10, 사용자).** contact face의 깊이가 곧 pad 두께다. pad가 pin housing과 겹치는 부분은 하드웨어에서 파내므로 pad–pin 쌍은 검사하지 않는다. 이전(아래 결과 전부)에는 자기 pin housing을 피하는 가장 얕은 깊이(6 mm pivot이면 3 mm)에 달았다 |
+| pad 장착 | **링크 선에 붙인다(장착 깊이 0, 2026-12-10, 사용자).** contact face의 깊이가 곧 pad 두께다. pad가 자기 body의 pin housing과 겹치는 부분은 하드웨어에서 파내므로 그 쌍은 검사하지 않는다. 상대 body의 pin은 굽히는 동안 검사한다. 이전(아래 결과 전부)에는 자기 pin housing을 피하는 가장 얕은 깊이(6 mm pivot이면 3 mm)에 달았다 |
 | crossing bar | 폭 6 mm, 양쪽으로 최대 10 mm 휨, 가림이 가장 적은 휨 |
-| 충돌 | linkage(A, B, B′ pin, A′ 축, bar A–B′)와 PIP servo는 검사하지 않는다(사용자). pad와 PIP servo, MCP servo, pad끼리는 검사한다. pad와 pin housing은 2026-12-10부터 검사하지 않는다 |
+| 충돌 | linkage(A, B, B′ pin, A′ 축, bar A–B′)와 PIP servo는 검사하지 않는다(사용자). pad와 PIP servo, MCP servo, pad끼리는 검사한다. pad와 자기 body의 pin housing은 2026-12-10부터 검사하지 않는다(상대 body의 pin은 검사) |
 | 손 | O(pad 3 mm)와 두께 5, 7, 9 mm마다 CoDe와 Skeleton 재설계, 모두 7개 |
 | L_f | **모든 손 85–100 mm** (O 포함, 사용자). 이전에는 O 90 mm, 재설계 85–95 mm |
 | 재설계의 pivot 높이 | A, B를 링크선 밖으로 둘 수 있다(`redesign.FREE_HEIGHTS`) |

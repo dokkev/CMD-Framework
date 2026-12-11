@@ -118,11 +118,12 @@ class LinkagePackaging(Packaging):
     """``True``: the ``B`` pin envelope keeps the body clearance from the PIP
     servo body over the motion (the pin rule). ``False``: it may pass through
     it (2026-12-07)."""
-    pad_pin_check: bool = True
-    """``True``: the pads are kept off the pin housings (their own,
-    ``pads_off_pins``, and the other body's over the motion). ``False``: a pad
-    is cut away in hardware around every housing it overlaps, so no pad-pin
-    pair is checked (2026-12-10)."""
+    pad_own_pin_check: bool = True
+    """``True``: each pad is kept off its own body's pin housings
+    (``pads_off_pins``). ``False``: a pad is cut away in hardware around its
+    own body's housings it overlaps (they move with it), so those pairs are
+    not checked (2026-12-10). The other body's pins, which move against the
+    pad, stay checked over the motion either way."""
     driver_link_servo_check: bool = False
     """``True``: the bar ``A-B'`` (its width and bow the goal's crossing bars')
     shares the PIP servo's layer and must clear its body over ``[0, q_req]``;
@@ -274,8 +275,6 @@ def layout(packaging: LinkagePackaging) -> Layout:
         unchecked.add(("b_pin", "pip_servo"))
     if packaging.pin_a_b_check:
         unchecked.discard(("a_pin", "b_pin"))
-    if not packaging.pad_pin_check:
-        unchecked |= {tuple(sorted((pad, pin))) for pad in PADS for pin in PINS}
     servo_parts = () if packaging.pip_servo_body else ("pip_servo", "pip_shaft")
     unchecked |= {tuple(sorted((servo, part.name))) for servo in servo_parts for part in parts if part.name != servo}
     keep_outs = [KeepOut("a_pin", "bp_pin", touch=True), KeepOut("bp_pin", "b_pin", touch=True)]
@@ -288,7 +287,7 @@ def layout(packaging: LinkagePackaging) -> Layout:
     if packaging.pip_servo_pad_check:
         keep_outs.append(KeepOut("pip_servo", "proximal_pad"))
     keep_outs = [keep for keep in keep_outs if not {keep.first, keep.second} & set(servo_parts)]
-    if packaging.pads_off_pins and packaging.pad_pin_check:
+    if packaging.pads_off_pins and packaging.pad_own_pin_check:
         keep_outs += [KeepOut("proximal_pad", "a_pin"), KeepOut("proximal_pad", "ap_pin"),
                       KeepOut("distal_pad", "b_pin"), KeepOut("distal_pad", "bp_pin")]
     return Layout(parts, JOINTS, tuple(keep_outs), frozenset(unchecked))

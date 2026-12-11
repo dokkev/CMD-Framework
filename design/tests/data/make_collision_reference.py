@@ -28,7 +28,7 @@ from core.optimization.optimizer import OptimizerSettings  # noqa: E402
 from core.optimization.study import MechanismProblem, run_study  # noqa: E402
 
 FLUSH_BEFORE = ("goal.pads.proximal.mount_offset_mm=[0, 10]", "goal.pads.distal.mount_offset_mm=[0, 10]",
-                "goal.collision.check.pads_and_pins=true")
+                "goal.collision.check.pads_and_own_pins=true")
 """The prototype's pads as when the reference was written (before 2026-12-10: depth searched, kept off the pins)."""
 P6 = (*tuple(f"goal.collision.param.pivot_diameter_mm.{k}=6" for k in ("a", "a_prime", "b", "b_prime")), *FLUSH_BEFORE)
 CONFIGS = {

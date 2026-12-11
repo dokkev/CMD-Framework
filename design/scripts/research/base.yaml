@@ -11,8 +11,8 @@
 #     searched in [0, 12], then with no cap);
 #   - every pivot's clearance diameter 6 mm (A' too; the study's is 10);
 #   - each pad flush on its link line (mounting depth 0) and cut away in
-#     hardware around every pin housing it overlaps, so no pad-pin pair is
-#     checked (2026-12-10, user: the contact face's depth below the joint axes
+#     hardware around its own body's pin housings, so those pairs are not
+#     checked; the other body's pins still are (2026-12-10, user: the contact face's depth below the joint axes
 #     line is then the pad's thickness; before, each pad sat as deep as its
 #     own pin housings needed, 3 mm with these pivots). The pads stay checked
 #     against each other and the servos.
@@ -118,7 +118,7 @@ goal:
       mcp_servo_and_proximal_pad: true    # the proximal pad starts at the MCP servo's shaft disk
       a_pin_and_b_pin: false
       a_pin_and_mcp_servo: true           # A's housing off the MCP servo body (2026-11-20)
-      pads_and_pins: false                # each pad cut away around the pin housings it overlaps (2026-12-10)
+      pads_and_own_pins: false            # each pad cut away around its own pin housings (2026-12-10)
 
   # The crossing bars A-B' and A'-B hide the faces they pass in front of.
   loss:

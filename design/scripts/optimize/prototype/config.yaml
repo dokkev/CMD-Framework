@@ -34,7 +34,7 @@ goal:
 
   # The contact pads (C): a block height_mm thick flush on its link line (O-A,
   # B-C; 2026-12-10, before a searched depth below it), cut away in hardware
-  # around every pin housing it overlaps (goal.collision.check.pads_and_pins);
+  # around its own body's pin housings (goal.collision.check.pads_and_own_pins);
   # its length and outer end are searched.
   pads:
     extend_past_pivots: true      # A'' at or past A (+X), B'' at or past B (-X)
@@ -91,9 +91,9 @@ goal:
       # The bar A-B' shares the PIP servo's layer (2026-12-06): it must clear
       # the servo body over [0, q_req], bowed (goal.loss) whichever way does.
       a_b_prime_bar_and_pip_servo: true
-      # Each pad is cut away in hardware around the pin housings it overlaps
-      # (its own and the other body's; 2026-12-10): no pad-pin pair checked.
-      pads_and_pins: false
+      # Each pad is cut away in hardware around its own body's pin housings
+      # (2026-12-10): those pairs unchecked; the other body's pins still are.
+      pads_and_own_pins: false
 
   # The crossing bars A-B' and A'-B hide the faces they pass in front of
   # (2026-12-06): each 6 mm wide, an arc bowed up to 5 mm either way off its
