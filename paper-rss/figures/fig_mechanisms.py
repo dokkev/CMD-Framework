@@ -1,7 +1,7 @@
 """Fig. 2 of the RSS 2027 extended abstract: the four PIP joints, where each can put its pole, and where the pole
 should be (PNG only).
 
-    conda run -n cmd python paper-rss/figures/fig_mechanisms.py [dest_dir]
+    uv run --project design python paper-rss/figures/fig_mechanisms.py [dest_dir]
 
 (a) Sketches in a 2x2 grid at 120 deg of flexion, one scale, in the style of Study 1's design figures
 (design/scripts/study/study1_thickness_coverage/figure_designs.py), with pivots dotted and no palm hatching.

@@ -4,7 +4,7 @@ DUMMY until measured: every hardware value below is a placeholder, and each pane
 values in HW with the bench and hand measurements and drop the marks; the simulated pull-out values (SIM) are the
 paper's Table I numbers for the 7 mm hold.
 
-    conda run -n cmd python paper-rss/figures/fig6_hardware.py
+    uv run --project design python paper-rss/figures/fig6_hardware.py
 
 Panels: (a) bench and exchanged finger modules (photo placeholder); (b) tracked contact motion c(q) of O, CoDe and
 Skeleton fingers, measured (markers) over the model (lines); (c) pull-out effect distortion E per finger, hardware

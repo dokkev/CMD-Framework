@@ -2,7 +2,7 @@
 0..150 deg, come closest at 150 deg (Fig. 2(a)). Candidates: Study 1's CFL designs for 150 deg and Study 2's CFL
 front points for 150 deg (and 120 deg designs that reach 150). Writes design/output/paper/fig2_pad_search.json.
 
-    conda run -n cmd python paper-rss/figures/fig2_pad_search.py
+    uv run --project design python paper-rss/figures/fig2_pad_search.py
 """
 import csv
 import json

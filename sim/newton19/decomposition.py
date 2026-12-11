@@ -6,7 +6,7 @@ colliders on one static body. An object is pressed with an external normal force
 seam (static), or dragged across the seams under a constant normal force (traverse). Point contact (Newton's
 collision pipeline, MuJoCo solver) and hydroelastic contact (pad 1e9 Pa/m, object 1e11 Pa/m).
 
-Run with Newton 1.9 (/home/dk/workspace/newton_latest/.venv/bin/python decomposition.py out.json)."""
+Run with Newton 1.9 (the sim/ environment: uv run python decomposition.py out.json)."""
 import json, sys, time
 import numpy as np, warp as wp, newton
 from newton.geometry import HydroelasticSDF

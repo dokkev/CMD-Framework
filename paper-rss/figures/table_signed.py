@@ -4,7 +4,7 @@ median for CoDe (C = MO-Pad, mrmid_free; R kept for the stored E checks), Skelet
 and gates as each setting's E (median |bias|, checked here against report/KiT/study3/data). No simulation: the raw logs
 (sim/isaaclab/logs/study3/two_pad, sim/drake/logs). Writes report/KiT/study3/data/table_signed.json.
 
-    conda run -n cmd python paper-rss/figures/table_signed.py
+    uv run --project design python paper-rss/figures/table_signed.py
 """
 import json
 import sys

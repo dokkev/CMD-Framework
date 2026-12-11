@@ -1,6 +1,6 @@
 """Figs. 2-4 and Table I of the RSS 2027 extended abstract, from the evaluator and the raw study data (PNG only).
 
-    conda run -n cmd python paper-rss/figures/fig_paper.py [fig2|fig3|fig4|fig5|protocols|table|all]
+    uv run --project design python paper-rss/figures/fig_paper.py [fig2|fig3|fig4|fig5|protocols|table|all]
 
 Figure plan (user, 2026-11-24): physical meaning first; no trend lines, Pareto fronts or statistics in the figures.
   Fig. 2  kinematic principle (Study 0): (a) clearance set by the pole, (b) achievable poles, (c) motion seen from

@@ -5,7 +5,7 @@ study's native search finds it at CoDe v1's pad (pad height 4 mm, required flexi
     OPTIMIZE_WORKERS=4 python scripts/optimize/run.py scripts/study/2r_dd.yaml \
         --set goal.motion.required_flexion_deg=120 --set goal.pads.proximal.height_mm=4 \
         --set goal.pads.distal.height_mm=4 --set goal.alignment.contact_faces=true --set output=output/stay_in_touch/2r_dd --tag sit_q120_h4_aligned
-    conda run -n cmd python scripts/stay_in_touch/make_2r_dd_finger.py
+    uv run python scripts/stay_in_touch/make_2r_dd_finger.py
 
 Reads the portfolio's balanced seed (the best C_pad), re-evaluates it under the run's own config and writes the
 finger's solids as the design code has them (``core.optimization.revolute.evaluate.geometry``) to

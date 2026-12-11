@@ -1,6 +1,6 @@
 """Contact-point paths for Fig. 3(h): Study 1 3 mm reference, Study 2 highest-coverage 7 mm redesign and Study 1 7 mm design at 120 deg, per architecture -> design/output/paper/fig3_paths_q120_3to7.json.
 
-    conda run -n cmd python paper-rss/figures/fig3_paths.py
+    uv run --project design python paper-rss/figures/fig3_paths.py
 """
 import sys, csv, json
 from pathlib import Path

@@ -5,7 +5,7 @@ by the CFL prototype's motion and by fixed-axis (revolute) motions with the axis
 axis an 8 mm pin with a 1 mm wall allows above the pads' mounts at z = -4 is z = +1, so z = 0 is already generous) and,
 as an infeasible bound, at the mounts (z = -4). Up to q = 150 deg or the first pose whose rigid pads overlap.
 
-    conda run -n cmd python scripts/stay_in_touch/articulation_elastica.py
+    uv run python scripts/stay_in_touch/articulation_elastica.py
 """
 import json, math, sys
 from pathlib import Path

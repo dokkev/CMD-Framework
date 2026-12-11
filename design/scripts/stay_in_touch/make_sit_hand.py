@@ -3,7 +3,7 @@
 balanced = most_coverage seed of report/prototype/prototype.md §3b), as CoDe hand parameters and a simulator
 description (sim/ builds its assets from the JSON).
 
-    conda run -n cmd python scripts/stay_in_touch/make_sit_hand.py
+    uv run python scripts/stay_in_touch/make_sit_hand.py
 
 Uses the prototype track's seed-to-hand mapping (scripts/optimize/prototype/bilevel/make_hand.py: hand_dict) without
 changing it, checks the hand model's fingertip against the finger's own sweep over [0, q_req] with the prototype

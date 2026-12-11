@@ -1,0 +1,35 @@
+# One environment for every simulator except the training one: Drake (hydroelastic / FEM references), Newton 1.9 with
+# MuJoCo-Warp 4.1 (point vs hydroelastic, GPU sweeps) and CPU MuJoCo 4.1 (diagnostics), plus the pad geometry SSoT
+# from design/ (editable). `uv sync` here; `uv.lock` pins every version.
+# The training environment stays apart in sim/isaaclab/ (Isaac Lab, Newton 1.6.1, MuJoCo-Warp 3.12, torch).
+[project]
+name = "code-sim"
+version = "0.1.0"
+description = "Standalone contact scenes and reference simulators for the CoDe hand studies"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "cmd-design",
+    "drake==1.58.0",
+    "newton[examples]==1.9.0",
+    "mujoco-warp==4.1.0",
+    "mujoco==4.1.0",
+    "warp-lang==1.20.0",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.uv]
+package = false
+# Newton 1.9 results (2026-12-10/11) were made with these.
+constraint-dependencies = ["numpy==2.4.6", "scipy==1.17.1"]
+
+[tool.uv.sources]
+cmd-design = { path = "../design", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["scenes/tests"]

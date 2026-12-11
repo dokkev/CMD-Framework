@@ -16,7 +16,7 @@ gap region between the pads' ends below the mount lines (the room a bridge may f
 misfit: how far the distal attachment lands from where a circular arc of the rest length, tangent to the proximal face
 and turning with the distal pad, would put it (zero misfit: pure bending accommodates the motion).
 
-    conda run -n cmd python scripts/stay_in_touch/bridge_kinematics.py
+    uv run python scripts/stay_in_touch/bridge_kinematics.py
 writes output/stay_in_touch/bridge/{trajectory.json, kinematics.html}.
 """
 from __future__ import annotations

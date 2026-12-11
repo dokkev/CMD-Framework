@@ -12,7 +12,7 @@ centres); it counts only if its links A'-B and A-B' cross at q = 0 and the linka
 assembly branch (stepped in 1 deg, as fig_mechanisms.four_bar_pole_sets) and ends with the distal phalanx at
 R(B), R(B').
 
-    conda run -n cmd python paper-rss/figures/fig2_pole_manifold.py
+    uv run --project design python paper-rss/figures/fig2_pole_manifold.py
 Writes design/output/paper/fig2_pole_manifold.npz (grid x, z and the reachable mask over the q sweep).
 """
 import sys

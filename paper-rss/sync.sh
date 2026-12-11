@@ -11,7 +11,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
-py="/home/dk/miniconda3/envs/cmd/bin/python"
+py="$here/../design/.venv/bin/python"
 if [ ! -x "$py" ]; then
   py="$(command -v python3)"
 fi

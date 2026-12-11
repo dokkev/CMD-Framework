@@ -1,7 +1,7 @@
 """Contact-face depth t and pole depth z (finite pole, 0 -> 120 deg) of Study 1's highest-coverage design of every
 joint at q_req = 120 deg, for 3, 5, 7 and 9 mm pads -> design/output/paper/fig2_pole_depths.json (Fig. 2(b)).
 
-    conda run -n cmd python paper-rss/figures/fig2_poles.py
+    uv run --project design python paper-rss/figures/fig2_poles.py
 """
 import json
 import sys

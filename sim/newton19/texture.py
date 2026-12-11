@@ -7,7 +7,7 @@ representation of a smooth pad and a physical texture with the same collision ge
 differ only in which physical reference they are compared to. Torsional and rolling friction coefficients are 0,
 so a resisting moment can only come from the spread of the contacts.
 
-Run with Newton 1.9 (/home/dk/workspace/newton_latest/.venv/bin/python texture.py out.json)."""
+Run with Newton 1.9 (the sim/ environment: uv run python texture.py out.json)."""
 import json, sys, time
 import numpy as np, warp as wp, newton
 from newton.geometry import HydroelasticSDF

@@ -13,7 +13,7 @@ Per flexion q, for each articulation:
 - misfit: distance between the distal edge and where that uniformly bent strip, tangent to the proximal face, ends;
 - interference: the first q at which the rigid pads (4 mm thick) overlap.
 
-    conda run -n cmd python scripts/stay_in_touch/articulation_bridge.py
+    uv run python scripts/stay_in_touch/articulation_bridge.py
 """
 from __future__ import annotations
 import json, math, sys

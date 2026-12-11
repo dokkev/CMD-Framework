@@ -9,7 +9,7 @@ this is model agreement, not physical accuracy (no FEM or measurement of these p
 the training stiffness (common parameters) and with one stiffness per profile calibrated on one condition (sphere
 R10, 5 N, at the pad centre), then frozen and evaluated on held-out loads, objects, orientations and locations.
 
-Run with Newton 1.9 (/home/dk/workspace/newton_latest/.venv/bin/python curvature.py out.json)."""
+Run with Newton 1.9 (the sim/ environment: uv run python curvature.py out.json)."""
 import json, os, sys, time
 import numpy as np, warp as wp, newton
 from newton.geometry import HydroelasticSDF

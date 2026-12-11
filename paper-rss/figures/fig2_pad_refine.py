@@ -2,7 +2,7 @@
 random perturbations of the best candidates of fig2_pad_search.py, kept if the mechanism poses over 0..150 deg
 without a collision and the proximal pad keeps at least 34 mm. Writes design/output/paper/fig2_pad_refine.json.
 
-    conda run -n cmd python paper-rss/figures/fig2_pad_refine.py [evaluations]
+    uv run --project design python paper-rss/figures/fig2_pad_refine.py [evaluations]
 """
 import json
 import sys

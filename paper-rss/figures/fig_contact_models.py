@@ -1,6 +1,6 @@
 """Figure: does C2.3 survive a second contact model and other tasks? (PNG only, single column, print size.)
 
-    conda run -n cmd python paper-rss/figures/fig_contact_models.py [dest_dir]
+    uv run --project design python paper-rss/figures/fig_contact_models.py [dest_dir]
 
 (a) E against Delta_contact over the redesigned hands under the reused impedance setpoint (condition A, pad friction
 1.3 -> 2.0): Isaac Lab point contact (the paper's Study 3), the Drake replica with point contact, and Drake with

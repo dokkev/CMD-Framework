@@ -16,7 +16,7 @@ Candidates (rest shapes between the face-end corners, h the wall thickness, widt
 TPU modulus: the datasheet range of 95A filaments (about 10-50 MPa, e.g. Ultimaker TPU 95A 26 MPa tensile modulus);
 energies and torques scale with E, strains do not. E = 26 MPa is used for torques, the range quoted alongside.
 
-    conda run -n cmd python scripts/stay_in_touch/bridge_elastica.py
+    uv run python scripts/stay_in_touch/bridge_elastica.py
 """
 from __future__ import annotations
 

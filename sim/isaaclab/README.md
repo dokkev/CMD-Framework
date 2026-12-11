@@ -11,7 +11,7 @@ CMD-Framework monorepo at `sim/isaaclab/`. It does not modify Isaac Lab.
 
 | Repository | Role |
 |---|---|
-| CMD-Framework (this monorepo, outside `sim/`) | Mechanism geometry and kinematics (crossed four-bar FK), morphology definitions, contact-interface design and analysis; conda `cmd` environment |
+| CMD-Framework (this monorepo, outside `sim/`) | Mechanism geometry and kinematics (crossed four-bar FK), morphology definitions, contact-interface design and analysis; `design/`'s uv environment |
 | `sim/isaaclab` (this project) | Physics simulation, contact experiments, task environments, later learning and policy evaluation; uv environment |
 | `IsaacLab/` beside the monorepo (`../../../IsaacLab` from here) | Upstream NVIDIA Isaac Lab checkout, unmodified, not part of the monorepo |
 

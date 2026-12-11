@@ -1,5 +1,6 @@
 # Dependency and tooling manifest for CMD-Framework (`design/`).
-# Primary environment: conda `cmd` (`design/environment.yml`, Python 3.11).
+# Environment: uv (`uv sync` here; `uv.lock` pins every version). Python 3.11, as the recorded runs used.
+# `sim/` depends on this project (editable) for the pad geometry SSoT (`core.contact_surface`).
 # Pytest configuration lives at the repository root (`../pytest.ini`) so tests
 # resolve `pythonpath = design` identically whether started from the root or `design/`.
 
@@ -18,6 +19,20 @@ dependencies = [
     "scipy>=1.11",
     "shapely>=2.0",
     "trimesh>=4.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["core"]
+
+[tool.uv]
+# The versions the conda `cmd` environment held when the recorded runs were made (2026-12-11).
+constraint-dependencies = [
+    "numpy==2.4.6", "scipy==1.17.1", "numba==0.68.0", "llvmlite==0.50.0", "matplotlib==3.11.2",
+    "pillow==12.3.0", "pyyaml==6.0.3", "shapely==2.1.2", "trimesh==5.1.0", "pytest==9.1.1", "ruff==0.16.8",
 ]
 
 [dependency-groups]

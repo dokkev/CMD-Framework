@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PAPER = ROOT / "paper-rss"
 LIT_BIB = PAPER / "lit_review" / "refs.bib"
 DEFAULT_MANUSCRIPT = ROOT.parent / "ContactCentricDesign-RSS2027"
-CONDA_CMD_PYTHON = Path("/home/dk/miniconda3/envs/cmd/bin/python")
+CONDA_CMD_PYTHON = ROOT / "design" / ".venv" / "bin" / "python"
 
 FIGURE_SCRIPTS = {
     "fig1": ("fig_cad.py", []),

@@ -22,17 +22,19 @@ cmd_framework/
 │   ├── visualize/     plotting
 │   ├── tests/
 │   └── output/        run outputs (not tracked)
-└── sim/
-    └── isaaclab/      Isaac Lab external project (package code_isaaclab): physics simulation, contact experiments, later learning
+└── sim/               standalone contact scenes (scenes/, newton19/) and Drake references (drake/), one environment
+    └── isaaclab/      Isaac Lab external project (package code_isaaclab): the training environment
 ```
 
-The two subprojects keep separate environments and exchange data only through versioned exports.
+Three uv environments, each pinned by its `uv.lock` (`uv sync` in the folder). The training environment cannot share
+one with the others: Isaac Lab needs Newton 1.6.1 and MuJoCo-Warp 3.12.
 
-| | `design/` | `sim/isaaclab/` |
-|---|---|---|
-| Environment | conda `cmd` (Python 3.11; `design/environment.yml`, `design/pyproject.toml`) | uv (Python 3.12), Isaac Lab 3.0 checkout at `../IsaacLab` beside this repository |
-| Run | from `design/`: `python scripts/study/...` | from `sim/isaaclab/`: `uv run ...` |
-| Tests | `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest` (repository root or `design/`) | `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run pytest` |
+| | `design/` | `sim/` | `sim/isaaclab/` |
+|---|---|---|---|
+| Holds | mechanism design, optimization, the pad geometry SSoT | Drake 1.58, Newton 1.9, MuJoCo-Warp 4.1, MuJoCo 4.1; `design` (editable) | Isaac Lab 3.0 (checkout at `../IsaacLab`), Newton 1.6.1, MuJoCo-Warp 3.12, torch |
+| Python | 3.11 (as the recorded runs) | 3.12 | 3.12 |
+| Run | from `design/`: `uv run python scripts/study/...` | from `sim/` or below: `uv run python ...` | from `sim/isaaclab/`: `uv run ...` |
+| Tests | `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run python -m pytest tests -q` | `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run python -m pytest -q` | `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run pytest` |
 
 Studies write figures and reports to the repository-level `report/`. Their run records stay under
 `design/output/`.

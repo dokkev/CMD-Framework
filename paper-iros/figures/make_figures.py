@@ -7,7 +7,7 @@ Inputs (git-ignored logs, processed into report/SiT/data/*.json, which are commi
 - Fig. 3: the static pad press (sim/drake/logs/contact_press_*.json) and the gap traverse (sit_stage1_classes.json).
 - Figs. 4-5: DUMMY (numerical effort; per-morphology RL), not yet run.
 
-    conda run -n cmd python paper-iros/figures/make_figures.py
+    uv run --project design python paper-iros/figures/make_figures.py
 """
 from __future__ import annotations
 

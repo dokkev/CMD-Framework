@@ -5,7 +5,7 @@ renders): the hand palm up (--view palm_up -> cad/hand_usd_palm_up.png) and the 
 (logs/urdf/cfl_q120_h3to7_{h0,hr,hu}_thumbpad_vis_ball_colliders.usda, --view side --pip 0 60 120 ->
 cad/usd_finger_<H>_q<q>.png). The dark viewer background is blended to white here.
 
-    conda run -n cmd python paper-rss/figures/fig_cad.py [dest_dir]
+    uv run --project design python paper-rss/figures/fig_cad.py [dest_dir]
 
 Single column: (a) the hand; (b) the interfaces it can carry in a separate row below; (c) the CoDe and Coverage
 hands for a thicker interface running the reference hand's command (Isaac Lab compliant-pad pull-out and the Drake dial).

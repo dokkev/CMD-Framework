@@ -15,7 +15,7 @@ cd "$ROOT/design"
 for y in output/sim/study3/hands/cfl_q120_h3to[579]_d*.yaml; do
   s=$(basename "$y" .yaml)
   [ "$s" = cfl_q120_h3to7_d1p5_s1 ] && continue
-  [ -f "$OUT/$s.json" ] || conda run -n cmd python scripts/export/code_hand_sim.py --params "$y" --out "$OUT/$s.json" > /dev/null
+  [ -f "$OUT/$s.json" ] || uv run python scripts/export/code_hand_sim.py --params "$y" --out "$OUT/$s.json" > /dev/null
 done
 python3 - "$ROOT" "$OUT" <<'EOF'
 import json, sys

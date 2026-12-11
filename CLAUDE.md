@@ -4,6 +4,10 @@
 
 # Simulation workflow (sim/)
 
+Environments (uv, each pinned by its `uv.lock`): `design/` (Python 3.11), `sim/` (Drake 1.58, Newton 1.9,
+MuJoCo-Warp 4.1, MuJoCo 4.1, `design` editable), `sim/isaaclab/` (training: Newton 1.6.1, MuJoCo-Warp 3.12). CPU
+diagnostics use MuJoCo 4.1 only; MuJoCo-Warp 3.12 is the training-engine check on representative conditions.
+
 Understand on CPU, explore on GPU, verify on CPU (user, 2026-12-11):
 
 1. **CPU (MuJoCo):** build the rig and validate the metrics on representative conditions, one world at a time.
@@ -27,7 +31,7 @@ generate no geometry; experiment scripts generate none either.
 | Rule | Enforced by |
 |---|---|
 | Collision shapes stay inside the physical envelope and follow the intended face within a per-profile tolerance | `design/tests/test_contact_surface.py` |
-| MJCF and Newton place exactly the spec's shapes (kind, size, placement, hull vertices, count) | `sim/scenes/tests/test_cross_engine.py` (Isaac Lab env; also passes on Newton 1.9 / MuJoCo 4.1) |
+| MJCF and Newton place exactly the spec's shapes (kind, size, placement, hull vertices, count) | `sim/scenes/tests/test_cross_engine.py` (`cd sim && uv run python -m pytest`: Newton 1.9 / MuJoCo 4.1; also passes in `sim/isaaclab`: Newton 1.6.1 / MuJoCo 3.12) |
 | The spec reproduces the earlier generators (`contact_interface.pad_mesh`, `newton19/wave_pad.py`) | same file |
 
 # Code rules (design/)
@@ -35,7 +39,7 @@ generate no geometry; experiment scripts generate none either.
 Rules live in structure. A rule appears here only with what enforces it, or with why nothing can.
 When a correction repeats, add a check (architecture, then types, then a lint whose message names the fix, then a
 test) and a row here; drop the row once the mistake cannot happen.
-Run: `cd design && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n cmd python -m pytest tests -q`.
+Run: `cd design && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run python -m pytest tests -q`.
 
 ## Enforced
 
