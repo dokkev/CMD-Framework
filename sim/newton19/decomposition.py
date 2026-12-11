@@ -14,17 +14,20 @@ from scipy.spatial.transform import Rotation as Rn
 wp.config.quiet = True
 MM = 1e-3; L, W, T = 40 * MM, 19 * MM, 4 * MM  # pad length (x), width (y), thickness; face at z = 0
 
-def scene(n, obj, mode, x0, held=False):
+def scene(n, obj, mode, x0, held=False, right=None):
+    """``right``: material overrides for the colliders with x > 0 (C4: a pad next to a stiffer or slipperier part),
+    e.g. {"ke": 6.9e4, "mu": 0.5}."""
     hydro = mode == "hydro"
     b = newton.ModelBuilder(gravity=(0.0, 0.0, -9.81))
-    def cfg(kind):
-        c = newton.ModelBuilder.ShapeConfig(mu=(0.05 if held else 1.3 if kind == "pad" else 0.5), ke=6.9e3, kd=1.7e2, gap=0.001, margin=0.0, density=1.0)
+    def cfg(kind, over=None):
+        o = over or {}
+        c = newton.ModelBuilder.ShapeConfig(mu=o.get("mu", 0.05 if held else 1.3 if kind == "pad" else 0.5), ke=o.get("ke", 6.9e3), kd=o.get("kd", 1.7e2), gap=0.001, margin=0.0, density=1.0)
         if hydro:
-            c.is_hydroelastic = True; c.kh = 1e9 if kind == "pad" else 1e11; c.sdf_max_resolution = 64; c.sdf_narrow_band_range = (-0.006, 0.006)
+            c.is_hydroelastic = True; c.kh = o.get("kh", 1e9 if kind == "pad" else 1e11); c.sdf_max_resolution = 64; c.sdf_narrow_band_range = (-0.006, 0.006)
         return c
     for i in range(n):
         xa, xb = -L / 2 + i * L / n, -L / 2 + (i + 1) * L / n
-        b.add_shape_box(-1, xform=wp.transform(((xa + xb) / 2, 0, -T / 2), wp.quat_identity()), hx=(xb - xa) / 2, hy=W / 2, hz=T / 2, cfg=cfg("pad"))
+        b.add_shape_box(-1, xform=wp.transform(((xa + xb) / 2, 0, -T / 2), wp.quat_identity()), hx=(xb - xa) / 2, hy=W / 2, hz=T / 2, cfg=cfg("pad", right if (right and xa >= 0) else None))
     b.add_shape_box(-1, xform=wp.transform((0, 0, -T - 5 * MM), wp.quat_identity()), hx=L / 2 + 0.01, hy=W / 2 + 0.01, hz=5 * MM, cfg=cfg("rigid"))
     q = wp.quat_identity(); oc = cfg("obj")
     if obj == "sphere": R = 10 * MM; z = R
@@ -49,8 +52,8 @@ def contacts_now(solver):
     f = d.efc.force.numpy(); fn = (f[0, adr] if f.ndim == 2 else f[adr])
     return n, float(fn.sum()), fn
 
-def run(n, obj, mode, F, x0, traverse=False, dt=1 / 240, sub=4):
-    model, pipe, solver, z0 = scene(n, obj, mode, x0, held=traverse)
+def run(n, obj, mode, F, x0, traverse=False, dt=1 / 240, sub=4, right=None):
+    model, pipe, solver, z0 = scene(n, obj, mode, x0, held=traverse, right=right)
     s0, s1, ctl = model.state(), model.state(), model.control(); con = pipe.contacts()
     steps = 600 if traverse else 300
     rec = []; t0 = time.perf_counter(); q0 = s0.body_q.numpy()[0].copy()
@@ -89,3 +92,23 @@ if __name__ == "__main__":
                 k = f"traverse_{mode}_{obj}_n{n}_F5"; out[k] = run(n, obj, mode, 5.0, -12 * MM, traverse=True)
                 r = out[k]; print(k, "LOST" if r["lost"] else f"depth {r['depth_mean_mm']:.3f} range {r['depth_range_mm']:.3f} jump {r['depth_jump_max_mm']:.3f} drive {r['drive_mean_N']:.2f}+-{r['drive_std_N']:.2f} contacts {r['contacts_min']}-{r['contacts_max']} tilt {r['tilt_max_deg']:.1f}", flush=True)
     json.dump(out, open(sys.argv[1], "w"), indent=1)
+
+def probe(n, obj, mode, F, x0, steps=120, dt=1 / 240, sub=4):
+    """C3: every active contact (position, normal, depth, normal force, which collider) at chosen steps, and the
+    object's position: where a lateral push near a seam comes from."""
+    model, pipe, solver, z0 = scene(n, obj, mode, x0)
+    s0, s1, ctl = model.state(), model.state(), model.control(); con = pipe.contacts()
+    g2s = solver.mjc_geom_to_newton_shape.numpy(); rec = []
+    for i in range(steps):
+        Fz = -min(F, F * (i + 1) / 60.0)
+        for _ in range(sub):
+            s0.clear_forces(); s0.body_f.assign(np.array([[0.0, 0.0, Fz, 0.0, 0.0, 0.0]], np.float32))
+            pipe.collide(s0, con); solver.step(s0, s1, ctl, con, dt / sub); s0, s1 = s1, s0
+        d = solver.mjw_data; nc = int(d.nacon.numpy()[0]); q = s0.body_q.numpy()[0]
+        adr = d.contact.efc_address.numpy()[:nc]; adr = adr[:, 0] if adr.ndim == 2 else adr
+        f = d.efc.force.numpy(); fn = (f[0, adr] if f.ndim == 2 else f[adr]) if nc else np.zeros(0)
+        geom = d.contact.geom.numpy()[:nc]; shape = g2s[0, geom] if g2s.ndim == 2 else g2s[geom]
+        cs = [{"pos_mm": (d.contact.pos.numpy()[k] * 1e3).round(3).tolist(), "normal": d.contact.frame.numpy()[k][0].round(4).tolist(),
+               "dist_mm": float(d.contact.dist.numpy()[k] * 1e3), "fn_N": float(fn[k]), "shapes": shape[k].tolist()} for k in range(nc)]
+        rec.append({"step": i, "x_mm": float(q[0] * 1e3), "depth_mm": float((z0 - q[2]) * 1e3), "contacts": cs})
+    return rec
