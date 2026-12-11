@@ -10,7 +10,7 @@ goal is in [paper-rss/north-star.md](paper-rss/north-star.md); the claim discipl
 cmd_framework/
 ├── paper-rss/         Keep in Touch (RSS 2027). north-star.md: where the paper is going; SSoT.md: what the paper
 │                      says (its mathematics and what is verified; only what is in the manuscript);
-│                      writing-rules.md: how this manuscript is written; general-paper-guideline.md: how any
+│                      writing-rules.md: how this manuscript is written; ~/workspace/claude-common: how any
 │                      paper is written; figures/, lit_review/, orchestra/ (reviews). See paper-rss/README.md
 ├── paper-iros/        Stay in Touch (IROS 2027), the same layout
 ├── docs/              decision log (decisions.md), playground (experimental/), legacy archive

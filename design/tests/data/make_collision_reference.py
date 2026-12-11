@@ -31,6 +31,12 @@ FLUSH_BEFORE = ("goal.pads.proximal.mount_offset_mm=[0, 10]", "goal.pads.distal.
                 "goal.collision.check.pads_and_own_pins=true")
 """The prototype's pads as when the reference was written (before 2026-12-10: depth searched, kept off the pins)."""
 P6 = (*tuple(f"goal.collision.param.pivot_diameter_mm.{k}=6" for k in ("a", "a_prime", "b", "b_prime")), *FLUSH_BEFORE)
+RESEARCH_PINS_BEFORE = (*tuple(f"goal.collision.param.pivot_diameter_mm.{k}=6" for k in ("a", "a_prime", "b", "b_prime")),
+                        "goal.collision.check.b_prime_pin_and_pip_servo=false",
+                        "goal.collision.check.a_b_prime_bar_and_pip_servo=false",
+                        "goal.collision.check.a_pin_and_b_pin=false")
+"""Research's pivots and linkage-PIP servo checks before 2026-12-11 (6 mm pivots; B's housing, the bar A-B' and
+A's against B's unchecked)."""
 CONFIGS = {
     # name: (mechanism, config file, overrides)
     "prototype_p6": ("linkage", "scripts/optimize/prototype/config.yaml", P6),
@@ -45,7 +51,7 @@ CONFIGS = {
                                                               "goal.loss.linkage_bar_sagitta_max_mm=5",
                                                               "goal.transmission.ma_min=null",
                                                               "goal.pads.mount_policy=shallowest_supported",
-                                                              *FLUSH_BEFORE)),
+                                                              *FLUSH_BEFORE, *RESEARCH_PINS_BEFORE)),
     "study_2r_dd": ("revolute", "scripts/study/2r_dd.yaml", ()),
     "study_2r_remote": ("revolute_parallel", "scripts/study/2r_remote.yaml", ()),
     "study_rcj": ("rcj", "scripts/study/rcj.yaml", ()),

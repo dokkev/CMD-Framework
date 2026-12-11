@@ -1,1 +1,0 @@
-pstack (https://github.com/backnotprop/pstack, MIT) at commit c1a4e9f, copied 2026-12-10 without statechart, make-bot-ui, typescript-best-practices, ketchup, ketchup-video. <pstack> = .claude (skills/, docs/).

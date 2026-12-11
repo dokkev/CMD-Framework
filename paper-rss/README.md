@@ -12,7 +12,7 @@ Read top-down: an earlier row decides, a later row follows it.
 | [north-star.md](north-star.md) | Where is the paper going? | The problem, the question, what CoDe does, the contributions, the limits the paper states | Equations, numbers beyond the headline result |
 | [SSoT.md](SSoT.md) | What does the paper say? | The mathematics the manuscript uses (pole, gap relation, contact and skeleton motion, coverage, the three Delta, the design problem, effect distortion) and what each experiment verifies, with the manuscript's numbers and where they appear | Anything that is not in the manuscript (that goes to `report/KiT/`) |
 | [writing-rules.md](writing-rules.md) | How is this manuscript written? | Terms and words never used, symbols, the order each section tells its part, this paper's figures and table, build and submission checks, the review procedure | Claims and results (they are in SSoT.md) |
-| [general-paper-guideline.md](general-paper-guideline.md) | How is any paper of ours written? | Rules that hold for every paper: principles, sections, sentences, figures, review | Anything specific to one manuscript |
+| `~/workspace/claude-common/paper/general-paper-guideline.md` ([claude-common](https://github.com/dokkev/claude-common)) | How is any paper of ours written? | Rules that hold for every paper: principles, sections, sentences, figures, review; shared by every project | Anything specific to one manuscript |
 
 When a result or a claim changes, change `SSoT.md` (and `north-star.md` if the direction moved), then the manuscript.
 When only the wording or the format changes, change `writing-rules.md`.

@@ -1,0 +1,36 @@
+# O, CoDe and Skeleton designed together (joint.py) for a 5 mm O against 10 and 15 mm redesigns (2026-12-11, user: a
+# dramatic contrast once the pads sit flush on their link lines, so the thickness is the contact face's depth
+# below the joint axes line). Otherwise joint.yaml's setting; its own output, apart from joint.yaml's runs, which
+# held the pads as deep as their pins needed.
+#
+#   python scripts/research/hardware/joint.py scripts/research/hardware/joint_5_10_15.yaml --preset quick
+
+config: scripts/research/hardware/cfl_hw.yaml   # research base: pads flush, own pins unchecked, e = 0, 6 mm pivots
+required_flexion_deg: 120
+reference_thickness_mm: 5                       # O
+thickness_mm: [10, 15]                            # CoDe and Skeleton
+set: ["goal.link.finger_length_mm=[85, 100]"]   # every hand's finger length, O's too
+free_heights: true                              # CoDe's and Skeleton's pivots off their link lines
+change_step_mm: 0.1
+# Starts: O's own search (3 mm pads, held as deep as their pins needed: clipped to the flush depth 0) as every hand.
+warm_from: output/research/hardware/linkage/cfl_hw_q120_h3_e0/portfolio_001/seeds.csv
+warm_front: []
+presets:
+  quick: {algorithm: nsga2, population: 200, generations: 300, seeds: [0]}
+  search: {algorithm: nsga2, population: 300, generations: 1000, seeds: [0, 1, 2],   # carrying the quick front on
+           warm_front: [output/research/hardware/joint_5_10_15/quick/front.csv]}
+  # search stalled at C_O 0.52 / CoDe15 Δ 7.5 while joint_5v15's quick front, its 15 mm hands also standing in for
+  # the 10 mm ones (from_5v15/front.csv), held C_O 0.63 / CoDe15 Δ 5.2: carry both on
+  refine: {algorithm: nsga2, population: 300, generations: 1000, seeds: [0, 1, 2],
+           warm_front: [output/research/hardware/joint_5_10_15/search/front.csv,
+                        output/research/hardware/joint_5_10_15/from_5v15/front.csv]}
+  # refine took its first 150 starts from the head of that list, so from_5v15 never entered (fixed: starts are
+  # now thinned over the whole list)
+  refine2: {algorithm: nsga2, population: 300, generations: 1000, seeds: [0, 1, 2],
+            warm_front: [output/research/hardware/joint_5_10_15/refine/front.csv,
+                         output/research/hardware/joint_5_10_15/from_5v15/front.csv]}
+  # refine2's seed 2 still beat seeds 0 and 1 by 5 Δ steps (CoDe 96.5 vs 99.5): carry it on
+  refine3: {algorithm: nsga2, population: 300, generations: 1500, seeds: [0, 1, 2],
+            warm_front: [output/research/hardware/joint_5_10_15/refine2/front.csv]}
+workers: 4
+output: output/research/hardware/joint_5_10_15
