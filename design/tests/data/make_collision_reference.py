@@ -38,11 +38,12 @@ CONFIGS = {
     "study_cfl": ("linkage", "scripts/study/cfl.yaml", ()),
     "study_cfl_ideal": ("linkage_idealized", "scripts/study/cfl_ideal.yaml", ()),
     # (research as it was when the reference was written: A's and B's housings off the PIP servo, e in [0, 12],
-    # the bars' bows 5 mm either way)
+    # the bars' bows 5 mm either way, no MA floor)
     "research_cfl": ("linkage", "scripts/research/cfl.yaml", ("goal.collision.check.a_pin_and_pip_servo=true",
                                                               "goal.collision.check.b_pin_and_pip_servo=true",
                                                               "goal.pads.extension_mm=[0, 12]",
                                                               "goal.loss.linkage_bar_sagitta_max_mm=5",
+                                                              "goal.transmission.ma_min=null",
                                                               "goal.pads.mount_policy=shallowest_supported",
                                                               *FLUSH_BEFORE)),
     "study_2r_dd": ("revolute", "scripts/study/2r_dd.yaml", ()),
