@@ -443,6 +443,26 @@ def write_usd(
                 cube.CreateDisplayColorAttr([Gf.Vec3f(*srgb_to_linear(PAD_RGB if is_pad(box) else LINK_RGB))])
                 cube.CreatePurposeAttr(UsdGeom.Tokens.guide)
 
+        for hull_ in body.get("hulls", []):  # a convex point set in the hand frame [m] (Stay in Touch's fingertip pad)
+            from scipy.spatial import ConvexHull
+
+            pts = np.asarray(hull_["points"], float) - origin[body["name"]]
+            ch = ConvexHull(pts)
+            centre = pts[ch.vertices].mean(axis=0)
+            tris = [list(t) if np.dot(np.cross(pts[t[1]] - pts[t[0]], pts[t[2]] - pts[t[0]]), pts[t[0]] - centre) > 0
+                    else [t[0], t[2], t[1]] for t in ch.simplices]  # outward
+            mesh_ = UsdGeom.Mesh.Define(stage, f"/code_hand/{body['name']}/{hull_['name']}")
+            mesh_.CreatePointsAttr([Gf.Vec3f(*v) for v in pts])
+            mesh_.CreateFaceVertexCountsAttr([3] * len(tris))
+            mesh_.CreateFaceVertexIndicesAttr([int(i) for t in tris for i in t])
+            mesh_.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
+            if colliders:
+                UsdPhysics.CollisionAPI.Apply(mesh_.GetPrim())
+                UsdPhysics.MeshCollisionAPI.Apply(mesh_.GetPrim()).CreateApproximationAttr(UsdPhysics.Tokens.convexHull)
+            if visuals:
+                mesh_.CreateDisplayColorAttr([Gf.Vec3f(*srgb_to_linear(PAD_RGB if is_pad(hull_) else LINK_RGB))])
+                mesh_.CreatePurposeAttr(UsdGeom.Tokens.guide)
+
         for cyl in body.get("cylinders", []):  # rigid cylinders (V1R's knuckles) as convex prisms; none elsewhere
             verts, faces = cylinder_collider(cyl, origin[body["name"]])
             hull = UsdGeom.Mesh.Define(stage, f"/code_hand/{body['name']}/{cyl['name']}")

@@ -186,7 +186,7 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
         profile = PadProfile("dome1x1", crown_mm=1.0, crown_wid_mm=1.0)
         if self.hand_key in ("OC", "OB", "V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1B", "V1CB", "V1RB", "V1R"):  # Stay in Touch: added boxes stay flat; the six pads keep the dome
             meta = json.loads(Path(desc_path).read_text())
-            meta_bodies = meta["bodies"]
+            meta_bodies, meta_pads = meta["bodies"], meta["pads"]
             meta = meta.get("stay_in_touch_cover") or meta["code_v1"]
             crown = {"V1EF": 0.0, "V1ED": 3.0}.get(self.hand_key, 1.0)  # Stay in Touch pad-shape comparison: flat, a 3 mm dome
             profile = PadProfile(f"dome{crown:g}", crown_mm=crown, crown_wid_mm=crown, pads=tuple(meta["original_pads"])) if crown != 1.0 else PadProfile("dome1x1", crown_mm=1.0, crown_wid_mm=1.0, pads=tuple(meta["original_pads"]))
@@ -196,6 +196,9 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
                 names = tuple(b["name"] for body in meta_bodies for b in body.get("boxes", [])
                               if b["name"].endswith(("_proximal_pad", "_distal_pad", "_bridge_pad")))
                 profile = PadProfile(f"arch{arch:g}", crown_mm=arch, across_width=True, pads=names)
+                if self.hand_key in ("V1B", "V1CB", "V1RB"):  # set B: like a human finger (user, 2026-12-10): the whole
+                    # half-ellipse across the width (no flat), extruded along the finger
+                    profile = PadProfile("ellipse", ellipse_mm=float(meta_pads["thickness_mm"]), across_width=True, pads=names)
             if "wave" in meta:  # V1W: every crest of the sine face is a small dome of the wave's amplitude
                 a_mm = 2.0 * float(meta["wave"]["amp_mm"])  # a crest is 2 amp high on the trough-level base
                 profile = PadProfile("wave", crown_mm=a_mm, crown_wid_mm=a_mm, dome_grid=(5, 5), pads=tuple(meta["original_pads"]))

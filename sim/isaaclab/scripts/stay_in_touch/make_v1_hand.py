@@ -200,27 +200,31 @@ def envelope(d):
     return d
 
 
-TIP_R, TIP_H = 5.0e-3, 13.0e-3  # m
+TIP_BACK, TIP_DORSAL = 3.0e-3, 10.0e-3  # m
 
 
 def tip_pad(d):
-    """The fingertip pad of the Onshape v1 finger (workspace "v1", the double-support linkage; user, 2026-12-10): the
-    distal pad continues around the fingertip, a round of about TIP_R at the pad's end and a front wall up to about
-    TIP_H above the pad's face (measured on the CAD's side view, 16.8 px/mm). Here: a cylinder across the width,
-    tangent to the pad's face at the pad's end, and a box above it; both on the distal body, pad class."""
+    """A fingertip pad like a human finger's (user, 2026-12-10, with the Onshape v1 finger, whose distal pad goes
+    round the fingertip): the front half of an ellipsoid on the distal body, pad class. Its centre is in the pad's
+    mounting plane TIP_BACK before the pad's end; its lateral and forward semi-axes are the pad's half width (a
+    half circle seen from the palm), its palmar semi-axis the pad's thickness (so its section where it starts is the
+    pad's own half-ellipse section, ``PadProfile(ellipse_mm=thickness, across_width=True)``, and the two join without
+    a step), its dorsal semi-axis TIP_DORSAL (over the bone's end). The distal pad's box ends where the tip starts."""
     d = copy.deepcopy(d)
     bodies = {b["name"]: b for b in d["bodies"]}
+    az = np.radians(np.linspace(-90.0, 90.0, 7))
     for f in FINGERS:
         body = bodies[f"{f}_distal"]
         pad = next(x for x in body["boxes"] if x["name"] == f"{f}_distal_pad")
-        c, h = np.array(pad["center"], float), pad["half_extents"]
-        xe, face = c[0] + h[0], c[2] - h[1]  # the pad's end and its face (palmar: -z)
-        body.setdefault("cylinders", []).append({"name": f"{f}_tip_round_pad", "center": [xe, c[1], face + TIP_R],
-                                                 "axis": [0.0, 1.0, 0.0], "radius": TIP_R, "half_length": h[2]})
-        body["boxes"].append({"name": f"{f}_tip_wall_pad", "quat_wxyz": pad["quat_wxyz"],
-                              "center": [xe + TIP_R / 2, c[1], face + (TIP_R + TIP_H) / 2],
-                              "half_extents": [TIP_R / 2, (TIP_H - TIP_R) / 2, h[2]]})
-    d["code_v1"]["tip_pad"] = {"round_mm": TIP_R * 1e3, "height_mm": TIP_H * 1e3, "from": "Onshape CoDe Hand, workspace v1, finger"}
+        c, h = np.array(pad["center"], float), list(pad["half_extents"])
+        xs, mount = c[0] + h[0] - TIP_BACK, c[2] + h[1]  # where the tip starts; the mounting plane (palmar: -z)
+        pad["center"], pad["half_extents"] = [c[0] - TIP_BACK / 2, c[1], c[2]], [h[0] - TIP_BACK / 2, h[1], h[2]]
+        pts = [[xs, c[1], mount - 2 * h[1]], [xs, c[1], mount + TIP_DORSAL]]  # the palmar and dorsal poles
+        for el, sz in [(e, -2 * h[1]) for e in np.radians((70.0, 45.0, 20.0))] + [(0.0, 0.0)] + [(e, TIP_DORSAL) for e in np.radians((25.0, 50.0, 72.0))]:
+            for a in az:
+                pts.append([xs + h[2] * math.cos(el) * math.cos(a), c[1] + h[2] * math.cos(el) * math.sin(a), mount + sz * math.sin(el)])
+        body.setdefault("hulls", []).append({"name": f"{f}_tip_pad", "points": pts})
+    d["code_v1"]["tip_pad"] = {"back_mm": TIP_BACK * 1e3, "dorsal_mm": TIP_DORSAL * 1e3, "shape": "front half of an ellipsoid"}
     return d
 
 

@@ -1295,3 +1295,54 @@ of pad pieces touched during the hold:
   16 to 19% of the episodes. Kept as a diagnostic of the contact model, not as a morphology.
 - Side note on representation: every pad here is a convex mesh (the profile replaces the box), every object a
   primitive; contacts come from Newton's collision pipeline (`use_mujoco_contacts=False`) and are solved by MJWarp.
+
+## 33. Set B: finger-like pads, the CAD fingertip, no MCP cover; the same battery (2026-12-10)
+
+The pads of §23 to §32 were wrong in shape (user, 2026-12-10). Set B replaces them on the three joint surfaces:
+
+- **pad section**: the whole half-ellipse across the width (19 x 4 mm, no flat), extruded along the finger, so the
+  height along the finger is constant from the proximal pad over the bridge to the distal pad
+  (`PadProfile(ellipse_mm=thickness, across_width=True)`; the bridge at the pads' height, `cover(base, crown=0)`);
+- **fingertip**: a pad round the fingertip, as the Onshape v1 finger has (workspace "v1", the double-support linkage),
+  here the front half of an ellipsoid whose first section is the pad's own (`make_v1_hand.py: tip_pad`, a convex
+  `hulls` entry in the description);
+- **no MCP cover** (user): V1E's cover is dropped. In the Onshape finger the proximal pad starts after the MCP servo
+  housing's bracket and the housing is about 0.4 mm proud of the pad; in the simulated hand the pad overlaps the
+  housing by 9.5 mm and the housing is 1.5 mm proud there. Not changed here (the pad's start comes from the design
+  export); it is why the MCP events remain below.
+
+Hand keys `V1B` (pad-void-pad), `V1RB` (pad-rigid-pad), `V1CB` (pad-pad-pad); figure
+`report/SiT/figures/pad_section_setB.png`. 64 episodes per cell; data `report/SiT/data/setB_depth_support.json`.
+
+A pad that is round is meant to be pressed in, so the pad's overlap is no longer judged against 4 mm (user,
+2026-12-10): **reach** is the share of episodes in which a pad's overlap passes the pad's own thickness under its
+deepest point (the object is at the mounting face). Cells: episodes with rigid overlap > 0.5 mm / deepest rigid
+overlap [mm] / share of steps on a pad and a rigid part at once / reach.
+
+| run | V1B (void) | V1RB (rigid joint) | V1CB (continuous) |
+|---|---|---|---|
+| grasp cycle, cylinder R 15 mm | 0% / 0.24 / 0% / 0% | 0% / 0.37 / 26% / 0% | 0% / 0.23 / 1% / 0% |
+| grasp cycle, cylinder R 10 mm | 55% / 1.17 / 31% / 91% | 0% / 0.34 / 41% / 0% | 0% / 0.35 / 1% / 0% |
+| bar 10 mm over the joint | 66% / 4.91 / 13% / 86% | 36% / 0.75 / 53% / 0% | 0% / 0.00 / 0% / 2% |
+| bar 10 mm on its edge, over the joint | 48% / 2.61 / 8% / 77% | 36% / 1.29 / 65% / 0% | 0% / 0.00 / 0% / 0% |
+| bar 20 mm over the joint | 0% / 0.00 / 0% / 5% | 45% / 3.13 / 80% / 2% | 0% / 0.00 / 0% / 2% |
+| squeeze, bar 10 mm | 62% / 4.44 / 25% / 81% | 80% / 1.05 / 53% / 0% | 0% / 0.00 / 0% / 0% |
+| squeeze, bar 20 mm | 0% / 0.00 / 0% / 14% | 44% / 3.08 / 79% / 3% | 0% / 0.02 / 0% / 2% |
+| squeeze, cylinder R 10 mm | 86% / 1.34 / 50% / 91% | 2% / 0.53 / 24% / 0% | 0% / 0.15 / 0% / 0% |
+| pinch, cylinder R 15 mm | 0% / 0.24 / 0% / 0% | 0% / 0.37 / 15% / 0% | 0% / 0.23 / 1% / 0% |
+| pinch, cylinder R 10 mm | 67% / 1.58 / 38% / 70% | 0% / 0.30 / 25% / 0% | 0% / 0.28 / 1% / 0% |
+| tips down, cylinder R 15 mm | 0% / 0.00 / 0% / 6% | 20% / 0.72 / 43% / 0% | 0% / 0.20 / 0% / 5% |
+| tips up, cylinder R 10 mm | 23% / 0.61 / 81% / 0% | 9% / 0.57 / 82% / 0% | 17% / 0.59 / 81% / 0% |
+
+- **The result of §28 to §32 holds with the corrected pads.** V1CB: no rigid overlap over 0.5 mm in the eleven runs
+  that do not send the cylinder to the MCP (deepest 0.35 mm), 0 to 1% of the steps on a pad and a rigid part at once,
+  and the mounting face reached in 0 to 5% of the episodes.
+- **V1B (void)**: with the 10 mm objects the rigid overlap passes 0.5 mm in 48 to 86% of the episodes (up to 4.9 mm)
+  and the object is past a pad's end, at or below its mounting face, in 70 to 91%.
+- **V1RB (rigid joint)**: the object rests on a pad and the PIP servo housing together for 15 to 80% of the steps in
+  every run, and overlaps the housing by more than 0.5 mm in 20 to 80% of the episodes with bars, the squeeze and the
+  tips-down roll (up to 3.1 mm).
+- **Tips up is the same on all three** (MCP servo housing: 9 to 23% over 0.5 mm, 81% of the steps mixed): the
+  proximal pad's start, not the joint surface.
+- What is left on V1CB: the 20 mm bar and the tips-down 15 mm cylinder at the mounting face in 2 to 5% of the
+  episodes (overlap 1.1 to 1.2 times the local thickness, at the half-ellipse's thin sides).
