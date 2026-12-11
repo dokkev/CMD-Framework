@@ -58,7 +58,7 @@ HANDS["V1E"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code
 HANDS["V1W"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_wave.json"
 HANDS["V1EF"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_flat.json"
 HANDS["V1ED"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_dome3.json"
-HANDS["V1EA1"] = HANDS["V1EA3"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_flat.json"
+HANDS["V1EA1"] = HANDS["V1EA3"] = HANDS["V1EC"] = HANDS["V1EFR"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_flat.json"
 HANDS["V1B"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b.json"
 HANDS["V1CB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_cont.json"
 HANDS["V1CB2"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_cont_cadstart.json"

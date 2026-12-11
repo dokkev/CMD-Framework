@@ -1,0 +1,23 @@
+# SiT experiment queue (Studies 2 and 3, concurrent)
+
+One row per experiment. Status: queued / running / done / blocked / dropped. A row is `done` only when its outputs
+are verified. Findings go to [findings_log.md](findings_log.md); raw records to [experimental/](experimental/).
+
+Resources (2026-12-11): 1 GPU (RTX 4070 Ti SUPER, 16 GB), 8 CPU cores. GPU priority: Study 3 training > Study 3
+evaluation > Study 2 batched sweeps > benchmarks. CPU: native MuJoCo 4.1 (`sim/`), Drake (`sim/`), at most 4 workers,
+`nice`, leaving cores for the training process.
+
+| ID | Question | Study | Configuration | Resource | Depends on | Priority | Status | Result | Design implication |
+|---|---|---|---|---|---|---|---|---|---|
+| Q1 | Does the task cylinder's rolling or sliding suffer from multi-contact instability? (S2-A) | 2 | C, F, W, bump, flat; roll / slide; OFF / ON; 1, 2 N; 20 mm/s | CPU | – | high | done | [S2-18](experimental/study2_controlled.md), `data/study2_roll_slide_mj41.json` | rolling clean on every pad; sliding hops on every pad |
+| Q2 | Is the sliding hop caused by contact count? | 2 | speed 3–30 mm/s x pads x cylinder/cube x OFF/ON x 1, 2 N; one-variable ablation | CPU | Q1 | high | done | [S2-19](experimental/study2_controlled.md), `data/study2_slide_speed_mj41.json` | no: speed and load; morphology cannot fix it |
+| Q3 | Does multi-CCD's static fidelity survive calibration and held-out objects? (S2-B) | 2 | native CPU, ball @ 5 N calibration vs Newton hydro, 4 held-out objects x 3 loads | CPU | – | high | done | [S2-20](experimental/study2_controlled.md), `data/study2_calibration_native_mj41.json` | yes for C, F; W fails under ON |
+| Q4 | When do flat faces lodge in W? | 2 | W x cube/bar x OFF/ON x timeconst 8–16 ms x start gap 0/0.3/1 mm | CPU | Q3 | high | done | [S2-21](experimental/study2_controlled.md), `data/study2_w_lodging_mj41.json` | ON + tc >= 12.5 ms + close start; OFF never |
+| Q5 | Are the pilot hands' runtime settings what we think? (S2-F) | 2 | V1EC, V1EFR, V1W x OFF/ON: read-back opt, geoms, buffers under scripted walk | GPU (short) | – | high | done | [S2-22](experimental/study2_controlled.md), `data/study2_s2f_*.json` | flags as declared; no overflow |
+| Q6 | Do C / F / W and multi-CCD change what the walk policy learns and how it uses contact? (pilot) | 3 | V1EC OFF, V1EC ON, V1EFR ON, V1W ON; seed 20; 200 iterations; eval 2 x 1024; audit 64 | GPU | Q5 | high | running | `sim/isaaclab/logs/stay_in_touch/s3_pilot/` | – |
+| Q7 | Does the walk policy slide the cylinder on the pads, and how fast? (links Q1–Q2 to Study 3) | 3 → 2 | contact slip speed at pad contacts in pilot rollouts | GPU (eval) + CPU | Q6 | high | queued | – | decides whether the sliding hop matters for the task |
+| Q8 | Does W under ON lodge objects during learned manipulation? | 3 → 2 | audit of the V1W ON pilot for objects below crest level | GPU (eval) | Q6 | medium | queued | – | – |
+| Q9 | Independent hydroelastic reference in Drake (S2-E) | 2 | Drake hydroelastic from the pad SSoT: static indentation (C, F, W, bump), object dependence | CPU | Drake exporter from the SSoT | medium | blocked (exporter) | – | – |
+| Q10 | Tilted cylinder and transient load under ON (S2-D) | 2 | native CPU re-run of S2-5/S2-9 conditions | CPU | – | medium | queued | – | – |
+| Q11 | Opposing contacts (S2-C) under the selected setting | 2 | squeeze + relative motion, C/F/W | CPU | selection | medium | queued | – | – |
+| Q12 | Bump in the full hand | 3 | builder support for sphere-primitive pads (Phase 5 infrastructure) | – | – | low | queued | – | only if the pilot shows a reason |

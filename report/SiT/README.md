@@ -39,4 +39,4 @@ Start with sparse experiments. Expand only if the additional evidence can resolv
 - **Two tiers.** `experimental/`: raw data first, with every detail needed to rerun or reanalyse (setup, versions, parameters, denominators, failures, paths); no conclusions beyond reading the tables. `studyN/`: leads with what will interest the paper's readers and what is new; raw tables may appear, with their sources in `experimental/` and `data/` cited.
 - [Experimental records](experimental/): original track reports and ongoing exploratory work. Study 1 results are promoted into its own folder; source records remain for traceability, not as the canonical study report.
 - [Data](data/) and [figures](figures/): shared canonical assets. Keep original paths for scripts and reproducibility.
-- [Decisions](decisions.md), [hypotheses](hypotheses.md), [charter](charter.md).
+- [Decisions](decisions.md), [hypotheses](hypotheses.md), [charter](charter.md); Studies 2–3 concurrent work: [experiment queue](queue.md), [cross-study findings log](findings_log.md).

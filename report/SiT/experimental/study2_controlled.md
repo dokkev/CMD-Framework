@@ -549,3 +549,158 @@ Nominal P − H RMS over 5 objects × 3 loads [mm] (H from S2-2) and bar/sphere 
 
 Ablations on the flat box and cube (CPU, OFF): impratio 10, condim 3 and a pyramidal cone leave the hopping (height range 0.85–1.57 mm, 5–11 contact changes /s, reaction 0.86–1.60 N against 1.68–2.98 N); dt 1/480 s halves the height range and doubles the changes; impratio 1 removes it at 2 N (0.18 mm, 0 changes, 2.82 N) but not at 1 N.
 
+
+
+## S2-18. Task cylinder rolling and sliding, native CPU MuJoCo 4.1, multi-CCD OFF and ON (S2-A, 2026-12-11)
+
+Script `sim/study2/roll_slide.py` (environment `sim/`, MuJoCo 4.1.0; scene from `sim/scenes` and the pad SSoT `design/core/contact_surface`, commit 5001395 + this change). Data `report/SiT/data/study2_roll_slide_mj41.json`.
+
+- Pads: C, F, W, bump and the flat box (control), 40 x 19 x 4 mm coupon, narrow backing; collision shapes from the SSoT catalog.
+- Object: the finger walk's cylinder, R 15 mm, 70 mm long, 30 g, axis along y (across the pad).
+- Fixture: x driven by a velocity actuator (kv 3000, implicitfast), z free; `roll`: hinge about y free; `slide`: no rotation. Normal load F (gravity included) held by an external force.
+- Sequence: 0.5 s settle at rest, 0.25 s speed ramp, traverse x -12 to +12 mm at 20 mm/s (288 steps measured).
+- Contact model: training (`sim/scenes/physics.py` TRAINING: solref 0.012 s / 1, solimp (0.95, 0.99, 0.001, 0.5, 2), condim 4, torsional 0.003 m, pad mu 1.3 vs object 0.5 (max taken), elliptic cone, impratio 1000, Newton solver, 100 iterations, tolerance 1e-6, dt 1/240 s, margin 0, gap 0).
+- Metrics: penetration = the cylinder's lowest point below the pad's top (crest tops for W and bump); normal force = sum of contact forces on the cylinder in world z; active = normal force > 1e-4 N; support lost = steps with total normal contact force < 0.1 F; drive force / F = |actuator force| mean / F; slip = 1 - omega R / v.
+
+| Pad | Mode | Multi-CCD | F (N) | Active contacts (mean) | Penetration mean / range (mm) | Normal force mean ± std (N) | Support lost (fraction / episodes / longest ms) | Active-contact changes /s | Drive force / F | Slip (roll) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| C | roll | OFF | 1 | 1.0 | 0.166 / 0.004 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.020 |
+| C | roll | OFF | 2 | 1.0 | 0.295 / 0.003 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.025 |
+| C | roll | ON | 1 | 2.0 | 0.092 / 0.017 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.01 | -0.020 |
+| C | roll | ON | 2 | 2.0 | 0.172 / 0.016 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.01 | -0.024 |
+| C | slide | OFF | 1 | 0.9 | 0.295 / 0.626 | 1.00 ± 0.29 | 0.06 / 17 / 4 | 28 | 0.78 | – |
+| C | slide | OFF | 2 | 1.0 | 0.421 / 1.274 | 2.00 ± 0.45 | 0.03 / 9 / 4 | 14 | 0.75 | – |
+| C | slide | ON | 1 | 1.9 | 0.235 / 0.649 | 1.00 ± 0.29 | 0.06 / 17 / 4 | 28 | 0.78 | – |
+| C | slide | ON | 2 | 1.9 | 0.356 / 1.273 | 2.00 ± 0.45 | 0.03 / 9 / 4 | 15 | 0.72 | – |
+| F | roll | OFF | 1 | 1.0 | 0.166 / 0.006 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.020 |
+| F | roll | OFF | 2 | 1.0 | 0.295 / 0.005 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.025 |
+| F | roll | ON | 1 | 2.0 | 0.086 / 0.000 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.018 |
+| F | roll | ON | 2 | 2.0 | 0.165 / 0.000 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.020 |
+| F | slide | OFF | 1 | 0.9 | 0.295 / 0.626 | 1.00 ± 0.29 | 0.06 / 17 / 4 | 28 | 0.78 | – |
+| F | slide | OFF | 2 | 1.0 | 0.421 / 1.273 | 2.00 ± 0.45 | 0.03 / 9 / 4 | 14 | 0.75 | – |
+| F | slide | ON | 1 | 1.9 | 0.228 / 0.647 | 1.00 ± 0.29 | 0.06 / 17 / 4 | 28 | 0.78 | – |
+| F | slide | ON | 2 | 1.9 | 0.350 / 1.267 | 2.00 ± 0.45 | 0.03 / 9 / 4 | 15 | 0.72 | – |
+| W | roll | OFF | 1 | 2.7 | 0.113 / 0.131 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 13 | 0.07 | -0.019 |
+| W | roll | OFF | 2 | 3.0 | 0.173 / 0.128 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 10 | 0.06 | -0.019 |
+| W | roll | ON | 1 | 2.7 | 0.113 / 0.131 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 13 | 0.07 | -0.019 |
+| W | roll | ON | 2 | 3.0 | 0.173 / 0.128 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 10 | 0.06 | -0.019 |
+| W | slide | OFF | 1 | 2.9 | 0.287 / 0.756 | 1.00 ± 0.30 | 0.06 / 17 / 4 | 33 | 0.75 | – |
+| W | slide | OFF | 2 | 3.3 | 0.371 / 1.420 | 2.00 ± 0.45 | 0.03 / 9 / 4 | 25 | 0.77 | – |
+| W | slide | ON | 1 | 2.8 | 0.287 / 0.751 | 1.00 ± 0.30 | 0.06 / 17 / 4 | 33 | 0.75 | – |
+| W | slide | ON | 2 | 3.2 | 0.378 / 1.419 | 2.00 ± 0.45 | 0.03 / 9 / 4 | 25 | 0.74 | – |
+| bump | roll | OFF | 1 | 5.2 | 0.074 / 0.114 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 10 | 0.06 | -0.018 |
+| bump | roll | OFF | 2 | 5.5 | 0.107 / 0.105 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 10 | 0.06 | -0.018 |
+| bump | roll | ON | 1 | 5.2 | 0.074 / 0.114 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 10 | 0.06 | -0.018 |
+| bump | roll | ON | 2 | 5.5 | 0.107 / 0.105 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 10 | 0.06 | -0.018 |
+| bump | slide | OFF | 1 | 5.6 | 0.263 / 0.729 | 1.00 ± 0.30 | 0.06 / 17 / 4 | 33 | 0.75 | – |
+| bump | slide | OFF | 2 | 6.1 | 0.363 / 1.477 | 2.00 ± 0.48 | 0.03 / 10 / 4 | 27 | 0.69 | – |
+| bump | slide | ON | 1 | 5.6 | 0.263 / 0.729 | 1.00 ± 0.30 | 0.06 / 17 / 4 | 33 | 0.75 | – |
+| bump | slide | ON | 2 | 6.1 | 0.363 / 1.476 | 2.00 ± 0.48 | 0.03 / 10 / 4 | 27 | 0.69 | – |
+| flat | roll | OFF | 1 | 1.0 | 0.165 / 0.001 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.020 |
+| flat | roll | OFF | 2 | 1.0 | 0.295 / 0.002 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.025 |
+| flat | roll | ON | 1 | 2.0 | 0.086 / 0.000 | 1.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.018 |
+| flat | roll | ON | 2 | 2.0 | 0.165 / 0.000 | 2.00 ± 0.00 | 0.00 / 0 / 0 | 0 | 0.00 | -0.020 |
+| flat | slide | OFF | 1 | 0.9 | 0.295 / 0.626 | 1.00 ± 0.29 | 0.06 / 17 / 4 | 28 | 0.78 | – |
+| flat | slide | OFF | 2 | 1.0 | 0.421 / 1.274 | 2.00 ± 0.45 | 0.03 / 9 / 4 | 14 | 0.75 | – |
+| flat | slide | ON | 1 | 1.9 | 0.228 / 0.647 | 1.00 ± 0.29 | 0.06 / 17 / 4 | 28 | 0.78 | – |
+| flat | slide | ON | 2 | 1.9 | 0.350 / 1.267 | 2.00 ± 0.45 | 0.03 / 9 / 4 | 15 | 0.72 | – |
+
+## S2-19. Sliding support loss against speed, contact count and object (2026-12-11)
+
+Scripts `sim/study2/slide_speed.py` (data `report/SiT/data/study2_slide_speed_mj41.json`) and `sim/study2/slide_ablation.py` (printed only). Setup as S2-18, `slide` mode; the 10 mm cube (30 g) as a second object. Entries: fraction of traverse steps with support lost; active contacts at 20 mm/s.
+
+| Pad | Object | Multi-CCD | F (N) | Active contacts | lost @ 3 | 5 | 8 | 12 | 20 | 30 mm/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| flat | cylinder R15 | OFF | 1 | 0.9 | 0.00 | 0.00 | 0.03 | 0.04 | 0.06 | 0.07 |
+| flat | cylinder R15 | OFF | 2 | 1.0 | 0.00 | 0.00 | 0.00 | 0.02 | 0.03 | 0.04 |
+| flat | cylinder R15 | ON | 1 | 1.9 | 0.00 | 0.02 | 0.03 | 0.04 | 0.06 | 0.08 |
+| flat | cylinder R15 | ON | 2 | 1.9 | 0.00 | 0.00 | 0.01 | 0.02 | 0.03 | 0.05 |
+| flat | cube 10 mm | OFF | 1 | 3.8 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.08 |
+| flat | cube 10 mm | OFF | 2 | 3.9 | 0.00 | 0.01 | 0.01 | 0.02 | 0.03 | 0.06 |
+| flat | cube 10 mm | ON | 1 | 3.8 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.08 |
+| flat | cube 10 mm | ON | 2 | 3.9 | 0.00 | 0.01 | 0.01 | 0.02 | 0.03 | 0.06 |
+| C | cylinder R15 | OFF | 1 | 0.9 | 0.00 | 0.00 | 0.03 | 0.04 | 0.06 | 0.07 |
+| C | cylinder R15 | OFF | 2 | 1.0 | 0.00 | 0.00 | 0.00 | 0.02 | 0.03 | 0.04 |
+| C | cylinder R15 | ON | 1 | 1.9 | 0.00 | 0.02 | 0.03 | 0.04 | 0.06 | 0.08 |
+| C | cylinder R15 | ON | 2 | 1.9 | 0.00 | 0.00 | 0.01 | 0.02 | 0.03 | 0.05 |
+| C | cube 10 mm | OFF | 1 | 0.9 | 0.00 | 0.00 | 0.00 | 0.04 | 0.06 | 0.07 |
+| C | cube 10 mm | OFF | 2 | 1.0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.03 | 0.05 |
+| C | cube 10 mm | ON | 1 | 3.7 | 0.00 | 0.02 | 0.03 | 0.04 | 0.06 | 0.08 |
+| C | cube 10 mm | ON | 2 | 3.9 | 0.00 | 0.00 | 0.01 | 0.02 | 0.03 | 0.05 |
+| W | cylinder R15 | OFF | 1 | 2.9 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.11 |
+| W | cylinder R15 | OFF | 2 | 3.3 | 0.00 | 0.01 | 0.01 | 0.02 | 0.03 | 0.05 |
+| W | cylinder R15 | ON | 1 | 2.8 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.11 |
+| W | cylinder R15 | ON | 2 | 3.2 | 0.00 | 0.01 | 0.01 | 0.02 | 0.03 | 0.05 |
+| W | cube 10 mm | OFF | 1 | 4.2 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.09 |
+| W | cube 10 mm | OFF | 2 | 4.4 | 0.00 | 0.01 | 0.01 | 0.02 | 0.03 | 0.05 |
+| W | cube 10 mm | ON | 1 | 4.2 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.10 |
+| W | cube 10 mm | ON | 2 | 25.1 | 0.00 | 0.01 | 0.01 | 0.02 | 0.06 | 0.04 |
+| bump | cylinder R15 | OFF | 1 | 5.6 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.10 |
+| bump | cylinder R15 | OFF | 2 | 6.1 | 0.01 | 0.01 | 0.02 | 0.02 | 0.03 | 0.05 |
+| bump | cylinder R15 | ON | 1 | 5.6 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.10 |
+| bump | cylinder R15 | ON | 2 | 6.1 | 0.01 | 0.01 | 0.02 | 0.02 | 0.03 | 0.05 |
+| bump | cube 10 mm | OFF | 1 | 8.4 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.09 |
+| bump | cube 10 mm | OFF | 2 | 15.0 | 0.00 | 0.01 | 0.01 | 0.02 | 0.00 | 0.05 |
+| bump | cube 10 mm | ON | 1 | 8.4 | 0.01 | 0.02 | 0.03 | 0.04 | 0.06 | 0.09 |
+| bump | cube 10 mm | ON | 2 | 15.0 | 0.00 | 0.01 | 0.01 | 0.02 | 0.00 | 0.05 |
+
+One-variable ablation, flat box, cylinder, OFF, F 1 N, 20 mm/s unless named (support lost fraction; height range mm; drive force / F): reference 0.06, 0.63, 0.78; 2 mm/s 0.00, 0.10, 1.30; 5 mm/s 0.00, 0.34, 1.29; 50 mm/s 0.14, 4.77, 0.86; pad mu 0.3 (object 0.5 governs) 0.07, 0.68, 0.39; pad mu 0.6 0.07, 0.68, 0.45; impratio 1 0.06, 2.23, 0.83; impratio 10 0.06, 0.93, 0.80; impratio 100 0.06, 0.63, 0.78; pyramidal cone 0.07, 1.24, 0.74; condim 3 0.06, 0.63, 0.78; dt 1/1000 s 0.06, 0.31, 0.98; solref 0.004 s 0.08, 0.50, 0.77; 10 mm cube (3.8 contacts) 0.06, 0.77, 0.76.
+
+S2-17's runs slid at 8 mm/s; this table's 8 mm/s column is the matched comparison.
+
+## S2-20. Static calibration and generalization, native CPU MuJoCo 4.1, multi-CCD OFF and ON (S2-B, 2026-12-11)
+
+Script `sim/study2/calibrate_native.py`. Data `report/SiT/data/study2_calibration_native_mj41.json`.
+
+- Held indenter: x, y, z slides, no rotation; x, y guided by 300 N/m and 3 N s/m. Objects: sphere R10, cylinder R5 x 16 mm across and along, 10 mm cube, 10 mm bar 70 mm long (across), 30 g, start 0.3 mm above the pad's top. Loads F = 2, 5, 20 N added to gravity, 90 steps each, depth = mean of the last 30 from the pad's top.
+- Reference: Newton 1.9 hydroelastic depths, `report/SiT/data/study2_calibration_mjw41.json` (`hydro`; GPU run-to-run spread up to 0.047 mm, measured 2026-12-11 on the flat box).
+- Calibration: solref time constant scaled (depth ~ tc^2) for 5 iterations until the sphere at 5 N matches the reference, then frozen. Held-out: the four other objects at all loads. RMS over objects x loads.
+
+| Pad | Multi-CCD | solref timeconst calibrated (ms) | RMS vs Newton hydro, nominal (mm) | calibrated, all (mm) | calibrated, held-out objects (mm) |
+|---|---|---|---|---|---|
+| C | OFF | 8.22 | 0.369 | 0.209 | 0.232 |
+| C | ON | 8.22 | 0.231 | 0.135 | 0.148 |
+| F | OFF | 5.60 | 0.478 | 0.304 | 0.338 |
+| F | ON | 5.60 | 0.259 | 0.123 | 0.133 |
+| W | OFF | 13.22 | 0.155 | 0.130 | 0.142 |
+| W | ON | 13.22 | 0.155 | 0.709 | 0.793 |
+| bump | OFF | 13.85 | 0.205 | 0.177 | 0.198 |
+| bump | ON | 13.85 | 0.205 | 0.178 | 0.198 |
+| flat | OFF | 5.79 | 0.357 | 0.203 | 0.224 |
+| flat | ON | 5.79 | 0.274 | 0.139 | 0.152 |
+
+Per-object W, ON, calibrated (tc 13.22 ms): the cube sinks 1.603 / 1.595 / 1.588 mm at 2 / 5 / 20 N (19 contacts), the bar 1.558 / 1.551 / 1.545 mm (29 contacts); reference 0.38 / 0.45 / 0.71 and 0.33 / 0.40 / 0.55 mm. The same objects at OFF: 0.21 / 0.33 / 0.62 and 0.14 / 0.24 / 0.50 mm.
+
+## S2-21. Flat-faced objects lodging in W's crest array (2026-12-11)
+
+Script `sim/study2/w_lodging.py`. Data `report/SiT/data/study2_w_lodging_mj41.json`. The S2-20 press on W (cube, bar), scanning the solref time constant, multi-CCD and the start gap above the crest tops. W's relief is 0.8 mm: a depth above 0.8 mm puts the object's face below the crests' base level.
+
+| Object | Multi-CCD | Start gap (mm) | depth at 20 N for timeconst 8 / 10 / 12 / 12.5 / 13 / 13.2 / 14 / 16 ms |
+|---|---|---|---|
+| cube | OFF | 0 | 0.41 / 0.49 / 0.57 / 0.59 / 0.61 / 0.61 / 0.64 / 0.71 |
+| cube | OFF | 0.3 | 0.40 / 0.49 / 0.57 / 0.59 / 0.61 / 0.61 / 0.64 / 0.71 |
+| cube | OFF | 1 | 0.41 / 0.48 / 0.57 / 0.59 / 0.61 / 0.61 / 0.64 / 0.71 |
+| cube | ON | 0 | 0.41 / 0.49 / 0.58 / 1.49 / 1.61 / 1.66 / 1.84 / 2.29 |
+| cube | ON | 0.3 | 0.40 / 0.49 / 0.57 / 0.59 / 1.55 / 1.58 / 1.72 / 2.06 |
+| cube | ON | 1 | 0.41 / 0.48 / 0.57 / 0.59 / 0.61 / 0.61 / 0.64 / 0.71 |
+| bar | OFF | 0 | 0.30 / 0.37 / 0.45 / 0.47 / 0.49 / 0.49 / 0.52 / 0.59 |
+| bar | OFF | 0.3 | 0.30 / 0.37 / 0.45 / 0.47 / 0.49 / 0.49 / 0.53 / 0.59 |
+| bar | OFF | 1 | 0.30 / 0.37 / 0.45 / 0.47 / 0.49 / 0.49 / 0.52 / 0.58 |
+| bar | ON | 0 | 0.30 / 0.37 / 0.45 / 0.47 / 1.39 / 1.44 / 1.62 / 2.06 |
+| bar | ON | 0.3 | 0.30 / 0.37 / 0.45 / 0.47 / 0.49 / 1.54 / 1.71 / 2.06 |
+| bar | ON | 1 | 0.30 / 0.37 / 0.45 / 0.47 / 0.49 / 0.49 / 0.52 / 0.58 |
+
+## S2-22. Full-hand runtime configuration of the Study 3 pilot hands (S2-F, 2026-12-11)
+
+Scripts `sim/isaaclab/scripts/stay_in_touch/run_s2f.sh` (`dump_mjw_model.py`, `hand_buffer.py`; Isaac Lab environment, Newton 1.6.1, MuJoCo-Warp 3.12). Data `report/SiT/data/study2_s2f_*.json`. Hands on V1E's base (continuous pad, flat bridges): V1EC (C: half-ellipse across the width, ellipse = pad thickness), V1EFR (F: ellipse 1.5 x thickness, truncated), V1W (sine wave). Multi-CCD from `CODE_MULTICCD` (`contact_model.py`, default 0 = the historical training setting). Buffer check: scripted walk, 64 envs, 300 control steps.
+
+| Hand | Multi-CCD | disableflags (read back) | ngeom / pad geoms | Pad hull vertices | sim dt / decimation / substeps | Contacts reported per env, median / max | Active per env, median / p99 / max | Buffer per world | Overflow |
+|---|---|---|---|---|---|---|---|---|---|
+| V1EC | OFF | 524288 | 52 / 22 | 8, 64 | 1/120 s / 4 / 2 | 77 / 84 | 3 / 6 / 7 | 256 | 0 |
+| V1EC | ON | 0 | 52 / 22 | 8, 64 | 1/120 s / 4 / 2 | 77 / 84 | 3 / 6 / 8 | 256 | 0 |
+| V1EFR | OFF | 524288 | 52 / 22 | 8, 36 | 1/120 s / 4 / 2 | 77 / 84 | 3 / 6 / 6 | 256 | 0 |
+| V1EFR | ON | 0 | 52 / 22 | 8, 36 | 1/120 s / 4 / 2 | 77 / 84 | 3 / 6 / 8 | 256 | 0 |
+| V1W | OFF | 524288 | 235 / 205 | 8 (22 bases), 29 (183 crests) | 1/120 s / 4 / 2 | 410 / 410 | 7 / 12 / 12 | 600 | 0 |
+| V1W | ON | 0 | 235 / 205 | 8 (22 bases), 29 (183 crests) | 1/120 s / 4 / 2 | 410 / 410 | 7 / 12 / 12 | 1558 | 0 |
+
+Pad geoms: solref (0.012, 1), solimp (0.95, 0.99, 0.001, 0.5, 2), friction (1.3, 0.003, 1e-4), condim 4, margin 0, gap 0.01 m; opt: impratio 1000, elliptic cone, 100 iterations (read back from the converted model). The CPU model's opt.timestep (0.002) is not the step Newton integrates with (sim dt / substeps = 1/240 s).

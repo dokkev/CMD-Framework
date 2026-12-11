@@ -46,8 +46,9 @@ def to_mjcf(scene: CouponScene) -> str:
     mass = "" if o.inertia is not None else f'mass="{o.mass}"'
     joints = {"free": '<freejoint name="free"/>',
               "slides": '<joint name="x" type="slide" axis="1 0 0"/><joint name="y" type="slide" axis="0 1 0"/><joint name="z" type="slide" axis="0 0 1"/>',
-              "prescribed_x": '<joint name="x" type="slide" axis="1 0 0"/><joint name="z" type="slide" axis="0 0 1"/>'}[scene.fixture]
-    actuator = f'<actuator><velocity name="vx" joint="x" kv="{scene.actuator_kv}"/></actuator>' if scene.fixture == "prescribed_x" else ""
+              "prescribed_x": '<joint name="x" type="slide" axis="1 0 0"/><joint name="z" type="slide" axis="0 0 1"/>',
+              "prescribed_x_roll": '<joint name="x" type="slide" axis="1 0 0"/><joint name="z" type="slide" axis="0 0 1"/><joint name="ry" type="hinge" axis="0 1 0"/>'}[scene.fixture]
+    actuator = f'<actuator><velocity name="vx" joint="x" kv="{scene.actuator_kv}"/></actuator>' if scene.fixture.startswith("prescribed_x") else ""
     return f"""<mujoco model="coupon_{c.pad_id}">
   <option timestep="{p.dt}" integrator="{p.integrator}" cone="{p.cone}" impratio="{p.impratio}" solver="{p.solver}" iterations="{p.iterations}" tolerance="{p.tolerance}">
     <flag multiccd="{'enable' if p.multiccd else 'disable'}"/>

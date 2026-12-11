@@ -1,0 +1,20 @@
+{
+ "task": "CoDe-Finger-Walk-V1W-Eval",
+ "num_envs": 64,
+ "steps": 300,
+ "nconmax_total": 38400,
+ "nconmax_per_world": 600.0,
+ "total_reported_max": 24458,
+ "overflow_steps_frac": 0.0,
+ "reported_per_env": {
+  "median": 410.0,
+  "p99": 410.0,
+  "max": 410.0
+ },
+ "active_per_env": {
+  "median": 7.0,
+  "p99": 12.0,
+  "max": 12.0
+ },
+ "env_steps_over_cap_frac": 0.0
+}

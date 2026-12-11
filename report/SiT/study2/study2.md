@@ -205,6 +205,13 @@ neither relief nor seams, so the hopping comes with the multi-contact face itsel
 the cone type or halving the step does not remove it; impratio 1 removes it at 2 N only. The cause is not
 established; the observation is robust across these settings.
 
+**Revised by S2-19 (2026-12-11): the hopping is a sliding-speed effect, not a multi-contact effect.** Scanned over
+3–30 mm/s with the walk's cylinder and a cube on the flat box, C, W and bump, multi-CCD off and on, the share of
+time the object loses support is the same for 1 to 8 active contacts: it grows with speed and falls with load
+(cylinder, flat box, 1 N: 0.00 at 3–5 mm/s, 0.03 at 8, 0.06 at 20, 0.07–0.08 at 30 mm/s, for 0.9 and 1.8 contacts
+alike). The one-contact cube of the run above slid cleanly at 8 mm/s because, curved under the cube's edge, its onset
+lies a little higher (0.00 up to 8 mm/s, 0.04 at 12). Speed, not contact count, is the variable.
+
 **Also observed.** Under a sudden 5 N load (the cost scene), a cube lodges 4.0 mm into W with multi-CCD on (28 active
 contacts, 2.5× slower), as on bump either way (2.8 mm). Pressed gradually it does not (S2-15).
 
@@ -215,12 +222,44 @@ contacts, 2.5× slower), as on bump either way (2.8 mm). Pressed gradually it do
 | 1. Does multi-CCD restore object-dependent responses on F? | Yes, to the flat box's level; partly on C |
 | 2. Does it materially improve agreement with hydroelastic? | Yes at nominal stiffness (C 0.37 → 0.21 mm, F 0.48 → 0.26 mm); calibrated comparison pending |
 | 3. Unacceptable computational or buffer cost? | No for C and F (10–15% time, 20–40% memory with a face contact); W with a lodged cube is 2.5× slower |
-| 4. New numerical anomalies? | Yes: a multi-contact face hops and under-transmits friction when sliding, in plain MuJoCo; a cube lodges in W under sudden load |
+| 4. New numerical anomalies? | Yes: a face sliding faster than about 5 mm/s hops and under-transmits friction, for any contact count (revised by S2-19); a cube lodges in W under sudden load |
 
-**Reading for the hand designer.** In the training engine a single-hull pad gives the right sliding friction but
-the wrong static contact (every object is a point); turning multi-CCD on gives the right static contact but makes
-flat faces hop when they slide. Static contact fidelity and dynamic contact reliability can conflict, and the
-conflict is set by the contact representation the pad admits, not by the pad's outer shape alone.
+**Reading for the hand designer** (revised 2026-12-11, see §3.9). In the training engine a single-hull pad gives
+the wrong static contact (every object is a point); turning multi-CCD on gives the right static contact. The sliding
+hop first read as the price of multi-CCD is not: every pad hops when an object slides faster than about 5 mm/s,
+whatever its contact count.
+
+### 3.9 Cycle 1 of the concurrent Study 2 / Study 3 plan (2026-12-11)
+
+Raw records: [S2-18 to S2-22](../experimental/study2_controlled.md). Native CPU MuJoCo 4.1 from the pad SSoT
+(`sim/scenes`), the training contact model, dt 1/240 s.
+
+**Does the walk task's rolling suffer from the sliding hop? No.** The task's cylinder (R 15 mm, 30 g) rolled at
+20 mm/s over C, F, W, bump and the flat box under 1–2 N stays in contact the whole way on every pad, multi-CCD off
+or on: normal force steady (std < 0.01 N), no support lost, height varying 0.13 mm on W, 0.11 mm on bump and below
+0.02 mm on C, F and the flat box, slip at most 2.5%. Slid instead (rotation locked) at the same speed, it loses
+support 3–6% of the time on every pad, its height swings 0.6–1.5 mm and the drive meets only 0.69–0.78 of μN.
+Rolling is clean; sliding above about 5 mm/s is not, on every pad. Whether the walk's policies slide the cylinder on
+the pads, and how fast, is now a Study 3 question.
+
+**Does multi-CCD's better static fidelity survive calibration and new objects? Yes, for C and F.** Calibrated on the
+ball at 5 N against the Newton hydroelastic reference, held-out error falls with multi-CCD on from 0.23 to 0.15 mm
+(C) and 0.34 to 0.13 mm (F), level with the flat box (0.15 mm); bump is unchanged (0.20 mm). Native CPU MuJoCo
+reproduces the Newton/MuJoCo-Warp nominal numbers (C 0.37 → 0.23, F 0.48 → 0.26 mm), so the result does not hang on
+Newton's conversion.
+
+**A W-specific failure under multi-CCD: flat faces lodge in the crests.** With multi-CCD on and the contact only
+slightly softer than training (time constant 12.5–13 ms instead of 12), a cube or bar starting within 0.3 mm of the
+crest tops sinks 1.4–2.3 mm whatever the load, below the crests' base, a state a physical wave pad cannot reach.
+Multi-CCD off never lodges (0.3–0.7 mm at 20 N for 8–16 ms), nor does an object dropped from 1 mm. The training
+stiffness sits within 5% of the onset. Calibrated W (13.2 ms) under multi-CCD gives 0.79 mm held-out error, against
+0.14 mm with it off.
+
+**Reading for the hand designer.** Multi-CCD is the better choice for smooth curved pads (C, F): it restores the
+object dependence a single hull loses and costs no sliding reliability that the pads did not already lack. For a wave
+pad it is a liability: W gains nothing statically from it and acquires a lodging failure close to the training
+stiffness. Sliding faster than a few mm/s is unreliable in this contact model on every pad tested, so the pad's shape
+cannot fix it; whether learned manipulation slides that fast decides whether it matters.
 
 ## 4. Consolidated evidence (earlier, Newton collision)
 

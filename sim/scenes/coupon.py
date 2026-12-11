@@ -32,7 +32,8 @@ class ObjectSpec:
 @dataclass(frozen=True)
 class CouponScene:
     """fixture: ``free`` (a free body), ``slides`` (x, y, z slide joints; no rotation: a held indenter),
-    ``prescribed_x`` (x driven by a velocity actuator, z free; no y or rotation)."""
+    ``prescribed_x`` (x driven by a velocity actuator, z free; no y or rotation: sliding), ``prescribed_x_roll`` (the same
+    with rotation about y free: rolling of a cylinder lying along y)."""
 
     pad: PadSpec = field(default_factory=lambda: pad("flat"))
     obj: ObjectSpec = field(default_factory=ObjectSpec)

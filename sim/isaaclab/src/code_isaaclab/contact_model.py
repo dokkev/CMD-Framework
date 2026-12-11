@@ -48,6 +48,9 @@ SOLREF_TIMECONST_S = float(os.environ.get("CODE_CONTACT_SOLREF", "0.012"))
 KD = 2.0 / SOLREF_TIMECONST_S
 KE = (KD / 2.0) ** 2
 NJMAX_SCALE = 1.6
+MULTICCD = os.environ.get("CODE_MULTICCD", "0") == "1"
+"""MuJoCo-Warp multi-CCD (up to 4 contacts per convex pair). Off by default: the historical training runs (disableflags
+524288). SiT Study 2/3 compare ``CODE_MULTICCD=1``."""
 """condim 4 adds a constraint row per contact; the probe ran with 1.6 x the hand's ``njmax``."""
 
 
@@ -57,6 +60,7 @@ def describe() -> dict:
         "name": NAME, "pad_mu": PAD_MU, "bridge_mu": BRIDGE_MU, "cube_mu": CUBE_MU, "hand_mu": HAND_MU, "torsional_m": TORSIONAL_M,
         "condim_pad_cube": CONDIM, "cone": "elliptic", "impratio": IMPRATIO, "solimp": list(SOLIMP),
         "solref_timeconst_s": SOLREF_TIMECONST_S, "solref_dampratio": 1.0, "shape_ke": KE, "shape_kd": KD,
+        "multiccd": MULTICCD,
     }  # fmt: skip
 
 
@@ -110,7 +114,7 @@ def apply(physics) -> None:
     old = physics.newton_mjwarp
     solver = old.solver_cfg.replace(
         class_type=f"{__name__}:NewtonMJWarpContactManager", impratio=IMPRATIO, cone="elliptic",
-        njmax=int(old.solver_cfg.njmax * NJMAX_SCALE),
+        njmax=int(old.solver_cfg.njmax * NJMAX_SCALE), enable_multiccd=MULTICCD,
     )  # fmt: skip
     preset = NewtonCfg(solver_cfg=solver, num_substeps=old.num_substeps)
     physics.newton_mjwarp = preset
