@@ -1,0 +1,147 @@
+# Study 0: Contact mechanics and numerical representation in MuJoCo / MJWarp
+
+정리: 2026-12-11. **정식 Study 0 — analytical foundation, existing evidence consolidated; implementation-specific diagnostics remain open.** [Formulation](formulation.md), [North Star](../../../paper-iros/north-star.md).
+
+## 1. 질문
+
+MuJoCo/MJWarp는 물체와 pad의 접촉을 어떤 방식으로 만들고 힘을 계산하는가? 어떤 접촉 조건에서 그 표현이 실제 물리와 달라지며, 그 차이를 물리적 contact morphology의 설계에 이용할 수 있는가?
+
+Study 0의 목적은 새로운 solver를 만드는 것이 아니라, Study 1과 Study 2가 해결해야 할 문제를 구분하고 설계 가설을 도출하는 것이다.
+
+## 2. Two separate stages: contact generation and force resolution
+
+1. **Collision representation.** Physical surface를 primitive 또는 convex hull/분할 collider로 표현한다.
+2. **Contact generation.** Candidate geom pair와 narrowphase에서 contact position, normal, distance를 생성하고 필요한 contact set을 선택한다. 실제 접촉 면적의 응력장을 직접 적분하는 것이 아니다.
+3. **Constraint construction.** Contact frame, Jacobian, pair parameters, friction cone 및 condim에 따라 constraint rows를 만든다.
+4. **Force resolution.** MuJoCo의 regularized constraint problem을 풀어 generalized contact force를 구한다.
+5. **Integration.** 다음 state를 계산한다. 접촉점은 다음 collision update에서 달라질 수 있다.
+
+이 두 단계의 실패를 구분한다. 정상적인 접촉점에서 너무 큰 overlap이 생기는 것은 force model의 문제일 수 있다. 반대로 contact가 없거나 잘못된 normal을 받으면 강성 보정만으로는 해결되지 않는다.
+
+### 2.1 실제 CoDe pipeline
+
+| 항목 | Training model |
+|---|---|
+| Environment | Isaac Lab / Newton 1.6.1 / MJWarp |
+| Contact model | pad13_condim4_v1 |
+| Friction | pad 1.3, object/other hand collider 0.5 |
+| condim | pad/object 4 (normal, sliding, torsion) |
+| Torsional friction | 0.003 m |
+| Cone / impratio | elliptic / 1000 |
+| solimp | (0.95, 0.99, 0.001, 0.5, 2) |
+| solref | time constant 0.012 s, damping ratio 1 |
+| Material assignment | same normal ke/kd and solimp on pad, object and other hand colliders; friction differs |
+
+Source: [contact_model.py](../../../sim/isaaclab/src/code_isaaclab/contact_model.py). Values are authored defaults, subject to recorded overrides; distinguish the Newton builder ke/kd from the resolved MuJoCo contact coefficients.
+
+**Important implementation distinction.** The earlier CPU MuJoCo probes, native MJWarp collision probes, and Newton 1.9 standalone experiments are not identical collision pipelines. In particular, [curvature.py](../../../sim/newton19/curvature.py) calls Newton CollisionPipeline and SolverMuJoCo with use_mujoco_contacts=False. It uses the MuJoCo solver but supplies Newton contacts, with its own ke/kd, impratio=10 and other settings. Do not attribute its contact counts to native MJWarp or silently assume they apply to the training hand.
+
+The official MuJoCo documentation explains the [constraint formulation](https://mujoco.readthedocs.io/en/3.6.0/computation/), [solver parameters](https://mujoco.readthedocs.io/en/3.6.0/modeling.html#solver-parameters) and [MJWarp collision support](https://mujoco.readthedocs.io/en/3.6.0/mjwarp/). These are explanatory references, not proof of the exact installed package version or configuration. Record the actual version, collision provider, flags (including multiccd), geom types and contact limits in each new test.
+
+## 3. Insight 1 — A soft constraint allows static penetration
+
+The derivation in formulation.md gives the normal equilibrium depth for a single active contact:
+
+$$
+\delta=\frac{1-d}{d^2}d_w^2\tau^2\zeta^2\hat A F .
+$$
+
+At constant impedance, depth is proportional to load and approximately proportional to tau squared. Pad and rigid collider can exhibit similar relaxation under identical settings, even though only the former is meant to deform physically.
+
+Existing direct CPU/MJWarp probes match the single-contact prediction to approximately 0.001 mm in the reported test conditions. The prior walk audit's depth/prediction median was 1.00; 82% of contacts deeper than 1 mm lay within 0.5–2 times the predicted depth. This is evidence for relaxation, not proof every deep contact has that cause.
+
+Newton 1.9 external-contact benchmark E3 independently found the 20 N tilted-cylinder depth 4.54 mm and backing overlap 0.54 mm unchanged over timestep 0.5×–2× and iteration limits 10–50. Increasing thickness to 6 mm removed backing overlap while leaving depth 4.90 mm. This is geometric tolerance, not improved fidelity.
+
+**Implication for Study 1:** avoid loading rigid structures through a deliberately soft contact model where possible. **Implication for Study 2:** calibration and local geometry must make the remaining pad contacts physically meaningful over the operating loads.
+
+## 4. Insight 2 — Less static penetration does not guarantee stability
+
+Earlier training-model probes (phase1 §9):
+
+| Condition | Static press 30 N | Approach peak | Other failure |
+|---|---:|---:|---|
+| Training settings | 1.44 mm | 2.86 mm | Traverse 3.9–4.7 mm |
+| d=0.9999 | 0.014 mm | 2.57 mm | Flat cube traverse non-finite; hand probe 13–14/16 environments non-finite |
+| tau=2 dt, d=0.9999 | 0.007 mm | 1.72 mm | Hand probe non-finite |
+| tau <= dt, refsafe off | Non-finite | 11–38 m/s rebound reported | Large traverse overlap |
+
+At high impedance, R becomes small; redundant contact rows can worsen conditioning. Short time constants can introduce unresolved stiff dynamics. These are plausible mechanisms; the observed divergence does not by itself identify singularity or prove that d approaching one removes damping. In fact the reference acceleration includes the damping coefficient. Do not claim that rigid contact is universally impossible in MuJoCo.
+
+The CPU housing chatter probe uses 5 N sphere loading and housing impedance variations; its stored depth trace is supporting evidence, not a full GPU solver stability map.
+
+**Design implication:** physically faithful AND numerically stable contact is the target. Test different rigid/pad calibration, actual timestep and solver settings before concluding a geometry change is necessary.
+
+## 5. Insight 3 — Geometry and collision pipeline determine what the solver can see
+
+Reported native MJWarp training-model probes (phase1 §§7–8):
+
+| Contact configuration | Reported points per pair |
+|---|---:|
+| Sphere on flat or dome | 1 |
+| Cylinder on flat or dome | 1 |
+| Cube face on flat | 4 |
+| Cube edge on flat | 2 |
+| Cube vertex / pyramid apex on flat | 1 |
+| Pyramid face on flat | 3 |
+| Tested objects on dome | 1 |
+
+CPU MuJoCo produced 4–5 contacts for the tested cylinder/flat combination; native MJWarp produced one, even with the multiccd toggle in those probes. At 30 N, the reported flat cube-face depth was 0.68 mm versus 1.44 mm for a one-point case.
+
+Newton 1.9 external collision experiments (Track A5) have a different observed pattern: a flat pad produced sphere/cylinder/block contact counts 1/2/4 in the reported calibrated comparison, whereas the dome often produced one contact for all. Flat had good held-out model agreement after a single sphere-load calibration. This is evidence for an implementation-dependent relation between geometry and sparse representation, not a universal 1/2/4 rule or physical ground truth.
+
+**Study 2 hypothesis:** a useful physical pad preserves relevant object-dependent force–deformation and wrench differences with few, reliably generated contact points. A dome may collapse different contact situations into a similar point representation, but this must be checked in the actual training pipeline and against physical measurements.
+
+## 6. Insight 4 — Contact multiplicity changes the numerical mechanics
+
+For the same exterior flat surface, Newton 1.9 point-contact C2/C2b tests changed only collider decomposition on a fixed body.
+
+- Block at 20 N: indentation 1.23 mm with one collider, 0.65 mm with eight.
+- Sphere at 20 N: 4.54 mm versus 1.93 mm (one versus eight). Deep/backing contacts and lateral drift complicate the comparison.
+- Block traverse at 5 N: height variation 0.02 mm versus 1.85 mm (one versus four), drive force standard deviation 0 versus 2.08 N.
+- Cylinder rolling at 5 N: peak drive force 0.03 N versus 0.94 N (one versus eight).
+
+These are not changes in the physical external envelope. Extra constraints and internal convex corners can change stiffness, normals and motion. Parallel springs are an intuition, not an exact coupled constraint law. Hydroelastic was relatively insensitive in static decomposition tests but failed in some dynamic cases; it is a comparison model rather than a truth reference.
+
+Texture can increase contact count and reduce overlap at default stiffness, but smooth-pad calibration can match the smooth hydroelastic reference as well or better in the reported normal indentation tests. Some textures improve sphere twist resistance in a test without explicit torsional friction, not all wrench conditions. The full-hand sine-wave V1W produced buffer overflows at default capacity; this demonstrates a cost/reliability trade-off, not a general superiority or inferiority of texture.
+
+**Study 2 hypothesis:** optimize useful contact information per computational budget rather than maximize contact count. Investigate contact normals, locations, manifold changes and wrench; distinguish genuine physical topography from arbitrary decomposition.
+
+## 7. Insight 5 — Dynamic contact errors are different from equilibrium relaxation
+
+Earlier native MJWarp probes at 0.3 m/s recorded peak depth 2.6 mm against 0.74 mm static. The observed scaling with v*tau is an empirical approximation for this approach setup, not a collision-detection delay: constraints act when active. At traverse, a one-step loss under 6 N and object mass 30 g gave 3.3–3.9 mm overlap, comparable to the simple semi-implicit free-acceleration estimate F/m * dt^2 = 3.47 mm at 1/240 s. This estimate is conditional on the initial velocity and force history.
+
+A real contact can legitimately open or switch. Distinguish unintended contact loss and spurious normal/force changes from physical transitions. Older low-force crease pinches exhibited overlap beyond the single-contact prediction; the mechanism remained open. Newer A6 high-load static intrusion demonstrates that not all through-pad failures are crease pinches. Actual RL edge configurations still require a controlled reproduction.
+
+**Study 1 insight:** control where the object meets the hand and whether a rigid direct hit is possible. **Study 2 insight:** stable contact generation and force resolution must survive realistic changes in object pose, moving seams and load, not only static presses.
+
+## 8. From mechanics to morphology
+
+| Mechanism | Study 1: where contact occurs | Study 2: how contact is represented |
+|---|---|---|
+| Soft rigid contact | Continuous coverage reduces rigid exposure and mixed support | Calibrated pad/rigid material response |
+| Finite relaxation | Shield rigid load paths | Physically justified force-depth response, local thickness |
+| Sparse points & shape dependence | Preserve usable contact surface across articulation | Geometry with transferable calibration and useful wrench representation |
+| Artificial seam / dropout | Avoid unnecessary physical boundaries | Stable collision representation, dynamic transition tests |
+| Cost and conditioning | Coverage without additional large constraint cost | Sparse robust contacts, not dense collider proliferation |
+
+Study 1 is formal and its core simulated load-path evidence is consolidated. Study 2 remains exploratory; the mechanisms above are hypotheses to test against meaningful shape and manipulation requirements.
+
+## 9. Closure tests (not yet established)
+
+- Reproduce a compact matrix of sphere/cylinder/block × flat/dome/crown using the actual native training collision provider and Newton external provider. Record collision flags, geom IDs, contact position/normal/depth, active rows, force, object pose and buffer state.
+- Check the equilibrium formula under distinct pad/rigid parameters, load and effective mass; separate generation failures from conditional calibration residuals.
+- Validate multi-contact interpretation by changing normals, locations and count separately; compare resultant wrench and solver coupling, not just contact count.
+- Map transient stability under step load, approach, orientation changes, moving seams and opposing contact. Include timestep/iteration sensitivity, lost contacts and non-finite episodes, not only successful trajectories.
+- Use measured pad response (coupon or validated FEM) to distinguish physical compliance and damping from numerical artifacts. Keep high-fidelity models as diagnostic references and report computation at the tested configurations.
+
+These are focused Study 0 closure tests or shared diagnostic protocols, not a request to repeat all Study 2 morphology sweeps. Study 2 owns pad design comparison and redesign; the later RL study owns failure discovery and policy validation.
+
+## 10. Source records
+
+Evidence snapshot: `4d30d86ab08ade5d5383a60cb365f001fdeac0cc`. No experiments were rerun for this consolidation.
+
+- [Original contact-level evidence](../../../docs/experimental/stay_in_touch/phase1_contact_benchmark.md), especially §§7–9, 16–17.
+- [Manuscript SSoT](../../../paper-iros/SSoT.md), §2 (historical interpretation; qualify superseded generalizations using this report).
+- [Track A](../experimental/geometry.md), [Track C](../experimental/collision_representation.md), [Track B](../experimental/texture.md), [Track E](../experimental/numerical_benchmark.md).
+- [mech_chatter.json](../data/mech_chatter.json), [mech_pad_curves.json](../data/mech_pad_curves.json), [newton19_sensitivity.json](../data/newton19_sensitivity.json), [newton19_decomposition.json](../data/newton19_decomposition.json), [newton19_dynamic_seams.json](../data/newton19_dynamic_seams.json).
+- [Formal Study 1](../study1/study1.md).
