@@ -62,6 +62,13 @@ Newton collision with the MuJoCo solver (the standalone scenes, Newton 1.9), or 
 Newton-specific collision behaviour is not generalized to native MJWarp; representative failures are cross-checked
 in native MJWarp (§7).
 
+Engine versions: point-contact cells run in the training engine (Isaac Lab's environment: Newton 1.6.1, MuJoCo-Warp
+3.12, MuJoCo-Warp collision). Hydroelastic cells run in Newton 1.9 (MuJoCo-Warp 4.1 solver, Newton HydroelasticSDF),
+because hydroelastic in the Newton 1.6.1 environment gives wrong results. The mix is justified by the held-indenter
+check: point contact in MuJoCo-Warp 3.12 and 4.1 agrees within 0.002 mm in every tested case
+([study2.md §3.0b](study2.md)); each result still names its versions, and representative point-contact conditions
+are repeated in MuJoCo-Warp 4.1 so that P and H can also be compared within one version.
+
 ## 2. Controls
 
 Matched across the six configurations: pad envelope and maximum thickness; backing geometry and mounting; object
