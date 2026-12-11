@@ -1,4 +1,4 @@
-# CoDe prototype optimization (design/SSoT/problem_formulation.md A.5).
+# CoDe prototype optimization (report/KiT/study0/formulation.md A.5).
 #
 #   python scripts/optimize/run.py scripts/optimize/prototype/config.yaml
 #
@@ -36,6 +36,11 @@ goal:
   # B-C), height_mm thick; its length and ends are searched.
   pads:
     extend_past_pivots: true      # A'' at or past A (+X), B'' at or past B (-X)
+    # Pad extension e: A'' = A + r_A + e, B'' = B - r_B - e (r: the pivot's
+    # clearance radius). Held at 0, each pad ending just over its pin housing
+    # (2026-12-06): a longer pad gains C_pad only where the bars would run
+    # over it, and a pad cut out for a bar is no design.
+    extension_mm: 0
     proximal:
       length_mm: [0, null]        # [least, most] (null most: the finger's). No least: the cylinder
                                   # coverage keeps the pads matched; the front shows what each length costs
@@ -59,7 +64,7 @@ goal:
   # The CFL's transmission constraints on [0, q_req] (A.5.2).
   transmission:
     angle_deg: [30, 150]          # transmission angle gamma at B'
-    ma_min: 0.2                   # MA_wc >= ma_min (null: none)
+    ma_min: 0.4                   # MA_wc >= ma_min (null: none); a hard constraint, not an objective (2026-12-06)
 
   # The actuators (A).
   hardware:
@@ -80,16 +85,27 @@ goal:
         a_prime: 8
         b: 8
         b_prime: 8
+    check:
+      # The bar A-B' shares the PIP servo's layer (2026-12-06): it must clear
+      # the servo body over [0, q_req], bowed (goal.loss) whichever way does.
+      a_b_prime_bar_and_pip_servo: true
+
+  # The crossing bars A-B' and A'-B hide the faces they pass in front of
+  # (2026-12-06): each 6 mm wide, an arc bowed up to 5 mm either way off its
+  # chord, the bow that hides least (for A-B', of those clear of the servo).
+  loss:
+    include_linkage_occlusion: true
+    linkage_occlusion_width_mm: 6
+    linkage_bar_sagitta_max_mm: 5
 
 
 # 2. Solver: how the designs are searched -------------------------------------
 
 solver:
-  # Both maximized (A.5.4): the cylinder-based pad coverage over Q_eval and
-  # the worst-case mechanical advantage over [0, q_req].
+  # One objective (2026-12-06): the cylinder-based pad coverage over Q_eval;
+  # MA_wc only its floor goal.transmission.ma_min.
   objectives:
     - c_pad_mean
-    - ma_wc
 
   # Search limits for what no requirement bounds (A' and B' relative to A
   # and B; the pads' ends past A' and B'). Keep them wide: the run reports
@@ -105,30 +121,34 @@ solver:
   sampling:
     flexion_step_deg: 1.0         # uniform q2 grid of the motion
     verify_step_deg: 0.05         # the front re-checked on this grid
+    coverage_of_infeasible: false # an infeasible design's coverage with straight bars (its rank only; 2026-12-06)
 
   prototyping_resolution_mm: 0.1  # every dimension rounded to it
 
   optimizer:
     # output/linkage/<config name>/<preset>/:
     #   quick        a look in about a minute
-    #   search       to settle a design (about 15 min)
+    #   search       to settle a design: up to 1000 generations, a run stopped once its best
+    #                has not improved for 150 (GA levels off by about 300, 2026-12-06)
     #   convergence  until the front levels off (about 2 h)
     preset: convergence
     presets:
       quick:
-        algorithm: nsga2
+        algorithm: ga
         population: 200
         generations: 300
         seeds: [0]
       search:
-        algorithm: [nsga2, smsemoa]   # each run with every seed, merged into one verified front
+        algorithm: [ga, nsga2]        # each run with every seed, merged into one verified front
         population: 200
         generations: 1000
+        options: {stall_generations: 150}
         seeds: [0, 1, 2]
       convergence:
-        algorithm: [nsga2, smsemoa]
+        algorithm: [ga, nsga2]
         population: 200
         generations: 3000
+        options: {stall_generations: 500}
         seeds: [0, 1, 2]
     # Feasible designs of this goal (scripts/optimize/sample_seeds.py).
     warm_start:

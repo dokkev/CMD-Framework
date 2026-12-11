@@ -1,0 +1,402 @@
+{
+ "mjwarp|discrete": [
+  {
+   "q": 0,
+   "obj": "sphere",
+   "force": 1.0,
+   "steady": 0.23530000000000229,
+   "excess": 0.4131760968653948,
+   "jumps": 0,
+   "housing": true,
+   "fx_peak_over_F": 2.0284,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "sphere",
+   "force": 5.0,
+   "steady": 0.585700000000001,
+   "excess": 0.5793804833018346,
+   "jumps": 0,
+   "housing": true,
+   "fx_peak_over_F": 1.5686,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "cylinder",
+   "force": 1.0,
+   "steady": 0.16540000000000177,
+   "excess": 0.48224370334158095,
+   "jumps": 0,
+   "housing": true,
+   "fx_peak_over_F": 1.1749,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "cylinder",
+   "force": 5.0,
+   "steady": 0.5004000000000026,
+   "excess": 0.23422235278620995,
+   "jumps": 0,
+   "housing": true,
+   "fx_peak_over_F": 0.93606,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "cube_edge",
+   "force": 1.0,
+   "steady": 0.0862856237309515,
+   "excess": 0.5032311534911083,
+   "jumps": 0,
+   "housing": true,
+   "fx_peak_over_F": 1.5959,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "cube_edge",
+   "force": 5.0,
+   "steady": 0.5330962279448945,
+   "excess": 1.8442393957860572,
+   "jumps": 7,
+   "housing": true,
+   "fx_peak_over_F": 1.1505800000000002,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "sphere",
+   "force": 1.0,
+   "steady": 0.25113621014468634,
+   "excess": 0.35649287446327094,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 1.5369,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "sphere",
+   "force": 5.0,
+   "steady": 0.6188247298307834,
+   "excess": 0.29935184764704026,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 1.2675,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "cylinder",
+   "force": 1.0,
+   "steady": 0.17731711219510515,
+   "excess": 0.13479860461191961,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.6351,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "cylinder",
+   "force": 5.0,
+   "steady": 0.5278195999768833,
+   "excess": 0.055653952038067445,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.5823,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "cube_edge",
+   "force": 1.0,
+   "steady": 0.09504119271887213,
+   "excess": 0.478779126062836,
+   "jumps": 0,
+   "housing": true,
+   "fx_peak_over_F": 1.4949,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "cube_edge",
+   "force": 5.0,
+   "steady": 0.38693924146973835,
+   "excess": 0.2416665075580937,
+   "jumps": 0,
+   "housing": true,
+   "fx_peak_over_F": 1.1085,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "sphere",
+   "force": 1.0,
+   "steady": 0.3058331375929164,
+   "excess": 0.12311547005383972,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.692,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "sphere",
+   "force": 5.0,
+   "steady": 0.7125229604370311,
+   "excess": 0.08586905989232818,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.6016600000000001,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "cylinder",
+   "force": 1.0,
+   "steady": 0.17146417043019468,
+   "excess": 0.18620622693229194,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.7065,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "cylinder",
+   "force": 5.0,
+   "steady": 0.6007211236525798,
+   "excess": 0.09149920868982875,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.60154,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "cube_edge",
+   "force": 1.0,
+   "steady": 0.11436337753135106,
+   "excess": 0.458651044189919,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 1.5848,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "cube_edge",
+   "force": 5.0,
+   "steady": 0.45008250285481566,
+   "excess": 0.2080483181207775,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 1.11386,
+   "mat": "na"
+  }
+ ],
+ "mjwarp|continuous": [
+  {
+   "q": 0,
+   "obj": "sphere",
+   "force": 1.0,
+   "steady": 0.18155000000000143,
+   "excess": 0.06065000000000076,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.0977,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "sphere",
+   "force": 5.0,
+   "steady": 0.4487000000000023,
+   "excess": 0.14339999999999975,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.06520000000000001,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "cylinder",
+   "force": 1.0,
+   "steady": 0.12290000000000134,
+   "excess": 0.047600000000000975,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.0976,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "cylinder",
+   "force": 5.0,
+   "steady": 0.3473000000000024,
+   "excess": 0.1595999999999993,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.05314,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "cube_edge",
+   "force": 1.0,
+   "steady": 0.085735623730951,
+   "excess": 9.999999999976694e-05,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.2296,
+   "mat": "na"
+  },
+  {
+   "q": 0,
+   "obj": "cube_edge",
+   "force": 5.0,
+   "steady": 0.3448356237309511,
+   "excess": 2.0382999999999996,
+   "jumps": 8,
+   "housing": false,
+   "fx_peak_over_F": 1.34358,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "sphere",
+   "force": 1.0,
+   "steady": 0.2281461895281014,
+   "excess": 0.0790560460203702,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.2802,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "sphere",
+   "force": 5.0,
+   "steady": 0.5998692518846918,
+   "excess": 0.053655240396676795,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.27094,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "cylinder",
+   "force": 1.0,
+   "steady": 0.15986993306353092,
+   "excess": 0.07303999945460227,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.2797,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "cylinder",
+   "force": 5.0,
+   "steady": 0.5197341926338801,
+   "excess": 0.04632479153639224,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.27084,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "cube_edge",
+   "force": 1.0,
+   "steady": 0.09241002977480406,
+   "excess": 0.053773205080762665,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.4435,
+   "mat": "na"
+  },
+  {
+   "q": 30,
+   "obj": "cube_edge",
+   "force": 5.0,
+   "steady": 0.3620015049745211,
+   "excess": 0.0958048999152572,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.8993,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "sphere",
+   "force": 1.0,
+   "steady": 0.3057908726198342,
+   "excess": 0.12315773502692196,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.6873,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "sphere",
+   "force": 5.0,
+   "steady": 0.7114806954639477,
+   "excess": 0.08691132486541164,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.5978399999999999,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "cylinder",
+   "force": 1.0,
+   "steady": 0.21823582948917064,
+   "excess": 0.13943456787331598,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.7065,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "cylinder",
+   "force": 5.0,
+   "steady": 0.6125256523332894,
+   "excess": 0.08930000000000149,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.60154,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "cube_edge",
+   "force": 1.0,
+   "steady": 0.113963377531352,
+   "excess": 0.11991547005383651,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 1.2314,
+   "mat": "na"
+  },
+  {
+   "q": 60,
+   "obj": "cube_edge",
+   "force": 5.0,
+   "steady": 0.4250150805908177,
+   "excess": 0.11141850454238167,
+   "jumps": 0,
+   "housing": false,
+   "fx_peak_over_F": 0.99558,
+   "mat": "na"
+  }
+ ]
+}

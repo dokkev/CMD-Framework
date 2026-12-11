@@ -3,7 +3,7 @@ over the PIP when the finger is open): hand O, the cylinder started on the open 
 proximal-face frame's origin; 62 mm, 6.6 mm past the pad's proximal end), the finger closing as experiment 23 (O's setpoint,
 load toward the tip and the face). The thumb takes no part and stays at its neutral pose (--wrap swings it in as
 a drawing pose only). Experiment 23b (the same start in the experiment) is a
-TODO in report/study3.
+TODO in report/KiT/study3.
 
     uv run python render_acquire_tip.py [--times 0 1 3] [--start_mm 62]  ->  logs/render_acquire_tip{0,1,2}.png, _strip.png
 """

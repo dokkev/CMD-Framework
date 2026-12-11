@@ -20,7 +20,7 @@ A longer finger's fingertip lies |L_f - 90| further out at q = 0, so Delta_conta
 whatever the joint: with Study 2's Delta_contact (``--objective literal``) the front only trades finger length for
 coverage (Delta_contact = L_f - 90 along it) and its most-coverage end is UL. The default objective is the change of the
 contact path from a common start, ``Delta_J = max_q |dc(q) - dc(0)|`` (the contact Jacobian's share, the integral term
-of Delta_contact in problem_formulation.md; ``contact_kinematics.anchored``). Its most-coverage end is UL too (the
+of Delta_contact in report/KiT/study0/formulation.md; ``contact_kinematics.anchored``). Its most-coverage end is UL too (the
 coverage rises with L_f to the range's top), so RL keeps O's coverage instead (``--rl-pick``). The table gives
 Delta_contact, its offset ``|dc(0)|`` and Delta_J, in mm against O.
 

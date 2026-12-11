@@ -1,6 +1,5 @@
 """Evaluate one CFL (linkage) design: the prototype formulation's constraints
-and objective (``design/SSoT/problem_formulation.md`` A.4-A.5,
-``code_formulation.md`` §5).
+and objective (``report/KiT/study0/formulation.md`` A.4-A.5).
 
 The geometry is the morphology's (``core.morphology.mechanism.linkage``);
 this module holds it to the goal.
@@ -33,7 +32,15 @@ from core.morphology.finger import Finger
 from core.morphology.mechanism.linkage.measures import finger_length_mm, linkage_icr_x, overhang_mm, pad_lengths
 from core.morphology.mechanism.linkage.model import four_bar
 from core.evaluation import PoseCoverage, mean_coverage
-from core.morphology.mechanism.linkage.motion import MotionSettings, coverage, sweep_flexion
+from core.morphology.mechanism.linkage.motion import (
+    TOUCH_MM,
+    MotionSettings,
+    coverage_with_bars,
+    driver_link_servo_clearance_mm,
+    bar_sagitta_limits,
+    sagitta_grid,
+    sweep_flexion,
+)
 from core.morphology.mechanism.linkage.packaging import (
     PADS,
     assembly,
@@ -43,7 +50,7 @@ from core.morphology.mechanism.linkage.packaging import (
     pip_footprint,
     reference_poses,
 )
-from core.morphology.packaging.assembly import margins
+from core.morphology.packaging.assembly import PoseMargins, snapped
 from core.morphology.packaging.hardware import violation_mm
 from core.morphology.packaging.shapes import ServoFootprint
 from core.optimization.linkage.config import LinkageConfig
@@ -63,10 +70,12 @@ STATIC_CONSTRAINTS: tuple[str, ...] = (
     "static_pad_collision_mm",
 )
 """The morphology bounds (``bounds_*``) and ``F_static`` (``static_*``), checked before any sweep."""
-MOTION_CONSTRAINTS: tuple[str, ...] = ("f_motion_deg", "gamma_range_deg", "ma_min")
+MOTION_CONSTRAINTS: tuple[str, ...] = ("f_motion_deg", "gamma_range_deg", "ma_min", "motion_driver_link_servo_mm")
 """``F_motion`` (how far short of ``q_req`` the valid motion stops), the
 transmission angle range on ``[0, q_req]`` (the most it leaves the range,
-deg) and ``MA_min - MA_wc`` (0 without ``ma_min``)."""
+deg), ``MA_min - MA_wc`` (0 without ``ma_min``) and how far the bar ``A-B'``
+at its best bow overlaps the PIP servo body on ``[0, q_req]`` (0 unless
+``driver_link_servo_check``)."""
 CONSTRAINT_NAMES: tuple[str, ...] = STATIC_CONSTRAINTS + MOTION_CONSTRAINTS
 INVALID = 1.0e3
 """Violation assigned to every other constraint of a design whose reference pose does not close."""
@@ -120,6 +129,11 @@ class LinkageEvaluation:
     """How far each pad's contact face lies palmar of its link's line (``O-A``, ``B-C``)."""
     bound_hits: tuple[str, ...] = ()
     """Search limits the design sits at (set by the mechanism, which knows the box)."""
+    bar_sagittas_mm: tuple[float, float] = (0.0, 0.0)
+    """The bow of the crossing bars ``A-B'`` and ``A'-B`` (``motion.arc_points``'s sign)."""
+    driver_link_servo_mm: float = math.nan
+    """The bar ``A-B'`` at its bow: its least clearance from the PIP servo body
+    on ``[0, q_req]`` (nan: not checked)."""
 
     @property
     def g(self) -> tuple[float, ...]:
@@ -180,12 +194,35 @@ def evaluate(finger: Finger, config: LinkageConfig) -> LinkageEvaluation:
     window = samples.window(q_req)
     ma_wc = worst_mechanical_advantage(samples, q_req)
     gamma = samples.gamma_rad[window]
+    # The bar A-B' in the servo's layer: the bows that clear its body over [0, q_req].
+    driver_sagittas, driver_gap, driver_violation = None, math.nan, 0.0
+    if packaging.driver_link_servo_check and packaging.pip_servo_body:
+        a = np.array((finger.joint.a.x_mm, finger.joint.a.z_mm))
+        limits = (bar_sagitta_limits(a, (finger.joint.bp.x_mm, finger.joint.bp.z_mm), config.linkage_bar_sagitta_max_mm,
+                                     config.linkage_bar_sagitta_dorsal_max_mm)
+                  if config.include_linkage_occlusion else (0.0, 0.0))
+        gaps = driver_link_servo_clearance_mm(a, motion.bp[window], footprint, config.linkage_occlusion_width_mm,
+                                              sagitta_grid(limits))
+        driver_sagittas = [value for value, gap in gaps.items() if gap >= -TOUCH_MM]
+        best = max(gaps.values())
+        driver_violation = max(0.0, -best - TOUCH_MM) if not driver_sagittas else 0.0
     constraints = {
         **static,
         "f_motion_deg": samples.f_motion_violation_deg(q_req),
         "gamma_range_deg": samples.gamma_violation_deg(q_req),
         "ma_min": 0.0 if config.ma_min is None else config.ma_min - ma_wc,
+        "motion_driver_link_servo_mm": driver_violation,
     }
+    # An infeasible design, when so set, is given the coverage with its bars straight: only its rank among
+    # designs as infeasible as it uses it, and the bows' search is most of an evaluation.
+    exact = config.coverage_of_infeasible or max(constraints.values()) <= 0.0
+    poses, sagittas = coverage_with_bars(finger, packaging, evaluation_poses_rad(q_req),
+                                         config.include_linkage_occlusion, config.linkage_occlusion_width_mm,
+                                         config.linkage_bar_sagitta_max_mm if exact else 0.0,
+                                         driver_sagittas if exact else None,
+                                         config.linkage_bar_sagitta_dorsal_max_mm if exact else None)
+    if driver_sagittas is not None:
+        driver_gap = gaps[sagittas[0]] if sagittas[0] in gaps else best
     return LinkageEvaluation(
         finger=finger,
         constraints=MappingProxyType(constraints),
@@ -198,7 +235,9 @@ def evaluate(finger: Finger, config: LinkageConfig) -> LinkageEvaluation:
         gamma_max_rad=float(gamma.max()) if len(gamma) else math.nan,
         least_tip_x_mm=float(motion.tip[window, 0].min()) if window.any() else math.nan,
         pad_clearance_mm=float(motion.reported_margin_mm[window].min()) if window.any() else math.nan,
-        poses=coverage(finger, packaging, evaluation_poses_rad(q_req), config.include_linkage_occlusion),
+        poses=poses,
+        bar_sagittas_mm=sagittas,
+        driver_link_servo_mm=driver_gap,
         servo_lowest_z_mm=footprint.lowest_z_mm,
         **common,
     )
@@ -250,7 +289,8 @@ def _static_constraints(finger: Finger, footprint: ServoFootprint, config: Linka
     # Every gap is the packaging's (its rigid bodies and their keep-outs), in the extended pose.
     built, rest = assembly(finger, packaging), reference_poses(finger, config.mcp_samples_rad)
     # A keep-out's violation: its least margin, negated (0 within rounding of touching).
-    least = lambda *pairs: least_margin_mm(built, rest, packaging, *pairs)  # noqa: E731
+    at_rest = PoseMargins(built, rest, packaging)  # every pair the kernel takes, in one call at the first ask
+    least = at_rest.least
     short = lambda *pairs: violation_mm(least(*pairs))  # noqa: E731
 
     # 1. Lengths, pins and the pads' room: closed forms.
@@ -335,7 +375,7 @@ def _static_constraints(finger: Finger, footprint: ServoFootprint, config: Linka
         return {**constraints, **{name: UNSWEPT for name in pads}}
 
     # 3. The pads against every checked part, extended.
-    found = margins(built, rest, packaging, built.layout.pairs_with(PADS))
+    found = {key: snapped(margin) for key, margin in at_rest.of(built.layout.pairs_with(PADS)).items()}
     constraints["static_pad_collision_mm"] = -min(float(margin.min()) for margin in found.values())
     return constraints
 

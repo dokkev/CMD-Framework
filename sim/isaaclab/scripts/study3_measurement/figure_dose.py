@@ -8,7 +8,7 @@ redesign at 3 -> 5, 7 and 9 mm, position reuse (condition A) and joint-torque re
 
 Reads ``logs/study3/two_pad/dose_A_all.json`` and ``dose_C_all.json`` (``dose_analysis.py --set all``). Hands
 that could not hold the cylinder under the command are drawn at the top as crosses. Writes
-``report/study3/figures/study3_dose_response.png``.
+``report/KiT/study3/figures/study3_dose_response.png``.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dose_analysis as da  # noqa: E402
 
-OUT = da.ROOT.parents[4] / "report" / "study3" / "figures" / "study3_dose_response.png"
+OUT = da.ROOT.parents[4] / "report" / "KiT" / "study3" / "figures" / "study3_dose_response.png"
 COLORS = {5.0: "#1a7f37", 7.0: "#0969da", 9.0: "#8250df"}  # thickness
 
 

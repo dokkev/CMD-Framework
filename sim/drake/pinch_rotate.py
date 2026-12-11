@@ -486,7 +486,7 @@ def cmd_analyze(a) -> int:
 
 
 def cmd_summary(a) -> int:
-    """The Study 3 summary (report/study3/data/drake_e33_pinch.json): the analysis, and the sweep's rotation
+    """The Study 3 summary (report/KiT/study3/data/drake_e33_pinch.json): the analysis, and the sweep's rotation
     deviation from O over every kept draw in fig4_sync.json's 'deviation' structure (x = time from the sweep's start,
     s; per hand and mu the median, quartiles and n of rot_H(t) - rot_O(t), deg), plus O's own rotation curve."""
     from analyze import DESIGN, spearman_perm

@@ -78,6 +78,8 @@ def config_from_json(values: dict) -> LinkageConfig:
 
     raw = dict(values)
     legacy_occlusion = raw.pop("links_block_face", None)
+    if raw.pop("pad_ends_at_pin_housings", False):  # 2026-12-05 to 12-06: extension_mm 0
+        raw["pad_extension_mm"] = 0.0
     if "align_mount_offsets" in raw:  # before 2026-11-19 (then the mounting surfaces)
         raw["align_contact_faces"] = raw.pop("align_mount_offsets")
     known = {f.name for f in fields(LinkageConfig)}

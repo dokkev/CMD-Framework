@@ -48,6 +48,11 @@ class PadProfile:
     """Pad names to curve. An empty selection applies the profile to every pad."""
     crown_wid_mm: float = 0.0
     """Sagitta across the width [mm]; positive makes the face a dome together with ``crown_mm`` along the length."""
+    ellipse_mm: float = 0.0
+    """Truncated half-ellipse section [mm] (0: off): the face is ``min(thickness, ellipse_mm sqrt(1 - (s / half_span)^2))``
+    above the mounting face along the curved axis ``s``, extruded along the other: flat in the middle, elliptical
+    shoulders down to the mounting face at the edges (Stay in Touch). ``ellipse_mm`` equal to the thickness is the
+    whole half-ellipse (no flat, a finger's section); below it is an error; ``crown_mm`` is ignored."""
     dome_grid: tuple[int, int] = (11, 5)
     """Dome face vertices along the length and across the width; both odd (a vertex at the middle), and with the four
     mounting corners at most 64 points, Newton's convex-hull limit (``Mesh.MAX_HULL_VERTICES``)."""
@@ -70,7 +75,10 @@ class PadProfile:
 
     def key(self) -> str:
         """A short content hash of the profile's parameters."""
-        return hashlib.sha256(json.dumps(asdict(self), sort_keys=True).encode()).hexdigest()[:10]
+        fields = asdict(self)
+        if not fields["ellipse_mm"]:
+            fields.pop("ellipse_mm")  # profiles from before the field keep their keys (and their cached assets)
+        return hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()[:10]
 
     def for_pad(self, name: str) -> PadProfile:
         return self if not self.pads or name in self.pads else FLAT
@@ -95,6 +103,13 @@ def pad_profile_polygon(half_extents, profile: PadProfile) -> np.ndarray:
     """Counter-clockwise outline in the curved-axis and normal plane, starting with the mounting face."""
     hx, hy, hz = (float(v) for v in half_extents)
     half_span = hz if profile.across_width else hx
+    if profile.ellipse_mm > 0.0:
+        b = profile.ellipse_mm * 1e-3
+        if b < 2.0 * hy - 1e-9:
+            raise ValueError(f"ellipse_mm {profile.ellipse_mm} is below the pad's thickness {2e3 * hy:.2f} mm")
+        th = np.linspace(0.0, np.pi, profile.segments * 2 + 3)[1:-1]  # the two edges are the mounting face's corners
+        top = np.stack([half_span * np.cos(th), np.minimum(2.0 * hy, b * np.sin(th)) - hy], axis=1)
+        return np.vstack([[[-half_span, -hy], [half_span, -hy]], top])
     crown = profile.crown_mm * 1e-3
     if crown >= 2.0 * hy:
         raise ValueError(f"crown {profile.crown_mm} mm leaves no pad at its ends (thickness {2e3 * hy:.2f} mm)")

@@ -46,7 +46,7 @@ Delta_contact and Delta_skel only after drawing, and runs the same Drake measure
   rho 15 and 20 mm; e21 with `run_batch.sh`'s arguments, e23 with `run_pullin.sh`'s (offsets 3 and 6 mm). Point
   contact under tags `e21` / `e23`; hydroelastic (if time allows) under `e21` / `e23h` with `run_hydro.sh`'s rule.
   The new hands carry new names, so O's existing logs are the pairing partner and nothing existing is overwritten.
-- E per hand exactly as the existing pipeline: `paper/figures/fig4_sync.py` `pull_pairs` / `acquire_pairs`
+- E per hand exactly as the existing pipeline: `paper-rss/figures/fig4_sync.py` `pull_pairs` / `acquire_pairs`
   (= `analyze.error` / `analyze_roll.error`), E = median over kept pairs of |D(H)/D(O) - 1|.
 - A hand enters a task's analysis if its E is defined (at least one kept pair), as in the existing pipeline. Hands
   with E undefined are listed. Sensitivity: the same tests on hands with >= 10 kept pairs.
@@ -89,7 +89,7 @@ Spearman correlation, and the same tests under hydroelastic contact.
   than O's do (pre-release pad normal force 53 N vs O's 1.8 N at q0 = 90 deg, mu 1.3, rho 15). Gate 0 passed
   0/64 and 0/68 at mu 1.3 (O: 36/64, 32/68) because the cylinder was ejected. The 3 partial files were deleted;
   `run_rnd1.sh hydro21` runs it if wanted.
-- Analysis: `sim/drake/analyze_rnd1.py` -> `report/experimental/random_redesign_rnd1.json`. E comes from
+- Analysis: `sim/drake/analyze_rnd1.py` -> `report/KiT/experimental/random_redesign_rnd1.json`. E comes from
   `fig4_sync.pull_pairs` / `acquire_pairs`; the script asserts that these reproduce R's published point E for both
   tasks. Partial-correlation p values (not in the pre-registration, reported for information) use Freedman-Lane
   residual permutation, two-sided.
@@ -172,7 +172,7 @@ fails. The sample does not point to Delta_skel as the positive driver instead. T
   produces (4.3-10.4 mm), E does not rise with Delta_contact in a detectable way at n = 22. Across those hands E
   varies by a factor of 10 (0.16-1.63), and Delta_contact does not explain it.
 - Exploratory pooling (`sim/drake/analyze_rnd1_pooled.py` ->
-  `report/experimental/random_redesign_rnd1_pooled.json`): the correlation set alone gives rho_c +0.67 (pull, n 16)
+  `report/KiT/experimental/random_redesign_rnd1_pooled.json`): the correlation set alone gives rho_c +0.67 (pull, n 16)
   and +0.87 (acquire, n 18). Pooling it with the 22 random hands gives rho_c +0.48 (p 0.0015) and +0.56 (p 0.0002),
   partial Dc given Ds +0.42 [+0.03, +0.71] and +0.52 [+0.17, +0.79]. Most of the pooled association comes from the
   correlation set's low-Delta_contact hands, which have low E. These pooled numbers are not a substitute for the
@@ -236,7 +236,7 @@ over their second half, less than rnd1 because the restricted set is smaller. Al
 CoDe hand model, so n = 24 with no exclusions. Drake e21/e23 point and e23 hydro: `TAG=rnd2 sim/drake/run_rnd1.sh
 point|hydro23`. Outputs: `design/output/study/exploratory/e26_random_redesign/*_rnd2.*`, hands
 `cfl_q120_h3to7_rnd2_<NN>.yaml`, logs `sim/drake/logs/*rnd2_*`, analysis
-`report/experimental/random_redesign_rnd2.json` and, pooled, `random_redesign_rnd1_rnd2.json`
+`report/KiT/experimental/random_redesign_rnd2.json` and, pooled, `random_redesign_rnd1_rnd2.json`
 (`analyze_rnd1.py --tags rnd2` / `--tags rnd1 rnd2`).
 
 ### Samples

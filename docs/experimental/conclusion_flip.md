@@ -1,6 +1,6 @@
 # 재설계가 interface 연구의 결론을 뒤집는가 (기존 데이터 재분석, 실험용)
 
-E = |D(H) − D(O)| / |D(O)|는 비율이라 "interface 효과가 원래 작으니 상관없다"는 반론에 약하다. 이 분석은 같은 Study 3 데이터를 결론 수준에서 다시 읽는다. 새 시뮬레이션은 없다. 결과는 report/에 넣지 않고, 데이터 파일만 `report/study3/data/conclusion_flip.json`에 둔다(study3.md, SSoT, 논문은 고치지 않음).
+E = |D(H) − D(O)| / |D(O)|는 비율이라 "interface 효과가 원래 작으니 상관없다"는 반론에 약하다. 이 분석은 같은 Study 3 데이터를 결론 수준에서 다시 읽는다. 새 시뮬레이션은 없다. 결과는 report/에 넣지 않고, 데이터 파일만 `report/KiT/study3/data/conclusion_flip.json`에 둔다(study3.md, SSoT, 논문은 고치지 않음).
 
 ## 사전 기록 (2026-11-26, 계산 전)
 
@@ -87,9 +87,9 @@ E = |D(H) − D(O)| / |D(O)|는 비율이라 "interface 효과가 원래 작으�
 - 표: 설정 × 접촉 모델마다 O-noise, R, U, 전체의 쌍 단위 뒤집힘 비율과 E > 1 비율, 손 단위 뒤집힘 수, 바닥 f, ρ(·, Δ_contact), ρ(·, Δ_skel).
 - 손 단위 합산의 ρ와 p, τ 표.
 - 결론이 뒤집힌 구체 사례 2–3개: U 계열이 손 단위로 뒤집히고 같은 두께의 R은 뒤집히지 않은 설정 중 |D̃(O)| / f가 큰 순서로 고른다.
-- 스크립트 `sim/drake/conclusion_flip.py` (`cd sim/drake && uv run python conclusion_flip.py`), 출력 `report/study3/data/conclusion_flip.json`.
+- 스크립트 `sim/drake/conclusion_flip.py` (`cd sim/drake && uv run python conclusion_flip.py`), 출력 `report/KiT/study3/data/conclusion_flip.json`.
 
-## 결과 (2026-11-26; `cd sim/drake && uv run python conclusion_flip.py`, `report/study3/data/conclusion_flip.json`)
+## 결과 (2026-11-26; `cd sim/drake && uv run python conclusion_flip.py`, `report/KiT/study3/data/conclusion_flip.json`)
 
 계획에서 바꾼 것: 순위 집합의 손은 집합의 모든 interface에서 점수가 있는 손으로 한정했다(첫 실행이 합집합을 써서 RS-grid에 마찰만 잰 18개 손이 4개 항목으로 들어감; 계산 실수 수정). 손 단위 합산에서 한 설정의 쌍이 5개 미만인 손은 그 설정에서 뺐다(계획의 손 단위 규칙을 합산에도 적용). 사후 민감도 하나(10개 이상 설정에서 점수가 있는 손만)를 더했고 판정에 쓰지 않는다.
 

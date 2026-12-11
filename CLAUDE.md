@@ -1,0 +1,48 @@
+# Working principles
+
+Code work in this repository follows pstack's principles (`.claude/skills/principle-*/SKILL.md`; read a leaf only
+when it applies). Names only:
+
+- Encode Lessons in Structure: a rule becomes a check, not a sentence.
+- Subtract Before You Add; Laziness Protocol: delete first, then the smallest change that solves it.
+- Model the Domain; Boundary Discipline: one implementation per concept, validation at the boundaries.
+- Prove It Works; Fix Root Causes: verify on the real artifact; fix where it first went wrong.
+- Attack the Premise: after two failures on one premise, test the premise.
+- Explain the Number: say why a number is what it is before reporting it.
+
+The expensive pstack skills (poteto-mode, swarm, arena, the blinded ablation of no-prose) run only when the user asks.
+
+# Code rules (design/)
+
+Rules live in structure. A rule appears here only with what enforces it, or with why nothing can.
+When a correction repeats, add a check (architecture, then types, then a lint whose message names the fix, then a
+test) and a row here; drop the row once the mistake cannot happen.
+Run: `cd design && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 conda run -n cmd python -m pytest tests -q`.
+
+## Enforced
+
+All in `design/tests/test_code_rules.py` unless another file is named.
+
+| Rule | Enforced by |
+|---|---|
+| A mechanism never computes a formulation quantity (coverage, reach, MA) itself; it calls `core.evaluation` | `test_a_mechanism_does_not_compute_the_formulations_quantities_itself` |
+| One touching tolerance, `packaging.hardware.MARGIN_TOLERANCE_MM` | `test_a_mechanism_takes_the_touching_tolerance_from_the_packaging` |
+| A constraint is named by its category: `bounds_*`, `static_*`, `motion_*`, or `f_motion_deg` / `gamma_range_deg` / `ma_min` | `test_a_constraint_is_named_by_its_category`, `test_an_evaluation_carries_exactly_its_mechanisms_constraints` |
+| A design that fails a static constraint never passes a motion constraint | `test_a_design_that_fails_statically_never_passes_a_motion_constraint` |
+| Every mechanism reports the same columns, in deg and mm, with `C_pad = 2c / L_f(q)` averaged over `Q_eval`; replaced column names do not return | `test_every_mechanism_reports_the_formulations_columns_in_degrees_and_mm` |
+| An unknown config entry is an error in every table | `test_an_unknown_entry_in_any_table_is_an_error`; a missing one: `test_linkage_study.py::test_a_misspelt_or_missing_entry_is_an_error` |
+| A held value is a range `[a, a]`; no new entry reads both a number and a list | `test_a_number_and_a_range_are_not_two_spellings_of_one_entry` (its `SHAPE_SWITCHES` are the entries that still do) |
+| The evaluation quantities themselves (cylinder rule, `L_f(q)`, `Q_eval`, reach, gamma, MA, resampling between samples) | `tests/test_evaluation.py` |
+| Runs of different configs or of an older formulation are not merged | `core/optimization/seeds.py` refuses them (`Run.current`); configs: `test_mechanism_plugin.py::test_complementary_runs_merge_into_one_verified_front` |
+
+## Judgment calls
+
+| Rule | Why no check |
+|---|---|
+| The formulation (`report/KiT/study0/formulation.md`) decides; when the code disagrees, change the code, or change the formulation on purpose | Needs reading both |
+| A mechanism's code gives geometry (gaps, contact faces, phalanx ends) and motion samples only; what turns them into a formulation quantity goes in `core.evaluation` | The lint sees a copied name or `np.gradient`, not a quantity computed under a new name |
+| A name follows the formulation's symbol and keeps one meaning (`c_pad_mean`, `ma_wc`, `q_max_deg`); a changed meaning gets a new name | Meaning is not checkable |
+| rad inside, deg and mm in config files and outputs, the unit in the name's suffix | Checked for the shared columns only |
+| Side view: `+x` distal, `+z` dorsal, flexion positive (turns `+x` toward `-z`), `q = (q_1, q_2)` with `q_1 = 0` | Each mechanism's geometry tests pin its own; a new mechanism has none yet |
+| Change `Mechanism.formulation` when an evaluation's geometry or feasibility rule changes | Whether old runs stay comparable is a judgment |
+| Solids on different lateral layers, and a pin with the bodies it joins, are not collision-checked | Two representations (the CFL's `Assembly` layers, the 2R family's pair lists); no single place to check |

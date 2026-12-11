@@ -88,6 +88,18 @@ def free_heights(config, ranges=None):
     raise ValueError(f"no free heights for {type(config).__name__}")
 
 
+def redesign_goal(goal, spec: dict[str, Any], target: float, settings: dict[str, Any]):
+    """The thicker interface's Study 1 reference with its config rebuilt under ``redesign.set`` (``key=value``
+    overrides of the architecture's config, e.g. the finger's length freed; 2026-12-06), or as it is without."""
+
+    extra = tuple(settings.get("set") or ())
+    if not extra:
+        return goal
+    heights = (f"goal.pads.proximal.height_mm={target:g}", f"goal.pads.distal.height_mm={target:g}")
+    _, config = shared.load_config(spec["config"], REPOSITORY_ROOT, None, heights + extra)
+    return dataclasses.replace(goal, config=config)
+
+
 def heights_of(base, x) -> tuple[float, float]:
     """A design's two pivot heights (``FREE_HEIGHTS``' order; 0 where the vector has none)."""
 
@@ -187,7 +199,7 @@ def run(path: Path, resume: bool = False, only_architectures=None, only_flexions
             reference = {**reference, "depth_mm": float(first_report.get("proximal_depth_mm") or math.nan)}
             warm_front: list = []
             for target in sorted(h for h in designs if h > thin):
-                goal = designs[target]
+                goal = redesign_goal(designs[target], spec, target, settings)
                 if heights:
                     goal = dataclasses.replace(goal, config=free_heights(goal.config, ranges))
                 head = {"architecture": name, "mechanism": first.mechanism, "upper_bound": first.upper_bound,
@@ -254,7 +266,7 @@ def run(path: Path, resume: bool = False, only_architectures=None, only_flexions
                 shared.write_csv(out / "summary.csv", summary)
                 shared.write_csv(out / "profiles.csv", profiles)
     (out / "manifest.json").write_text(json.dumps({
-        "config": str(path), "formulation": "problem_formulation.md A.6.3 (2026-11-20: contact-centric redesign)",
+        "config": str(path), "formulation": "report/KiT/study2/formulation.md A.6.3 (2026-11-20: contact-centric redesign)",
         "redesign": settings, "objective": objective, "free_heights": ranges if heights else None,
         "near_c_pad": NEAR_C_PAD, "skipped": skipped, **shared.git_commit(out)}, indent=2))
     return out

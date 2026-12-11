@@ -1,0 +1,12 @@
+# The research CFL (6 mm bars, arcs <= 5 mm, occluding) with extension_mm 0, for the extension sweep (2026-12-06).
+base: ../base.yaml
+mechanism: linkage
+goal:
+  pads:
+    extension_mm: 0
+  hardware:
+    pip_servo:
+      tilt_angle_deg: [0, 45]
+solver:
+  optimizer:
+    preset: quick

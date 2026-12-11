@@ -21,25 +21,24 @@ cheaper lower bound (a bounding-box gap) once beyond the body clearance plus
 
 from __future__ import annotations
 
-import functools
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 import numpy as np
 
+from core.morphology.packaging import _kernels
 from core.morphology.packaging import gaps as _gaps
 from core.morphology.packaging.gaps import mcp_servo_gaps, proximal_pad_mcp_gap
 from core.morphology.packaging.hardware import MARGIN_TOLERANCE_MM, Packaging
 from core.morphology.packaging.shapes import (
     ServoFootprint,
     point_segment_distance,
-    polygon_to_disk,
-    polygon_to_footprint,
-    polygons_gap,
+    polygon_disk_gaps,
+    polygon_footprint_gaps,
+    polygon_pair_gaps,
     segment_polygon_gaps,
     segments_cross,
-    signed_gaps,
 )
 
 PALM = "palm"
@@ -133,8 +132,17 @@ class Layout:
     unchecked: frozenset[tuple[str, str]] = frozenset()
     """Pairs (sorted names) the rule would check that this model leaves out."""
 
+    def _memo(self, key: str, make):
+        """A value derived from this (frozen) layout, made once per instance."""
+
+        found = self.__dict__.get(key)
+        if found is None:
+            found = make()
+            object.__setattr__(self, key, found)
+        return found
+
     def part(self, name: str) -> Part:
-        return next(part for part in self.parts if part.name == name)
+        return self._memo("_by_name", lambda: {part.name: part for part in self.parts})[name]
 
     @property
     def pairs(self) -> tuple[Pair, ...]:
@@ -142,13 +150,14 @@ class Layout:
         not one joint, less the unchecked and the keep-outs' (each part with
         every later one, in the parts' order)."""
 
-        return _pairs(self)
+        return self._memo("_pairs", lambda: _pairs(self))
 
     @property
     def kept(self) -> tuple[Pair, ...]:
         """The keep-outs' pairs, in their order."""
 
-        return tuple(Pair(*sorted((k.first, k.second)), "touch" if k.touch else "body") for k in self.keep_outs)
+        return self._memo("_kept", lambda: tuple(Pair(*sorted((k.first, k.second)), "touch" if k.touch else "body")
+                                                 for k in self.keep_outs))
 
     def pairs_with(self, names: Sequence[str]) -> tuple[Pair, ...]:
         """The rule's pairs that involve any of ``names``."""
@@ -160,7 +169,8 @@ class Layout:
         """The checked pair (the rule's or a keep-out's) of two parts; ``None``: not checked."""
 
         key = tuple(sorted((first, second)))
-        return next((pair for pair in (*self.pairs, *self.kept) if pair.key == key), None)
+        found = self._memo("_by_key", lambda: {pair.key: pair for pair in reversed((*self.pairs, *self.kept))})
+        return found.get(key)
 
     def separated(self, names: Sequence[str]) -> tuple[tuple[str, str], ...]:
         """Pairs of ``names`` with parts of other bodies they share no layer
@@ -189,7 +199,6 @@ class Assembly:
         return self.layout.part(name), self.shapes[name]
 
 
-@functools.lru_cache(maxsize=256)
 def _pairs(layout: Layout) -> tuple[Pair, ...]:
     names = {part.name for part in layout.parts}
     for keep in layout.keep_outs:
@@ -233,9 +242,9 @@ class Poses:
         local = shape.points
         if not self.moving(body):
             return np.broadcast_to(local, (self.count, *local.shape))
-        origin, e = self.origin[body], self.axis[body]
-        n = np.stack((-e[:, 1], e[:, 0]), axis=1)
-        return origin[:, None] + local[None, :, :1] * e[:, None] + local[None, :, 1:] * n[:, None]
+        return _kernels.pose_polygon(np.ascontiguousarray(local, dtype=float),
+                                     np.ascontiguousarray(self.origin[body], dtype=float),
+                                     np.ascontiguousarray(self.axis[body], dtype=float))
 
     def point(self, name: str) -> np.ndarray:
         return np.broadcast_to(self.points[name], (self.count, 2))
@@ -248,23 +257,78 @@ def margins(assembly: Assembly, poses: Poses, packaging: Packaging, pairs: Seque
     a margin within ``MARGIN_TOLERANCE_MM`` of 0 is 0 (a part set exactly the
     clearance away must not fail by rounding)."""
 
-    pairs = (*assembly.layout.pairs, *assembly.layout.kept) if pairs is None else pairs
-    posed = _Posed(assembly, poses)
+    from core.morphology.packaging import _all_pairs  # (it builds on this module's parts)
+
+    pairs = (*assembly.layout.pairs, *assembly.layout.kept) if pairs is None else tuple(pairs)
     clearance = {"body": 0.0, "mcp": packaging.mcp_pad_clearance_mm, "touch": 0.0}
+    # The pairs the one-pass kernel takes, in one call; the rest one by one through _gap.
+    plan, table = _all_pairs.plan(assembly, poses, pairs)
+    rows = _all_pairs.kernel_margins(plan, table, assembly, poses, packaging, clearance, snap) \
+        if plan.kinds.size else None
+    posed = None
     result = {}
-    for pair in pairs:
+    for pair, row in zip(pairs, plan.row_of):
+        if row >= 0:
+            result[pair.key] = rows[row]
+            continue
+        posed = posed or _Posed(assembly, poses)
         margin = _gap(pair.first, pair.second, posed, packaging) - clearance[pair.clearance]
-        result[pair.key] = np.where(np.abs(margin) < MARGIN_TOLERANCE_MM, 0.0, margin) if snap else margin
+        result[pair.key] = snapped(margin) if snap else margin
     return result
 
 
+class PoseMargins:
+    """An assembly's margins in a few poses (a static check: one pose), not
+    snapped, for callers that ask a few pairs at a time: every pair the
+    one-pass kernel takes is found at the first ask, in one call; the others
+    when asked. The same numbers as :func:`margins` of those pairs."""
+
+    def __init__(self, assembly: Assembly, poses: Poses, packaging: Packaging) -> None:
+        self.assembly, self.poses, self.packaging = assembly, poses, packaging
+        self._found: dict[Pair, np.ndarray] | None = None
+        """By pair (its parts and its clearance)."""
+
+    def of(self, pairs: Sequence[Pair]) -> dict[tuple[str, str], np.ndarray]:
+        """Each pair's margin (``(n,)``), by its key, in ``pairs``' order."""
+
+        if self._found is None:
+            from core.morphology.packaging import _all_pairs
+
+            every = (*self.assembly.layout.pairs, *self.assembly.layout.kept)
+            plan, _ = _all_pairs.plan(self.assembly, self.poses, every)
+            self._found = {}
+            self._add([pair for pair, row in zip(every, plan.row_of) if row >= 0])
+        self._add([pair for pair in pairs if pair not in self._found])
+        return {pair.key: self._found[pair] for pair in pairs}
+
+    def _add(self, pairs: list[Pair]) -> None:
+        if len({pair.key for pair in pairs}) < len(pairs):  # one pair at two clearances: margins() keys by parts
+            for pair in dict.fromkeys(pairs):
+                self._add([pair])
+            return
+        if pairs:
+            found = margins(self.assembly, self.poses, self.packaging, pairs, snap=False)
+            self._found.update((pair, found[pair.key]) for pair in pairs)
+
+    def least(self, *pairs: tuple[str, str]) -> float:
+        """The least margin of these checked pairs (``linkage.packaging.least_margin_mm``)."""
+
+        found = self.of([self.assembly.layout.pair(*pair) for pair in pairs])
+        return min(float(margin[0]) for margin in found.values())
+
+
+def snapped(margin: np.ndarray) -> np.ndarray:
+    """A margin within ``MARGIN_TOLERANCE_MM`` of 0 made 0 (:func:`margins`' ``snap``)."""
+
+    return np.where(np.abs(margin) < MARGIN_TOLERANCE_MM, 0.0, margin)
+
+
 class _Posed:
-    """An assembly's parts posed once per call, with their bounding boxes."""
+    """An assembly's parts posed once per call."""
 
     def __init__(self, assembly: Assembly, poses: Poses) -> None:
         self.assembly, self.poses = assembly, poses
         self._polygons: dict[str, np.ndarray] = {}
-        self._boxes: dict[str, tuple[np.ndarray, np.ndarray]] = {}
 
     def part(self, name: str) -> Part:
         return self.assembly.layout.part(name)
@@ -277,23 +341,13 @@ class _Posed:
             self._polygons[name] = self.poses.polygon(self.part(name).body, self.shape(name))
         return self._polygons[name]
 
-    def box(self, name: str) -> tuple[np.ndarray, np.ndarray]:
-        if name not in self._boxes:
-            shape, count = self.shape(name), self.poses.count
-            if isinstance(shape, Polygon):
-                polygon = self.polygon(name)
-                box = (polygon.min(axis=1), polygon.max(axis=1))
-            elif isinstance(shape, Disk):
-                center = self.poses.point(shape.at)
-                box = (center - shape.radius_mm, center + shape.radius_mm)
-            elif isinstance(shape, Footprint):
-                outline = shape.footprint.outline
-                box = (np.broadcast_to(outline.min(axis=0), (count, 2)), np.broadcast_to(outline.max(axis=0), (count, 2)))
-            else:
-                start, end = self.poses.point(shape.start), self.poses.point(shape.end)
-                box = (np.minimum(start, end) - shape.radius_mm, np.maximum(start, end) + shape.radius_mm)
-            self._boxes[name] = box
-        return self._boxes[name]
+    def local_or_posed(self, name: str) -> np.ndarray:
+        """A polygon part posed at every sample, ``(n, m, 2)``, or ``(1, m, 2)``
+        as it is if its body does not move."""
+
+        if self.poses.moving(self.part(name).body):
+            return self.polygon(name)
+        return self.shape(name).points[None]
 
 
 _RANK = {Polygon: 0, Disk: 1, Bar: 2, Footprint: 3}
@@ -301,8 +355,8 @@ _RANK = {Polygon: 0, Disk: 1, Bar: 2, Footprint: 3}
 
 def _gap(first: str, second: str, posed: _Posed, packaging: Packaging) -> np.ndarray:
     """Two parts' gap at every sample (signed by the overlap's depth as the
-    packaging says). Parts of different bodies past the exact band may report
-    their bounding boxes' gap; one body's (a keep-out) are always exact."""
+    packaging says). A polygon and a part of another body past the exact band
+    may report their bounding boxes' gap; one body's (a keep-out) are always exact."""
 
     poses = posed.poses
     if posed.part(second).body == PALM:
@@ -313,30 +367,19 @@ def _gap(first: str, second: str, posed: _Posed, packaging: Packaging) -> np.nda
         first, second = second, first
     one, other = posed.shape(first), posed.shape(second)
     count = poses.count
-    if isinstance(one, Polygon) and not isinstance(other, Bar):
-        if posed.part(first).body != posed.part(second).body:
-            # Broad phase: the bounding boxes' gap bounds the gap from below.
-            (low, high), (other_low, other_high) = posed.box(first), posed.box(second)
-            result = np.hypot(*np.maximum(np.maximum(other_low - high, low - other_high), 0.0).T)
-            near = np.flatnonzero(result <= _gaps.EXACT_BAND_MM)
-            if not near.size:
-                return result
-        else:
-            result, near = np.zeros(count), np.arange(count)
-        polygon = posed.polygon(first)[near]
-        if isinstance(other, Disk):  # signed already: the centre's distance less the radius
-            result[near] = polygon_to_disk(polygon, poses.point(other.at)[near], other.radius_mm)
-            return result
-        if isinstance(other, Polygon):
-            solid = posed.polygon(second)[near]
-            result[near] = polygons_gap(polygon, solid)
-        else:
-            outline = other.footprint.outline
-            solid = np.broadcast_to(outline, (near.size, *outline.shape))
-            result[near] = polygon_to_footprint(polygon, other.footprint)
-        if packaging.overlap_depth:
-            result[near] = signed_gaps(result[near], polygon, solid)
-        return result
+    if isinstance(one, Polygon) and isinstance(other, Polygon):  # one kernel pass
+        broad = posed.part(first).body != posed.part(second).body
+        return polygon_pair_gaps(posed.polygon(first), posed.polygon(second), broad, _gaps.EXACT_BAND_MM,
+                                 bool(packaging.overlap_depth))
+    if isinstance(one, Polygon) and isinstance(other, (Disk, Footprint)):  # one kernel pass
+        broad = posed.part(first).body != posed.part(second).body
+        polygons = posed.local_or_posed(first)
+        if isinstance(other, Disk):
+            center = poses.points[other.at]
+            return polygon_disk_gaps(count, polygons, center.reshape(-1, 2), other.radius_mm, broad,
+                                     _gaps.EXACT_BAND_MM)
+        return polygon_footprint_gaps(count, polygons, other.footprint, broad, _gaps.EXACT_BAND_MM,
+                                      bool(packaging.overlap_depth))
     if isinstance(one, Polygon):  # and a bar
         return segment_polygon_gaps(posed.polygon(first), poses.point(other.start), poses.point(other.end)) \
             - other.radius_mm
@@ -405,6 +448,8 @@ __all__ = [
     "Part",
     "Polygon",
     "Poses",
+    "PoseMargins",
     "Shape",
     "margins",
+    "snapped",
 ]

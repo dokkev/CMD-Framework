@@ -57,17 +57,23 @@ RELATIVE_BOUNDS = ("ap_from_a_x_mm", "ap_from_a_z_mm", "bp_from_b_x_mm", "bp_fro
 """``A'`` from ``A`` and ``B'`` from ``B``, as searched (:mod:`~core.optimization.linkage.search`)."""
 COLLISION_CHECKS = ("a_pin_and_pip_servo", "a_pin_and_a_prime_pin", "b_prime_pin_and_pip_servo",
                     "proximal_pad_and_distal_pad", "pip_servo_and_proximal_pad", "mcp_servo_and_proximal_pad",
-                    "a_pin_and_b_pin", "a_pin_and_mcp_servo")
+                    "a_pin_and_b_pin", "a_pin_and_mcp_servo", "a_b_prime_bar_and_pip_servo",
+                    "b_pin_and_pip_servo")
 COLLISION_DEFAULTS = {"a_pin_and_pip_servo": True, "a_pin_and_a_prime_pin": False, "b_prime_pin_and_pip_servo": True,
                       "proximal_pad_and_distal_pad": True, "pip_servo_and_proximal_pad": True,
-                      "mcp_servo_and_proximal_pad": True, "a_pin_and_b_pin": True, "a_pin_and_mcp_servo": False}
+                      "mcp_servo_and_proximal_pad": True, "a_pin_and_b_pin": True, "a_pin_and_mcp_servo": False,
+                      "a_b_prime_bar_and_pip_servo": False, "b_pin_and_pip_servo": True}
 """The pairs checked by default (problem formulation A.4). Off: ``A``'s
 housing against the keep-out around the servo shaft at ``A'`` (within the
 servo's front, so ``a_pin_and_pip_servo`` already covers it). On since
 2026-11-19: ``B'``'s housing against the PIP servo body and ``A``'s against
 ``B``'s (the study's base.yaml keeps both off, as it ran). ``A``'s housing
 against the MCP servo body: off by default (the prototype as it ran), on in
-the study since 2026-11-20."""
+the study since 2026-11-20. The bar ``A-B'`` against the PIP servo body: off
+by default (other layers), on when they share one (2026-12-06; the bar's
+width and bow are ``goal.loss``'s crossing bars'). ``B``'s housing against
+the PIP servo body: on by default (the pin rule, as every track ran), off
+where the linkage may pass the servo (2026-12-07)."""
 DEPRECATED_CHECKS = ("a_pin_and_proximal_pad", "b_pin_and_distal_pad", "distal_carrier_and_pip_servo")
 """Checks removed 2026-11-03, ignored in a goal: the contact interface spaces
 start at a set line (no drop to choose; their link's since 2026-11-04, each
@@ -134,9 +140,14 @@ class LinkageConfig:
     """The PIP servo's dorsal tilt as an input (the variable is held at it);
     ``None``: optimized within its bounds."""
     flexion_step_rad: float = math.radians(1.0)
-    """The uniform ``q_2`` grid step of the motion (``code_formulation.md`` §6)."""
+    """The uniform ``q_2`` grid step of the motion."""
     verify_step_rad: float = math.radians(0.05)
     """Flexion step the front is verified on."""
+    coverage_of_infeasible: bool = True
+    """``solver.sampling.coverage_of_infeasible``: ``False``: a design that
+    fails a constraint gets its coverage with the bars straight, not bowed
+    (only its rank among designs equally infeasible uses it), which spares
+    the bows' search for most of a run's evaluations (2026-12-06)."""
     mcp_step_rad: float = math.radians(1.0)
     resolution_mm: float = 0.1
     link_length_resolution_mm: float | None = 0.1
@@ -198,6 +209,17 @@ class LinkageConfig:
     the proximal pad past the proximal body's front (its joint's housing, the
     servo), the distal pad behind the distal body's back, in the extended
     pose; ``None``: no limit."""
+    pad_extension_mm: float | None = None
+    """``goal.pads.extension_mm``: each pad's inner end held, not searched, this
+    far past its own pin housing in the extended pose, ``A''_x = A_x + r_A + e``
+    and ``B''_x = B_x - r_B - e`` (``r``: ``pivot_diameter_mm`` / 2); 0: just over
+    the housing and no further. ``None``: the inner ends searched (2026-12-06)."""
+    pad_extension_max_mm: float | None = None
+    """``goal.pads.extension_mm: [low, high]``: ``e`` searched from
+    ``pad_extension_mm`` (the low end) up to this, each pad on its own;
+    ``None``: ``e`` held at ``pad_extension_mm`` (2026-12-06). ``inf``
+    (``[low, null]``): no cap, each end as far as the other pivot's housing
+    (2026-12-07)."""
     pads_extend_past_pivots: bool = False
     """``goal.pads.extend_past_pivots``: each pad's inner end at or past its own
     pivot toward the joint, ``A''_x >= A_x`` and ``B''_x <= B_x`` in the extended
@@ -246,6 +268,21 @@ class LinkageConfig:
     (``CoDe`` bars ``A-B'``, ``A'-B``; ``2R-remote`` belt and pulleys) occlude
     contact faces in coverage evaluation. Resolved explicitly from :attr:`profile`
     when ``None``; independent of collision checks and fold loss."""
+    linkage_occlusion_width_mm: float = 0.0
+    """``goal.loss.linkage_occlusion_width_mm``: the crossing bars' width when
+    they occlude (``include_linkage_occlusion``), each a capsule of it about
+    its pin-to-pin line; 0: the bars as lines (2026-12-06)."""
+    linkage_bar_sagitta_max_mm: float = 0.0
+    """``goal.loss.linkage_bar_sagitta_max_mm``: each crossing bar may be a
+    circular arc between its pins, bowed at most this far off its chord to
+    either side, its sagitta the one that hides the least of the faces
+    (``motion.coverage``); 0: the bars straight. The bars' collisions are not
+    checked (2026-12-06)."""
+    linkage_bar_sagitta_dorsal_max_mm: float | None = None
+    """``goal.loss.linkage_bar_sagitta_dorsal_max_mm``: the most a bar may bow
+    toward the back of the finger (dorsal, ``+Z`` in the extended pose), the
+    palmar side kept to :attr:`linkage_bar_sagitta_max_mm`; ``None``: the
+    same both ways (2026-12-07)."""
     access_depth_mm: float = 20.0
     """``goal.loss.access_depth_mm``: the depth of the accessibility profile
     (reports only, not the objective)."""
@@ -281,6 +318,9 @@ class LinkageConfig:
             raise ValueError("transmission_angle_range_rad must satisfy 0 <= min < max <= 180 deg")
         if self.extended_length_bounds_mm[0] > self.extended_length_bounds_mm[1]:
             raise ValueError("extended_length_bounds_mm lower bound exceeds its upper bound")
+        if self.pad_extension_max_mm is not None and (self.pad_extension_mm is None
+                                                      or self.pad_extension_max_mm < self.pad_extension_mm):
+            raise ValueError("pad_extension_max_mm needs pad_extension_mm (its low end) at or below it")
         if self.link_length_resolution_mm is not None:
             require_positive("link_length_resolution_mm", self.link_length_resolution_mm)
         if not self.seeds:

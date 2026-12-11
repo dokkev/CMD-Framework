@@ -1,0 +1,844 @@
+{
+ "results": [
+  {
+   "file": "logs/stay_in_touch/grasp/cyl10_V1_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.890625,
+    "events_per_episode": 2.921875,
+    "depth_p50_mm": 0.33591943979263306,
+    "depth_p90_mm": 0.7564554810523987,
+    "step_share": 0.16105769230769232
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.03125,
+    "events_per_episode": 0.03125,
+    "depth_p50_mm": 0.9154999256134033,
+    "depth_p90_mm": 1.2438181638717651,
+    "step_share": 0.00036580267558528425
+   },
+   "off_pad": {
+    "episodes": 0.890625,
+    "events_per_episode": 2.921875,
+    "depth_p50_mm": 0.33591943979263306,
+    "depth_p90_mm": 0.7564554810523987,
+    "step_share": 0.16105769230769232
+   },
+   "any": {
+    "episodes": 0.890625,
+    "events_per_episode": 2.921875,
+    "depth_p50_mm": 0.33591943979263306,
+    "depth_p90_mm": 0.7564554810523987,
+    "step_share": 0.16105769230769232
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/cyl10_V1C_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/cyl10_V1R_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 1.0,
+    "events_per_episode": 3.703125,
+    "depth_p50_mm": 0.23779745399951935,
+    "depth_p90_mm": 0.3765931725502014,
+    "step_share": 0.19293478260869565
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 1.0,
+    "events_per_episode": 3.703125,
+    "depth_p50_mm": 0.23779745399951935,
+    "depth_p90_mm": 0.3765931725502014,
+    "step_share": 0.19293478260869565
+   },
+   "any": {
+    "episodes": 1.0,
+    "events_per_episode": 3.703125,
+    "depth_p50_mm": 0.23779745399951935,
+    "depth_p90_mm": 0.3765931725502014,
+    "step_share": 0.19293478260869565
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/cyl15_V1_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.015625,
+    "events_per_episode": 0.015625,
+    "depth_p50_mm": 0.9304304122924805,
+    "depth_p90_mm": 0.9304304122924805,
+    "step_share": 0.00010451505016722408
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.015625,
+    "events_per_episode": 0.015625,
+    "depth_p50_mm": 0.9304304122924805,
+    "depth_p90_mm": 0.9304304122924805,
+    "step_share": 0.00010451505016722408
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/cyl15_V1C_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/cyl15_V1R_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.9375,
+    "events_per_episode": 6.359375,
+    "depth_p50_mm": 0.21665768325328827,
+    "depth_p90_mm": 0.31639131903648376,
+    "step_share": 0.20322951505016723
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.9375,
+    "events_per_episode": 6.359375,
+    "depth_p50_mm": 0.21665768325328827,
+    "depth_p90_mm": 0.31639131903648376,
+    "step_share": 0.20322951505016723
+   },
+   "any": {
+    "episodes": 0.9375,
+    "events_per_episode": 6.359375,
+    "depth_p50_mm": 0.21665768325328827,
+    "depth_p90_mm": 0.31639131903648376,
+    "step_share": 0.20322951505016723
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/cyl20_V1_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/cyl20_V1C_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.109375,
+    "events_per_episode": 0.109375,
+    "depth_p50_mm": 0.43474048376083374,
+    "depth_p90_mm": 0.4900714159011841,
+    "step_share": 0.006218645484949833
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.109375,
+    "events_per_episode": 0.109375,
+    "depth_p50_mm": 0.43474048376083374,
+    "depth_p90_mm": 0.4900714159011841,
+    "step_share": 0.006218645484949833
+   },
+   "any": {
+    "episodes": 0.109375,
+    "events_per_episode": 0.109375,
+    "depth_p50_mm": 0.43474048376083374,
+    "depth_p90_mm": 0.4900714159011841,
+    "step_share": 0.006218645484949833
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/cyl20_V1R_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 1.0,
+    "events_per_episode": 4.28125,
+    "depth_p50_mm": 0.31146031618118286,
+    "depth_p90_mm": 0.3834589123725891,
+    "step_share": 0.4590301003344482
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 1.0,
+    "events_per_episode": 4.28125,
+    "depth_p50_mm": 0.31146031618118286,
+    "depth_p90_mm": 0.3834589123725891,
+    "step_share": 0.4590301003344482
+   },
+   "any": {
+    "episodes": 1.0,
+    "events_per_episode": 4.28125,
+    "depth_p50_mm": 0.31146031618118286,
+    "depth_p90_mm": 0.3834589123725891,
+    "step_share": 0.4590301003344482
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/ball15_V1_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/ball15_V1C_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/ball15_V1R_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.140625,
+    "events_per_episode": 0.140625,
+    "depth_p50_mm": 0.41746723651885986,
+    "depth_p90_mm": 0.6812211871147156,
+    "step_share": 0.0004703177257525084
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.140625,
+    "events_per_episode": 0.140625,
+    "depth_p50_mm": 0.41746723651885986,
+    "depth_p90_mm": 0.6812211871147156,
+    "step_share": 0.0004703177257525084
+   },
+   "any": {
+    "episodes": 0.140625,
+    "events_per_episode": 0.140625,
+    "depth_p50_mm": 0.41746723651885986,
+    "depth_p90_mm": 0.6812211871147156,
+    "step_share": 0.0004703177257525084
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/ball20_V1_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/ball20_V1C_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/grasp/ball20_V1R_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.03125,
+    "events_per_episode": 0.0625,
+    "depth_p50_mm": 0.39782270789146423,
+    "depth_p90_mm": 0.46720024943351746,
+    "step_share": 0.01201923076923077
+   },
+   "pip": {
+    "episodes": 0.28125,
+    "events_per_episode": 0.28125,
+    "depth_p50_mm": 0.4983178377151489,
+    "depth_p90_mm": 0.7080069780349731,
+    "step_share": 0.0009406354515050167
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.28125,
+    "events_per_episode": 0.34375,
+    "depth_p50_mm": 0.474092960357666,
+    "depth_p90_mm": 0.6898316144943237,
+    "step_share": 0.012959866220735786
+   },
+   "any": {
+    "episodes": 0.28125,
+    "events_per_episode": 0.34375,
+    "depth_p50_mm": 0.474092960357666,
+    "depth_p90_mm": 0.6898316144943237,
+    "step_share": 0.012959866220735786
+   }
+  }
+ ]
+}

@@ -134,7 +134,7 @@ For each hand, object and grasp type:
 Run: seed 0 (48 seeds per pair) plus the registered miss rerun (192 seeds), seed 1 for the spread; 6 workers, about 18 + 12 min.
 Outputs: `design/output/thumb_layout/grasp_set/{O,O_thumbopt,O_pitch}/seed{0,1}/`, the comparison
 `compare_O_O_thumbopt_O_pitch.json`, the sanity check `sanity_pinch.json`, the post-hoc probe `posthoc_deep_misses.json`.
-Figure: `report/experimental/figures/grasp_set_eps.png` (best ε per object and grasp type, μ 0.5).
+Figure: `report/KiT/experimental/figures/grasp_set_eps.png` (best ε per object and grasp type, μ 0.5).
 
 **Before the run.** A pilot on another morphology (R fingers, prototype thumb, `pilot_R/`) checked that the code ran and how long it took
 (85 pairs in 4.6 min). Nothing in the protocol was changed after it.

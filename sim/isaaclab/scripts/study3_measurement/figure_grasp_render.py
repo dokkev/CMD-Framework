@@ -8,7 +8,7 @@
 Reads the renders ``two_pad_wrench.py --render logs/study3/two_pad/render --render_only`` wrote (one
 placement: the cylinder where O's pads touch it at q0, all hands under the same command) and annotates each with the
 grasp the logged run measured (q*, total distal force, how far the cylinder moved from O's). Writes
-``report/study3/figures/study3_two_pad_grasp_render.png``.
+``report/KiT/study3/figures/study3_two_pad_grasp_render.png``.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import numpy as np
 
 SIM = Path(__file__).resolve().parents[2]
 RENDERS = SIM / "logs" / "study3" / "two_pad" / "render"
-OUT = SIM.parents[1] / "report" / "study3" / "figures" / "study3_two_pad_grasp_render.png"
+OUT = SIM.parents[1] / "report" / "KiT" / "study3" / "figures" / "study3_two_pad_grasp_render.png"
 TITLES = {"O": "O: reference, 3 mm pads", "R": "R: 7 mm, contact trajectory kept\nD_c 0.86 mm, D_s 7.67 mm",
           "U": "U: 7 mm, coverage only\nD_c 3.91 mm, D_s 3.38 mm"}
 

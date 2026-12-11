@@ -3,7 +3,7 @@
 
     python scripts/study/exploratory/e15_transmission_change.py [--flexion 90] [--to 5]
 
-Study 3 (research-objective Section 8) compares three CFL fingers at one required flexion:
+Study 3 (report/KiT/legacy/ssot_2026-12-10/research-objective.md Section 8) compares three CFL fingers at one required flexion:
 H0, Study 1's design for the 3 mm pad (Study 2's reference); H_R, Study 2's most-coverage redesign for the
 thicker pad (the relative contact trajectory as a target); H_U, Study 1's independent coverage-only design
 for the thicker pad (its first portfolio, the one Study 2 compared against). A frozen policy that commands

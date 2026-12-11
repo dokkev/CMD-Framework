@@ -3,7 +3,7 @@
 
     python scripts/study/study3_trajectory/make_hands.py [--flexion 90] [--to 5]
 
-Study 3 (research-objective Section 8) needs H0 (Study 1, 3 mm), H_R (Study 2's most-coverage redesign for the
+Study 3 (report/KiT/legacy/ssot_2026-12-10/research-objective.md Section 8) needs H0 (Study 1, 3 mm), H_R (Study 2's most-coverage redesign for the
 thicker pad) and H_U (Study 1's first independent coverage-only design for it) as hands the simulator can load.
 A study design vector decodes to a four-bar in the proximal frame (A, A', B, B' at the extended pose, axes
 collinear) and two pads that fill their segments' support; the CoDe hand model takes the same four-bar as
@@ -115,7 +115,7 @@ def main(argv=None) -> int:
             continue
         rel = Path("../../../../core/morphology/code_hand") / PROTOTYPE.name
         doc = {"base": str(rel), "finger": finger_params, "pads": pads,
-               "source": {"study": "Study 3 (research-objective Section 8)", "design": [round(v, 6) for v in x],
+               "source": {"study": "Study 3 (report/KiT/legacy/ssot_2026-12-10/research-objective.md Section 8)", "design": [round(v, 6) for v in x],
                           "required_flexion_deg": args.flexion, "pad_thickness_mm": h}}
         path = OUT / f"cfl_{tag}_{name}.yaml"
         path.write_text(yaml.safe_dump(doc, sort_keys=False))

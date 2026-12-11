@@ -23,6 +23,8 @@ from core.morphology.mechanism.linkage.design import VARIABLE_NAMES, decode
 from core.optimization.mechanism import mechanism, read_config_file
 from core.optimization.study import load_yaml
 
+import oracles
+
 CONFIG = Path(__file__).resolve().parents[1] / "scripts" / "optimize" / "prototype" / "config.yaml"
 MECHANISM = mechanism("linkage")
 X = (40.6, 66.0, 0.0, 44.4, 12.1, 56.9, 6.0, 10.0, 33.9, 0.0, -7.0, -12.1)
@@ -43,7 +45,12 @@ PINNED = (  # the hardware these tests were written for (pivots 6/10/6/6 mm, 5 m
           "goal.hardware.pip_servo.tilt_step_deg=1", "goal.pads.proximal.past_icr_max_mm=null",
           "goal.link.distal_length_mm=[25, null]", "goal.link.joint_span_ratio=[null, null]",
           "goal.link.proximal_length_ratio=[null, null]", "goal.link.distal_length_ratio=[null, null]",
-          "solver.optimizer.preset=search", "goal.pads.on_links=false")
+          "solver.optimizer.preset=search", "goal.pads.on_links=false",
+          # the two objectives and straight, line-wide bars off the servo's layer (before 2026-12-06)
+          "solver.objectives=[c_pad_mean, ma_wc]", "solver.optimizer.presets.search.algorithm=[nsga2, smsemoa]",
+          "goal.loss.linkage_occlusion_width_mm=0", "goal.loss.linkage_bar_sagitta_max_mm=0",
+          "goal.collision.check.a_b_prime_bar_and_pip_servo=false", "goal.pads.extension_mm=null",
+          "goal.transmission.ma_min=0.2", "solver.optimizer.presets.search.generations=1000", "solver.optimizer.presets.search.options={}")
 """The study these tests were written for, whatever the config file now asks."""
 
 
@@ -364,6 +371,136 @@ def test_a_symmetric_four_bar_sets_b_prime():
         assert area < 20.0 or np.linalg.norm(bp - (b + a - ap)) > 0.5
         found += 1
     assert found > 50
+
+
+@pytest.mark.parametrize("extension", [0.0, 5.0])
+def test_a_pad_extension_holds_the_inner_ends_past_the_pin_housings(extension):
+    from core.optimization.study import MechanismProblem
+
+    config = load(f"goal.pads.extension_mm={extension}")
+    assert not {"app_offset_mm", "bpp_offset_mm"} & set(MECHANISM.search_names(config))
+    radius = config.packaging.pivot_radius_mm
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(2)
+    found = 0
+    for _ in range(200):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        d = dict(zip(VARIABLE_NAMES, x))
+        assert d["ap_x_mm"] + d["app_offset_mm"] == pytest.approx(d["a_x_mm"] + radius("a") + extension, abs=0.15)
+        assert d["bp_x_mm"] - d["bpp_offset_mm"] == pytest.approx(d["b_x_mm"] - radius("b") - extension, abs=0.15)
+        found += 1
+    assert found > 50
+
+
+def test_a_pad_extension_range_searches_each_inner_end_within_it():
+    from core.optimization.linkage.search import from_design
+    from core.optimization.study import MechanismProblem
+
+    config = load("goal.pads.extension_mm=[0, 12]")
+    assert {"app_share", "bpp_share"} <= set(MECHANISM.search_names(config))
+    radius = config.packaging.pivot_radius_mm
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(3)
+    seen = []
+    for _ in range(200):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        d = dict(zip(VARIABLE_NAMES, x))
+        e_a = d["ap_x_mm"] + d["app_offset_mm"] - d["a_x_mm"] - radius("a")
+        e_b = d["b_x_mm"] - radius("b") - (d["bp_x_mm"] - d["bpp_offset_mm"])
+        assert -0.15 <= e_a <= 12.15 and -0.15 <= e_b <= 12.15
+        seen.append((e_a, e_b))
+        back = dict(zip(MECHANISM.search_names(config), from_design(x, config)))
+        assert 0.0 <= back["app_share"] <= 1.0 and 0.0 <= back["bpp_share"] <= 1.0
+    assert len(seen) > 50
+    spread = np.ptp(np.array(seen), axis=0)
+    assert (spread > 6.0).all()  # each end on its own over the range
+    with pytest.raises(ValueError, match="extension_mm"):
+        load("goal.pads.extension_mm=[5, 2]")
+
+
+def test_many_arcs_match_one_arc_each():
+    from core.morphology.mechanism.linkage.motion import arc_points, arc_points_many
+
+    rng = np.random.default_rng(5)
+    starts, ends = rng.uniform(-30, 30, (6, 2)), rng.uniform(-30, 30, (6, 2))
+    for sagitta in (0.0, 3.0, -5.0):
+        many = arc_points_many(starts, ends, sagitta)
+        for k in range(len(starts)):
+            one = arc_points(starts[k], ends[k], sagitta)
+            assert np.allclose(many[k][[0, -1]], one[[0, -1]])
+            if sagitta:
+                assert np.allclose(many[k], one)
+
+
+def test_the_bar_a_bp_bows_away_from_the_servo_when_it_shares_its_layer():
+    from core.morphology.mechanism.linkage.motion import driver_link_servo_clearance_mm, sagitta_grid
+    from core.morphology.packaging.shapes import ServoFootprint
+
+    servo = ServoFootprint(pivot=(10.0, 8.0), rear=(-1.0, 0.0), radius_mm=6.0, rear_extent_mm=30.0)
+    a, bp = np.array((0.0, 0.0)), np.array([[20.0, 0.0]])  # the chord passes 2 mm under the body
+    gaps = driver_link_servo_clearance_mm(a, bp, servo, 2.0, sagitta_grid(3.0))
+    assert gaps[0.0] == pytest.approx(1.0)
+    # bowed toward the body (left of A -> B', +z) it hits it; away, no less clear (its ends stay under it)
+    assert gaps[3.0] < 0.0 < gaps[0.0] <= gaps[-3.0] + 1e-9
+    assert sagitta_grid(2.0) == (0.0, -1.0, 1.0, -2.0, 2.0)
+
+
+def test_with_the_servo_check_a_design_records_its_bows_and_clearance():
+    config = load("goal.collision.check.a_b_prime_bar_and_pip_servo=true", "goal.loss.linkage_occlusion_width_mm=6",
+                  "goal.loss.linkage_bar_sagitta_max_mm=5")
+    assert config.packaging.driver_link_servo_check
+    e = MECHANISM.evaluate(X, config)
+    assert "motion_driver_link_servo_mm" in e.constraints
+    if e.constraints["motion_driver_link_servo_mm"] == 0.0 and not math.isnan(e.driver_link_servo_mm):
+        assert e.driver_link_servo_mm >= -0.01
+    assert all(abs(v) <= 5.0 for v in e.bar_sagittas_mm)
+    plain = MECHANISM.evaluate(X, load())
+    assert math.isnan(plain.driver_link_servo_mm) and plain.constraints["motion_driver_link_servo_mm"] == 0.0
+
+
+@pytest.mark.parametrize("value", ["-1", "true"])
+def test_a_pad_extension_is_a_length_of_0_or_more(value):
+    with pytest.raises(ValueError, match="extension_mm"):
+        load(f"goal.pads.extension_mm={value}")
+
+
+def test_wide_bars_hide_at_least_what_their_lines_hide():
+    from core.geometry.intervals import face_occluded_set
+    from core.morphology.mechanism.linkage.motion import bar_occluders
+
+    face, normal = np.array(((0.0, 0.0), (40.0, 0.0))), np.array((0.0, -1.0))
+    bars = [(np.array((20.0, -10.0)), np.array((20.0, -30.0)))]  # in front of the face, across it
+    hidden = {w: face_occluded_set(face, normal, **bar_occluders(bars, w)).measure for w in (0.0, 6.0)}
+    assert hidden[0.0] == pytest.approx(0.0, abs=1e-9)  # a line along the normal hides a point
+    assert hidden[6.0] == pytest.approx(6.0, abs=1e-6)  # the bar's width
+    config = load("goal.loss.include_linkage_occlusion=true")
+    wide = load("goal.loss.include_linkage_occlusion=true", "goal.loss.linkage_occlusion_width_mm=6")
+    line, thick = (MECHANISM.report(MECHANISM.evaluate(X, c))["c_pad_mean"] for c in (config, wide))
+    assert thick <= line + 1e-12
+    with pytest.raises(ValueError, match="linkage_occlusion_width_mm"):
+        load("goal.loss.linkage_occlusion_width_mm=-1")
+
+
+def test_a_curved_bar_bows_by_its_sagitta_and_hides_no_more_than_a_straight_one():
+    from core.morphology.mechanism.linkage.motion import arc_points
+
+    start, end = np.array((0.0, 0.0)), np.array((20.0, 0.0))
+    for sagitta in (3.0, -5.0):
+        points = arc_points(start, end, sagitta, segments=8)
+        assert points[0] == pytest.approx(start) and points[-1] == pytest.approx(end)
+        assert points[4] == pytest.approx((10.0, sagitta))  # the middle, to the left of start -> end when positive
+        radius = (100.0 + sagitta ** 2) / (2.0 * abs(sagitta))
+        centre = np.array((10.0, sagitta - math.copysign(radius, sagitta)))
+        assert np.linalg.norm(points - centre, axis=1) == pytest.approx(np.full(9, radius))  # one circle
+    straight = load("goal.loss.include_linkage_occlusion=true", "goal.loss.linkage_occlusion_width_mm=6")
+    curved = load("goal.loss.include_linkage_occlusion=true", "goal.loss.linkage_occlusion_width_mm=6",
+                  "goal.loss.linkage_bar_sagitta_max_mm=5")
+    values = [MECHANISM.report(MECHANISM.evaluate(X, c))["c_pad_mean"] for c in (straight, curved)]
+    assert values[1] >= values[0] - 1e-12
 
 
 def test_the_proximal_pad_may_stop_at_the_fold():
@@ -745,3 +882,301 @@ def test_the_idealized_cfl_has_no_pip_servo_body():
         assert e.constraints[name] <= 0.0
     # Its motion and coverage are the linkage's: no servo pair in the sweep.
     assert e.c_pad_mean >= MECHANISM.evaluate(X, real).c_pad_mean - 1e-9
+
+
+def test_the_occlusion_kernel_matches_the_pure_python_union():
+    from core.geometry.intervals import face_occluded_set
+
+    rng = np.random.default_rng(11)
+    for _ in range(300):
+        face = rng.uniform(-20, 20, (2, 2))
+        normal = rng.normal(size=2)
+        normal /= np.linalg.norm(normal)
+        segments = [tuple(rng.uniform(-30, 30, (2, 2))) for _ in range(rng.integers(0, 12))]
+        disks = [(rng.uniform(-30, 30, 2), float(rng.uniform(0, 5))) for _ in range(rng.integers(0, 6))]
+        fast = face_occluded_set(face, normal, segments=segments, disks=disks)
+        slow = oracles.face_occluded_set(face, normal, segments=segments, disks=disks)
+        assert len(fast.intervals) == len(slow.intervals)
+        assert np.allclose(np.array(fast.intervals).reshape(-1, 2), np.array(slow.intervals).reshape(-1, 2),
+                           atol=1e-12)
+
+
+def test_the_bar_kernels_hide_what_the_bar_occluders_hide():
+    from core.morphology.mechanism.linkage.motion import _bars_hidden, _hidden_mm, bar_occluders
+
+    rng = np.random.default_rng(13)
+    for _ in range(200):
+        face = rng.uniform(-20, 20, (2, 2))
+        normal = rng.normal(size=2)
+        normal /= np.linalg.norm(normal)
+        bars = [tuple(rng.uniform(-30, 30, (2, 2))) for _ in range(2)]
+        width, sagittas = float(rng.choice([0.0, 6.0])), tuple(float(v) for v in rng.integers(-5, 6, 2))
+        reference = oracles.face_occluded_set(face, normal, **_listed(
+            [bar_occluders([bar], width, s) for bar, s in zip(bars, sagittas)]))
+        found = _bars_hidden(face, normal, bars, width, sagittas)
+        assert found.measure == pytest.approx(reference.measure, abs=1e-9)
+        one = oracles.face_occluded_set(face, normal, **_listed([bar_occluders([bars[0]], width, sagittas[0])]))
+        assert _hidden_mm([(((face, normal),), bars[0])], width, sagittas[0]) == pytest.approx(one.measure, abs=1e-9)
+
+
+def _listed(parts):
+    segments = [tuple(piece) for part in parts for piece in part["segments"]]
+    disks = [(c, r) for part in parts for c, r in zip(*part["disks"])]
+    return {"segments": segments, "disks": disks}
+
+
+def test_the_arc_servo_kernel_matches_the_arcs_piece_by_piece():
+    from core.morphology.mechanism.linkage.motion import ARC_SEGMENTS, arc_points_many
+    from core.morphology.packaging.shapes import ServoFootprint
+
+    rng = np.random.default_rng(17)
+    for _ in range(40):
+        servo = ServoFootprint(pivot=tuple(rng.uniform(-5, 5, 2)), rear=tuple(np.array((-1.0, 0.3)) / np.hypot(1, 0.3)),
+                               radius_mm=float(rng.uniform(5, 12)), rear_extent_mm=30.0)
+        a, ends = rng.uniform(-15, 15, 2), rng.uniform(-30, 30, (20, 2))
+        sagittas = [-5.0, -2.0, 0.0, 3.0, 5.0]
+        fast = servo.distance_to_arcs(a, ends, sagittas, ARC_SEGMENTS)
+        for value, got in zip(sagittas, fast):
+            points = arc_points_many(np.broadcast_to(a, ends.shape), ends, value)
+            slow = servo.distance_to_segments(points[:, :-1].reshape(-1, 2), points[:, 1:].reshape(-1, 2)).min()
+            assert got == pytest.approx(slow, abs=1e-9)
+
+
+def test_the_pruned_arc_servo_kernel_matches_every_arc_taken():
+    """The kernel skips arcs whose chord, less the sagitta, is past the least so
+    far, and steps each arc by a turn (2026-12-07): the same least as every
+    arc's pieces, apart or touching, box or D-shaped, and for bows past the
+    half chord (the long way round, where no arc is skipped)."""
+
+    from core.morphology.mechanism.linkage.motion import ARC_SEGMENTS, arc_points_many
+    from core.morphology.packaging.shapes import ServoFootprint
+
+    rng = np.random.default_rng(23)
+    positive = 0
+    for trial in range(200):
+        turn = rng.uniform(0, 2 * np.pi)
+        servo = ServoFootprint(pivot=tuple(rng.uniform(-3, 3, 2)), rear=(math.cos(turn), math.sin(turn)),
+                               radius_mm=float(rng.uniform(3, 8)), rear_extent_mm=float(rng.uniform(5, 25)),
+                               front_mm=float(rng.choice([0.0, 4.0])), cap_mm=float(rng.choice([0.0, 6.0])))
+        a = rng.uniform(-40, 40, 2)
+        heading = rng.uniform(0, 2 * np.pi) + rng.uniform(-1.0, 1.0, 30)
+        reach = rng.uniform(2.0, 25.0) + rng.uniform(-0.5, 0.5, 30)  # a driver link: one length, as posed
+        ends = a + reach[:, None] * np.stack((np.cos(heading), np.sin(heading)), axis=1)
+        sagittas = [0.0, -1.0, 1.0, -3.0, 3.0, -5.0, 5.0, -12.0, 12.0]
+        fast = servo.distance_to_arcs(a, ends, sagittas, ARC_SEGMENTS)
+        for value, got in zip(sagittas, fast):
+            points = arc_points_many(np.broadcast_to(a, ends.shape), ends, value)
+            slow = servo.distance_to_segments(points[:, :-1].reshape(-1, 2), points[:, 1:].reshape(-1, 2)).min()
+            assert got == pytest.approx(slow, abs=1e-9), (trial, value)
+            positive += slow > 0.0
+    assert positive > 300  # most apart, so the skipping is exercised
+
+
+def test_the_pip_sweep_kernel_matches_the_array_form():
+    """``FourBar.sweep_pip`` in one numba pass (2026-12-07) against the numpy
+    arrays it replaced: every field, and where the four-bar stops closing."""
+
+    from core.optimization.study import MechanismProblem
+
+    config = load()
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(5)
+    q = np.radians(np.arange(0.0, 180.5, 0.5))
+    lengths, short = set(), 0
+    for _ in range(300):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        joint = decode(x).joint
+        for angles in (q, q[::-7], q[:1], q[:0], -q[:40]):
+            fast, slow = joint.sweep_pip(angles), oracles.sweep_pip(joint, angles)
+            for field in dataclasses.fields(slow):
+                expected, got = getattr(slow, field.name), getattr(fast, field.name)
+                if expected is None:
+                    assert got is None
+                    continue
+                assert got.shape == expected.shape, field.name
+                np.testing.assert_allclose(got, expected, rtol=0.0, atol=1e-9, err_msg=field.name)
+        lengths.add(len(joint.sweep_pip(q).q_pip_rad))
+        short += len(joint.sweep_pip(q).q_pip_rad) < len(q)
+    assert short > 10 and len(lengths) > 10  # some stop closing, at many places
+
+
+def test_the_servo_pad_gap_matches_the_assembly_margin():
+    """``pip_servo_pad_gap_mm`` straight from the two parts (2026-12-07), as the
+    assembly's margin of the pair gives it, at many pad depths: apart,
+    touching and overlapping."""
+
+    from core.morphology.mechanism.linkage.packaging import pip_servo_pad_gap_mm
+    from core.optimization.study import MechanismProblem
+
+    config = load()
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(9)
+    signs = set()
+    for packaging in (config.packaging, dataclasses.replace(config.packaging, overlap_depth=False)):
+        for _ in range(60):
+            x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+            if x is None:
+                continue
+            finger = decode(x)
+            for depth in np.arange(0.0, 12.01, 0.5):
+                posed = dataclasses.replace(finger, pad_offsets_mm=(float(depth), finger.pad_offsets_mm[1]))
+                got = pip_servo_pad_gap_mm(posed, packaging)
+                assert got == oracles.pip_servo_pad_gap_mm(posed, packaging)
+                signs.add(int(np.sign(got)))
+    assert signs == {-1, 0, 1}
+
+
+def test_the_moved_kernel_matches_the_array_form():
+    """``motion._moved_mm`` in one numba pass (2026-12-07), bit for bit."""
+
+    from core.morphology.mechanism.linkage.motion import _moved_mm
+    from core.optimization.study import MechanismProblem
+
+    config = load()
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(8)
+    checked = 0
+    for _ in range(200):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        finger = decode(x)
+        for q in (np.radians(np.arange(0.0, 181.0, 1.0)), np.radians([30.0]), np.radians([10.0, 10.5])):
+            sweep = finger.sweep_pip(q)
+            got = _moved_mm(finger, config.packaging, sweep.b, sweep.bp, sweep.tip)
+            np.testing.assert_array_equal(got, oracles.moved_mm(finger, config.packaging, sweep.b, sweep.bp,
+                                                                   sweep.tip))
+            checked += 1
+    assert checked > 100
+
+
+def test_the_pip_sweep_kernel_keeps_going_where_the_circles_share_a_centre():
+    """Where ``A' - (B - B')`` lands on ``A`` (``B - B' == A' - A``: a
+    parallelogram at extension) the circles' centres coincide: the arrays
+    gave NaN there and went on; so does the kernel (it raised before)."""
+
+    from core.morphology.mechanism.linkage import _kernels
+    from core.morphology.mechanism.linkage.model import _close_circles
+
+    a, ap, bp, b = (np.array(v) for v in ((10.0, 0.0), (12.0, 5.0), (40.0, 0.0), (42.0, 5.0)))
+    q = np.array([0.0, 0.1, 0.2])
+    moving, fixed = float(np.linalg.norm(b - ap)), float(np.linalg.norm(bp - a))
+    tolerance = 1e-10 * max(1.0, moving ** 2)
+    got_bp, got_b, _ = _kernels.pip_sweep(q, a, ap, b, bp, moving, fixed, 1.0, tolerance)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        bar = np.stack((np.cos(-q) * (b - bp)[0] - np.sin(-q) * (b - bp)[1],
+                        np.sin(-q) * (b - bp)[0] + np.cos(-q) * (b - bp)[1]), axis=1)
+        expected_bp, count = _close_circles(ap - bar, a, moving, fixed, 1)
+    assert len(got_bp) == count
+    np.testing.assert_array_equal(got_bp, expected_bp)
+    np.testing.assert_array_equal(got_b, expected_bp + bar[:count])
+    assert np.isnan(got_bp[0]).all()
+
+
+def test_the_research_configs_check_no_linkage_part_against_the_pip_servo():
+    """Research (2026-12-07): no pin housing and no bar against the PIP servo
+    body; the pads and the MCP servo still are. The prototype keeps them."""
+
+    import glob
+
+    from core.morphology.mechanism.linkage.packaging import layout
+
+    linkage = {"a_pin", "ap_pin", "b_pin", "bp_pin", "pip_shaft", "driver_link", "coupler"}
+    root = Path(__file__).resolve().parents[1]
+
+    def servo_pairs(path):
+        values = read_config_file(path, ())
+        values.pop("mechanism", None)
+        values.pop("output", None)
+        config = MECHANISM.config_from_mapping(MECHANISM.split_settings(values)[0])
+        checked = layout(config.packaging)
+        return config, {p.key for p in (*checked.pairs, *checked.kept) if "pip_servo" in p.key or "pip_shaft" in p.key}
+
+    files = [Path(f) for f in sorted(glob.glob(str(root / "scripts/research/**/*.yaml"), recursive=True))
+             if read_config_file(Path(f), ()).get("mechanism") == "linkage"]
+    assert len(files) > 5
+    for path in files:
+        config, pairs = servo_pairs(path)
+        assert not any(set(key) & linkage for key in pairs), (path.name, pairs)
+        assert not config.packaging.driver_link_servo_check
+        assert ("distal_pad", "pip_servo") in pairs
+    _, prototype = servo_pairs(root / "scripts/optimize/prototype/config.yaml")
+    assert ("a_pin", "pip_servo") in prototype and ("b_pin", "pip_servo") in prototype
+
+
+def test_a_dorsal_bow_limit_lets_the_bars_bow_further_away_from_the_pads():
+    """``linkage_bar_sagitta_dorsal_max_mm`` (2026-12-07): a bar running toward
+    ``+X`` bows dorsally with a positive sagitta, one running back with a
+    negative one; the palmar side keeps ``linkage_bar_sagitta_max_mm``. Without
+    it the limits are the same both ways, the sagittas as before."""
+
+    from core.morphology.mechanism.linkage.motion import bar_sagitta_limits, coverage_with_bars, sagitta_grid
+    from core.optimization.linkage.evaluate import evaluation_poses_rad
+
+    assert bar_sagitta_limits((0, 0), (10, 3), 5.0) == (5.0, 5.0)
+    assert bar_sagitta_limits((0, 0), (10, 3), 5.0, 10.0) == (5.0, 10.0)
+    assert bar_sagitta_limits((10, 0), (0, 3), 5.0, 10.0) == (10.0, 5.0)
+    assert sagitta_grid((2.0, 3.0)) == (0.0, -1.0, 1.0, -2.0, 2.0, 3.0)
+    assert sagitta_grid(2.0) == sagitta_grid((2.0, 2.0))
+
+    config = load("goal.loss.include_linkage_occlusion=true", "goal.loss.linkage_occlusion_width_mm=6")
+    from core.optimization.study import MechanismProblem
+
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(12)
+    dorsal = farther = 0
+    for _ in range(150):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        try:
+            finger = decode(x)
+        except ValueError:
+            continue
+        poses = evaluation_poses_rad(config.required_rom_rad)
+        args = (finger, config.packaging, poses, True, 6.0)
+        same = coverage_with_bars(*args, 5.0)
+        assert coverage_with_bars(*args, 5.0, None, None) == same  # no dorsal limit: as before
+        assert coverage_with_bars(*args, 5.0, None, 5.0) == same  # a dorsal limit equal to it: the same
+        wide, (s_driver, s_coupler) = coverage_with_bars(*args, 5.0, None, 10.0)
+        j = finger.joint
+        for (start, end), sagitta in (((j.a, j.bp), s_driver), ((j.ap, j.b), s_coupler)):
+            negative, positive = bar_sagitta_limits((start.x_mm, start.z_mm), (end.x_mm, end.z_mm), 5.0, 10.0)
+            assert -negative - 1e-9 <= sagitta <= positive + 1e-9
+            farther += abs(sagitta) > 5.0
+        dorsal += 1
+    assert dorsal > 30
+
+
+def test_an_uncapped_extension_range_reaches_the_other_pivots_housing():
+    """``goal.pads.extension_mm: [0, null]`` (2026-12-07): each pad's inner end
+    searched on its own from just over its housing to the other pivot's
+    housing; a design maps to coordinates and back."""
+
+    from core.optimization.linkage.search import from_design
+    from core.optimization.study import MechanismProblem
+
+    config = load("goal.pads.extension_mm=[0, null]")
+    assert config.pad_extension_max_mm == math.inf
+    radius = config.packaging.pivot_radius_mm
+    problem = MechanismProblem(MECHANISM, config)
+    rng = np.random.default_rng(4)
+    seen = []
+    for _ in range(300):
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is None:
+            continue
+        d = dict(zip(VARIABLE_NAMES, x))
+        room = (d["b_x_mm"] - radius("b")) - (d["a_x_mm"] + radius("a"))
+        e_a = d["ap_x_mm"] + d["app_offset_mm"] - d["a_x_mm"] - radius("a")
+        e_b = d["b_x_mm"] - radius("b") - (d["bp_x_mm"] - d["bpp_offset_mm"])
+        assert -0.15 <= e_a <= room + 0.15 and -0.15 <= e_b <= room + 0.15
+        seen.append((e_a, e_b, e_a / room if room > 0.0 else 0.0, e_b / room if room > 0.0 else 0.0))
+        back = dict(zip(MECHANISM.search_names(config), from_design(x, config)))
+        assert problem.to_mm(problem.to_steps(x)) is not None
+        assert back["app_share"] == (pytest.approx(e_a / room, abs=0.01) if room > 0.0 else 0.0)
+    seen = np.array(seen)
+    assert len(seen) > 50 and seen.max() > 12.0  # past the old cap
+    assert abs(np.corrcoef(seen[:, 2], seen[:, 3])[0, 1]) < 0.3  # each end's share of the room on its own

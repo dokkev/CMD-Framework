@@ -96,6 +96,19 @@ def link(axis, points, color: str, width: float = 3.0, zorder: float = 2.0, dash
               linestyle=(0, (4, 3)) if dashed else "-")
 
 
+def band(axis, points, width_mm: float, color: str, zorder: float = 1.9) -> None:
+    """A bar of ``width_mm`` about the polyline ``points`` (its side view), filled light."""
+
+    points = np.asarray(points, dtype=float)
+    along = np.gradient(points, axis=0)
+    normal = np.stack((-along[:, 1], along[:, 0]), axis=1)
+    normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-12)
+    half = width_mm / 2.0
+    outline = np.concatenate((points + half * normal, (points - half * normal)[::-1]))
+    axis.fill(outline[:, 0], outline[:, 1], facecolor=color, edgecolor=color, alpha=0.18, linewidth=0.8,
+              zorder=zorder)
+
+
 def point(axis, at, face: str, edge: str, label: str | None = None, color: str | None = None,
           offset=(0, -18), size: float = 11) -> None:
     """A joint or a named point, its name in italics beside it."""

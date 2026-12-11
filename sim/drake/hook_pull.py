@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import time
 from multiprocessing import Pool
 from pathlib import Path
@@ -29,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 LOGS = HERE / "logs"
 MU = (1.3, 2.0)
 DIRS = ("-z", "+x-z")  # out of the hook and diagonally; +x (along the finger) dropped on O: its failure event switches
-PLACES = LOGS / "hook_places.json"
+PLACES = LOGS / os.environ.get("HOOK_PLACES", "hook_places.json")  # another reference O: its own file
 PEN_MM = 1.5
 
 

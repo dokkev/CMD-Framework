@@ -160,7 +160,7 @@ class NonFinite(ManagerTermBase):
 
 
 def reset_hand_and_cylinder(env, env_ids, robot_cfg: SceneEntityCfg, start_poses: dict, face_origin, face_rot,
-                            x_range_m, z_m: float):
+                            x_range_m, z_m: float, y_m: float = 0.0):
     """The hand at its default pose with the acting fingers at random start flexions (``start_poses``, as the relay's
     reset), the cylinder at rest on the proximal pads, its face-frame x uniform in ``x_range_m``, height ``z_m``,
     its axis across the fingers."""
@@ -184,7 +184,7 @@ def reset_hand_and_cylinder(env, env_ids, robot_cfg: SceneEntityCfg, start_poses
     o = torch.tensor(face_origin, device=env.device)
     rot = torch.tensor(face_rot, device=env.device).reshape(3, 3)
     x = x_range_m[0] + (x_range_m[1] - x_range_m[0]) * torch.rand(len(ids), device=env.device)
-    local = torch.stack((x, torch.zeros_like(x), torch.full_like(x, z_m)), dim=1)
+    local = torch.stack((x, torch.full_like(x, y_m), torch.full_like(x, z_m)), dim=1)  # y_m: the ball between two fingers
     pos = env.scene.env_origins[ids] + o + local @ rot.T
     quat = _t(obj.data.default_root_pose)[ids, 3:7].clone()
     obj.write_root_pose_to_sim_index(root_pose=torch.cat((pos, quat), dim=1), env_ids=ids)

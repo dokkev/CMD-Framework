@@ -33,12 +33,18 @@ logger = logging.getLogger(__name__)
 NAME = "pad13_condim4_v1"
 PAD_MU = float(os.environ.get("CODE_CONTACT_PAD_MU", "1.3"))
 """Pad friction (1.3; ``CODE_CONTACT_PAD_MU`` overrides, for the interface-swap test of the transfer study)."""
+BRIDGE_MU = float(os.environ["CODE_CONTACT_BRIDGE_MU"]) if os.environ.get("CODE_CONTACT_BRIDGE_MU") else None
+"""Stay in Touch (section 28, hypothesis 2): friction of the pads over the flexion crease (``*_bridge_pad``) alone;
+None: the pads'. MuJoCo takes the larger of two shapes' coefficients, so it acts down to the object's 0.5."""
 CUBE_MU, HAND_MU = 0.5, 0.5
 TORSIONAL_M = 0.003
 CONDIM = 4
 IMPRATIO = 1000.0
-SOLIMP = (0.95, 0.99, 0.001, 0.5, 2.0)
-SOLREF_TIMECONST_S = 0.012
+SOLIMP = tuple(float(v) for v in os.environ.get("CODE_CONTACT_SOLIMP", "0.95,0.99,0.001,0.5,2.0").split(","))
+"""``CODE_CONTACT_SOLIMP`` (``dmin,dmax,width,mid,power``) overrides solimp (Stay in Touch hard-contact test; default
+unchanged)."""
+SOLREF_TIMECONST_S = float(os.environ.get("CODE_CONTACT_SOLREF", "0.012"))
+"""``CODE_CONTACT_SOLREF`` overrides the 0.012 s time constant (Stay in Touch counterfactuals; default unchanged)."""
 KD = 2.0 / SOLREF_TIMECONST_S
 KE = (KD / 2.0) ** 2
 NJMAX_SCALE = 1.6
@@ -48,7 +54,7 @@ NJMAX_SCALE = 1.6
 def describe() -> dict:
     """The model's values, for manifests and dataset metadata."""
     return {
-        "name": NAME, "pad_mu": PAD_MU, "cube_mu": CUBE_MU, "hand_mu": HAND_MU, "torsional_m": TORSIONAL_M,
+        "name": NAME, "pad_mu": PAD_MU, "bridge_mu": BRIDGE_MU, "cube_mu": CUBE_MU, "hand_mu": HAND_MU, "torsional_m": TORSIONAL_M,
         "condim_pad_cube": CONDIM, "cone": "elliptic", "impratio": IMPRATIO, "solimp": list(SOLIMP),
         "solref_timeconst_s": SOLREF_TIMECONST_S, "solref_dampratio": 1.0, "shape_ke": KE, "shape_kd": KD,
     }  # fmt: skip
@@ -84,6 +90,8 @@ class NewtonMJWarpContactManager(NewtonMJWarpManager):
                 continue
             counts[kind] += 1
             builder.shape_material_mu[i] = {"pad": PAD_MU, "cube": CUBE_MU, "hand": HAND_MU}[kind]
+            if BRIDGE_MU is not None and label.endswith("_bridge_pad"):
+                builder.shape_material_mu[i] = BRIDGE_MU
             builder.shape_material_ke[i] = KE
             builder.shape_material_kd[i] = KD
             solimp.values[i] = vec5(*SOLIMP)

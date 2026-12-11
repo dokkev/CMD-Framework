@@ -1,0 +1,228 @@
+{
+ "results": [
+  {
+   "file": "logs/stay_in_touch/walk_V1/audit_walk_V1_s20_check.npz",
+   "episodes": 64,
+   "steps": 18958,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 1.0,
+    "events_per_episode": 9.171875,
+    "depth_p50_mm": 0.5372536182403564,
+    "depth_p90_mm": 2.94779634475708,
+    "step_share": 0.158139044202975
+   },
+   "pip": {
+    "episodes": 0.78125,
+    "events_per_episode": 2.734375,
+    "depth_p50_mm": 1.6193251609802246,
+    "depth_p90_mm": 4.162291049957275,
+    "step_share": 0.04072159510496888
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.921875,
+    "events_per_episode": 4.234375,
+    "depth_p50_mm": 1.248213291168213,
+    "depth_p90_mm": 4.621363639831543,
+    "step_share": 0.050374512079333265
+   },
+   "off_pad": {
+    "episodes": 1.0,
+    "events_per_episode": 11.109375,
+    "depth_p50_mm": 0.6581807732582092,
+    "depth_p90_mm": 3.512139320373535,
+    "step_share": 0.18609557970250026
+   },
+   "any": {
+    "episodes": 1.0,
+    "events_per_episode": 12.65625,
+    "depth_p50_mm": 0.6268509030342102,
+    "depth_p90_mm": 3.603684425354004,
+    "step_share": 0.19580124485705244
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/walk_cross/audit_handV1C_polV1_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 1.0,
+    "events_per_episode": 8.890625,
+    "depth_p50_mm": 0.45618629455566406,
+    "depth_p90_mm": 2.5792336463928223,
+    "step_share": 0.1488816889632107
+   },
+   "pip": {
+    "episodes": 0.65625,
+    "events_per_episode": 1.765625,
+    "depth_p50_mm": 1.8064578771591187,
+    "depth_p90_mm": 4.301944255828857,
+    "step_share": 0.025762959866220736
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.890625,
+    "events_per_episode": 3.0625,
+    "depth_p50_mm": 0.9853963851928711,
+    "depth_p90_mm": 4.2374114990234375,
+    "step_share": 0.031877090301003344
+   },
+   "off_pad": {
+    "episodes": 1.0,
+    "events_per_episode": 10.0625,
+    "depth_p50_mm": 0.5109983682632446,
+    "depth_p90_mm": 3.1638660430908203,
+    "step_share": 0.16644021739130435
+   },
+   "any": {
+    "episodes": 1.0,
+    "events_per_episode": 11.4375,
+    "depth_p50_mm": 0.5109983682632446,
+    "depth_p90_mm": 3.143110990524292,
+    "step_share": 0.17370401337792643
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/walk_cross/audit_handV1_polV1C_check.npz",
+   "episodes": 64,
+   "steps": 14632,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 1.0,
+    "events_per_episode": 6.40625,
+    "depth_p50_mm": 2.9742112159729004,
+    "depth_p90_mm": 6.986515522003174,
+    "step_share": 0.25649261891744124
+   },
+   "pip": {
+    "episodes": 1.0,
+    "events_per_episode": 9.265625,
+    "depth_p50_mm": 2.5443882942199707,
+    "depth_p90_mm": 6.317901134490967,
+    "step_share": 0.377938764352105
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 1.0,
+    "events_per_episode": 9.640625,
+    "depth_p50_mm": 3.2715630531311035,
+    "depth_p90_mm": 6.88895320892334,
+    "step_share": 0.40725806451612906
+   },
+   "off_pad": {
+    "episodes": 1.0,
+    "events_per_episode": 11.625,
+    "depth_p50_mm": 3.1414151191711426,
+    "depth_p90_mm": 6.971259593963623,
+    "step_share": 0.5023236741388737
+   },
+   "any": {
+    "episodes": 1.0,
+    "events_per_episode": 12.109375,
+    "depth_p50_mm": 3.684917449951172,
+    "depth_p90_mm": 7.490488529205322,
+    "step_share": 0.5349234554401312
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/walk_V1C/audit_walk_V1C_s20_check.npz",
+   "episodes": 64,
+   "steps": 18447,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 1.0,
+    "events_per_episode": 9.875,
+    "depth_p50_mm": 3.920009136199951,
+    "depth_p90_mm": 6.9986677169799805,
+    "step_share": 0.2861169837914024
+   },
+   "pip": {
+    "episodes": 1.0,
+    "events_per_episode": 12.109375,
+    "depth_p50_mm": 3.2095625400543213,
+    "depth_p90_mm": 7.138819217681885,
+    "step_share": 0.4903778392150485
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 1.0,
+    "events_per_episode": 13.71875,
+    "depth_p50_mm": 3.86358904838562,
+    "depth_p90_mm": 7.190494060516357,
+    "step_share": 0.5232829186317558
+   },
+   "off_pad": {
+    "episodes": 1.0,
+    "events_per_episode": 15.390625,
+    "depth_p50_mm": 4.308130741119385,
+    "depth_p90_mm": 7.4416069984436035,
+    "step_share": 0.590394102022009
+   },
+   "any": {
+    "episodes": 1.0,
+    "events_per_episode": 17.046875,
+    "depth_p50_mm": 4.492903709411621,
+    "depth_p90_mm": 7.59462308883667,
+    "step_share": 0.6341952621022389
+   }
+  }
+ ]
+}

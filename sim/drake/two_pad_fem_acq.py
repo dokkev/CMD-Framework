@@ -13,7 +13,7 @@ experiment 23's (analyze_roll.error with TASK 'pullin': O holds at both mu, |D(O
 Logs: logs/dkpullin_<hand>_mu<mu>_fem-<tag>-a<offset>_r<rho>.json (analyze_roll.load(hand, mu, 'fem', tag, a, r)).
 
     uv run python two_pad_fem_acq.py --hand O mrmid_free conv_e25 U --tag e23fem --workers 4
-    uv run python two_pad_fem_acq.py --tag e23fem --analyze ../../report/study3/data/drake_fem_acquire.json
+    uv run python two_pad_fem_acq.py --tag e23fem --analyze ../../report/KiT/study3/data/drake_fem_acquire.json
 """
 from __future__ import annotations
 

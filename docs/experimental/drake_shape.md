@@ -1,6 +1,6 @@
 # Drake pad 형상 flat → 2 mm crowned, 형상마다 맞춘 배치 (34차, 실험용, Study 3 본 실험 아님)
 
-Isaac 8차는 flat pad에서 O가 닿는 배치에서 crowned pad를 쟀다. 그래서 crowned에서 Gate 0이 무너졌다. 마찰 1.3, 132개 배치 중 flat/crowned 통과가 O 56/17, R 48/16, U 52/8이었고, 최종 쌍은 R 13, U 5였다. 논문 Table I에서 형상 줄을 뺀 이유다(`report/study3/study3.md`의 형상 항목).
+Isaac 8차는 flat pad에서 O가 닿는 배치에서 crowned pad를 쟀다. 그래서 crowned에서 Gate 0이 무너졌다. 마찰 1.3, 132개 배치 중 flat/crowned 통과가 O 56/17, R 48/16, U 52/8이었고, 최종 쌍은 R 13, U 5였다. 논문 Table I에서 형상 줄을 뺀 이유다(`report/KiT/study3/study3.md`의 형상 항목).
 
 사용자 지시: "각 형상에 맞춘 배치와 조건으로 따로 다시 잽니다." 34차는 Drake pull-out(21차)에서 각 형상을 O 자신의 그 형상 접촉으로 배치하고 다시 잰다. 결과는 report/에 넣지 않는다. 데이터는 `sim/drake/logs`에 둔다.
 

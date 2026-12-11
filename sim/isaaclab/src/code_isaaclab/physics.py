@@ -17,6 +17,8 @@
 A new backend is one more field here. Tasks and hands do not change.
 """
 
+import os
+
 from isaaclab.utils import configclass
 from isaaclab_newton.physics import (
     HydroelasticSDFCfg,
@@ -56,7 +58,9 @@ _MJWARP_SOLVER = dict(
 class HandPhysicsCfg(PresetCfg):
     """Physics backend presets for the hand tasks."""
 
-    newton_mjwarp = NewtonCfg(solver_cfg=MJWarpSolverCfg(**_MJWARP_SOLVER), num_substeps=2)
+    newton_mjwarp = NewtonCfg(solver_cfg=MJWarpSolverCfg(**_MJWARP_SOLVER),
+                              num_substeps=int(os.environ.get("CODE_PHYSICS_SUBSTEPS", "2")))
+    """``CODE_PHYSICS_SUBSTEPS`` overrides the 2 substeps (Stay in Touch's numerical-effort sweep; default unchanged)."""
     newton_mjwarp_hydro = NewtonCfg(
         solver_cfg=MJWarpSolverCfg(**_MJWARP_SOLVER, use_mujoco_contacts=False),
         collision_cfg=NewtonCollisionPipelineCfg(sdf_hydroelastic_config=HydroelasticSDFCfg()),

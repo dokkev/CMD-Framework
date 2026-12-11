@@ -497,7 +497,7 @@ def main(argv=None) -> int:
                 "summary": summary,
                 "episodes": episodes,
                 "rl_reference_s15": {"signed_rotation_deg_mean": 154.4, "quarter": 0.525, "half": 0.243,
-                                     "three_quarter": 0.072, "full": 0.0117, "source": "report/study4/in-hand.md"},
+                                     "three_quarter": 0.072, "full": 0.0117, "source": "report/KiT/study4/in-hand.md"},
             }
             out.write_text(json.dumps(record, indent=2) + "\n")
             np.savez_compressed(out.with_suffix(".npz"), columns=np.array(

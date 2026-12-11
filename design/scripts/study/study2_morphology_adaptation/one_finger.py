@@ -38,7 +38,7 @@ DEFAULT_CONFIG = HERE / "one_finger.yaml"
 
 def condition_folder(name: str, spec: dict[str, Any], flexion: float, thickness: float, native: float) -> Path:
     tag = f"{name}_q{flexion:g}" + ("" if thickness == native else f"_h{thickness:g}")
-    return REPOSITORY_ROOT / "output" / "study" / spec["mechanism"] / tag
+    return REPOSITORY_ROOT / spec.get("runs", "output/study") / spec["mechanism"] / tag  # runs: optional root
 
 
 CONTINUED = "_cont"
@@ -62,7 +62,8 @@ def _coverage(portfolio: Path) -> float | None:
 def continued_folder(name: str, spec: dict[str, Any], flexion: float, thickness: float) -> Path:
     """Where ``run_continuation.sh`` writes a condition (its tag always names the thickness, 5 mm included)."""
 
-    return REPOSITORY_ROOT / "output" / "study" / spec["mechanism"] / f"{name}_q{flexion:g}_h{thickness:g}{CONTINUED}"
+    return (REPOSITORY_ROOT / spec.get("runs", "output/study") / spec["mechanism"]
+            / f"{name}_q{flexion:g}_h{thickness:g}{CONTINUED}")
 
 
 def best_portfolio(folder: Path, continued: Path | None = None) -> Path | None:
@@ -166,7 +167,7 @@ def run(path: Path, only_architectures=None, only_flexions=None, output: str | N
             cross += Study(name, flexion, designs).cross()
             shared.write_csv(out / "cross.csv", cross)
     (out / "manifest.json").write_text(json.dumps({
-        "config": str(path), "formulation": "problem_formulation.md A.6.0 (2026-11-20: a fixed finger, other thicknesses)",
+        "config": str(path), "formulation": "report/KiT/study0/formulation.md A.6.0 (2026-11-20: a fixed finger, other thicknesses)",
         "thickness_mm": config["thickness_mm"], "skipped": skipped, **shared.git_commit(out)}, indent=2))
     return out
 

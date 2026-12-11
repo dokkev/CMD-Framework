@@ -9,7 +9,8 @@
   ``visuals=True`` the visuals are instead :func:`~code_isaaclab.assets.visuals.hand_visuals` as OBJ meshes.
 - **USD** (:func:`write_usd`): ``UsdPhysics`` articulation for the spanning tree, plus loop joints marked with
   ``physics:excludeFromArticulation = true`` (converted by Newton into loop constraints / MuJoCo ``CONNECT``).
-  Optional ``colliders=True`` authors capsule and pad-box colliders together with ``physics:filteredPairs``.
+  Optional ``colliders=True`` authors capsule and pad-box colliders together with ``physics:filteredPairs``, and a
+  body's ``cylinders`` (if any) as convex prisms (:func:`cylinder_collider`).
   Optional ``visuals=True`` adds drawing-only meshes (:func:`~code_isaaclab.assets.visuals.hand_visuals`: plates,
   four-bar links, pins, pads and the servo bodies, on the bodies they move with) and hides the colliders from
   viewports (``purpose = guide``); bodies, colliders, masses and joints are unchanged.
@@ -53,6 +54,35 @@ def housing_collider(box: dict, origin: np.ndarray) -> tuple[np.ndarray, np.ndar
     verts, _, faces = rounded_box_mesh(np.asarray(box["center"], float) - origin, box["half_extents"],
                                        float(box["fillet"]), _quat_wxyz_matrix(box["quat_wxyz"]), HOUSING_SEGMENTS)
     return verts, faces
+
+
+CYLINDER_SEGMENTS = 32
+"""Sides of a body's ``cylinders`` collider prism (:func:`cylinder_collider`)."""
+
+
+def cylinder_collider(cyl: dict, origin: np.ndarray, n: int = CYLINDER_SEGMENTS) -> tuple[np.ndarray, np.ndarray]:
+    """A body's cylinder (``bodies[].cylinders``: ``center``, unit ``axis``, ``radius``, ``half_length``, hand frame
+    [m]; Stay in Touch's V1R knuckles) as a convex ``n``-sided prism in its body's frame: vertices and outward
+    triangles. The sides are tangent to the cylinder (it lies inside the prism), one of them facing hand ``-z`` (the
+    palmar side), so a cylinder whose palmar side is flush with a pad face stays flush."""
+    a = np.asarray(cyl["axis"], float)
+    a = a / np.linalg.norm(a)
+    e1 = np.array([0.0, 0.0, -1.0]) - a * (-a[2])
+    if np.linalg.norm(e1) < 1e-9:
+        e1 = np.array([1.0, 0.0, 0.0]) - a * a[0]
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(a, e1)
+    rc = float(cyl["radius"]) / math.cos(math.pi / n)
+    ang = 2 * math.pi * (np.arange(n) + 0.5) / n
+    ring = rc * (np.cos(ang)[:, None] * e1 + np.sin(ang)[:, None] * e2)
+    c, h = np.asarray(cyl["center"], float) - origin, float(cyl["half_length"])
+    verts = np.concatenate([c + ring - h * a, c + ring + h * a])
+    faces = [(0, k + 1, k) for k in range(1, n - 1)]  # the -axis end (normal -a: e1 x e2 = a, so clockwise)
+    faces += [(n, n + k, n + k + 1) for k in range(1, n - 1)]  # the +axis end
+    for k in range(n):
+        i, j = k, (k + 1) % n
+        faces += [(i, j, n + j), (i, n + j, n + i)]
+    return verts, np.array(faces, dtype=np.int32)
 
 
 def servo_mesh(shape: dict) -> tuple[np.ndarray, np.ndarray]:
@@ -194,6 +224,15 @@ def write_urdf(desc: Description, path: str | Path, *, passive_limit_margin_deg:
             found.append((f'<box size="{_xyz(2.0 * np.asarray(box["half_extents"], dtype=float))}"/>',
                           f'xyz="{_xyz(np.asarray(box["center"], dtype=float) - frame[body["name"]])}" '
                           f'rpy="{_xyz(_rpy(rot))}"', "pad" if is_pad(box) else "link"))
+        for cyl in body.get("cylinders", []):  # URDF cylinders lie along their z: turn z onto the axis
+            direction = np.asarray(cyl["axis"], float) / np.linalg.norm(cyl["axis"])
+            axis = np.cross([0.0, 0.0, 1.0], direction)
+            rot = np.eye(3) if np.linalg.norm(axis) < 1e-9 and direction[2] > 0 else (
+                np.diag([1.0, -1.0, -1.0]) if np.linalg.norm(axis) < 1e-9 else
+                _axis_angle_matrix(axis, math.acos(max(-1.0, min(1.0, direction[2])))))
+            found.append((f'<cylinder radius="{float(cyl["radius"]):.9g}" length="{2 * float(cyl["half_length"]):.9g}"/>',
+                          f'xyz="{_xyz(np.asarray(cyl["center"], float) - frame[body["name"]])}" '
+                          f'rpy="{_xyz(_rpy(rot))}"', "link"))
         return found
 
     for body in desc.bodies:
@@ -404,7 +443,45 @@ def write_usd(
                 cube.CreateDisplayColorAttr([Gf.Vec3f(*srgb_to_linear(PAD_RGB if is_pad(box) else LINK_RGB))])
                 cube.CreatePurposeAttr(UsdGeom.Tokens.guide)
 
+        for hull_ in body.get("hulls", []):  # a convex point set in the hand frame [m] (Stay in Touch's fingertip pad)
+            from scipy.spatial import ConvexHull
+
+            pts = np.asarray(hull_["points"], float) - origin[body["name"]]
+            ch = ConvexHull(pts)
+            centre = pts[ch.vertices].mean(axis=0)
+            tris = [list(t) if np.dot(np.cross(pts[t[1]] - pts[t[0]], pts[t[2]] - pts[t[0]]), pts[t[0]] - centre) > 0
+                    else [t[0], t[2], t[1]] for t in ch.simplices]  # outward
+            mesh_ = UsdGeom.Mesh.Define(stage, f"/code_hand/{body['name']}/{hull_['name']}")
+            mesh_.CreatePointsAttr([Gf.Vec3f(*v) for v in pts])
+            mesh_.CreateFaceVertexCountsAttr([3] * len(tris))
+            mesh_.CreateFaceVertexIndicesAttr([int(i) for t in tris for i in t])
+            mesh_.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
+            if colliders:
+                UsdPhysics.CollisionAPI.Apply(mesh_.GetPrim())
+                UsdPhysics.MeshCollisionAPI.Apply(mesh_.GetPrim()).CreateApproximationAttr(UsdPhysics.Tokens.convexHull)
+            if visuals:
+                mesh_.CreateDisplayColorAttr([Gf.Vec3f(*srgb_to_linear(PAD_RGB if is_pad(hull_) else LINK_RGB))])
+                mesh_.CreatePurposeAttr(UsdGeom.Tokens.guide)
+
+        for cyl in body.get("cylinders", []):  # rigid cylinders (V1R's knuckles) as convex prisms; none elsewhere
+            verts, faces = cylinder_collider(cyl, origin[body["name"]])
+            hull = UsdGeom.Mesh.Define(stage, f"/code_hand/{body['name']}/{cyl['name']}")
+            hull.CreatePointsAttr([Gf.Vec3f(*v) for v in verts])
+            hull.CreateFaceVertexCountsAttr([3] * len(faces))
+            hull.CreateFaceVertexIndicesAttr(faces.reshape(-1).tolist())
+            hull.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
+            hull.GetPrim().SetCustomDataByKey("code:cylinder_radius", float(cyl["radius"]))
+            if colliders:
+                UsdPhysics.CollisionAPI.Apply(hull.GetPrim())
+                UsdPhysics.MeshCollisionAPI.Apply(hull.GetPrim()).CreateApproximationAttr(UsdPhysics.Tokens.convexHull)
+            if visuals:
+                hull.CreateDisplayColorAttr([Gf.Vec3f(*srgb_to_linear(LINK_RGB))])
+                hull.CreatePurposeAttr(UsdGeom.Tokens.guide)
+
     added = []
+    if colliders and servo_colliders and desc.data.get("servo_colliders") is not None:
+        # a description may name its own colliding servos (Stay in Touch's CoDe v1: the PIP and the MCP flexion servos)
+        servo_colliders = tuple(desc.data["servo_colliders"])
     shape = (desc.data.get("servo") or {}).get("shape")
     if colliders and servo_colliders and shape:  # exports without servo shapes (the pilot's) get none
         sv, sf = servo_mesh(shape)
@@ -418,7 +495,10 @@ def write_usd(
                 [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
             ])  # fmt: skip
             pts = np.asarray(item["position"], dtype=float) + sv @ rot.T - origin[item["body"]]
-            path = f"/code_hand/{item['body']}/{item['name']}_collider"
+            # an elastomer skin on the servo housing (Stay in Touch, a description's "servo_collider_pad": true): the
+            # collider is named as a pad, so it takes the pads' contact class and friction
+            suffix = "_collider_pad" if desc.data.get("servo_collider_pad") else "_collider"
+            path = f"/code_hand/{item['body']}/{item['name']}{suffix}"
             mesh = UsdGeom.Mesh.Define(stage, path)
             mesh.CreatePointsAttr([Gf.Vec3f(*p) for p in pts])
             mesh.CreateFaceVertexCountsAttr([3] * len(sf))

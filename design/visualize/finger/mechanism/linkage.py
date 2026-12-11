@@ -9,7 +9,7 @@ import math
 import numpy as np
 
 from core.morphology.mechanism.linkage.design import decode
-from core.morphology.mechanism.linkage.motion import MotionSettings, _gaps
+from core.morphology.mechanism.linkage.motion import MotionSettings, _gaps, arc_points
 from core.morphology.mechanism.linkage.packaging import (
     distal_pad_polygon,
     pip_footprint,
@@ -23,13 +23,26 @@ from visualize.finger.view import KinematicJoint
 class FourBarView(KinematicJoint):
     """The linkage's ``Finger`` (its joint a ``FourBar``) and its packaging."""
 
-    def __init__(self, finger, packaging) -> None:
+    def __init__(self, finger, packaging, bar_width_mm: float = 0.0,
+                 bar_sagittas_mm: tuple[float, float] = (0.0, 0.0), driver_servo_mm: float = math.nan) -> None:
         super().__init__(finger)
         self.packaging = packaging
+        self.bar_width_mm = bar_width_mm
+        self.bar_sagittas_mm = bar_sagittas_mm
+        self.driver_servo_mm = driver_servo_mm
 
     @classmethod
     def load(cls, config, x) -> "FourBarView":
-        return cls(decode(x, config.link_length_resolution_mm), config.packaging)
+        finger = decode(x, config.link_length_resolution_mm)
+        width = getattr(config, "linkage_occlusion_width_mm", 0.0) if getattr(
+            config, "include_linkage_occlusion", False) else 0.0
+        if width > 0.0 or getattr(config, "linkage_bar_sagitta_max_mm", 0.0) > 0.0 \
+                or getattr(config.packaging, "driver_link_servo_check", False):
+            from core.optimization.linkage.evaluate import evaluate  # the bars' bows are the evaluation's
+
+            found = evaluate(finger, config)
+            return cls(finger, config.packaging, width, found.bar_sagittas_mm, found.driver_link_servo_mm)
+        return cls(finger, config.packaging)
 
     @property
     def state(self):
@@ -70,8 +83,12 @@ class FourBarView(KinematicJoint):
     def status(self, phi_deg: float) -> list[str]:
         s = self.sweep([phi_deg])
         # The transmission angle is at the joint the driven link does not touch.
-        return [f"transmission at B' {np.degrees(s.margin_at_bp_rad[0]):3.0f}°  "
-                f"limit position at B {np.degrees(s.margin_at_b_rad[0]):3.0f}°"]
+        lines = [f"transmission at B' {np.degrees(s.margin_at_bp_rad[0]):3.0f}°  "
+                 f"limit position at B {np.degrees(s.margin_at_b_rad[0]):3.0f}°"]
+        if any(self.bar_sagittas_mm) or self.bar_width_mm > 0.0:
+            servo = "" if math.isnan(self.driver_servo_mm) else f"  A-B' to servo {self.driver_servo_mm:.1f} mm"
+            lines.append(f"bow A-B' {self.bar_sagittas_mm[0]:+.0f}  A'-B {self.bar_sagittas_mm[1]:+.0f} mm{servo}")
+        return lines
 
     def draw_solid(self, axis, phi_deg: float, hit: set[str]) -> None:
         """As ``visualize.animate`` draws it: the bars ``O-A-A'`` red, ``A-B'``
@@ -92,9 +109,14 @@ class FourBarView(KinematicJoint):
             radius = packaging.pivot_radius_mm(name)
             solid.pin(axis, center, radius, group, f"{name}_pin" in hit, None if name == "ap" else radius + grown)
         solid.link(axis, (o, a, ap, o), solid.RED)
-        solid.link(axis, (a, bp), solid.BLACK, zorder=3)
         solid.link(axis, (bp, b, c, bp), solid.BLUE)
-        solid.link(axis, (ap, b), solid.GRAY, zorder=3)
+        # The crossing bars, each an arc of its bow (and its width, when it hides the faces).
+        for start, end, bow, color in ((a, bp, self.bar_sagittas_mm[0], solid.BLACK),
+                                       (ap, b, self.bar_sagittas_mm[1], solid.GRAY)):
+            points = arc_points(start, end, bow, 16)
+            if self.bar_width_mm > 0.0:
+                solid.band(axis, points, self.bar_width_mm, color)
+            solid.link(axis, points, color, zorder=3)
         # A'' and B'' on their link lines (O-A, B-C), dashed to the joints of the
         # same rigid body: A'' to A and A', B'' to B and B'.
         app, bpp = self.finger.proximal_end.array, self.distal_start(phi_deg)

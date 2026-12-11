@@ -503,11 +503,15 @@ class FingerPlane:
                          min(w0, w1), max(w0, w1), **kw)
 
 
+def _has_joint(desc: Description, name: str) -> bool:
+    return any(j["name"] == name for j in desc.joints)
+
+
 def finger_plane(desc: Description, digit: str) -> FingerPlane:
     o = _mm(desc.joint(f"{digit}_fe")["anchor"])
     w = _unit(desc.joint(f"{digit}_fe")["axis"])
-    a = _mm(desc.joint(f"{digit}_a")["anchor"])
-    u = _unit((a - o) - ((a - o) @ w) * w)
+    a = _mm(desc.joint(f"{digit}_a" if _has_joint(desc, f"{digit}_a") else f"{digit}_pip_servo")["anchor"])
+    u = _unit((a - o) - ((a - o) @ w) * w)  # toward A (a revolute PIP, V1R: toward its axis)
     v = np.cross(u, w)
     pad = _box_corners(_pad_boxes(desc, f"{digit}_proximal")[0]).mean(axis=0)
     if (pad - o) @ v > 0:  # v must point away from the pads
@@ -583,8 +587,14 @@ def finger_pieces(desc: Description, digit: str) -> list[Extrusion]:
     out.append(pl.piece(f"{d}_pin_b", f"{d}_distal", "steel", circle(B, 1.6, 32), -sgn * side[1], drv[1]))
     for name, c, body in ((f"{d}_pin_a", A, f"{d}_proximal"), (f"{d}_pin_bp", Bp, f"{d}_distal")):
         out.append(pl.piece(name, body, "steel", circle(c, 1.6, 32), cpl[1], sgn * side[1]))
+    return out + mcp_pieces(desc, d)
 
-    # MCP: a bracket under the abduction servo out to the FE servo's back, a hub on the AA axis
+
+def mcp_pieces(desc: Description, d: str) -> list[Extrusion]:
+    """MCP: a bracket under the abduction servo out to the FE servo's back, a hub on the AA axis."""
+    S = desc.servo["shape"]["depth"] / 2 / MM
+    cap_r = desc.servo["shape"].get("radius", 0.0) / MM
+    out: list[Extrusion] = []
     servos = _servos(desc)
     aa, fe_item = servos[f"{d}/aa"], servos[f"{d}/fe"]
     r_aa = quat_wxyz_to_matrix(aa["quat_wxyz"])
@@ -603,6 +613,56 @@ def finger_pieces(desc: Description, digit: str) -> list[Extrusion]:
     out.append(Extrusion(f"{d}_aa_hub", f"{d}_mcp", "steel", circle((0.0, 0.0), 4.0, 64), c, u, v, shaft,
                          min(sgn * S, w_range[0]), max(sgn * S, w_range[0]), hub_of=f"{d}/aa"))
     return out
+
+
+def revolute_finger_pieces(desc: Description, digit: str) -> list[Extrusion]:
+    """A finger whose PIP is one revolute joint (``<d>_pip_servo``, proximal -> distal; no four-bar), with the
+    knuckle the description puts on the proximal phalanx (``bodies[].cylinders``, Stay in Touch's V1R: the direct-drive
+    PIP servo's housing): proximal side plates from the FE axis to the knuckle, the knuckle (servo colour, as wide as
+    the collider), the distal side plates just outside it about the axis pin, a palmar plate behind each pad, and the
+    MCP bracket."""
+    pl = finger_plane(desc, digit)
+    d = digit
+    O, X = np.zeros(2), pl.xz(_mm(desc.joint(f"{d}_pip_servo")["anchor"]))  # noqa: E741
+    prox, dist = (np.array([pl.xz(p) for p in _box_corners(_pad_boxes(desc, f"{d}_{s}")[0])])
+                  for s in ("proximal", "distal"))
+    px0, px1, pm = prox[:, 0].min(), prox[:, 0].max(), prox[:, 1].max()
+    dx0, dx1, dm = dist[:, 0].min(), dist[:, 0].max(), dist[:, 1].max()
+    half_pad = max(abs(pl.y(p)) for p in _box_corners(_pad_boxes(desc, f"{d}_proximal")[0]))
+    S = desc.servo["shape"]["depth"] / 2 / MM
+    cap_r = desc.servo["shape"].get("radius", 0.0) / MM
+    kn = desc.body(f"{d}_proximal").get("cylinders") or [{"radius": 6.0 * MM, "half_length": half_pad * MM}]
+    r_k, half_k = kn[0]["radius"] / MM, kn[0]["half_length"] / MM
+    side = (S - 1.0 - SIDE_MM, S - 1.0)
+    outer = (max(S, half_k) + FACE_GAP_MM, max(S, half_k) + FACE_GAP_MM + SIDE_MM)  # the distal plates, outside
+    out: list[Extrusion] = []
+
+    def pair(name, body, material, profiles, layer, **kw):
+        for sgn, tag in ((-1, "r"), (1, "l")):
+            for k, prof in enumerate(profiles):
+                out.append(pl.piece(f"{name}_{tag}{k or ''}", body, material, prof, sgn * layer[0], sgn * layer[1],
+                                    **kw))
+
+    fe = _servo_polygon(desc, f"{d}/fe", pl, GAP_MM)
+    fe_cap = circle(O, cap_r + GAP_MM, 64)
+    knuckle = circle(X, r_k, 96)
+    body = f"{d}_proximal"
+    hull_p = clip_above(circles_hull([(O, 8.0), (X, r_k - 1.0), ((px1 + 1.0, pm + 1.0), 1.0),
+                                      ((px0 - 6.0, pm + 1.0), 1.0)]), pm)
+    pair(f"{d}_proximal_side", body, "plate", difference(hull_p, [fe, fe_cap]), side)
+    palmar = plate_under(px0 - 6.0, px1, pm, 1.0, [fe, fe_cap, circle(X, r_k + GAP_MM, 64)])
+    if palmar is not None:
+        out.append(pl.piece(f"{d}_proximal_palmar", body, "plate", palmar, -half_pad, half_pad))
+    pair(f"{d}_fe_hub", body, "steel", [circle(O, 4.0, 64)], (S, S + FACE_GAP_MM + HUB_MM), hub_of=f"{d}/fe")
+    out.append(pl.piece(f"{d}_knuckle", body, "servo", knuckle, -half_k, half_k))
+
+    body = f"{d}_distal"
+    hull_d = circles_hull([(X, 5.5), ((dx1 + 0.5, dm + 1.5), 1.5), ((dx0, dm + 1.0), 1.0)])
+    pair(f"{d}_distal_side", body, "plate", [clip_above(hull_d, dm)], outer)
+    out.append(pl.piece(f"{d}_distal_palmar", body, "plate", rounded_rect(dx0 - 1.0, dx1 + 1.5, dm, X[1] + 1.0, 1.0),
+                        -half_pad, half_pad))
+    out.append(pl.piece(f"{d}_pin_pip", body, "steel", circle(X, 2.6, 64), -outer[1] - HUB_MM, outer[1] + HUB_MM))
+    return out + mcp_pieces(desc, d)
 
 
 def _aabb(piece: Extrusion) -> tuple[np.ndarray, np.ndarray]:
@@ -741,7 +801,8 @@ def thumb_and_palm_pieces(desc: Description, fingers: list[Extrusion]) -> list[E
 
 def hand_visuals(desc: Description) -> list[Extrusion]:
     """Every visual piece of the hand (module docstring), each on the body it moves with."""
-    fingers = [p for d in desc.four_bar_digits() for p in finger_pieces(desc, d)]
+    fingers = [p for d in desc.four_bar_digits()
+               for p in (finger_pieces if _has_joint(desc, f"{d}_a") else revolute_finger_pieces)(desc, d)]
     out = servo_pieces(desc) + pad_pieces(desc) + fingers
     housing = housing_pieces(desc)
     if "thumb/ro" in _servos(desc):

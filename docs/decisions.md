@@ -19,7 +19,7 @@
   - 결정: kinematic study를 동결하고(11-07), 코드 구조는 monorepo로 정리했다.
 - **SSoT를 기능 기준으로.**
   - 가설: 코드에 맞춘 정식화는 연구 질문을 흐린다.
-  - 결정: `design/SSoT/problem_formulation.md`를 의도한 기능 기준으로 다시 썼다(11-18). 코드는 SSoT를 따른다.
+  - 결정: `report/KiT/study0/formulation.md`를 의도한 기능 기준으로 다시 썼다(11-18). 코드는 SSoT를 따른다.
 - **Prototype과 study의 분리.**
   - 결정: 구조는 각자 자기 최적 설계(native)로 비교하고, 외형을 서로 맞추지 않는다(11-19).
 - **Study 2의 질문.**

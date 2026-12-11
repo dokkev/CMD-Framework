@@ -1,0 +1,175 @@
+# RESEARCH design setting (2026-12-06): the CFL as the research designs it,
+# next to the prototype (scripts/optimize/prototype/, the built finger) and
+# the study (scripts/study/, the mechanism comparison). Started from the
+# study's goal and solver with two changes:
+#
+#   - each pad's inner end held past its own pin housing by
+#     goal.pads.extension_mm (e): A'' = A + r_A + e, B'' = B - r_B - e,
+#     e = 0: each pad's inner end just over its own pin housing (2026-12-07,
+#     user: far easier to build; it costs about 0.01 of O's C_pad and 0.04-0.05
+#     of the redesigns' in the joint design's quick runs, accepted; before,
+#     searched in [0, 12], then with no cap);
+#   - every pivot's clearance diameter 6 mm (A' too; the study's is 10).
+#
+# The crossing bars' occlusion of the contact faces is counted, the bars
+# 6 mm wide and each an arc bowed off its chord up to 10 mm either way
+# (2026-12-07; 5 before), whichever hides least (goal.loss:
+# include_linkage_occlusion, linkage_occlusion_width_mm,
+# linkage_bar_sagitta_max_mm); the bars' collisions are not checked, nor the
+# linkage against the PIP servo.
+#
+#   python scripts/optimize/run.py scripts/research/<file>.yaml
+#
+# runs to output/research/<mechanism>/<file name>/. Kept apart from the
+# prototype and the study: no rule or result crosses between them. Every
+# entry is required unless marked optional; lengths in mm, angles in degrees.
+
+profile: study                    # the coverage profile; its one default (occlusion) is set below
+output: output/research
+
+
+# 1. Goal ---------------------------------------------------------------------
+
+goal:
+  motion:
+    # q_req: every pose of [0, q_req] must be valid (A.4) and meet the
+    # transmission constraints below; the MCP held at 0.
+    required_flexion_deg: 120
+
+  # In the extended pose: A and B on their phalanges' axes; the pads' faces
+  # each at its own depth (not aligned).
+  alignment:
+    joint_axes: true
+    contact_faces: false
+
+  # The contact pads: a block below its link line (O-A, B-C), its outer end
+  # searched, its inner end up to extension_mm past its own pin housing.
+  pads:
+    on_links: false
+    # A'' = A + r_A + e, B'' = B - r_B - e; 0: just over the housing (r: the
+    # pivot's clearance radius below). A number: e held; [low, high]: e
+    # searched within it ([low, null]: no cap); null: the ends searched freely.
+    extension_mm: 0
+    # Each pad's mounting depth set, not searched: 0 when the pad does not
+    # reach its own joint hardware (case A), else the least depth that clears
+    # it, no deeper than that hardware reaches below the line on the pad's own
+    # body (case B: the CFL's pin housings and, for the proximal pad, its PIP
+    # servo; the 2R-DD's servo for its proximal pad; the RCJ's rollers and its
+    # servo for the proximal pad); deeper needs a spacer and is no design
+    # (case C, core.optimization.mounting). The two depths are independent.
+    mount_policy: shallowest_supported
+    proximal:
+      length_mm: [20, null]
+      mount_offset_mm: [0, 10]    # the most depth allowed
+      height_mm: 5
+      past_icr_max_mm: null
+    distal:
+      length_mm: [25, null]
+      mount_offset_mm: [0, 10]
+      height_mm: 5
+
+  # The finger's size: |OC| extended; no anatomical proportions (the segments
+  # and the four-bar's span left to the physical constraints).
+  link:
+    finger_length_mm: [89.95, 90.05]   # 90 for every architecture (Study 1 compares at one size); L_f is
+                                       # derived, so an exact [90, 90] is missed by rounding
+    proximal_length_ratio: [null, null]
+    distal_length_ratio: [null, null]
+    joint_span_ratio: [null, null]
+    symmetric_four_bar: false
+
+  # The CFL's transmission constraints on [0, q_req] (A.5.2; CFL only: the
+  # 2Rs' MA is 1, the symmetric RCJ's 1/2).
+  transmission:
+    angle_deg: [30, 150]          # transmission angle gamma at B'
+    ma_min: 0.4                   # MA_wc >= ma_min, every hand (2026-12-07, user: the servo must still grip; was null)
+
+  # The actuators (each mechanism file sets its servo's tilt).
+  hardware:
+    pip_servo:
+      model: xm335                # core.hardware.ACTUATORS
+      tilt_angle_deg: [0, 90]     # dorsal tilt of the body from -X, searched every tilt_step_deg
+      tilt_step_deg: 5
+    mcp_servo:
+      model: xm335
+
+  # Self-collision (A.4). No clearance is added: the tolerances are part of
+  # the sizes.
+  collision:
+    param:
+      # Each pivot's clearance diameter, its tolerance included.
+      pivot_diameter_mm:
+        a: 6
+        a_prime: 6
+        b: 6
+        b_prime: 6
+    # Which pairs are checked. The linkage (its pins' housings and the bar
+    # A-B') against the PIP servo body: none (2026-12-07, user).
+    check:
+      a_pin_and_pip_servo: false
+      a_pin_and_a_prime_pin: false
+      b_prime_pin_and_pip_servo: false
+      b_pin_and_pip_servo: false
+      a_b_prime_bar_and_pip_servo: false
+      proximal_pad_and_distal_pad: true
+      pip_servo_and_proximal_pad: true    # the servo may come down to the pad's top face
+      mcp_servo_and_proximal_pad: true    # the proximal pad starts at the MCP servo's shaft disk
+      a_pin_and_b_pin: false
+      a_pin_and_mcp_servo: true           # A's housing off the MCP servo body (2026-11-20)
+
+  # The crossing bars A-B' and A'-B hide the faces they pass in front of.
+  loss:
+    include_linkage_occlusion: true
+    linkage_occlusion_width_mm: 6    # each bar a 6 mm wide capsule about its centre line
+    linkage_bar_sagitta_max_mm: 10   # each bar an arc bowed up to 10 mm either way, the least hiding
+
+
+# 2. Solver -------------------------------------------------------------------
+
+solver:
+  # The studies' one objective: the cylinder-based pad coverage over Q_eval.
+  objectives:
+    - c_pad_mean
+
+  pareto_front:
+    c_pad_mean: 0                 # no pad
+
+  # Search limits for what no requirement bounds (A' and B' relative to A and
+  # B; the pads' ends past A' and B'). Keep them wide: the run reports a front
+  # sitting on one.
+  search_bounds:
+    ap_from_a_x_mm: [-20, 30]
+    ap_from_a_z_mm: [0, 25]
+    bp_from_b_x_mm: [-50, 20]
+    bp_from_b_z_mm: [-60, 80]
+    app_offset_mm: [-60, 60]
+    bpp_offset_mm: [-60, 60]
+
+  sampling:
+    flexion_step_deg: 1.0         # uniform q2 grid of the motion
+    verify_step_deg: 0.05         # the front re-checked on this grid
+
+  prototyping_resolution_mm: 0.1  # every dimension rounded to it
+
+  optimizer:
+    #   quick        a look in about a minute
+    #   search       the study's runs (two optimizers x three seeds, 1000 generations)
+    #   convergence  until the best C_pad levels off
+    preset: search
+    presets:
+      quick:
+        algorithm: ga
+        population: 200
+        generations: 300
+        seeds: [0]
+      search:
+        algorithm: [ga, nsga2]    # each run with every seed, merged into one verified front
+        population: 200
+        generations: 1000
+        seeds: [0, 1, 2]
+      convergence:
+        algorithm: [ga, nsga2]
+        population: 200
+        generations: 3000
+        seeds: [0, 1, 2]
+    warm_start: []                # none: the prototype's samples were drawn under another goal

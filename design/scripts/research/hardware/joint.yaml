@@ -1,0 +1,42 @@
+# O, CoDe and Skeleton designed together (2026-12-07, user): one search over
+# O (3 mm pads) and, for each thicker pad, its CoDe and Skeleton redesigns,
+# not O first and the redesigns after it (study2.yaml, redesign.py,
+# skeleton.py). One O, chosen for how little its redesigns change.
+#
+#   python scripts/research/hardware/joint.py [scripts/research/hardware/joint.yaml] [--preset quick]
+#
+# The changes first, the coverage second (user, 2026-12-07), in two
+# objectives (NSGA-II), no limit on any change (joint.py):
+#   CoDe:     the least change of its contact paths from O's (the larger of
+#             Delta^prox and Delta^base, MO-Pad's form), summed over the
+#             thicknesses; then the mean C_pad of O and the CoDe hands;
+#   Skeleton: the least change of its fingertip paths (Delta_skel), summed;
+#             then the mean C_pad of O and the Skeleton hands.
+# Second: lexicographic, each change counted in change_step_mm steps (a step
+# less change anywhere beats any C_pad).
+
+config: scripts/research/hardware/cfl_hw.yaml   # research base: extension 0, 6 mm bars bowed <= 10 mm
+required_flexion_deg: 120
+reference_thickness_mm: 3                       # O
+thickness_mm: [5, 7, 9]                         # one O for all three
+set: ["goal.link.finger_length_mm=[85, 100]"]   # every hand's finger length, O's too (2026-12-07, user; before: O 90, redesigns 85-95)
+free_heights: true                              # CoDe's and Skeleton's pivots off their link lines (redesign.FREE_HEIGHTS)
+change_step_mm: 0.1
+# The runs start from O's own search (cfl_hw, 3 mm, extension 0) as every hand, beside the random designs.
+warm_from: output/research/hardware/linkage/cfl_hw_q120_h3_e0/portfolio_001/seeds.csv
+# Optional: earlier joint fronts (front.csv, the same hands) carried on as starts (a preset may set its own).
+warm_front: []
+presets:
+  quick: {algorithm: nsga2, population: 200, generations: 300, seeds: [0]}
+  search: {algorithm: nsga2, population: 300, generations: 1000, seeds: [0, 1, 2]}
+  # until the fronts settle: three times the search's generations, carrying its front on (2026-12-07)
+  convergence: {algorithm: nsga2, population: 300, generations: 3000, seeds: [0, 1, 2],
+                warm_front: [output/research/hardware/joint/search/front.csv]}
+  # every hand MA >= 0.4 (base.yaml, 2026-12-07): no design on the unconstrained fronts meets it; they are only starts.
+  # A quick look first, then the long run (own names, so the unconstrained fronts are kept)
+  ma_quick: {algorithm: nsga2, population: 200, generations: 300, seeds: [0],
+             warm_front: [output/research/hardware/joint/search/front.csv, output/research/hardware/joint/convergence/front.csv]}
+  ma_convergence: {algorithm: nsga2, population: 300, generations: 3000, seeds: [0, 1, 2],
+                   warm_front: [output/research/hardware/joint/search/front.csv, output/research/hardware/joint/convergence/front.csv]}
+workers: 8
+output: output/research/hardware/joint

@@ -1,5 +1,5 @@
 # The studies' mechanism comparison: one goal, one search budget, every
-# mechanism (design/SSoT/problem_formulation.md A.6). The files here:
+# mechanism (report/KiT/study0/formulation.md A.6). The files here:
 #
 #   base.yaml       this goal and solver, shared by every mechanism
 #   <mechanism>.yaml   one per mechanism, only what it is and owns:

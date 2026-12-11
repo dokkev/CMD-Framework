@@ -7,12 +7,12 @@ architecture against the pad thickness, per required flexion.
 Reads each condition's portfolio (``output/study/<mechanism>/<file>_q<q>[_h<h>]``;
 thickness 5 mm is the native design's, no ``_h``), takes its best design, and
 writes ``output/study/study1_thickness_coverage/summary.csv`` and
-``report/study1/figures/study1_thickness_coverage_<tag>.png``: the objective
+``report/KiT/study1/figures/study1_thickness_coverage_<tag>.png``: the objective
 (cylinder-based C_pad, top) and the pads' share of the finger's length (bottom).
 A condition not run yet is left out.
 
 With Study 2's output there (``output/study/study2_one_finger_thickness/curves.csv``,
-A.6.3), also ``report/study2/figures/study2_one_finger_<tag>.png``: per
+A.6.3), also ``report/KiT/study2/figures/study2_one_finger_<tag>.png``: per
 architecture, Study 1's curve (a finger for each thickness) and the one
 finger's, the gap between them shaded.
 """
@@ -36,7 +36,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
 from visualize.style import COLORS, GRID, INK, MARKERS, use  # noqa: E402
 
 OUTPUT = REPOSITORY_ROOT / "output" / "study"
-FIGURES = REPOSITORY_ROOT.parent / "report" / "study1" / "figures"
+FIGURES = REPOSITORY_ROOT.parent / "report" / "KiT" / "study1" / "figures"
 ARCH = [("cfl", "linkage", "CFL"), ("2r_remote", "revolute_parallel", "2R-remote"), ("2r_dd", "revolute", "2R-DD"),
         ("rcj", "rcj", "RCJ"), ("cfl_ideal", "linkage_idealized", "CFL ideal*"),
         ("rcj_ideal", "rcj_idealized", "RCJ ideal*")]
@@ -191,7 +191,7 @@ def one_finger_figure(tag: str) -> Path | None:
                  "(dashed, Study 1)\nShaded: what not redesigning the finger costs. *Upper bounds without the joint servo.",
                  fontsize=7.5, color=INK, x=0.02, ha="left", y=1.0, va="bottom")
     fig.tight_layout()
-    folder = REPOSITORY_ROOT.parent / "report" / "study2" / "figures"
+    folder = REPOSITORY_ROOT.parent / "report" / "KiT" / "study2" / "figures"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"study2_one_finger_{tag}.png"
     fig.savefig(path, dpi=220, bbox_inches="tight")

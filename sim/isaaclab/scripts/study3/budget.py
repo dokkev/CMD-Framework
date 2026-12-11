@@ -9,7 +9,7 @@ For each ``*_s100_budget`` run: the 100-iteration moving mean of ``consecutive_s
 of its last 300 iterations; the first iteration where the moving mean reaches 95% of the plateau. The budget is
 the larger of the two surfaces' iterations rounded up to a multiple of 500. A run whose last 500 iterations
 still rise by more than 5% of their mean per 100 iterations is reported as not converged, and the budget is
-then the pilot's 3000 iterations. Writes report/study3/tables/budget.json.
+then the pilot's 3000 iterations. Writes report/KiT/study3/tables/budget.json.
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ def main() -> int:
         total = len(v)
     out["budget"] = int(math.ceil(max(reached) / 500) * 500) if all(converged) else total
     out["all_converged"] = all(converged)
-    path = common.REPO_ROOT / "report" / "study3" / "tables" / "budget.json"
+    path = common.REPO_ROOT / "report" / "KiT" / "study3" / "tables" / "budget.json"
     path.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
     return 0

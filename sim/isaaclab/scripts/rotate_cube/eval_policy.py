@@ -6,7 +6,7 @@
 Run from sim/isaaclab with `uv run --extra rsl-rl python scripts/rotate_cube/eval_policy.py
 --checkpoint <model.pt>`. Pass Isaac Lab overrides for departures from the task's defaults (the s15
 settings). Use the same overrides and seed when comparing checkpoints. The s15 held-out evaluation
-(``report/study4/in-hand.md``)::
+(``report/KiT/study4/in-hand.md``)::
 
     CODE_ROTATE_CUBE_GRASPS=$PWD/logs/rotate_cube/heldout_crown1_final4 uv run --extra rsl-rl python \\
         scripts/rotate_cube/eval_policy.py --checkpoint <model.pt> --num_envs 1024 --eval_seed 94000 \\

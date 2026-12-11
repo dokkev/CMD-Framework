@@ -14,7 +14,7 @@ first second.
 For each flat-trained policy, every episode of its two evaluations (same initial states, ``--trace_all``) is
 classified by the cube's progress toward the first goal before it is reached (yaw times the goal's sign):
 overshoot (peak progress beyond goal + 0.2 rad), undershoot (peak short of goal - 0.2 rad), or neither. Paired
-over seeds with exact sign-flip tests. Writes ``report/study3/tables/transfer_mechanism.csv``.
+over seeds with exact sign-flip tests. Writes ``report/KiT/study3/tables/transfer_mechanism.csv``.
 """
 
 from __future__ import annotations
@@ -82,7 +82,7 @@ def main(argv=None) -> int:
     parser.add_argument("--root", type=Path, default=common.LOG_ROOT / "eval_traces")
     args = parser.parse_args(argv)
     rows = classify(args.root)
-    out = common.REPO_ROOT / "report" / "study3" / "tables" / "transfer_mechanism.csv"
+    out = common.REPO_ROOT / "report" / "KiT" / "study3" / "tables" / "transfer_mechanism.csv"
     with out.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()

@@ -7,7 +7,7 @@ RotateIt (Qi et al. 2023) and PenSpin (Wang et al. 2024).
 
 The defaults are the settings of the current best policy, the s15 run
 (``logs/rsl_rl/code_rotate_cube/2026-11-24_03-21-59_rotate_cube_O_s15_crown1_pose0_late3_ft25e6_preload20``,
-``report/study4/in-hand.md``), so that ``CoDe-Rotate-Cube-O`` trains it with no overrides:
+``report/KiT/study4/in-hand.md``), so that ``CoDe-Rotate-Cube-O`` trains it with no overrides:
 
 - hand and grasp (:mod:`.grasp`): palm up, the thumb pad pressing a 40 mm cube onto the tilted proximal pads against the
   distal pads at 90 deg; pads with a 1 mm crown along their length; the visual asset (physics as the plain one);

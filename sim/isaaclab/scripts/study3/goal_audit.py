@@ -18,7 +18,7 @@ this reports, per evaluation cell and over all goals reached:
 - ``rotation_deg``: |yaw change| between consecutive reached goals (the first from the start yaw);
 - ``required_deg``: max(0, |next goal - yaw at switch| - eps), the least rotation the next goal needs.
 
-Writes report/study3/tables/goal_audit.csv. Reads saved traces only.
+Writes report/KiT/study3/tables/goal_audit.csv. Reads saved traces only.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ def main(argv=None) -> int:
     parser.add_argument("--root", default="logs/study3_pilot/eval_ema")
     parser.add_argument("--threshold_rad", type=float, default=0.2)
     parser.add_argument("--physics", default="newton_mjwarp")
-    parser.add_argument("--out", default=str(REPO_ROOT / "report" / "study3" / "tables" / "goal_audit.csv"))
+    parser.add_argument("--out", default=str(REPO_ROOT / "report" / "KiT" / "study3" / "tables" / "goal_audit.csv"))
     args = parser.parse_args(argv)
     rows = []
     for summary in sorted((SIM_ROOT / args.root).glob("*/summary.json")):

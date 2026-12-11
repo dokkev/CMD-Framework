@@ -15,6 +15,8 @@ from core.optimization.mechanism import mechanism
 from core.optimization.mounting import footprint_reach_mm, mounting
 from core.optimization.study import load_yaml
 
+import oracles
+
 CONFIG = Path(__file__).resolve().parents[1] / "scripts" / "optimize" / "prototype" / "config.yaml"
 RULES = (  # the hardware these tests were written for (pivots 6/10/6/6 mm, 5 mm pads)
     "goal.pads.extend_past_pivots=false", 
@@ -26,7 +28,11 @@ RULES = (  # the hardware these tests were written for (pivots 6/10/6/6 mm, 5 mm
          "goal.link.distal_length_mm=[25, null]", "goal.link.joint_span_ratio=[null, null]",
          "goal.link.proximal_length_ratio=[null, null]", "goal.link.distal_length_ratio=[null, null]",
          "goal.pads.on_links=false", "goal.motion.required_flexion_deg=120",
-         "goal.pads.mount_policy=shallowest_supported")
+         "goal.pads.mount_policy=shallowest_supported",
+         # as before 2026-12-06: pad ends free, one floor 0.2, straight line-wide bars off the servo layer
+         "goal.pads.extension_mm=null", "goal.transmission.ma_min=0.2", "solver.objectives=[c_pad_mean, ma_wc]",
+         "goal.loss.linkage_occlusion_width_mm=0", "goal.loss.linkage_bar_sagitta_max_mm=0",
+         "goal.collision.check.a_b_prime_bar_and_pip_servo=false")
 LINKAGE, REVOLUTE = mechanism("linkage"), mechanism("revolute")
 CODE = [40.6, 66.0, 0.0, 44.4, 12.1, 56.9, 6.0, 10.0, 33.9, 0.0, -7.0, -12.1, 0.0, 0.0]
 """Both pads short of their pins: the proximal one ends 3 mm before A, the distal one starts 3 mm past B."""
@@ -232,3 +238,117 @@ def test_the_idealized_rcj_mounts_its_pads_under_its_rollers_alone():
     assert ideal.bounds["roller_radius_mm"][0] == ideal.goal.packaging.pivot_radius_mm("a") == 3.0
     small = mounting("rcj_idealized", [36.0, 4.0, 35.0, 36.0, 8.6, 0.0, 0.0, 0.0], ideal)
     assert small.depths_mm == (4.0, 0.0) and small.cases == ("B", "A")
+
+
+def test_the_linkage_mounting_is_the_one_its_checks_give_pad_by_pad():
+    """The mounting's search with its checks made once per design and each pad
+    checked only when read (``linkage_clear``, 2026-12-07) against the search
+    as written before: the whole finger posed at each pair of depths, both
+    pads' pin gaps (``rect_disk_gap_mm``) and the servo gap through the
+    assembly's margin; from many first depths, on many designs."""
+
+    import dataclasses
+
+    from core.geometry.primitives import rect_disk_gap_mm
+    from core.morphology.mechanism.linkage.design import decode
+    from core.morphology.mechanism.linkage.packaging import pad_offsets, pad_spans
+    from core.optimization import mounting as M
+    from core.optimization.mechanism import read_config_file
+    from core.optimization.study import MechanismProblem
+
+    def own_pin_gaps(finger, packaging):
+        spans, offs = pad_spans(finger, packaging), pad_offsets(finger, packaging)
+        p_span, d_span = spans["proximal_pad"], spans["distal_pad"]
+        p_top, d_top = -offs["proximal_pad"], -offs["distal_pad"]
+        p_bot, d_bot = p_top - packaging.proximal_pad.height_mm, d_top - packaging.distal_pad.height_mm
+        j, r = finger.joint, packaging.pivot_radius_mm
+        p_box, d_box = (p_span.start_mm, p_span.end_mm, p_bot, p_top), (d_span.start_mm, d_span.end_mm, d_bot, d_top)
+        return (min(rect_disk_gap_mm(p_box, (j.a.x_mm, j.a.z_mm), r("a")),
+                    rect_disk_gap_mm(p_box, (j.ap.x_mm, j.ap.z_mm), r("ap"))),
+                min(rect_disk_gap_mm(d_box, (0.0, 0.0), r("b")),
+                    rect_disk_gap_mm(d_box, (j.bp.x_mm - j.b.x_mm, j.bp.z_mm - j.b.z_mm), r("bp"))))
+
+    def clear_before(finger, packaging):
+        def clear(depths):
+            posed = dataclasses.replace(finger, pad_offsets_mm=(float(depths[0]), float(depths[1])))
+            gaps = own_pin_gaps(posed, packaging)
+            proximal = gaps[0] >= -M.TOLERANCE_MM
+            if proximal and packaging.pip_servo_pad_check:
+                proximal = oracles.pip_servo_pad_gap_mm(posed, packaging) >= -M.TOLERANCE_MM
+            return [proximal, gaps[1] >= -M.TOLERANCE_MM]
+        return clear
+
+    root = Path(__file__).resolve().parents[1]
+    rng = np.random.default_rng(4)
+    for path in ("scripts/study/cfl.yaml", "scripts/optimize/prototype/config.yaml"):
+        values = read_config_file(root / path, ())
+        values.pop("mechanism", None)
+        values.pop("output", None)
+        config = LINKAGE.config_from_mapping(LINKAGE.split_settings(values)[0])
+        problem = MechanismProblem(LINKAGE, config)
+        caps, resolution = M._caps(config), config.resolution_mm
+        tried = deep = 0
+        for _ in range(150):
+            x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+            if x is None:
+                continue
+            try:
+                finger = decode(x, config.link_length_resolution_mm)
+            except ValueError:  # the rounded bars do not close: no design
+                continue
+            finger = dataclasses.replace(finger, pad_offsets_mm=(0.0, 0.0))
+            for guesses in ((0.0, 0.0), tuple(rng.uniform(0.0, 6.0, 2))):
+                expected = M.shallowest(clear_before(finger, config.packaging), guesses, caps, resolution)
+                assert M.shallowest(M.linkage_clear(finger, config.packaging), guesses, caps, resolution) == expected
+                deep += any(d is not None and d > 0.0 for d in expected)
+            tried += 1
+        assert tried > 30 and deep > 10
+
+
+@pytest.mark.parametrize("mech_name, path", [("linkage", "scripts/study/cfl.yaml"),
+                                             ("revolute", "scripts/study/2r_dd.yaml"),
+                                             ("revolute_parallel", "scripts/study/2r_remote.yaml"),
+                                             ("rcj", "scripts/study/rcj.yaml")])
+def test_checking_each_pad_when_read_gives_the_mounting_of_checking_both(monkeypatch, mech_name, path):
+    """The search reads a pad's check only while that pad moves (2026-12-07):
+    every mechanism's mountings are those it gives with both pads checked at
+    every depth it tries."""
+
+    from core.optimization import mounting as M
+    from core.optimization.mechanism import read_config_file
+    from core.optimization.study import MechanismProblem
+
+    found = mechanism(mech_name)
+    values = read_config_file(Path(__file__).resolve().parents[1] / path, ())
+    values.pop("mechanism", None)
+    values.pop("output", None)
+    config = found.config_from_mapping(found.split_settings(values)[0])
+    problem = MechanismProblem(found, config)
+    rng = np.random.default_rng(11)
+    designs = []
+    while len(designs) < 120:
+        x = problem.to_mm(np.round(problem.xl + rng.random(problem.n_var) * (problem.xu - problem.xl)))
+        if x is not None:
+            designs.append(x)
+
+    def mountings():
+        M._CACHE.clear()
+        out = []
+        for x in designs:
+            try:
+                out.append(M.mounting(mech_name, x, config))
+            except ValueError:
+                out.append(None)
+        return out
+
+    lazy = mountings()
+
+    class Eager(M._LazyAnswers):
+        def __init__(self, checks):
+            super().__init__(checks)
+            for index in range(len(checks)):
+                self[index]
+
+    monkeypatch.setattr(M, "_LazyAnswers", Eager)
+    assert mountings() == lazy
+    assert sum(m is not None and any(d is not None and d > 0.0 for d in m.depths_mm) for m in lazy) > 10

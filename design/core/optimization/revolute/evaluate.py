@@ -1,6 +1,6 @@
 """Evaluate one revolute-family finger (2R-DD here; 2R-remote and RCJ reuse
 :func:`measure_motion`): the prototype formulation's constraints and
-objective, as the CFL's (``design/SSoT/problem_formulation.md`` A.4-A.5).
+objective, as the CFL's (``report/KiT/study0/formulation.md`` A.4-A.5).
 
 The MCP is at ``O`` and the joint at ``A = (|OA|, 0)``; the distal segment
 ``A-C`` turns by ``q_2`` about ``A``. The 2R-DD's servo sits on ``A`` and
@@ -54,7 +54,7 @@ MOTION_CONSTRAINTS = ("f_motion_deg", "gamma_range_deg", "ma_min")
 CONSTRAINT_NAMES = STATIC_CONSTRAINTS + MOTION_CONSTRAINTS
 UNSWEPT = 1.0e2
 TOUCH_MM = MARGIN_TOLERANCE_MM
-"""Gaps above ``-TOUCH_MM`` count as touching (``code_formulation.md`` §2)."""
+"""Gaps above ``-TOUCH_MM`` count as touching: the packaging's one tolerance (``tests/test_code_rules.py``)."""
 
 
 def segment_lengths(x: Sequence[float]) -> tuple[float, float]:

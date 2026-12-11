@@ -1,8 +1,8 @@
 # Copyright (c) 2026, CoDe Hand.
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Study 3 measurement (problem_formulation A.6.4): the pre-registered impedance-sweep measures
-(``report/study3/study3.md``, seventh experiment).
+"""Study 3 measurement (report/KiT/study3/formulation.md A.6.4): the pre-registered impedance-sweep measures
+(``report/KiT/study3/study3.md``, seventh experiment).
 
     python3 scripts/study3_measurement/impedance_analysis.py [--hands R U] [--scales 0.1 0.3 1 3 10]
 
@@ -12,7 +12,7 @@ stiffness), the relative error |D(H) - D(O)| / |D(O)| and the symmetric |ln(D(H)
 pair by pair (one-sided Wilcoxon, E_R < E_U); the gap E_U - E_R and Spearman rho(K, gap) over the stiffnesses
 (descriptive); each hand's servo torque over the XM335 stall torque (median of the per-environment maxima, and the
 share of environments above 1). Prints a table, writes ``logs/study3/two_pad/impedance.json`` and the figure
-``report/study3/figures/study3_impedance_sweep.png`` (error against stiffness, conditions C and A marked).
+``report/KiT/study3/figures/study3_impedance_sweep.png`` (error against stiffness, conditions C and A marked).
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dose_analysis as da  # noqa: E402
 
-FIGURE = da.ROOT.parents[4] / "report" / "study3" / "figures" / "study3_impedance_sweep.png"
+FIGURE = da.ROOT.parents[4] / "report" / "KiT" / "study3" / "figures" / "study3_impedance_sweep.png"
 
 
 def pairs(hand: str, cond: str, radii=(15.0, 20.0)) -> dict:

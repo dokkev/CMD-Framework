@@ -1,6 +1,6 @@
 """Study 3's two-pad grasp measurement (condition A) replicated in Drake, with point or hydroelastic contact.
 
-Isaac Lab's hydroelastic path could not be used (report/study3/study3.md, sixteenth experiment, review): its
+Isaac Lab's hydroelastic path could not be used (report/KiT/study3/study3.md, sixteenth experiment, review): its
 runs are not repeatable (E between identical runs 30%, against 2% for point contact under a 0.05 deg command change).
 Drake's hydroelastic contact is the second contact model; its point contact first checks that this replica reproduces
 the Isaac Lab measurement.
@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import time
 from multiprocessing import Pool
 from pathlib import Path
@@ -62,7 +63,8 @@ TIP_KR, TIP_DR = 0.0, 0.0  # the dial's torsional spring (N m/rad) and damping (
 
 
 def hand_file(hand: str) -> Path:
-    stem = {"O": "h3to7_h0", "R": "h3to7_hr", "U": "h3to7_hu"}.get(hand)
+    """The hand's parameter file; ``STUDY3_O`` (a hand id, e.g. h3to3_reso) makes another design the reference O."""
+    stem = {"O": os.environ.get("STUDY3_O", "h3to7_h0"), "R": "h3to7_hr", "U": "h3to7_hu"}.get(hand)
     if stem is None:
         stem = hand if hand.startswith("h3to") else f"h3to7_{hand}"
     return HAND_DIR / f"cfl_q120_{stem}.yaml"

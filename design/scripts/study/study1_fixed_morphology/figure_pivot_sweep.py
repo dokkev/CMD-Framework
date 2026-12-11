@@ -7,7 +7,7 @@ Top: each 15-degree reference extended (the baseline modules), with A's pin draw
 (3-9 mm), red where it overlaps a servo body. Bottom: the feasible module pairs per diameter
 (``output/study/study1_pivot_sweep/pivot_counts.csv``, from ``pivot_sweep.py``).
 
-Writes ``report/figures/study1_pivot_sweep/study1_pivot_sweep.png``.
+Writes ``report/KiT/figures/study1_pivot_sweep/study1_pivot_sweep.png``.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ from core.optimization.mechanism import read_config_file  # noqa: E402
 from visualize.style import COLORS, DISTAL_PAD, INK, MUTED, PROXIMAL_PAD, SERVO, SHORT_LABELS  # noqa: E402
 
 shared = study1.shared
-OUT = DESIGN.parent / "report/figures/study1_pivot_sweep/study1_pivot_sweep.png"
+OUT = DESIGN.parent / "report/KiT/figures/study1_pivot_sweep/study1_pivot_sweep.png"
 COUNTS = DESIGN / "output/study/study1_pivot_sweep/pivot_counts.csv"
 DIAMETERS = (3, 4, 5, 6, 7, 8, 9)
 REFERENCES = (("code_matched__tilt15", "linkage"), ("belt_2r_matched__tilt15", "revolute_parallel"),

@@ -31,6 +31,7 @@ SIDE_CAMERA = {"target_mm": (40.0, -12.0), "dist": 0.24, "az_deg": -20.0, "el_de
 
 HAND_VIEWS = {
     "palm_up": {"rpy": (math.pi, 0.0, 0.0), "dir": (0.55, -0.55, 0.63), "joints": {}},
+    "palm_top": {"rpy": (math.pi, 0.0, 0.0), "dir": (0.02, -0.02, 1.0), "joints": {}},
     "palm_down": {"rpy": (0.0, 0.0, 0.0), "dir": (0.55, -0.55, 0.63), "joints": {}},
     "atlas": {"rpy": (0.0, 0.0, 0.0), "dir": (-0.62, -0.5, 0.6),
               "joints": {"fe": 25.0, "pip": 35.0, "thumb_mcp": 20.0, "thumb_ip": 20.0}},
@@ -43,7 +44,8 @@ HAND_VIEW_TARGET, HAND_VIEW_DIST, HAND_VIEW_FOV = (0.02, 0.01, 0.0), 0.44, 35.0
 def side_camera(desc, digit: str = "ring", side: float = -1.0):
     """The camera on ``digit`` from its ``-y`` side (``side=+1``: from ``+y``, mirrored): eye and target."""
     o = np.asarray(desc.joint(f"{digit}_fe")["anchor"], float)
-    x = np.asarray(desc.joint(f"{digit}_a")["anchor"], float) - o
+    names = {j["name"] for j in desc.joints}  # a revolute PIP (V1R) has no pivot A: toward its axis
+    x = np.asarray(desc.joint(f"{digit}_a" if f"{digit}_a" in names else f"{digit}_pip_servo")["anchor"], float) - o
     x /= np.linalg.norm(x)
     y = -side * np.asarray(desc.joint(f"{digit}_fe")["axis"], float)
     z = np.cross(x, -side * y)
@@ -62,6 +64,8 @@ def main(argv=None) -> int:
     parser.add_argument("--pip", type=float, nargs="+", default=[0.0, 60.0, 120.0])
     parser.add_argument("--view", choices=("side", "side_driver", "overview", *HAND_VIEWS), default="side")
     parser.add_argument("--size", type=int, nargs=2, default=(960, 800))
+    parser.add_argument("--collision", action="store_true", help="also draw the collision shapes (file suffix _col)")
+    parser.add_argument("--collision-only", action="store_true", help="draw only the collision shapes (suffix _colonly)")
     args = parser.parse_args(argv)
 
     import pyglet
@@ -101,7 +105,9 @@ def main(argv=None) -> int:
         model.joint_X_p.assign(x_p)
     viewer = newton.viewer.ViewerGL(width=args.size[0], height=args.size[1], headless=True)
     viewer.set_model(model)
-    viewer.show_collision = False
+    viewer.show_collision = bool(args.collision or args.collision_only)
+    if args.collision_only:
+        viewer.show_visual = False
     if hand_view is not None:
         roll = hand_view["rpy"][0]
         rot = np.array([[1.0, 0.0, 0.0], [0.0, math.cos(roll), -math.sin(roll)], [0.0, math.sin(roll), math.cos(roll)]])
@@ -140,7 +146,8 @@ def main(argv=None) -> int:
             viewer.log_state(state)
             viewer.end_frame()
         path = out_dir / (f"newton_{stem}_{args.view}.png" if hand_view is not None else
-                          f"newton_{stem}_pip{q:g}{'' if args.view == 'overview' else '_' + args.view}.png")
+                          f"newton_{stem}_pip{q:g}{'' if args.view == 'overview' else '_' + args.view}"
+                          f"{'_colonly' if args.collision_only else '_col' if args.collision else ''}.png")
         Image.fromarray(viewer.get_frame().numpy()).save(path)
         print(path)
     viewer.close()

@@ -49,6 +49,30 @@ MR_HANDS = {"MR": "mr_free", "MRM": "mrmid_free", "MRbz": "mr_bz", "MRMbz": "mrm
 HANDS.update({k: MR_HAND_DIR / f"cfl_q120_h3to7_{v}.json" for k, v in MR_HANDS.items()})
 MR_HANDS_59 = {f"{k}{t}": (t, v) for t in (5, 9) for k, v in (("MR", "mr_free"), ("MRM", "mrmid_free"), ("S2F", "s2free_s2f"), ("SK", "conv_e25"), ("SKF", "conv_e25f"))}
 HANDS.update({k: MR_HAND_DIR / f"cfl_q120_h3to{t}_{v}.json" for k, (t, v) in MR_HANDS_59.items()})
+_STAY_DEFAULT = Path(__file__).resolve().parents[4] / "logs" / "stay_in_touch" / "hands"
+HANDS["OC"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q120_h3to7_h0_cover.json"
+HANDS["OB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q120_h3to7_h0_extended.json"
+HANDS["V1"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1.json"
+HANDS["V1C"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_cont.json"
+HANDS["V1E"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env.json"
+HANDS["V1W"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_wave.json"
+HANDS["V1EF"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_flat.json"
+HANDS["V1ED"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_dome3.json"
+HANDS["V1EA1"] = HANDS["V1EA3"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_flat.json"
+HANDS["V1B"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b.json"
+HANDS["V1CB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_cont.json"
+HANDS["V1CB2"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_cont_cadstart.json"
+HANDS["V1RB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_rev.json"
+HANDS["V1R"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_rev.json"
+"""CoDe v1 (the prototype, pivot 8 mm, e = 0; driver links both sides, coupler in the middle), its continuous-pad
+variant and V1R (pad-rigid-pad: 2R-DD fingers, the PIP a fixed-axis revolute joint with its servo housing on it), written
+by ``scripts/stay_in_touch/make_v1_hand.py``."""
+HANDS["V1S"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_skin.json"
+"""CoDe v1 with the elastomer skin (palm shell pad, bridge pads, link sleeves, pad-class PIP servo colliders), the
+Baoding task's hand (``tasks/baoding``)."""
+"""Stay in Touch: O with a continuous pad over each PIP (bridge boxes and bar sleeves), written by
+``scripts/stay_in_touch/make_cover_hand.py``; its original six pads keep the task's pad profile. OB: the pads extended
+across the gap only, no sleeves (``--no-sleeve``)."""
 """The 5 and 9 mm MR and MR-mid (A's and B's heights free): MR5, MRM5, MR9, MRM9."""
 """The MCP-referenced 7 mm redesigns (``docs/experimental/pr_mr.md``): MR and MR-mid with A's and B's heights free
 (MR, MRM) or B's alone (MRbz, MRMbz), exported from ``design/output/sim/study3/hands/cfl_q120_h3to7_<v>.yaml``."""
@@ -144,11 +168,9 @@ def distal_wall_along(desc: Description, mcp_deg: float = GRASP_MCP_DEG, pip_deg
     origin, rot9 = face_frame(desc, mcp_deg)
     origin, rot = np.asarray(origin), np.asarray(rot9).reshape(3, 3)
     pose = desc.closed_pose("middle", pip_deg)
-    m = (
-        _joint_tf(desc, "middle_fe", mcp_deg)
-        @ _joint_tf(desc, "middle_pip_servo", pose["middle_pip_servo"])
-        @ _joint_tf(desc, "middle_b", pose["middle_b"])
-    )
+    m = _joint_tf(desc, "middle_fe", mcp_deg) @ _joint_tf(desc, "middle_pip_servo", pose["middle_pip_servo"])
+    if "middle_b" in pose:  # the four-bar (a revolute PIP, V1R, has the servo joint alone)
+        m = m @ _joint_tf(desc, "middle_b", pose["middle_b"])
     box = next(b for b in desc.body("middle_distal")["boxes"] if b["name"] == "middle_distal_pad")
     c, h = np.asarray(box["center"]), box["half_extents"]
     flip = np.diag([1.0, -1.0, -1.0])

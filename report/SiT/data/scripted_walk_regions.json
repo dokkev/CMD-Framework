@@ -1,0 +1,340 @@
+{
+ "results": [
+  {
+   "file": "logs/stay_in_touch/scripted/sweep_V1_check.npz",
+   "episodes": 16,
+   "steps": 4784,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/scripted/sweep_V1C_check.npz",
+   "episodes": 16,
+   "steps": 4784,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "any": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/scripted/sweep_V1R_check.npz",
+   "episodes": 16,
+   "steps": 4784,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.8125,
+    "events_per_episode": 2.0,
+    "depth_p50_mm": 0.2961782217025757,
+    "depth_p90_mm": 0.3502526879310608,
+    "step_share": 0.007525083612040134
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.8125,
+    "events_per_episode": 2.0,
+    "depth_p50_mm": 0.2961782217025757,
+    "depth_p90_mm": 0.3502526879310608,
+    "step_share": 0.007525083612040134
+   },
+   "any": {
+    "episodes": 0.8125,
+    "events_per_episode": 2.0,
+    "depth_p50_mm": 0.2961782217025757,
+    "depth_p90_mm": 0.3502526879310608,
+    "step_share": 0.007525083612040134
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/scripted/servo_V1_check.npz",
+   "episodes": 64,
+   "steps": 18419,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.234375,
+    "events_per_episode": 0.40625,
+    "depth_p50_mm": 1.0475962162017822,
+    "depth_p90_mm": 4.356236457824707,
+    "step_share": 0.005863510505456322
+   },
+   "pip": {
+    "episodes": 0.03125,
+    "events_per_episode": 0.03125,
+    "depth_p50_mm": 1.762948751449585,
+    "depth_p90_mm": 2.503103256225586,
+    "step_share": 0.00016287529181823116
+   },
+   "palm": {
+    "episodes": 0.046875,
+    "events_per_episode": 0.046875,
+    "depth_p50_mm": 1.9460322856903076,
+    "depth_p90_mm": 6.285833835601807,
+    "step_share": 0.0005429176393941039
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.171875,
+    "events_per_episode": 0.296875,
+    "depth_p50_mm": 0.8889613151550293,
+    "depth_p90_mm": 4.106125831604004,
+    "step_share": 0.0019002117378793637
+   },
+   "off_pad": {
+    "episodes": 0.25,
+    "events_per_episode": 0.46875,
+    "depth_p50_mm": 1.2696337699890137,
+    "depth_p90_mm": 4.919196128845215,
+    "step_share": 0.006460719908789837
+   },
+   "any": {
+    "episodes": 0.28125,
+    "events_per_episode": 0.578125,
+    "depth_p50_mm": 1.0678234100341797,
+    "depth_p90_mm": 5.0251946449279785,
+    "step_share": 0.007546555187578044
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/scripted/servo_V1C_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.546875,
+    "events_per_episode": 2.03125,
+    "depth_p50_mm": 0.2732372283935547,
+    "depth_p90_mm": 0.43419429659843445,
+    "step_share": 0.008047658862876254
+   },
+   "pip": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.546875,
+    "events_per_episode": 2.03125,
+    "depth_p50_mm": 0.2732372283935547,
+    "depth_p90_mm": 0.43419429659843445,
+    "step_share": 0.008047658862876254
+   },
+   "any": {
+    "episodes": 0.546875,
+    "events_per_episode": 2.03125,
+    "depth_p50_mm": 0.2732372283935547,
+    "depth_p90_mm": 0.43419429659843445,
+    "step_share": 0.008047658862876254
+   }
+  },
+  {
+   "file": "logs/stay_in_touch/scripted/servo_V1R_check.npz",
+   "episodes": 64,
+   "steps": 19136,
+   "threshold_mm": 0.2,
+   "pad_thickness_mm": 4.0,
+   "mcp": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "pip": {
+    "episodes": 0.84375,
+    "events_per_episode": 2.859375,
+    "depth_p50_mm": 0.22347939014434814,
+    "depth_p90_mm": 0.34756770730018616,
+    "step_share": 0.011653428093645484
+   },
+   "palm": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "thumb": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "through_pad": {
+    "episodes": 0.0,
+    "events_per_episode": 0.0,
+    "depth_p50_mm": 0.0,
+    "depth_p90_mm": 0.0,
+    "step_share": 0.0
+   },
+   "off_pad": {
+    "episodes": 0.84375,
+    "events_per_episode": 2.859375,
+    "depth_p50_mm": 0.22347939014434814,
+    "depth_p90_mm": 0.34756770730018616,
+    "step_share": 0.011653428093645484
+   },
+   "any": {
+    "episodes": 0.84375,
+    "events_per_episode": 2.859375,
+    "depth_p50_mm": 0.22347939014434814,
+    "depth_p90_mm": 0.34756770730018616,
+    "step_share": 0.011653428093645484
+   }
+  }
+ ]
+}

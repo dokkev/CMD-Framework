@@ -1,0 +1,77 @@
+{
+ "fem|rev": {
+  "press_rigid_share": 0.1,
+  "trav_rigid_median": 0.25381383374394284,
+  "trav_rigid_max": 3.5172785769540513
+ },
+ "fem|cfl": {
+  "press_rigid_share": 0.13333333333333333,
+  "trav_rigid_median": 0.05030000000000001,
+  "trav_rigid_max": 0.2738356237309496
+ },
+ "fem|cfl_cont": {
+  "press_rigid_share": 0.0,
+  "trav_rigid_median": 0.0,
+  "trav_rigid_max": 0.0
+ },
+ "point|rev": {
+  "press_rigid_share": 0.14444444444444443,
+  "trav_rigid_median": 0.6968221885958661,
+  "trav_rigid_max": 1.93342178702556
+ },
+ "point|cfl": {
+  "press_rigid_share": 0.15555555555555556,
+  "trav_rigid_median": 0.04124219483228697,
+  "trav_rigid_max": 0.40798783730748456
+ },
+ "point|cfl_cont": {
+  "press_rigid_share": 0.0,
+  "trav_rigid_median": 0.0,
+  "trav_rigid_max": 0.0
+ },
+ "hydro|rev": {
+  "press_rigid_share": 0.26666666666666666,
+  "trav_rigid_median": 0.07930595222123649,
+  "trav_rigid_max": 1.136446121746419
+ },
+ "hydro|cfl": {
+  "press_rigid_share": 0.3333333333333333,
+  "trav_rigid_median": 0.04908887630290737,
+  "trav_rigid_max": 0.6282149125834167
+ },
+ "hydro|cfl_cont": {
+  "press_rigid_share": 0.26666666666666666,
+  "trav_rigid_median": 0.0,
+  "trav_rigid_max": 0.62555779331873
+ },
+ "mjwarp|rev": {
+  "press_rigid_share": 0.1,
+  "trav_rigid_median": 0.3542065426483896,
+  "trav_rigid_max": 3.952829790218719
+ },
+ "mjwarp|cfl": {
+  "press_rigid_share": 0.12222222222222222,
+  "trav_rigid_median": 0.0,
+  "trav_rigid_max": 0.5974000000000004
+ },
+ "mjwarp|cfl_cont": {
+  "press_rigid_share": 0.0,
+  "trav_rigid_median": 0.0,
+  "trav_rigid_max": 0.0
+ },
+ "newton_mesh|rev": {
+  "press_rigid_share": 0.1111111111111111,
+  "trav_rigid_median": 0.6914117693337019,
+  "trav_rigid_max": 3.981247127673649
+ },
+ "newton_mesh|cfl": {
+  "press_rigid_share": 0.13333333333333333,
+  "trav_rigid_median": 0.0,
+  "trav_rigid_max": 0.8554000000000004
+ },
+ "newton_mesh|cfl_cont": {
+  "press_rigid_share": 0.0,
+  "trav_rigid_median": 0.0,
+  "trav_rigid_max": 0.0
+ }
+}
