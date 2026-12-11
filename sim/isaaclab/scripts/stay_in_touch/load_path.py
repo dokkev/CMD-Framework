@@ -15,7 +15,7 @@ RUNS = os.environ.get("LOAD_PATH_RUNS", "").split(",") if os.environ.get("LOAD_P
 out = {}
 for run in RUNS:
     for H in os.environ.get("LOAD_PATH_HANDS", "V1B,V1RB,V1CB").split(","):
-        f = f"logs/stay_in_touch/setB_force/{run}_{H}"
+        f = f"logs/stay_in_touch/{os.environ.get('LOAD_PATH_DIR', 'setB_force')}/{run}_{H}"
         try: log = pickle.load(open(f + ".contacts.pkl", "rb")); al = np.load(f + ".npz", allow_pickle=True)["alive"].astype(bool)
         except Exception as e: print(run, H, "missing", str(e)[:60]); continue
         g2s, labels = log[0]["geom_to_shape"], log[0]["labels"]; nW = al.shape[1]

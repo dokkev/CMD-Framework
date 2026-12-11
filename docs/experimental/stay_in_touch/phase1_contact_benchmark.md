@@ -1467,3 +1467,18 @@ more often (the 15 mm cylinder leans on it in 39% of the loaded steps, against 0
 an artefact of the description's longer pad: the housing stands proud of the pad's face at the pad's proximal end
 (1.5 mm in the simulated hand, about 0.4 mm in the CAD), and an object that gets there is carried by it. The proximal
 end of the pad chain is a second place where the interface ends, on every hand.
+
+**Set B under other contact parameters** (§26 again on the corrected hands: pad friction 0.8 and 1.8, contact time
+constant 0.006 s (stiff) and 0.024 s (soft); grasp cycle with the 20 mm cylinder and with the 10 mm bar over the
+joint; 64 episodes). Share of the normal impulse on rigid parts / loaded steps shared between a pad and a rigid
+part, over the four parameter sets; data `report/SiT/data/setB_load_path_contact_parameters.json`:
+
+| run | pad-void-pad | pad-joint-pad | continuous pad |
+|---|---|---|---|
+| cylinder Ø20 | 3.5 to 31.7% / 10 to 51% | 0.2 to 2.9% / 3 to 55% | 0.0% / 0.0 to 0.3% |
+| bar 10 mm over the joint | 2.1 to 4.7% / 5 to 9% | 4.5 to 8.0% / 24 to 68% | 0.0% / 0.0 to 0.8% |
+
+On the continuous pad the load path does not move with the contact parameters. On the other two it does, by a
+factor of up to nine for the void (the contact stiffness sets how far the cylinder sinks into it) and from 3 to 55%
+of the loaded time for the housing of the pad-joint-pad finger (the friction and the stiffness set whether the
+cylinder stays against it).
