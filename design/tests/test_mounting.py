@@ -19,6 +19,8 @@ import oracles
 
 CONFIG = Path(__file__).resolve().parents[1] / "scripts" / "optimize" / "prototype" / "config.yaml"
 RULES = (  # the hardware these tests were written for (pivots 6/10/6/6 mm, 5 mm pads)
+    "goal.pads.proximal.mount_offset_mm=[0, 10]", "goal.pads.distal.mount_offset_mm=[0, 10]",
+    "goal.collision.check.pads_and_pins=true",  # before 2026-12-10: depth searched, pads kept off the pins
     "goal.pads.extend_past_pivots=false", 
     "goal.link.oa_ratio=[null, null]", "goal.link.bc_ratio=[null, null]", 
     "goal.collision.param.pivot_diameter_mm.a=6", "goal.collision.param.pivot_diameter_mm.a_prime=10", "goal.collision.param.pivot_diameter_mm.b=6", "goal.collision.param.pivot_diameter_mm.b_prime=6", "goal.pads.proximal.height_mm=5", "goal.pads.distal.height_mm=5", "goal.link.finger_length_mm=[90, 110]", "goal.alignment.contact_faces=false", "goal.pads.proximal.length_mm=[20, null]",
@@ -280,8 +282,9 @@ def test_the_linkage_mounting_is_the_one_its_checks_give_pad_by_pad():
 
     root = Path(__file__).resolve().parents[1]
     rng = np.random.default_rng(4)
-    for path in ("scripts/study/cfl.yaml", "scripts/optimize/prototype/config.yaml"):
-        values = read_config_file(root / path, ())
+    searched = ("goal.pads.proximal.mount_offset_mm=[0, 10]", "goal.pads.distal.mount_offset_mm=[0, 10]")
+    for path, overrides in (("scripts/study/cfl.yaml", ()), ("scripts/optimize/prototype/config.yaml", searched)):
+        values = read_config_file(root / path, overrides)  # (the prototype's depths searched, as before 2026-12-10)
         values.pop("mechanism", None)
         values.pop("output", None)
         config = LINKAGE.config_from_mapping(LINKAGE.split_settings(values)[0])

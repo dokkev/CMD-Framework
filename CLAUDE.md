@@ -33,6 +33,7 @@ All in `design/tests/test_code_rules.py` unless another file is named.
 | An unknown config entry is an error in every table | `test_an_unknown_entry_in_any_table_is_an_error`; a missing one: `test_linkage_study.py::test_a_misspelt_or_missing_entry_is_an_error` |
 | A held value is a range `[a, a]`; no new entry reads both a number and a list | `test_a_number_and_a_range_are_not_two_spellings_of_one_entry` (its `SHAPE_SWITCHES` are the entries that still do) |
 | The evaluation quantities themselves (cylinder rule, `L_f(q)`, `Q_eval`, reach, gamma, MA, resampling between samples) | `tests/test_evaluation.py` |
+| Research and prototype pads are flush on their link lines (depth held 0), no pad-pin pair checked (`pads_and_pins: false`: cut away in hardware) | `test_linkage_study.py::test_research_and_prototype_pads_sit_flush_and_are_cut_around_the_pins` |
 | Runs of different configs or of an older formulation are not merged | `core/optimization/seeds.py` refuses them (`Run.current`); configs: `test_mechanism_plugin.py::test_complementary_runs_merge_into_one_verified_front` |
 
 ## Judgment calls

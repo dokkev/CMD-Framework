@@ -58,11 +58,12 @@ RELATIVE_BOUNDS = ("ap_from_a_x_mm", "ap_from_a_z_mm", "bp_from_b_x_mm", "bp_fro
 COLLISION_CHECKS = ("a_pin_and_pip_servo", "a_pin_and_a_prime_pin", "b_prime_pin_and_pip_servo",
                     "proximal_pad_and_distal_pad", "pip_servo_and_proximal_pad", "mcp_servo_and_proximal_pad",
                     "a_pin_and_b_pin", "a_pin_and_mcp_servo", "a_b_prime_bar_and_pip_servo",
-                    "b_pin_and_pip_servo")
+                    "b_pin_and_pip_servo", "pads_and_pins")
 COLLISION_DEFAULTS = {"a_pin_and_pip_servo": True, "a_pin_and_a_prime_pin": False, "b_prime_pin_and_pip_servo": True,
                       "proximal_pad_and_distal_pad": True, "pip_servo_and_proximal_pad": True,
                       "mcp_servo_and_proximal_pad": True, "a_pin_and_b_pin": True, "a_pin_and_mcp_servo": False,
-                      "a_b_prime_bar_and_pip_servo": False, "b_pin_and_pip_servo": True}
+                      "a_b_prime_bar_and_pip_servo": False, "b_pin_and_pip_servo": True,
+                      "pads_and_pins": True}
 """The pairs checked by default (problem formulation A.4). Off: ``A``'s
 housing against the keep-out around the servo shaft at ``A'`` (within the
 servo's front, so ``a_pin_and_pip_servo`` already covers it). On since
@@ -73,7 +74,10 @@ the study since 2026-11-20. The bar ``A-B'`` against the PIP servo body: off
 by default (other layers), on when they share one (2026-12-06; the bar's
 width and bow are ``goal.loss``'s crossing bars'). ``B``'s housing against
 the PIP servo body: on by default (the pin rule, as every track ran), off
-where the linkage may pass the servo (2026-12-07)."""
+where the linkage may pass the servo (2026-12-07). Each pad against every
+pin housing, its own body's and the other's: on by default, off where a pad
+is cut away around the housings it overlaps in hardware (research and
+prototype, 2026-12-10: the pads flush on their link lines)."""
 DEPRECATED_CHECKS = ("a_pin_and_proximal_pad", "b_pin_and_distal_pad", "distal_carrier_and_pip_servo")
 """Checks removed 2026-11-03, ignored in a goal: the contact interface spaces
 start at a set line (no drop to choose; their link's since 2026-11-04, each

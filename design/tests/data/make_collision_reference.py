@@ -27,11 +27,14 @@ from core.optimization.mechanism import mechanism, read_config_file  # noqa: E40
 from core.optimization.optimizer import OptimizerSettings  # noqa: E402
 from core.optimization.study import MechanismProblem, run_study  # noqa: E402
 
-P6 = tuple(f"goal.collision.param.pivot_diameter_mm.{k}=6" for k in ("a", "a_prime", "b", "b_prime"))
+FLUSH_BEFORE = ("goal.pads.proximal.mount_offset_mm=[0, 10]", "goal.pads.distal.mount_offset_mm=[0, 10]",
+                "goal.collision.check.pads_and_pins=true")
+"""The prototype's pads as when the reference was written (before 2026-12-10: depth searched, kept off the pins)."""
+P6 = (*tuple(f"goal.collision.param.pivot_diameter_mm.{k}=6" for k in ("a", "a_prime", "b", "b_prime")), *FLUSH_BEFORE)
 CONFIGS = {
     # name: (mechanism, config file, overrides)
     "prototype_p6": ("linkage", "scripts/optimize/prototype/config.yaml", P6),
-    "prototype": ("linkage", "scripts/optimize/prototype/config.yaml", ()),
+    "prototype": ("linkage", "scripts/optimize/prototype/config.yaml", FLUSH_BEFORE),
     "study_cfl": ("linkage", "scripts/study/cfl.yaml", ()),
     "study_cfl_ideal": ("linkage_idealized", "scripts/study/cfl_ideal.yaml", ()),
     # (research as it was when the reference was written: A's and B's housings off the PIP servo, e in [0, 12],
@@ -39,7 +42,9 @@ CONFIGS = {
     "research_cfl": ("linkage", "scripts/research/cfl.yaml", ("goal.collision.check.a_pin_and_pip_servo=true",
                                                               "goal.collision.check.b_pin_and_pip_servo=true",
                                                               "goal.pads.extension_mm=[0, 12]",
-                                                              "goal.loss.linkage_bar_sagitta_max_mm=5")),
+                                                              "goal.loss.linkage_bar_sagitta_max_mm=5",
+                                                              "goal.pads.mount_policy=shallowest_supported",
+                                                              *FLUSH_BEFORE)),
     "study_2r_dd": ("revolute", "scripts/study/2r_dd.yaml", ()),
     "study_2r_remote": ("revolute_parallel", "scripts/study/2r_remote.yaml", ()),
     "study_rcj": ("rcj", "scripts/study/rcj.yaml", ()),
