@@ -1,5 +1,8 @@
+"""SiT Study 2, S2-19: sliding support loss against speed, contact count and object (see roll_slide.py).
+
+    uv run python study2/slide_speed.py out.json"""
 import sys, json
-sys.path.insert(0, "study2")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import roll_slide as rs
 from scenes.coupon import ObjectSpec
 CYL = rs.CYL; CUBE = ObjectSpec("box", (0.005,)*3, mass=0.030)
@@ -15,4 +18,4 @@ for pad in ("flat", "C", "W", "bump"):
             r = rs.run(pad, "slide", mc, F); row.append(r["support_lost"]["fraction"]); act = r["active_contacts"]["mean"]
             out[f"{pad}|{oname}|mccd{int(mc)}|F{F:g}|v{v*1e3:g}"] = r
         print(f"{pad:5s} {oname:4s} {int(mc)}    {F:g}  | " + "  ".join(f"{x:.2f}" for x in row) + f"   ({act:.1f})", flush=True)
-json.dump(out, open("/tmp/claude-1000/s/213004725724/scratchpad/rs_speed.json", "w"))
+json.dump(out, open(sys.argv[1], "w"), indent=1)

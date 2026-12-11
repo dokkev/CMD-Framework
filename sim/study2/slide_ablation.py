@@ -1,5 +1,8 @@
+"""SiT Study 2, S2-19: one-variable ablation of the sliding hop on the flat box (printed only).
+
+    uv run python study2/slide_ablation.py"""
 import dataclasses, sys
-sys.path.insert(0, "study2")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import roll_slide as rs
 from scenes.coupon import ObjectSpec
 base = rs.TRAINING
