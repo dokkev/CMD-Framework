@@ -48,11 +48,13 @@ $$
 
 At constant impedance, depth is proportional to load and approximately proportional to tau squared. Pad and rigid collider can exhibit similar relaxation under identical settings, even though only the former is meant to deform physically.
 
+Because hat A approximates the inverse effective mass of the constraint, the same force produces a deeper equilibrium contact for a lighter object (delta ∝ F/m for an object much lighter than the hand). A physical pad's compression depends on the contact force and the pad, not on the mass of the object pressing it. This is a direct, testable nonphysical property of the representation: a stiffness calibrated with one object mass does not transfer to another. For this reason the isolated scenes apply loads as external forces to a fixed 30 g object rather than through object mass, and calibration and validation should use the object masses of the intended task. The mass dependence follows from the formula and from the phase1 lever list (A_hat as "the object's mass through A_hat"); a dedicated mass sweep has not been run.
+
 Existing direct CPU/MJWarp probes match the single-contact prediction to approximately 0.001 mm in the reported test conditions. The prior walk audit's depth/prediction median was 1.00; 82% of contacts deeper than 1 mm lay within 0.5–2 times the predicted depth. This is evidence for relaxation, not proof every deep contact has that cause.
 
 Newton 1.9 external-contact benchmark E3 independently found the 20 N tilted-cylinder depth 4.54 mm and backing overlap 0.54 mm unchanged over timestep 0.5×–2× and iteration limits 10–50. Increasing thickness to 6 mm removed backing overlap while leaving depth 4.90 mm. This is geometric tolerance, not improved fidelity.
 
-**Implication for Study 1:** avoid loading rigid structures through a deliberately soft contact model where possible. **Implication for Study 2:** calibration and local geometry must make the remaining pad contacts physically meaningful over the operating loads.
+**Implication for Study 1:** avoid loading rigid structures through a deliberately soft contact model where possible. Because pad and rigid colliders share the same normal response, Study 1's rigid impulse fraction measures exposure (which structure the object touches), not a material-dependent load share. **Implication for Study 2:** calibration and local geometry must make the remaining pad contacts physically meaningful over the operating loads.
 
 ## 4. Insight 2 — Less static penetration does not guarantee stability
 
@@ -96,8 +98,8 @@ Newton 1.9 external collision experiments (Track A5) have a different observed p
 For the same exterior flat surface, Newton 1.9 point-contact C2/C2b tests changed only collider decomposition on a fixed body.
 
 - Block at 20 N: indentation 1.23 mm with one collider, 0.65 mm with eight.
-- Sphere at 20 N: 4.54 mm versus 1.93 mm (one versus eight). Deep/backing contacts and lateral drift complicate the comparison.
-- Block traverse at 5 N: height variation 0.02 mm versus 1.85 mm (one versus four), drive force standard deviation 0 versus 2.08 N.
+- Sphere at 20 N: 4.54 mm versus 1.93 mm (one versus eight). With one collider the sphere passes the 4 mm pad and one of its two contacts is on the backing, so this pair mixes decomposition with backing contact; the block is the cleaner example.
+- Block traverse at 5 N: height variation 0.02 mm versus 1.85 mm (one versus four), drive force standard deviation 0 versus 2.08 N. With four colliders the block tipped (up to 89°), so the 1.85 mm includes tipping rather than height change over a seam alone; the seam made the block catch and tip.
 - Cylinder rolling at 5 N: peak drive force 0.03 N versus 0.94 N (one versus eight).
 
 These are not changes in the physical external envelope. Extra constraints and internal convex corners can change stiffness, normals and motion. Parallel springs are an intuition, not an exact coupled constraint law. Hydroelastic was relatively insensitive in static decomposition tests but failed in some dynamic cases; it is a comparison model rather than a truth reference.
@@ -129,7 +131,7 @@ Study 1 is formal and its core simulated load-path evidence is consolidated. Stu
 ## 9. Closure tests (not yet established)
 
 - Reproduce a compact matrix of sphere/cylinder/block × flat/dome/crown using the actual native training collision provider and Newton external provider. Record collision flags, geom IDs, contact position/normal/depth, active rows, force, object pose and buffer state.
-- Check the equilibrium formula under distinct pad/rigid parameters, load and effective mass; separate generation failures from conditional calibration residuals.
+- Check the equilibrium formula under distinct pad/rigid parameters, load and effective mass (a mass sweep at fixed external force: the predicted delta ∝ F/m); separate generation failures from conditional calibration residuals.
 - Validate multi-contact interpretation by changing normals, locations and count separately; compare resultant wrench and solver coupling, not just contact count.
 - Map transient stability under step load, approach, orientation changes, moving seams and opposing contact. Include timestep/iteration sensitivity, lost contacts and non-finite episodes, not only successful trajectories.
 - Use measured pad response (coupon or validated FEM) to distinguish physical compliance and damping from numerical artifacts. Keep high-fidelity models as diagnostic references and report computation at the tested configurations.

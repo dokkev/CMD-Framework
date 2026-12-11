@@ -20,7 +20,7 @@ CFL 두 면의 비교는 동일 기구에서 contact interface를 바꾸는 비�
 
 ## 평가 항목
 
-- Rigid normal impulse fraction: 물체가 받은 전체 수직 접촉 충격량 중 rigid 구조가 준 비율. PIP와 MCP를 분리한다.
+- Rigid normal impulse fraction: 물체가 받은 전체 수직 접촉 충격량 중 rigid 구조가 준 비율. PIP와 MCP를 분리한다. 학습 접촉 모델에서 pad와 rigid의 normal 응답이 같으므로([Study 0 §2.1](../study0/study0.md)) 이 비율과 mixed support는 노출(어느 구조에 닿는가)을 재며, 재질 차이에 따른 하중 분담이 아니다.
 - Mixed support: 하중이 0.05 N을 넘는 step 중 pad와 rigid가 각각 5% 넘게 부담한 step의 비율.
 - Independent overlap: hand collision surface samples와 물체의 해석적 SDF를 이용해 측정한 rigid overlap; episode별 최대값과 임계 초과 비율을 보고한다.
 - Pad backing reached: deepest point에서 overlap이 국소 pad 두께에 도달하는지. Dome 비교의 4 mm threshold는 별도로 명시한다.

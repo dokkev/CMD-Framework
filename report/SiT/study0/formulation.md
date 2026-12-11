@@ -54,7 +54,7 @@ $$
 \delta=\frac{1-d}{d^2}d_w^2\tau^2\zeta^2\hat A F .
 $$
 
-If d depends on delta, this is an implicit relation. Beyond the solimp transition width, it reduces to a linear force-depth relation. Effective stiffness is not simply the authored material modulus; it also depends on the constraint parameterization and approximate inverse mass.
+Since hat A approximates an inverse effective mass, delta grows as the pressing object gets lighter at the same force; a physical pad's compression does not depend on the object's mass. If d depends on delta, this is an implicit relation. Beyond the solimp transition width, it reduces to a linear force-depth relation. Effective stiffness is not simply the authored material modulus; it also depends on the constraint parameterization and approximate inverse mass.
 
 This is a static single-row result, not a general dynamic or multi-contact force law. When parameters are supplied via Newton's material ke/kd conversion, verify the resulting MuJoCo parameters before applying it.
 

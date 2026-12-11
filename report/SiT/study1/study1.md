@@ -7,7 +7,9 @@
 물체가 손가락의 rigid joint structure에 닿는 것을 줄이는 contact interface를 설계할 수 있는가? 그리고 계산 비용과 기구적 실현 가능성은 어떠한가?
 
 - **R1.** Continuous PIP coverage는 시험한 scripted motions에서 PIP rigid load를 제거하거나 크게 줄였다. 효과는 공통 하중 구간에서의 비교와 controlled-load 단면에서도 관찰된다. MCP는 별개의 노출 문제이다.
-- **R2.** Rigid overlap과 backing 도달도 여러 scripted 조건에서 감소했다. 그러나 through-pad penetration과 learned-policy failure는 남는다. Load path의 개선이 contact fidelity나 numerical stability 전체의 개선을 뜻하지 않는다.
+- **R2.** Rigid overlap과 backing 도달은 pad-void-pad 대비 대부분의 scripted 조건에서 감소했다. pad-joint-pad 대비로는 조건에 따라 다르다(§4). Through-pad penetration과 learned-policy failure는 남는다. Load path의 개선이 contact fidelity나 numerical stability 전체의 개선을 뜻하지 않는다.
+
+**What the load-path metrics measure.** 학습 접촉 모델은 pad, 물체, 그 밖의 hand collider에 같은 normal ke/kd와 solimp를 주고 마찰만 다르게 둔다([Study 0 §2.1, §3](../study0/study0.md)). PIP bridge도 pad와 같은 contact class로 모델링되어 있으며, 실제 bridge(TPU, 벽 0.8 mm)의 강성은 반영되지 않는다. 따라서 이 study의 rigid impulse fraction과 mixed support는 물체가 **어느 구조에 닿는가**(노출)를 재며, rigid 구조가 기계적으로 더 단단하게 반응한 결과가 아니다.
 - **R3.** Continuous pad와 pad-void-pad는 scripted full-hand point-contact benchmark에서 비슷한 계산 비용을 보였다.
 - **R4.** 동일 bridge의 무하중 elastica 비교에서 CFL은 fixed-axis z=0 기준보다 낮은 parasitic torque와 outward bulging을 보였다. Peak strain은 비슷하다. 실제 하중 지지 및 최적화한 2R-remote 대안은 검증이 남아 있다.
 
@@ -66,7 +68,7 @@ Rigid impulse fraction (%); mixed support (%)는 괄호 안이다.
 
 Newton 1.9 단면에서 20 N으로 R10 sphere를 관절 위에 누르면 point-contact rigid overlap은 void/joint/continuous 각각 4.90 / 4.90 / 0.54 mm이다. Rigid object/rigid structure hydroelastic stiffness 1e11 Pa/m에서는 0.11 / 0.11 / 0.00 mm이다. Continuous pad도 point contact에서 backing intrusion이 가능하다. Hydroelastic은 별도 model comparison이며 ground truth가 아니다; 물체를 잃은 조건도 있다.
 
-B set의 cylinder Ø20 grasp cycle에서 time constant 6/12/24 ms를 사용한 void의 rigid impulse는 3.5/18.8/31.7%, joint는 0.2/0.3/0.3%, continuous는 보고된 정밀도에서 0.0%이다. 마찰 0.8 및 1.8, bar 10 mm에서도 continuous의 rigid fraction은 0.0%였다. 이는 시험한 설정에서의 하중 경로 결과이며 solver stability 전체의 검증은 아니다.
+B set의 cylinder Ø20 grasp cycle에서 time constant 6/12/24 ms를 사용한 void의 rigid impulse는 3.5/18.8/31.7%, joint는 0.2/0.3/0.3%, continuous는 보고된 정밀도에서 0.0%이다(mixed support는 0.1–0.3%로 0이 아니다). 마찰 0.8 및 1.8, bar 10 mm에서도 continuous의 rigid fraction은 0.0%였다. 이는 시험한 설정에서의 하중 경로 결과이며 solver stability 전체의 검증은 아니다.
 
 ## 4. Independent penetration audit
 
@@ -79,8 +81,17 @@ B set의 episode 중 rigid overlap >0.5 mm 비율:
 | Joint-top bar 20 mm | 0% | 45% | 0% |
 | Squeeze, cylinder Ø20 | 86% | 2% | 0% |
 | Pinch, cylinder Ø20 | 67% | 0% | 0% |
+| Fingertip up 10°, cylinder Ø20 (MCP) | 23% | 9% | 17% |
 
-Cylinder Ø20 squeeze의 backing reached episode는 91/0/0%이다. Joint-top bar 10 mm에서는 86/0/2%로 continuous가 모든 경우 최선은 아니다. 양방향 dome set의 pinch/squeeze 5개 조건에서는 continuous의 rigid >0.5 mm episode가 모두 0%였으나, bar 20 mm squeeze에서 pad >4 mm episode가 2% 남았다.
+마지막 행의 rigid overlap은 §3.1과 같이 MCP에서 생긴다. 표에 없는 조건을 포함한 전체 표는 [findings §2](../experimental/findings.md)에 있다.
+
+Cylinder Ø20 squeeze의 backing reached episode는 91/0/0%이다. 아래 조건에서는 continuous pad가 pad-joint-pad보다 backing에 더 자주 도달하거나 더 깊이 들어가고, squeeze bar 20 mm에서는 세 면 모두 pad 국소 두께를 넘는다.
+
+| Condition | Measure | pad-void-pad | pad-joint-pad | continuous pad |
+|---|---|---:|---:|---:|
+| Joint-top bar 10 mm | Backing reached | 86% | 0% | 2% |
+| Fingertip down 10°, cylinder Ø30 | Backing reached / pad max | 6% / 5.38 mm | 0% / 1.96 mm | 5% / 4.76 mm |
+| Squeeze, bar 20 mm | Pad overlap ÷ local thickness, max | 1.91 | 1.26 | 1.17 | 양방향 dome set의 pinch/squeeze 5개 조건에서는 continuous의 rigid >0.5 mm episode가 모두 0%였으나, bar 20 mm squeeze에서 pad >4 mm episode가 2% 남았다.
 
 **Boundary of Study 1:** 독립 학습된 dome continuous-pad walk policy에서 through-pad steps가 약 55%까지 지속된 결과는 [Track F](../experimental/learning.md)에 있다. Scripted coverage의 이점은 이를 해결하지 못한다. 이는 이후 contact representation 및 learning-driven validation 연구의 출발점이지 Study 1의 성공적인 RL 검증 결과가 아니다.
 
@@ -94,7 +105,9 @@ Scripted finger-walk B set, RTX 4070 Ti SUPER 16 GB, 4,096 environments:
 | pad-joint-pad | 117.6 | 34,841 | 44.6 | 11,872 |
 | continuous pad | 183.5 | 22,326 | 58.9 | 12,196 |
 
-Continuous coverage는 이 benchmark에서 동일 CFL의 discrete pad 대비 비용을 늘리지 않았다. 2R-DD는 더 빠르며, 접촉 수도 적다. Full-hand PPO 학습 처리량이나 모든 policy의 비용을 측정한 것은 아니다. [Track E2](../experimental/numerical_benchmark.md#e2-손-환경의-계산-비용-2026-12-11).
+측정 조건: B set에는 학습 태스크가 등록되어 있지 않아 평가 태스크(`CoDe-Finger-Walk-{V1B,V1RB,V1CB}-Eval`, 물리 설정은 같음: sim dt 1/120 s, decimation 4)를 사용했다. 100 control step warm-up 후 동기화한 300 step을 측정했다. 측정 중 다른 세션의 CPU 최적화 작업 4개가 nice 19로 실행 중이었다.
+
+Continuous coverage는 이 benchmark에서 동일 CFL의 discrete pad 대비 비용을 늘리지 않았다. 2R-DD는 더 빠르며, 접촉 수도 적다. Scripted motion의 접촉 수는 학습 정책과 다를 수 있다. Full-hand PPO 학습 처리량이나 모든 policy의 비용을 측정한 것은 아니다. [Track E2](../experimental/numerical_benchmark.md#e2-손-환경의-계산-비용-2026-12-11).
 
 ## 6. Mechanical realization
 
@@ -116,7 +129,7 @@ Peak strain은 비슷하다. Axis를 pad 면 쪽으로 내리면 revolute의 bri
 
 **Study 1 design principle: control where contact occurs before optimizing how contact is represented.**
 
-Continuous PIP coverage는 물체가 노출된 rigid joint structure에 닿는 경로를 줄이며, 시험한 point-contact hand에서 계산 비용을 크게 높이지 않았다. CFL은 동일 cover 비교에서 일부 기구적 장점을 보인다. 이 결과를 근거로 coverage를 다음 설계의 기준으로 유지하되, continuous surface 자체가 physical fidelity 또는 numerical stability를 보장하지는 않는다.
+Continuous PIP coverage는 물체가 노출된 rigid joint structure에 닿는 경로를 줄이며(시뮬레이터에서 pad와 rigid의 접촉 강성이 같으므로 이는 노출의 감소이다), 시험한 point-contact hand에서 계산 비용을 크게 높이지 않았다. CFL은 동일 cover 비교에서 일부 기구적 장점을 보인다. 이 결과를 근거로 coverage를 다음 설계의 기준으로 유지하되, continuous surface 자체가 physical fidelity 또는 numerical stability를 보장하지는 않는다.
 
 남은 검증은 exploratory sweep이 아니라 Study 1의 제한된 closure 항목으로 관리한다.
 
