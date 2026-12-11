@@ -283,6 +283,7 @@ def main() -> int:
                 from isaaclab_newton.physics import NewtonManager
                 sd_ = NewtonManager._solver.mjw_data
                 if t == 0:
+                    print("solver geom/shape attrs:", [f for f in dir(NewtonManager._solver) if "geom" in f or "shape" in f])
                     print("mjw_data contact fields:", [f for f in dir(sd_.contact) if not f.startswith("_")])
                     print("mjw_data efc fields:", [f for f in dir(sd_.efc) if not f.startswith("_")])
                     print("nacon", sd_.nacon.numpy(), "naconmax", getattr(sd_, "naconmax", None),
@@ -296,6 +297,9 @@ def main() -> int:
                 adr = rec["efc"][:, 0] if rec["efc"].ndim == 2 else rec["efc"]
                 rec["fn"] = np.array([ef[w, a] if ef.ndim == 2 else ef[a] for w, a in zip(rec["world"], adr)]
                                      if nac else [], np.float32)
+                if t == 0:  # which hand shape each solver geom is (per world), and the shapes' labels
+                    rec["geom_to_shape"] = NewtonManager._solver.mjc_geom_to_newton_shape.numpy().copy()
+                    rec["labels"] = [str(s_) for s_ in labels]
                 contacts_log.append(rec)
             if not args.online:
                 ended = dones.bool().cpu().numpy() & alive

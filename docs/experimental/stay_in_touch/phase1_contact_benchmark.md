@@ -1414,3 +1414,39 @@ caveats (i) and (ii) above for a rigid stiffness of 1e11: all 18 runs are stable
 - **What stays is where the load goes**: on the void and the rigid joint the object is carried by a rigid part, on
   the continuous surface by a pad (0.03 to 0.82 mm of pad deformation). A depth criterion measures the contact
   model; the load path measures the morphology.
+
+## 35. The load path from the solver's own contact forces (set B) (2026-12-10)
+
+Until here the load path was read from overlaps. `audit_walk.py --contacts` records MJWarp's contacts with their
+normal forces and now the map from solver geoms to hand shapes; `load_path.py` sums the normal force on the object
+by what it comes from: pads, or rigid parts (MCP region, PIP region, palm, thumb). Set B, the twelve runs of §33
+again, 64 episodes. Cells: share of the normal impulse on the object carried by rigid parts / share of the loaded
+steps in which a pad and a rigid part each carry more than 5% of the load. Data
+`report/SiT/data/setB_load_path.json`.
+
+| run | V1B (void) | V1RB (rigid joint) | V1CB (continuous) |
+|---|---|---|---|
+| grasp cycle, cylinder R 15 mm | 0.0% / 0% | 0.1% / 1% | 0.0% / 0% |
+| grasp cycle, cylinder R 10 mm | 18.8% / 32% | 0.3% / 33% | 0.0% / 0% |
+| bar 10 mm over the joint | 2.5% / 5% | 5.6% / 52% | 0.0% / 0% |
+| bar 10 mm on its edge, over the joint | 1.8% / 5% | 6.3% / 55% | 0.0% / 0% |
+| bar 20 mm over the joint | 0.0% / 0% | 11.5% / 85% | 0.0% / 0% |
+| squeeze, bar 10 mm | 0.7% / 4% | 3.6% / 28% | 0.0% / 0% |
+| squeeze, bar 20 mm | 0.0% / 0% | 1.5% / 38% | 0.0% / 0% |
+| squeeze, cylinder R 10 mm | 4.8% / 36% | 0.0% / 18% | 0.0% / 0% |
+| pinch, cylinder R 15 mm | 0.0% / 0% | 0.0% / 1% | 0.0% / 0% |
+| pinch, cylinder R 10 mm | 7.3% / 35% | 0.0% / 18% | 0.0% / 0% |
+| tips down, cylinder R 15 mm | 0.0% / 0% | 1.8% / 44% | 0.0% / 0% |
+| tips up, cylinder R 10 mm | 59.4% / 73% | 59.4% / 73% | 59.3% / 73% |
+
+- **V1CB: no load leaves the pads.** 0.0% of the impulse on rigid parts and at most 0.4% of the loaded steps shared,
+  in the eleven runs that do not send the cylinder to the MCP.
+- **V1RB: the object leans on the PIP servo housing for 18 to 85% of the loaded time** in nine of those runs, and
+  the housing carries 0 to 11.5% of the impulse. The share is small because the simulator gives a pad and a housing
+  the same contact stiffness, so the pads keep most of the load after the object has met the housing; a rigid
+  housing next to a compliant pad would take it (§34). The simulated split is itself the error.
+- **V1B: up to 18.8% of the impulse on the rigid shapes in the void** (10 mm cylinder), shared in up to 36% of the
+  loaded steps; none with the 20 mm bar and the 15 mm cylinder, which bridge the void.
+- **Tips up is the MCP servo housing on every hand** (59% of the impulse, 73% of the loaded steps): the proximal
+  pad's start in the simulated hand, not the joint surface (§33).
+- The force count and the overlap count of §33 agree on the order of the three surfaces in every run.
