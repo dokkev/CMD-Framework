@@ -45,6 +45,7 @@ def main() -> int:
     alive = z["alive"]
     radius, length = float(z["radius"]), float(z["length"])
     bar = bool(z["bar"]) if "bar" in z.files else False
+    capsule = bool(z["capsule"]) if "capsule" in z.files else False
     T, n = obj.shape[0], obj.shape[1]
     K = len(labels)
     depth = np.zeros((T, n, K), np.float32)
@@ -72,6 +73,9 @@ def main() -> int:
                 if bar:  # a square bar: side 2 radius, length along y
                     d = np.abs(Q) - np.array([radius, length / 2, radius])
                     sd = np.linalg.norm(np.maximum(d, 0), axis=-1) + np.minimum(d.max(-1), 0)
+                elif capsule:  # hemispherical ends: ``length`` is the cylindrical part
+                    ax = np.clip(Q[..., 1], -length / 2, length / 2)
+                    sd = np.sqrt(Q[..., 0] ** 2 + (Q[..., 1] - ax) ** 2 + Q[..., 2] ** 2) - radius
                 elif length > 0:
                     dr = np.linalg.norm(Q[..., [0, 2]], axis=-1) - radius
                     dz = np.abs(Q[..., 1]) - length / 2

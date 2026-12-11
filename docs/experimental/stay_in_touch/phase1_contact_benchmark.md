@@ -1209,6 +1209,13 @@ bridge pads' friction at 0.5 (`CODE_CONTACT_BRIDGE_MU`, hypothesis 2 of §28):
 
 ## 31. The learned policies recounted by depth: every hand is deep in impossible states on the walk (2026-12-10)
 
+> **Set aside (user, 2026-12-10).** The learned-policy results (this section and §23) are left out of the evidence
+> for now: it is not established that the RL works well, and the policy's influence is larger than the surface's.
+> The scripted tests are the basis. Correction to the explanation below: the walk's deep pad overlaps are not a
+> static load through a pad. A full-torque pinch on the proximal pad (§32) leaves V1C and V1E at 2.0 to 2.5 mm; in
+> the walk they come with the cylinder tilted (median 12 to 24 deg against 1 to 11 deg otherwise) and on the outer
+> fingers' pads (index and ring 61 to 71%, middle 6 to 9%): the cylinder's end digging into a pad. Not pursued.
+
 §23's audits (seed 20, 64 episodes) recounted with §28's depths and §30's support classes; data
 `report/SiT/data/rl_walk_ball_depth_recount.json`. Share of episodes by deepest overlap, and share of steps:
 
@@ -1237,3 +1244,54 @@ bridge pads' friction at 0.5 (`CODE_CONTACT_BRIDGE_MU`, hypothesis 2 of §28):
 So two kinds of impossible state have to be kept apart. (A) Geometric access: the object reaches a rigid part that
 is exposed. Continuity removes it (§28 to §30). (B) Load through a pad: the object is closed between two surfaces
 and pushed through a pad into what is behind it. Continuity does not touch it, and learned policies find it.
+
+## 32. Full-torque pinch on the proximal pad; pad face shapes (2026-12-10)
+
+**Pinch** (`press_n=1000 close_max_s=3 hold_s=1 sync=1`, the cylinder started on the proximal pad: the distal pads
+close on it with all the servos have, distal touch 25 to 49 N). 64 episodes; data
+`report/SiT/data/grasp_pinch_depth.json`:
+
+| cylinder | hand | rigid > 0.5 mm | deepest rigid | through a pad | deepest pad overlap |
+|---|---|---|---|---|---|
+| R 15 mm | V1 | 0% | 0.07 mm | 3% | 4.81 mm |
+| | V1C | 0% | 0.00 mm | 0% | 2.49 mm |
+| | V1E | 0% | 0.00 mm | 0% | 2.22 mm |
+| | V1R | 52% | 0.79 mm | 0% | 2.99 mm |
+| R 10 mm | V1 | 80% | 2.01 mm | 6% | 6.16 mm |
+| | V1C | 0% | 0.00 mm | 0% | 2.15 mm |
+| | V1E | 0% | 0.00 mm | 0% | 2.04 mm |
+| | V1R | 100% | 0.92 mm | 0% | 3.47 mm |
+
+A static load at the servos' limit does not pass a 4 mm pad on the continuous hands (2.0 to 2.5 mm).
+
+**The two-way dome was the wrong pad** (user, 2026-12-10): a pad curves across the finger's width only; its height
+along the finger is constant. Everything in §23 to §31 and the pinch above used the walk task's inherited
+`PadProfile("dome1x1")` (1 mm crown along the length and across the width), which lowers the pad ends by 1 mm and
+makes the bridge over the PIP a shallow trough. Figure: `report/SiT/figures/pad_shapes.png` (the six faces as
+simulated).
+
+**Pad face shapes on V1E's geometry**, the bridge flush with the pads for each (`make_v1_hand.py`; hand keys
+`V1EF` flat, `V1EA1` / `V1EA3` arched 1 / 3 mm across the width only, `V1W` sine crests; `V1E` is the two-way 1 mm
+dome). Same pinch and squeeze as above and §30; 64 episodes; data `report/SiT/data/pad_shape_depth.json`. No run
+has a rigid overlap. Deepest pad overlap [mm] (share of episodes through a pad), and in brackets the median number
+of pad pieces touched during the hold:
+
+| run | V1E two-way dome | V1EF flat | V1EA1 arch 1 | V1EA3 arch 3 | V1W sine crests |
+|---|---|---|---|---|---|
+| pinch, cylinder R 15 mm | 2.22 (0%) [6] | 1.81 (0%) [6] | 1.89 (0%) [6] | 1.91 (0%) [6] | 1.38 (0%) [39] |
+| pinch, cylinder R 10 mm | 2.04 (0%) [12] | 2.01 (0%) [6] | 2.00 (0%) [6] | 1.92 (0%) [6] | 1.18 (0%) [35] |
+| squeeze, bar 20 mm | 4.02 (2%) [9] | 4.03 (2%) [11] | 4.25 (2%) [12] | running | 3.33 (0%) [64] |
+| squeeze, bar 10 mm | 2.48 (0%) [12] | 2.82 (0%) [12] | 2.76 (0%) [12] | running | 2.72 (0%) [50] |
+
+- **Flat and arched across the width behave alike**, and no worse than the two-way dome: the level face costs
+  nothing here. The arch's height (1 or 3 mm) does not matter in the pinch.
+- A 3 mm two-way dome cannot be built on a 4 mm pad (the two crowns leave no pad at its corners): `V1ED` did not run.
+- **Sine crests** (`V1W`: z = 0.4 mm sin sin, wavelength 8 mm; every positive crest its own convex piece, 183 on the
+  hand, flat between the crests because the simulator collides convex pieces only): the object touches 35 to 64
+  pieces instead of 6 to 12 and sits 0.5 to 0.9 mm less deep in the pinch; the one through-pad case goes (3.33 mm).
+  This is the point-contact model's stiffness per contact adding up (user, 2026-12-10), not a property a real wavy
+  pad would have (it would be softer). It needs the contact buffer raised from 70 to 600 per world: with the default
+  the contacts overflow (2,392 warnings in one run) and the dropped ones let the cylinder through a pad by 15 mm in
+  16 to 19% of the episodes. Kept as a diagnostic of the contact model, not as a morphology.
+- Side note on representation: every pad here is a convex mesh (the profile replaces the box), every object a
+  primitive; contacts come from Newton's collision pipeline (`use_mujoco_contacts=False`) and are solved by MJWarp.

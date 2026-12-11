@@ -200,6 +200,71 @@ def envelope(d):
     return d
 
 
+TIP_R, TIP_H = 5.0e-3, 13.0e-3  # m
+
+
+def tip_pad(d):
+    """The fingertip pad of the Onshape v1 finger (workspace "v1", the double-support linkage; user, 2026-12-10): the
+    distal pad continues around the fingertip, a round of about TIP_R at the pad's end and a front wall up to about
+    TIP_H above the pad's face (measured on the CAD's side view, 16.8 px/mm). Here: a cylinder across the width,
+    tangent to the pad's face at the pad's end, and a box above it; both on the distal body, pad class."""
+    d = copy.deepcopy(d)
+    bodies = {b["name"]: b for b in d["bodies"]}
+    for f in FINGERS:
+        body = bodies[f"{f}_distal"]
+        pad = next(x for x in body["boxes"] if x["name"] == f"{f}_distal_pad")
+        c, h = np.array(pad["center"], float), pad["half_extents"]
+        xe, face = c[0] + h[0], c[2] - h[1]  # the pad's end and its face (palmar: -z)
+        body.setdefault("cylinders", []).append({"name": f"{f}_tip_round_pad", "center": [xe, c[1], face + TIP_R],
+                                                 "axis": [0.0, 1.0, 0.0], "radius": TIP_R, "half_length": h[2]})
+        body["boxes"].append({"name": f"{f}_tip_wall_pad", "quat_wxyz": pad["quat_wxyz"],
+                              "center": [xe + TIP_R / 2, c[1], face + (TIP_R + TIP_H) / 2],
+                              "half_extents": [TIP_R / 2, (TIP_H - TIP_R) / 2, h[2]]})
+    d["code_v1"]["tip_pad"] = {"round_mm": TIP_R * 1e3, "height_mm": TIP_H * 1e3, "from": "Onshape CoDe Hand, workspace v1, finger"}
+    return d
+
+
+WAVE_LAMBDA, WAVE_AMP = 8.0e-3, 0.4e-3  # m
+
+
+def wave(d, lam=WAVE_LAMBDA, amp=WAVE_AMP):
+    """V1W: V1E with the pad faces (the six pads and their bridges, bridges flush) as a sine wave
+    z = amp sin(2 pi x / lam) sin(2 pi y / lam) (user, 2026-12-10; section 32). The simulator collides convex pieces
+    only, so the troughs cannot be hollow: every positive crest is its own pad, a dome 2 amp high on a half-wavelength
+    cell that comes down to the base at the cell's edges, and the base is a flat pad at the trough level, which keeps
+    the pad's name (the tasks' face frame reads it: heights are from the trough level). The face is
+    2 amp max(0, sin sin): crests as the wave's, 2 amp of relief, continuous, flat between the crests. Crest tops stay
+    at the pad's nominal face. The cells are fitted to each pad's length and width (cell size <= lam / 2)."""
+    d = copy.deepcopy(d)
+    crests = []
+    for body in d["bodies"]:
+        out = []
+        for box in body.get("boxes", []):
+            if not (box["name"].endswith("_proximal_pad") or box["name"].endswith("_distal_pad") or box["name"].endswith("_bridge_pad")):
+                out.append(box)
+                continue
+            c, (hx, hy, hz) = np.array(box["center"], float), box["half_extents"]
+            face = c[2] - hy  # palmar: -z
+            stem = box["name"][:-4]
+            out.append({**box, "center": [c[0], c[1], c[2] + amp], "half_extents": [hx, hy - amp, hz]})
+            nx, ny = math.ceil(2 * hx / (lam / 2)), math.ceil(2 * hz / (lam / 2))
+            cx, cy = 2 * hx / nx, 2 * hz / ny
+            for i in range(nx):
+                for j in range(ny):
+                    if (i + j) % 2:
+                        continue
+                    name = f"{stem}_w{i}_{j}_pad"
+                    out.append({"name": name, "quat_wxyz": box["quat_wxyz"],
+                                "center": [c[0] - hx + (i + 0.5) * cx, c[1] - hz + (j + 0.5) * cy, face + 2 * amp + 1e-4],
+                                "half_extents": [cx / 2, 2 * amp + 1e-4, cy / 2]})
+                    crests.append(name)
+        if "boxes" in body:
+            body["boxes"] = out
+    d["code_v1"]["original_pads"] = crests
+    d["code_v1"]["wave"] = {"lambda_mm": lam * 1e3, "amp_mm": amp * 1e3, "crests": len(crests)}
+    return d
+
+
 PALM_X, PALM_Y, PALM_T = (-0.064, 0.024), (-0.062, 0.012), 4.0e-3  # m: the palm pad footprint (to 6 mm short of the MCP axes) and thickness
 
 
@@ -389,7 +454,14 @@ def main() -> int:
     base = palm_pad(v1(json.loads(SRC.read_text())))
     base["servo_colliders"] = ["pip", "fe"]  # the MCP flexion servos collide too (user, 2026-12-10)
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_env.json", envelope(cover(base))), ("code_v1_skin.json", skin(cover(base, crown=0.0))),
+    for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_env.json", envelope(cover(base))), ("code_v1_wave.json", wave(envelope(cover(base, crown=0.0)))),
+                    # the pad-shape comparison (section 32): the bridge's face at the pad ends' height for a flat pad
+                    # (crown 0) and a 3 mm dome; run with CODE_WALK_CROWN_MM=0 / 3
+                    ("code_v1_env_flat.json", envelope(cover(base, crown=0.0))), ("code_v1_env_dome3.json", envelope(cover(base, crown=3.0e-3))),
+                    ("code_v1_skin.json", skin(cover(base, crown=0.0))),
+                    # set B (section 33): the CAD's fingertip pad on every hand, no MCP cover, bridges at the pads' height
+                    ("code_v1b.json", tip_pad(base)), ("code_v1b_cont.json", tip_pad(cover(base, crown=0.0))),
+                    ("code_v1b_rev.json", tip_pad(rev(base))),
                     ("code_v1_rev.json", rev(base))):
         (OUT / name).write_text(json.dumps(d, indent=1))
         print(OUT / name)

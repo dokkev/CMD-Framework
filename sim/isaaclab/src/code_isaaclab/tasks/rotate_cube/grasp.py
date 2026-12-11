@@ -55,6 +55,13 @@ HANDS["OB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "cfl_q
 HANDS["V1"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1.json"
 HANDS["V1C"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_cont.json"
 HANDS["V1E"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env.json"
+HANDS["V1W"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_wave.json"
+HANDS["V1EF"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_flat.json"
+HANDS["V1ED"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_dome3.json"
+HANDS["V1EA1"] = HANDS["V1EA3"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_env_flat.json"
+HANDS["V1B"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b.json"
+HANDS["V1CB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_cont.json"
+HANDS["V1RB"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1b_rev.json"
 HANDS["V1R"] = Path(os.environ.get("CODE_STAY_HAND_DIR", _STAY_DEFAULT)) / "code_v1_rev.json"
 """CoDe v1 (the prototype, pivot 8 mm, e = 0; driver links both sides, coupler in the middle), its continuous-pad
 variant and V1R (pad-rigid-pad: 2R-DD fingers, the PIP a fixed-axis revolute joint with its servo housing on it), written

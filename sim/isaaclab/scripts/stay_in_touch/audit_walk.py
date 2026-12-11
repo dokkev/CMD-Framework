@@ -119,7 +119,7 @@ def _save(path, obj_arr, raw_q, sbody, hand_shapes, stf, types, scales, copies, 
                         local_points=np.array([local[k] for k in hand_shapes], dtype=object), depth=depth, which=which,
                         where=where, alive=alive_log, walked=walked,
                         shape_labels=np.array([labels[k] for k in hand_shapes] if hand_shapes else []),
-                        shape_index=np.array(hand_shapes), radius=radius, length=length, bar=bool(args.shape),
+                        shape_index=np.array(hand_shapes), radius=radius, length=length, bar=args.shape in ("box", "diamond"), capsule=args.shape == "capsule",
                         meta=json.dumps({"task": args.task, "checkpoint": str(args.checkpoint), "num_envs": n,
                                          "eval_seed": args.eval_seed, "step_m": STEP_M}))
 
@@ -136,7 +136,7 @@ def main() -> int:
     p.add_argument("--checkpoint", type=Path, default=None)
     p.add_argument("--scripted", action="store_true", help="run scripted_walk.py's controller in place of a policy")
     p.add_argument("--set", nargs="*", default=[], help="scripted controller parameters, name=value")
-    p.add_argument("--shape", default=None, choices=("box", "diamond"), help="a square bar of side 2 x radius in place of the cylinder (diamond: started on an edge)")
+    p.add_argument("--shape", default=None, choices=("box", "diamond", "capsule"), help="a square bar of side 2 x radius in place of the cylinder (diamond: started on an edge)")
     p.add_argument("--start_mm", type=float, nargs=2, default=None, help="the object's start range along the face (default: the task's, on the proximal pad)")
     p.add_argument("--tilt_deg", type=float, default=0.0, help="gravity pitched tips-down (+) or tips-up (-) about the face's y")
     p.add_argument("--radius_mm", type=float, default=None, help="the object's radius (default: the task's)")
