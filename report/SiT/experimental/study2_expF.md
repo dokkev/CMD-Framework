@@ -84,3 +84,26 @@ The FEA-calibrated stiffness is far softer than the training model's (tau 24–4
 calibrated to the FEA lets the tilted rim through; at 45 ms (S6) a 5 N step pushes the ball 17 mm and the cube through
 the pad entirely. The static fidelity of this regime (tilt CoP against the FEA: S6 0.39 mm, F + multi-CCD 1.09 mm;
 `study2_master_tilt.json`, regime cal_fea) is therefore not an operating setting.
+
+## F6 — one stiffness for both? (time-constant sweep, `sim/study2/expF6_tradeoff.py`, `study2_expF6_tradeoff.json`)
+
+S2-36 block tilt against the FEA (E0; 44 conditions) and the E5 reliability battery at the same tau, MuJoCo 4.1.
+
+| Config | tau [ms] | Ball depth 5 N [mm] | Tilt CoP RMS vs FEA [mm] (valid) | Tilted rim | 5 N step final ball / cube [mm] | Squeeze spin [rad/s] |
+|---|---|---|---|---|---|---|
+| bump_s6 mccd0 | 12 | 0.82 | 1.91 (44/44) | 5 N held, 20 N held | 0.88 / 0.45 | 1.6 |
+| bump_s6 mccd0 | 14 | 0.88 | 1.59 (44/44) | 5 N fell_through | 0.92 / 0.51 | 1.8 |
+| bump_s6 mccd0 | 17 | 0.96 | 1.19 (44/44) | 5 N fell_through | 1.00 / 0.58 | 1.9 |
+| bump_s6 mccd0 | 21 | 1.06 | 0.84 (44/44) | 5 N fell_through | 1.11 / 0.69 | 2.2 |
+| bump_s6 mccd0 | 27 | 1.18 | 0.59 (44/44) | 5 N fell_through | 8.94 / 9.15 | 2.4 |
+| bump_s6 mccd0 | 35 | 1.32 | 0.46 (44/44) | 5 N fell_through | 12.28 / 10.01 | 3.0 |
+| F mccd1 | 12 | 0.60 | 1.76 (44/44) | 5 N fell_through | 0.60 / 0.29 | 2.5 |
+| F mccd1 | 14 | 0.67 | 1.54 (44/44) | 5 N fell_through | 0.67 / 0.36 | 2.7 |
+| F mccd1 | 17 | 0.76 | 1.34 (44/44) | 5 N fell_through | 0.76 / 0.45 | 3.7 |
+| F mccd1 | 21 | 0.88 | 1.29 (44/44) | 5 N fell_through | 0.88 / 0.54 | 3.4 |
+| F mccd1 | 27 | 1.29 | 1.19 (44/44) | 5 N fell_through | 1.29 / 9.16 | 3.5 |
+| F mccd1 | 35 | 2.16 | 1.02 (44/44) | 5 N fell_through | 2.16 / 9.27 | 5.5 |
+
+The tilt error against the FEA falls monotonically as the contact softens (S6 1.91 -> 0.46 mm; F + multi-CCD 1.76 ->
+1.02 mm); the tilted rim is held only by S6 and only at 12 ms (it falls through from 14 ms); a stepped object falls
+through S6 from 27 ms. No tested stiffness gives S6 both the rim and an FEA tilt error below 1.9 mm.
