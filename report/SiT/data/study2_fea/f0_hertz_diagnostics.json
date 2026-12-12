@@ -1,0 +1,38 @@
+{
+ "_meta": {
+  "scripts": "scratch runs of fea_core.Press (sphere R10 on a bonded block, h 0.5 unless noted, nz 12, fine region +-3.5 mm); ratios = FEA indentation / Hertz half-space indentation, contact radius / Hertz",
+  "note": "recorded from the run logs of 2026-12-11 night"
+ },
+ "nu0.3_F0.2_30x30x15": {
+  "ind_ratio": 0.903,
+  "a_ratio": 1.029
+ },
+ "nu0.45_F0.05_30x30x15": {
+  "ind_ratio": 0.909,
+  "a_ratio": 1.011
+ },
+ "nu0.45_F0.2_50x50x25": {
+  "ind_ratio": 0.907,
+  "a_ratio": 0.952
+ },
+ "nu0.49_F0.2_30x30x15": {
+  "ind_ratio": 0.809,
+  "a_ratio": 0.861
+ },
+ "nu0.45_F0.2_30x30x15_nz24": {
+  "ind_ratio": 0.9066,
+  "a_ratio": 1.045
+ },
+ "nu0.45_F0.2_30x30x15_fine6_coarse1": {
+  "ind_ratio": 0.9054,
+  "a_ratio": 1.045
+ },
+ "nu0.45_F0.2_100x100x60_coarse4_nz20": {
+  "ind_ratio": 0.9213,
+  "a_ratio": 1.015
+ },
+ "uniaxial_nu0_eps0.01_10x10x10": {
+  "indentation_mm": 0.0996,
+  "expected_small_strain_mm": 0.1
+ }
+}

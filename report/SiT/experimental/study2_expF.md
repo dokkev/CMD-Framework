@@ -1,0 +1,66 @@
+# SiT Study 2 — Experiment F: nonlinear FEA reference (experimental record)
+
+2026-12-11 (night). The FEA is a numerical reference under stated assumptions (material, friction, boundary
+conditions), not physical ground truth; nothing here is tuned to MuJoCo or hydroelastic.
+
+## Solver choice
+
+No general FEA package is installed in the `sim` env (no FEniCS, scikit-fem, gmsh). Drake 1.58's FEM (Neo-Hookean
+available, deformable-rigid contact under SAP) is dynamic: one coarse flat-pad press with a 16 mm block took > 9 min
+for 400 time steps without a verified static state, too slow for tilt sweeps. A static solver was written instead
+(`sim/study2/fea_core.py`, ~300 lines, numpy/scipy):
+
+- **Solid**: the SSoT heightfield (`core.contact_surface.face_height`): mounting face z = -4 mm, top = the intended
+  face of C, F, flat, W (continuous wave), S6 (spherical caps on the base); structured grid, spacing h under and around
+  the object (+-11 x +-9.5 mm for the block), 2 mm outside; nz layers graded toward the top; Kuhn six-tetrahedron split
+  (conforming); C's and F's faces reach the mounting plane at the width edges and keep a 0.2 mm rim there (1% of the
+  face area). Not the collision decomposition: W and S6 are one connected solid each.
+- **Material**: compressible Neo-Hookean (Bonet & Wood), W = mu/2 (I1 - 3) - mu ln J + lambda/2 (ln J)^2,
+  mu = E / 2(1 + nu), lambda = E nu / (1 + nu)(1 - 2 nu); linear tetrahedra. E0 = 0.294 MPa (the LUMO-like silicone
+  assumed in `sim/drake/two_pad_fem.py`: an engineering assumption, not a measurement), nu = 0.45 nominal
+  (G = 0.101 MPa, K = 0.98 MPa).
+- **Boundary**: mounting face bonded (nodes fixed). Object rigid (signed distance of box / sphere / cylinder), fixed
+  orientation, x, y held, translating in z under a constant downward force F (an unknown of the same Newton system:
+  Pi = W_el + W_pen - F delta). Frictionless penalty contact on the top-face nodes, traction = kappa x penetration,
+  kappa = 100 E / mm.
+- **Solve**: Newton with an energy line search and a step limit (0.1 mm for the object, 0.3 mm per node); linear
+  systems by preconditioned CG with a reused sparse LU factor (refactored when CG fails). Load ramped in 4 steps;
+  a tilt sweep warm-starts from the previous angle (frictionless elastic equilibrium is path-independent).
+- **Measurands**: as S2-36 — nodal contact forces on the object, total force and moment about o = (0, 0, 0),
+  vertical-force-weighted CoP, line of action at z = 0, indentation = low_z - z_centre, contact area (tributary area
+  of nodes in contact).
+
+## F0 — verification
+
+**Material** (`fea_verify.py`, `study2_fea/f0_verify.json`): energy gradient and Hessian against central finite
+differences on a distorted mesh: relative errors 1.5e-10 and 4.1e-11. Uniaxial stress at a material point: small-strain
+E = 293,972 Pa (assumed 294,000), nu = 0.44997 (0.45); at nu = 0.49: 293,971 Pa, 0.48996. Secant modulus at -5 / -20 /
++20 % strain: 0.309 / 0.367 / 0.250 MPa (the Neo-Hookean stiffening in compression). Whole solver: a nu = 0 block
+(10 x 10 x 10 mm) compressed 1 % by a frictionless plate: 0.0996 mm (small strain 0.1).
+
+**Contact** (sphere R 10 mm on a bonded block, F = 0.2 N, Hertz half-space indentation 0.255 mm, contact radius
+1.60 mm; `f0_verify.json`, `f0_hertz_diagnostics.json`):
+
+| Variant | Indentation / Hertz | Contact radius / Hertz |
+|---|---|---|
+| 30 x 30 x 15 mm, h 0.5, nu 0.45 | 0.895 | 1.045 |
+| same, h 0.3 | 0.897 | 0.983 |
+| same, h 0.3, kappa x10 (max penetration 1.35 -> 0.14 um) | 0.894 | 0.966 |
+| nz 24 instead of 12 | 0.907 | 1.045 |
+| fine region +-6 mm, coarse 1 mm | 0.905 | 1.045 |
+| F = 0.05 N (a/R = 0.10) | 0.909 | 1.011 |
+| nu = 0.3 | 0.903 | 1.029 |
+| nu = 0.49 | 0.809 | 0.861 |
+| 50 x 50 x 25 mm | 0.907 | 0.952 |
+| 100 x 100 x 60 mm, coarse 4 mm, nz 20 | 0.921 | 1.015 |
+
+Reading: the contact radius agrees with Hertz within 1.5–5 %; the indentation is 8–10 % smaller (stiffer) and does not
+change with mesh refinement, load, penalty stiffness or nu in 0.3–0.45, and grows slowly toward Hertz with the domain
+size (a bonded base at depth H removes the half-space's displacement below it: on-axis Boussinesq estimate 8.6 % at
+H = 15 mm, 2.2 % at 60 mm). The remaining ~6 % at the largest domain is unexplained (candidate: the coarse far-field
+elements). nu = 0.49 locks (a further 10 % stiffer and a smaller contact radius): nu = 0.45 stays nominal and 0.49 is
+not used without a mixed formulation. Consequence: FEA normal compliance carries a ~10 % uncertainty; the
+representation differences compared against it are larger (Experiment E: indentation differences of 2–5x).
+
+**Mesh convergence** (block 16 mm, 5 N, tilts 0, +-1, +-4 deg about x and y; h = 1.0 / 0.5 / 0.35 mm with nz 4 / 6 / 8;
+`study2_fea/f0_convergence.json`): tables below when h = 0.35 completes.
