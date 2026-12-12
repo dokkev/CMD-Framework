@@ -64,3 +64,23 @@ representation differences compared against it are larger (Experiment E: indenta
 
 **Mesh convergence** (block 16 mm, 5 N, tilts 0, +-1, +-4 deg about x and y; h = 1.0 / 0.5 / 0.35 mm with nz 4 / 6 / 8;
 `study2_fea/f0_convergence.json`): tables below when h = 0.35 completes.
+
+## F5 (preliminary: F and S6) — calibration to the FEA, and the reliability of the calibrated setting
+
+`sim/study2/expF5_calibrate.py` (sphere R10 at 5 N, bisection on log tau, frozen), `study2_fea/f5_calibration.json`;
+reliability battery as E5 at the calibrated tau (`study2_expF5_reliability_calfea.json`). Held-out normal points are
+those FEA conditions already solved (so far the sphere at 2 and 20 N).
+
+| Config | tau calibrated to FEA [ms] | FEA sphere 5 N depth [mm] | held-out normal RMS vs FEA [mm] (n) | Tilted rim | 5 N step final depth ball / cube [mm] | Squeeze spin [rad/s] / penetration [mm] |
+|---|---|---|---|---|---|---|
+| F|mccd1 | 23.9 | 1.01 | 1.34 (2) | 5 N fell_through | 1.01 / 1 | 4.5 / 0.95 |
+| bump_s6|mccd0 | 45.3 | 1.60 | 0.65 (1) | 5 N fell_through | 17.04 / 61800 | 2.8 / 1.93 |
+| F|mccd0 | 23.9 | 1.01 | 1.34 (2) | 5 N fell_through | 1.01 / 1 | 86.7 / 9.54 |
+| bump_s6|mccd1 | 45.3 | 1.60 | 0.65 (1) | 5 N fell_through | 17.04 / 61800 | 2.7 / 1.93 |
+| bump_s6_mesh16|mccd0 | 45.1 | 1.60 | 0.64 (1) | 5 N fell_through | 16.87 / 61800 | 3.2 / 2.03 |
+| bump_s6_mesh16|mccd1 | 45.1 | 1.60 | 0.64 (1) | 5 N fell_through | 16.87 / 61800 | 6.9 / 1.88 |
+
+The FEA-calibrated stiffness is far softer than the training model's (tau 24–45 ms vs 12 ms). Every configuration
+calibrated to the FEA lets the tilted rim through; at 45 ms (S6) a 5 N step pushes the ball 17 mm and the cube through
+the pad entirely. The static fidelity of this regime (tilt CoP against the FEA: S6 0.39 mm, F + multi-CCD 1.09 mm;
+`study2_master_tilt.json`, regime cal_fea) is therefore not an operating setting.

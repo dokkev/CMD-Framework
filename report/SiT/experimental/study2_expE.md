@@ -228,3 +228,27 @@ Newton's 10 mm) and default buffers; V1W with its enlarged buffers (env_cfg). Da
 | V1S6 MCCD OFF | 4096 | 13228 | 310 | 184 | 12484 | ran |
 
 Maximum tested batch on the 16 GB GPU: 4096 for V1EC (OFF) and V1S6; 2048 for V1EC and V1EFR with multi-CCD and for V1W.
+
+### E5 — hydroelastic subset (Newton 1.9 scenes, MuJoCo-Warp 4.1 solver)
+
+The equivalent fixtures that exist for hydroelastic are the Newton scenes of `sim/newton19/study2_dynamic.py` and
+`study2_opposing.py` (4 substeps per 1/240 s; point rows: MuJoCo-Warp's own collision with the training contact model;
+hydro rows: Newton's SDF hydroelastic, pad kh 1e9 Pa/m, SDF 64 / +-6 mm). C, F, flat, W, bump were run before
+(`study2_dynamic_mjw41.json`, `study2_opposing_mjw41.json`); S6 added now through the SSoT shapes
+(`newton19/curvature.py`, data `study2_expE5_newton_dynamic_s6.json`, `study2_expE5_newton_opposing_s6.json`). These
+scenes differ from the CPU battery above (substeps, object set), so their rows are compared only with each other.
+
+| Pad | Model | Step on sphere: peak / final depth [mm] | Tilted-cylinder rim at edge (5 N) | Roll sphere: Fn std [N], contact-set changes/s | Squeeze sphere 5 N: status, spin peak [rad/s] | Squeeze flat 5 N: status, backing fraction |
+|---|---|---|---|---|---|---|
+| C | point (MJWarp, training model) | 3.40 / 0.60 | held (3.4 mm) | 0.00, 0.0 | held, 0.00 | held, 0.49 |
+| C | Newton hydro (kh 1e9) | 1.05 / 0.45 | held (3.4 mm) | 0.28, 133.8 | held, 0.42 | held, 0.00 |
+| F | point (MJWarp, training model) | 3.40 / 0.60 | held (14.0 mm) | 0.00, 0.0 | held, 0.00 | held, 0.96 |
+| F | Newton hydro (kh 1e9) | 0.77 / 0.41 | held (10.4 mm) | 0.39, 166.7 | held, 0.15 | held, 0.00 |
+| flat | point (MJWarp, training model) | 3.40 / 0.60 | held (8.9 mm) | 0.00, 0.0 | held, 0.00 | held, 0.00 |
+| flat | Newton hydro (kh 1e9) | 0.77 / 0.41 | held (7.9 mm) | 0.25, 144.0 | held, 0.15 | held, 0.00 |
+| W | point (MJWarp, training model) | 3.27 / 0.81 | held (1.5 mm) | 0.02, 3.5 | held, 0.01 | held, 0.00 |
+| W | Newton hydro (kh 1e9) | 1.25 / 1.00 | held (1.4 mm) | 3.41, 546.9 | held, 0.04 | held, 0.00 |
+| bump | point (MJWarp, training model) | 3.13 / 0.64 | held (1.6 mm) | 0.00, 3.8 | held, 0.00 | held, 0.00 |
+| bump | Newton hydro (kh 1e9) | 0.87 / 0.85 | held (1.1 mm) | 0.76, 806.1 | not tested, – | not tested, – |
+| bump_s6 | point (MJWarp, training model) | 2.64 / 0.84 | held (8.1 mm) | 0.01, 5.1 | held, 0.00 | held, 0.00 |
+| bump_s6 | Newton hydro (kh 1e9) | 1.23 / 0.89 | held (2.1 mm) | 1.20, 725.8 | held, 0.07 | held, 0.00 |
