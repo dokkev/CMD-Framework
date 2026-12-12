@@ -1,0 +1,26 @@
+{
+ "checkpoint": "/home/dk/workspace/cmd_framework/sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/2026-12-12_03-44-33_finger_walk_V1EFR_s20_V1EFRm1s20n2048_seg1/model_199.pt",
+ "task": "CoDe-Finger-Walk-V1EFR-Eval",
+ "num_envs": 1024,
+ "eval_seed": 95000,
+ "pad_mu": 1.3,
+ "steps": 299,
+ "walked_mm_mean": 667.2454223632812,
+ "walked_mm_p10_p50_p90": [
+  574.7128295898438,
+  683.6392211914062,
+  762.7656860351562
+ ],
+ "goals_per_episode": 31.6552734375,
+ "dropped_rate": 0.03125,
+ "touch_share_index_middle_ring": [
+  0.1460297703742981,
+  0.004780983552336693,
+  0.14521504938602448
+ ],
+ "contact_makes_index_middle_ring": [
+  29.4150390625,
+  1.021484375,
+  29.9130859375
+ ]
+}

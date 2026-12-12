@@ -74,3 +74,16 @@ Trained policies evaluated, without retraining, with the training contact model'
 Both policies are tuned to the training stiffness; the S6 policy is far more sensitive to a softer contact (distance
 -64 %, drops 35 % at 20 ms vs C -21 %, 9 %). One seed per hand; the stiffness here is a numerical parameter, not the
 pad's material, so this measures the policy's dependence on the simulator setting.
+
+## Pilot 2 — multi-CCD hands in the task (2048 envs x 200 iterations, seed 20; 4096 envs do not fit with multi-CCD)
+
+| Hand | Walked mm (94000 / 95000) | Dropped | Fn p99 [N] | Pad penetration p99 [mm] | Audit C3 / C4 (% of steps) | Violations at an end zone |
+|---|---|---|---|---|---|---|
+| V1EC, multi-CCD off | 733 / 737 | 0.012 / 0.010 | 66.8 | 2.79 | 29.3 / 4.3 | 29.1 % |
+| V1EC, multi-CCD on | 639 / 649 | 0.063 / 0.044 | 54.7 | 3.02 | 34.2 / 7.4 | 31.7 % |
+| V1EFR, multi-CCD on | 664 / 667 | 0.029 / 0.031 | 32.8 | 2.41 | 41.1 / 8.0 | 37.6 % |
+
+Observation (one seed): multi-CCD, which halves C's and F's static wrench error on the coupon (Study 2 E1), does not
+lower the walk's audit violations (C3 + C4 rise from 33.6 to 41.6 % on C and reach 49.1 % on F) and costs ~12 % of the
+walked distance, at 2048 envs because it does not fit 4096 (E6). Static wrench fidelity and task-level contact
+validity did not move together.

@@ -1,0 +1,51 @@
+{
+ "task": "CoDe-Finger-Walk-V1EC-Eval",
+ "checkpoint": "/home/dk/workspace/cmd_framework/sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/2026-12-12_03-21-22_finger_walk_V1EC_s20_V1ECm1s20n2048_seg1/model_199.pt",
+ "num_envs": 64,
+ "eval_seed": 94000,
+ "steps": 299,
+ "multiccd": true,
+ "control_dt_s": 0.03333333333333333,
+ "walked_mm_mean": 614.1190795898438,
+ "in_play_share": 0.9674958193979933,
+ "pad_active": {
+  "median": 3.0,
+  "p90": 4.0,
+  "p99": 5.0,
+  "max": 8.0
+ },
+ "rigid_active_step_share": 0.0,
+ "normal_force_N": {
+  "median": 0.2940267324447632,
+  "p90": 2.224994659423828,
+  "p99": 54.7139778137207,
+  "max": 129.0691375732422
+ },
+ "pen_pad_mm": {
+  "median": 0.09045331180095673,
+  "p90": 0.8722224831581116,
+  "p99": 3.022397041320801,
+  "max": 5.340875148773193
+ },
+ "pen_rigid_mm": {
+  "median": 0.0,
+  "p90": 0.0,
+  "p99": 0.0,
+  "max": 0.0
+ },
+ "spin_rad_s": {
+  "median": 4.9088335037231445,
+  "p90": 9.611454963684082,
+  "p99": 14.466560363769531,
+  "max": 31.651493072509766
+ },
+ "slip_mm_s_when_touching": {
+  "median": 0.5601081252098083,
+  "p90": 31.46808624267578,
+  "p99": 253.6685333251953,
+  "share_over_5": 0.2894959166431991,
+  "share_over_20": 0.14660658969304421
+ },
+ "contact_count_changes_per_s": 18.640650406504065,
+ "note": "contacts read after each control step (every decimation x substeps physics steps), not every physics step"
+}
