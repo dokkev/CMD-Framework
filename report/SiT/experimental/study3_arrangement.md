@@ -106,3 +106,33 @@ columns avoid the x edges, so S6 is the most position-robust of the three for th
 survives: the error follows edge-coincident features (r = 0.81), so an arrangement should keep feature rows away from
 the edges of the objects at the positions they can actually take — a task-dependent choice (object sizes and pad
 width), not a universal arrangement. Open: the 10 mm cube, whose feasible range (y in +-4.5 mm) does reach S6's rows.
+
+## Results 5 — 10 mm cube at random feasible positions (`data/study3/random_cube/`)
+
+Eight positions (x in +-14, y in +-4.5 mm; seed 11), 5 N, tilts 0, +-0.25, +-1, +-4 deg, both axes; MuJoCo (12 ms) vs
+Drake of the same arrangement; in brackets the edge-coincident bumps (centre within 0.75 mm of a cube edge line):
+
+| Arrangement | Mean CoP RMS [mm] | Worst [mm] |
+|---|---|---|
+| S6 (staggered) | 0.63 | 0.82 |
+| Halton | 0.72 | 0.88 |
+| jitter | 0.72 | 1.04 |
+| grid (centre bump removed) | 0.91 | 2.16 |
+
+For the cube the error barely follows edge coincidence (r = 0.28); the worst case is the grid's missing centre bump
+under the cube at (0, 1.1), where the cube rests on bumps near its own edges. The descriptor that governs the error
+changes with the object's size: edge coincidence for the 16 mm block, a support gap under the 10 mm cube.
+
+## Study 3 conclusions so far (exploratory)
+
+- Supported: feature count alone does not set the error (H3.1); with the same 20 bumps, arrangement changes the error
+  (H3.3) through where features sit relative to the object's edges and footprint (H3.2, refined).
+- Contradicted: irregular arrangements (jitter, Halton, rotated lattice) did not beat the staggered S6 at feasible
+  positions of either object; their apparent advantage at three hand-picked positions came from a position that
+  overhung the pad. At fixed density, the expected edge coincidence over random positions is the same for every
+  arrangement; irregularity only moves the bad positions.
+- Supported (H3.4): what matters depends on the objects and their feasible positions (block: edge rows; cube:
+  support gaps) — arrangement is a task-dependent design choice.
+- Reliability couples to arrangement: the rotated lattice lodges a stepped cube (3.5 mm), the boundary-weighted one
+  loses the rim at 20 N, the grid's missing centre spins a squeezed object (6.2 rad/s).
+- Not done: FEA of arrangements, full-hand use of any new arrangement (no arrangement changed a conclusion).
