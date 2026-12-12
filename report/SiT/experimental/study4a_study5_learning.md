@@ -27,3 +27,32 @@ replayed in a coupon.
 
 Data: `report/SiT/data/study4a/` (evaluations, usage, audit summaries); checkpoints under
 `sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/` (V1S6: 2026-12-12_02-25-07_..._V1S6m0s20_seg1/model_199.pt).
+
+## Study 5 probe — why does the S6 hand walk less? Rolling resistance (03:40-04:15)
+
+Scripted walk controller (no learning; `contact_usage.py --scripted`, 64 envs, 300 control steps): V1EC walks the
+cylinder 75.5 mm, V1S6 1.1 mm (Fn p99 121.8 vs 0.6 N). The controller rolls the cylinder along the pads; on the S6
+pads it does not move. Study 2's roll test gives the mechanism's scale: rolling a cylinder at 20 mm/s, the point
+contact on smooth pads needs ~0.002 N (no rolling resistance), S6 0.028-0.056 N, and Drake hydroelastic 0.024-0.135 N
+on smooth pads and 0.08-0.2 N on S6 (`study2_roll_wrench.json`, Fx mean at 1 and 2 N).
+
+Probe (`CODE_CONTACT_ROLLING`, `contact_model.py`: rolling friction on pad and object shapes, condim 6; 0 = training
+model). Data `report/SiT/data/study4a/usageS_*`, `eval_*_roll*.json`.
+
+| Hand | Rolling friction [m] | Scripted walk [mm] | Trained policy (seed 20, 512 envs): walked [mm], dropped |
+|---|---|---|---|
+| V1EC | 0 (training) | 75.5 | 718, 0.020 |
+| V1EC | 3e-4 | 1.9 | 478, 0.004 |
+| V1EC | 1e-3 | 1.7 | – |
+| V1S6 | 0 (training) | 1.1 | 412, 0.104 |
+| V1S6 | 3e-4 | 1.2 | 138, 0.107 |
+| V1S6 | 1e-3 | 1.3 | – |
+
+(A rolling friction of ~9e-4 m reproduces Drake hydroelastic's rolling resistance on C at 1-2 N for a 15 mm
+cylinder.) Readings: the scripted walk on the smooth C pads depends on the point contact's absent rolling resistance —
+3e-4 m of rolling friction stops it, as the S6 bumps do. The trained policies also lose distance with rolling
+friction (C -33 %, S6 -66 %). Interpretation (not established, one seed): the walk's simulated success rests partly on
+a representation property (frictionless rolling of a point contact on a smooth face) that a distributed contact does
+not have; the S6 surface introduces rolling resistance by its geometry. This makes "S6 walks less" ambiguous between a
+worse morphology and a less forgiving (more realistic) contact. A task-level reality check (hydroelastic or a physical
+pad) is needed to decide.

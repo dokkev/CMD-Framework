@@ -39,7 +39,11 @@ BRIDGE_MU = float(os.environ["CODE_CONTACT_BRIDGE_MU"]) if os.environ.get("CODE_
 None: the pads'. MuJoCo takes the larger of two shapes' coefficients, so it acts down to the object's 0.5."""
 CUBE_MU, HAND_MU = 0.5, 0.5
 TORSIONAL_M = 0.003
-CONDIM = 4
+ROLLING_M = float(os.environ.get("CODE_CONTACT_ROLLING", "0"))
+"""SiT Study 5 probe: rolling friction [m] on pad and cube shapes (condim 6) — 0 (default) keeps condim 4. Point contact on
+a smooth pad rolls a cylinder with almost no resistance (Study 2 roll test: 0.002 N at 2 N), a distributed contact does
+not (Drake hydroelastic 0.03-0.2 N); this switch asks whether a task depends on that."""
+CONDIM = 6 if ROLLING_M > 0 else 4
 IMPRATIO = 1000.0
 SOLIMP = tuple(float(v) for v in os.environ.get("CODE_CONTACT_SOLIMP", "0.95,0.99,0.001,0.5,2.0").split(","))
 """``CODE_CONTACT_SOLIMP`` (``dmin,dmax,width,mid,power``) overrides solimp (Stay in Touch hard-contact test; default
@@ -107,6 +111,8 @@ class NewtonMJWarpContactManager(NewtonMJWarpManager):
             solimp.values[i] = vec5(*SOLIMP)
             if kind in ("pad", "cube"):
                 builder.shape_material_mu_torsional[i] = TORSIONAL_M
+                if ROLLING_M > 0:
+                    builder.shape_material_mu_rolling[i] = ROLLING_M
                 condim.values[i] = CONDIM
             if kind == "pad" and re.search(r"_b\d+_pad$", label):
                 builder.shape_gap[i] = SPHERE_PAD_GAP
