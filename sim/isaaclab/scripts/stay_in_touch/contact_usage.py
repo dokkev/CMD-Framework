@@ -33,7 +33,8 @@ def main() -> int:
 
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--task", required=True)
-    p.add_argument("--checkpoint", type=Path, required=True)
+    p.add_argument("--checkpoint", type=Path, default=None)
+    p.add_argument("--scripted", action="store_true", help="scripted_walk.py's controller in place of a policy (no learning)")
     p.add_argument("--num_envs", type=int, default=64)
     p.add_argument("--eval_seed", type=int, default=94000)
     p.add_argument("--output", type=Path, required=True)
@@ -61,9 +62,15 @@ def main() -> int:
         env = gym.make(args.task, cfg=cfg)
         u = env.unwrapped
         wrapped = RslRlVecEnvWrapper(env)
-        runner = create_rsl_rl_runner(wrapped, agent)
-        runner.load(str(args.checkpoint), load_cfg={"actor": True}, map_location=wrapped.device)
-        policy = runner.get_inference_policy(device=wrapped.device)
+        if args.scripted:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from scripted_walk import ScriptedWalk
+            env.reset(seed=args.eval_seed)
+            policy = ScriptedWalk(u)
+        else:
+            runner = create_rsl_rl_runner(wrapped, agent)
+            runner.load(str(args.checkpoint), load_cfg={"actor": True}, map_location=wrapped.device)
+            policy = runner.get_inference_policy(device=wrapped.device)
         from isaaclab_newton.physics import NewtonManager
         solver = NewtonManager._solver
         m, d = solver.mj_model, solver.mjw_data
@@ -126,7 +133,7 @@ def main() -> int:
         cnt = rec[..., 0] + rec[..., 1]
         changes = (np.abs(np.diff(cnt, axis=0)) > 0) & live[1:] & live[:-1]
         dt_ctrl = float(cfg.sim.dt * cfg.decimation)
-        out = {"task": args.task, "checkpoint": str(args.checkpoint), "num_envs": n, "eval_seed": args.eval_seed, "steps": steps,
+        out = {"task": args.task, "checkpoint": "scripted" if args.scripted else str(args.checkpoint), "num_envs": n, "eval_seed": args.eval_seed, "steps": steps,
                "multiccd": os.environ.get("CODE_MULTICCD", "0") == "1", "control_dt_s": dt_ctrl,
                "walked_mm_mean": float(1e3 * g.walked.mean()), "in_play_share": float(live.mean()),
                "pad_active": dist_of(0), "rigid_active_step_share": float((rec[..., 1][live] > 0).mean()),
