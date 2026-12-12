@@ -897,3 +897,53 @@ Script `sim/study2/slide_operating.py`. Data `report/SiT/data/study2_slide_opera
 | bump | ON | 0.3 | 0.09 / 0.28 / 0.70 | 0.81 / 0.93 / 1.06 |
 | bump | ON | 1 | 0.03 / 0.10 / 0.67 | 0.70 / 0.78 / 0.26 |
 | bump | ON | 3.5 | 0.01 / 0.03 / 0.16 | 0.70 / 0.75 / 0.70 |
+
+## S2-28. Sliding contact loss against the time step and in Drake (2026-12-11)
+
+Scripts `sim/study2/slide_timestep.py` (data `report/SiT/data/study2_slide_timestep_mj41.json`) and `sim/study2/drake_slide.py` (data `report/SiT/data/study2_drake_slide.json`). Same slide as S2-27 (cylinder R15 70 mm 30 g, rotation locked, x driven at v, z free under F).
+
+MuJoCo 4.1 (native CPU, C, multi-CCD off), support lost against dt:
+
+| F (N) | v (mm/s) | dt 1/240 s | 1/480 | 1/960 | 1/1920 |
+|---|---|---|---|---|---|
+| 0.3 | 30 | 0.29 | 0.28 | 0.33 | 0.34 |
+| 0.3 | 100 | 0.77 | 0.73 | 0.71 | 0.68 |
+| 1 | 30 | 0.07 | 0.08 | 0.09 | 0.10 |
+| 1 | 100 | 0.49 | 0.37 | 0.39 | 0.35 |
+
+Drake 1.58, SAP (the x joint a PD velocity servo, d = 3000 N s/m, SAP-implicit; point contact: pad stiffness 1e5 N/m, object 1e8; hydroelastic: k = 1e9 Pa/m per shape, rigid object). At rest before the slide the normal force equals F at every step (checked for C, point and hydroelastic, 0.3 N, dt 1 ms); while sliding it arrives in pulses (e.g. C point 0.3 N 30 mm/s dt 1 ms: 1.5, 0, 0, 0, 0, 0, 1.8, 0.3, 0, ... N, mean 0.299 N). Drake 1.58 has no TAMSI (only SAP, Lagged, Similar).
+
+| Pad | Contact | F (N) | v (mm/s) | dt | Support lost | Height range (mm) |
+|---|---|---|---|---|---|---|
+| C | hydro | 0.3 | 100 | 1.00 ms | 0.85 | 0.939 |
+| C | hydro | 0.3 | 100 | 4.17 ms | 0.79 | 1.288 |
+| C | hydro | 0.3 | 30 | 1.00 ms | 0.00 | 0.000 |
+| C | hydro | 0.3 | 30 | 4.17 ms | 0.50 | 0.104 |
+| C | hydro | 1 | 100 | 1.00 ms | 0.68 | 0.783 |
+| C | hydro | 1 | 100 | 4.17 ms | 0.49 | 1.072 |
+| C | hydro | 1 | 30 | 1.00 ms | 0.00 | 0.011 |
+| C | hydro | 1 | 30 | 4.17 ms | 0.15 | 0.598 |
+| C | point | 0.3 | 100 | 1.00 ms | 0.80 | 1.452 |
+| C | point | 0.3 | 100 | 4.17 ms | 0.61 | 1.974 |
+| C | point | 0.3 | 30 | 1.00 ms | 0.72 | 0.061 |
+| C | point | 0.3 | 30 | 4.17 ms | 0.50 | 0.113 |
+| C | point | 1 | 100 | 1.00 ms | 0.60 | 1.502 |
+| C | point | 1 | 100 | 4.17 ms | 0.40 | 1.703 |
+| C | point | 1 | 30 | 1.00 ms | 0.48 | 0.067 |
+| C | point | 1 | 30 | 4.17 ms | 0.15 | 0.566 |
+| flat | hydro | 0.3 | 100 | 1.00 ms | 0.93 | 0.856 |
+| flat | hydro | 0.3 | 100 | 4.17 ms | 0.82 | 1.365 |
+| flat | hydro | 0.3 | 30 | 1.00 ms | 0.80 | 0.057 |
+| flat | hydro | 0.3 | 30 | 4.17 ms | 0.40 | 0.338 |
+| flat | hydro | 1 | 100 | 1.00 ms | 0.78 | 0.823 |
+| flat | hydro | 1 | 100 | 4.17 ms | 0.47 | 1.046 |
+| flat | hydro | 1 | 30 | 1.00 ms | 0.46 | 0.068 |
+| flat | hydro | 1 | 30 | 4.17 ms | 0.20 | 0.539 |
+| flat | point | 0.3 | 100 | 1.00 ms | 0.80 | 1.401 |
+| flat | point | 0.3 | 100 | 4.17 ms | 0.61 | 1.919 |
+| flat | point | 0.3 | 30 | 1.00 ms | 0.72 | 0.061 |
+| flat | point | 0.3 | 30 | 4.17 ms | 0.50 | 0.113 |
+| flat | point | 1 | 100 | 1.00 ms | 0.60 | 1.443 |
+| flat | point | 1 | 100 | 4.17 ms | 0.40 | 1.637 |
+| flat | point | 1 | 30 | 1.00 ms | 0.48 | 0.067 |
+| flat | point | 1 | 30 | 4.17 ms | 0.15 | 0.566 |

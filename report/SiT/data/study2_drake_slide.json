@@ -1,0 +1,166 @@
+{
+ "C|hydro|F0.3|v100|dt0.001000": {
+  "support_lost": 0.85,
+  "height_range_mm": 0.9392316640700286,
+  "finite": true
+ },
+ "C|hydro|F0.3|v100|dt0.004167": {
+  "support_lost": 0.7894736842105263,
+  "height_range_mm": 1.2882982758861128,
+  "finite": true
+ },
+ "C|hydro|F0.3|v30|dt0.001000": {
+  "support_lost": 0.0,
+  "height_range_mm": 2.0142256638641665e-05,
+  "finite": true
+ },
+ "C|hydro|F0.3|v30|dt0.004167": {
+  "support_lost": 0.5,
+  "height_range_mm": 0.10400171504085752,
+  "finite": true
+ },
+ "C|hydro|F1|v100|dt0.001000": {
+  "support_lost": 0.6791666666666667,
+  "height_range_mm": 0.782531046681965,
+  "finite": true
+ },
+ "C|hydro|F1|v100|dt0.004167": {
+  "support_lost": 0.49122807017543857,
+  "height_range_mm": 1.0718431093709717,
+  "finite": true
+ },
+ "C|hydro|F1|v30|dt0.001000": {
+  "support_lost": 0.0,
+  "height_range_mm": 0.011443429092173121,
+  "finite": true
+ },
+ "C|hydro|F1|v30|dt0.004167": {
+  "support_lost": 0.14583333333333334,
+  "height_range_mm": 0.5983810099283015,
+  "finite": true
+ },
+ "C|point|F0.3|v100|dt0.001000": {
+  "support_lost": 0.8,
+  "height_range_mm": 1.4515687597233053,
+  "finite": true
+ },
+ "C|point|F0.3|v100|dt0.004167": {
+  "support_lost": 0.6140350877192983,
+  "height_range_mm": 1.9735775398965447,
+  "finite": true
+ },
+ "C|point|F0.3|v30|dt0.001000": {
+  "support_lost": 0.71875,
+  "height_range_mm": 0.061345783927520964,
+  "finite": true
+ },
+ "C|point|F0.3|v30|dt0.004167": {
+  "support_lost": 0.5,
+  "height_range_mm": 0.11303511515543818,
+  "finite": true
+ },
+ "C|point|F1|v100|dt0.001000": {
+  "support_lost": 0.6041666666666666,
+  "height_range_mm": 1.5024524220867175,
+  "finite": true
+ },
+ "C|point|F1|v100|dt0.004167": {
+  "support_lost": 0.40350877192982454,
+  "height_range_mm": 1.7026818936975527,
+  "finite": true
+ },
+ "C|point|F1|v30|dt0.001000": {
+  "support_lost": 0.4825,
+  "height_range_mm": 0.06712706623656327,
+  "finite": true
+ },
+ "C|point|F1|v30|dt0.004167": {
+  "support_lost": 0.15104166666666666,
+  "height_range_mm": 0.5655033000923227,
+  "finite": true
+ },
+ "_meta": {
+  "script": "sim/study2/drake_slide.py",
+  "drake": "1.58"
+ },
+ "flat|hydro|F0.3|v100|dt0.001000": {
+  "support_lost": 0.9333333333333333,
+  "height_range_mm": 0.8558649647390018,
+  "finite": true
+ },
+ "flat|hydro|F0.3|v100|dt0.004167": {
+  "support_lost": 0.8245614035087719,
+  "height_range_mm": 1.3650155454935815,
+  "finite": true
+ },
+ "flat|hydro|F0.3|v30|dt0.001000": {
+  "support_lost": 0.795,
+  "height_range_mm": 0.05741707543709812,
+  "finite": true
+ },
+ "flat|hydro|F0.3|v30|dt0.004167": {
+  "support_lost": 0.4010416666666667,
+  "height_range_mm": 0.33821074335410073,
+  "finite": true
+ },
+ "flat|hydro|F1|v100|dt0.001000": {
+  "support_lost": 0.7833333333333333,
+  "height_range_mm": 0.8225493937187665,
+  "finite": true
+ },
+ "flat|hydro|F1|v100|dt0.004167": {
+  "support_lost": 0.47368421052631576,
+  "height_range_mm": 1.0457944529445213,
+  "finite": true
+ },
+ "flat|hydro|F1|v30|dt0.001000": {
+  "support_lost": 0.46125,
+  "height_range_mm": 0.06772765047436888,
+  "finite": true
+ },
+ "flat|hydro|F1|v30|dt0.004167": {
+  "support_lost": 0.203125,
+  "height_range_mm": 0.5393834344889197,
+  "finite": true
+ },
+ "flat|point|F0.3|v100|dt0.001000": {
+  "support_lost": 0.8,
+  "height_range_mm": 1.4008614178716017,
+  "finite": true
+ },
+ "flat|point|F0.3|v100|dt0.004167": {
+  "support_lost": 0.6140350877192983,
+  "height_range_mm": 1.9192391553611905,
+  "finite": true
+ },
+ "flat|point|F0.3|v30|dt0.001000": {
+  "support_lost": 0.71875,
+  "height_range_mm": 0.06134578400738243,
+  "finite": true
+ },
+ "flat|point|F0.3|v30|dt0.004167": {
+  "support_lost": 0.5,
+  "height_range_mm": 0.11303511520640783,
+  "finite": true
+ },
+ "flat|point|F1|v100|dt0.001000": {
+  "support_lost": 0.6041666666666666,
+  "height_range_mm": 1.4434898966195382,
+  "finite": true
+ },
+ "flat|point|F1|v100|dt0.004167": {
+  "support_lost": 0.40350877192982454,
+  "height_range_mm": 1.636884998419052,
+  "finite": true
+ },
+ "flat|point|F1|v30|dt0.001000": {
+  "support_lost": 0.4825,
+  "height_range_mm": 0.06712706616516205,
+  "finite": true
+ },
+ "flat|point|F1|v30|dt0.004167": {
+  "support_lost": 0.15104166666666666,
+  "height_range_mm": 0.565503300059042,
+  "finite": true
+ }
+}
