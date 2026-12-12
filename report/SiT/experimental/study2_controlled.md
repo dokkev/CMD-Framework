@@ -1071,3 +1071,26 @@ Script `sim/study2/contact_geometry.py` (native CPU MuJoCo 4.1, S2-20's held-ind
 | bump | OFF | cube | 6 | 0.268 | pad_22, pad_23, pad_24, pad_27, pad_28, pad_29 | 4.559 | 20 |
 
 With 5 N applied from the first step, the cylinder sinks through W and bump to the backing (4.38, 4.58 mm) and the cube through bump (4.56 mm); staged, every object settles within 0.27–0.85 mm. On W the ball's staged depth (0.85 mm) exceeds the 0.8 mm relief: it rests on the base between crests (collider pad_0).
+
+## S2-32. One feature pressed by a rigid plate: Newton and Drake hydroelastic against the ideal field (B5, 2026-12-11)
+
+Script `sim/study2/hydro_single_feature.py`. Data `report/SiT/data/study2_hydro_single_feature.json` (sphere rows transcribed from the printed output of a run that timed out before writing; crest rows written by the run). One bump sphere (R 1.5 mm) or one W crest hull from the SSoT, compliant with k = 1e9 Pa/m (Drake: E = k x inscribed depth); a rigid 10 x 10 x 2 mm plate pressed by F per feature. Ideal: p = k x distance to the feature's surface, integrated over the plate's cut (crest: the exposed 0.8 mm; its hull reaches 0.8 mm into the base). Newton: GPU, one world, dt 1/960 s, 1,200 steps; Drake: SAP 1 ms, 0.4 s.
+
+| Feature | Model | Depth (mm) at 0.02 / 0.05 / 0.1 / 0.2 / 0.5 N |
+|---|---|---|
+| sphere | ideal | 0.066 / 0.106 / 0.151 / 0.217 / 0.355 |
+| sphere | drake res0.5 | 0.070 / 0.107 / 0.149 / 0.209 / 0.334 |
+| sphere | drake res0.25 | 0.063 / 0.099 / 0.141 / 0.201 / 0.327 |
+| sphere | newton res64 band6 | 0.067 / 0.107 / 0.152 / 0.218 / 0.357 |
+| sphere | newton res64 band1 | 0.067 / 0.107 / 0.152 / 0.219 / 0.357 |
+| sphere | newton res128 band1 | 0.067 / 0.106 / 0.152 / 0.218 / 0.357 |
+| sphere | newton res32 band1 | 0.069 / 0.109 / 0.154 / 0.221 / 0.360 |
+| crest | ideal | 0.101 / 0.137 / 0.172 / 0.217 / 0.307 |
+| crest | drake res0.5 | 0.103 / 0.140 / 0.176 / 0.223 / 0.319 |
+| crest | drake res0.25 | 0.103 / 0.140 / 0.176 / 0.223 / 0.319 |
+| crest | newton res64 band6 | 0.033 / 0.063 / 0.078 / 0.105 / 0.159 |
+| crest | newton res64 band1 | 0.101 / 0.137 / 0.173 / 0.219 / 0.309 |
+| crest | newton res128 band1 | 0.101 / 0.137 / 0.173 / 0.218 / 0.308 |
+| crest | newton res32 band1 | 0.048 / 0.062 / 0.082 / 0.110 / 0.165 |
+
+Study 2's Newton scenes used resolution 64 with a +-6 mm band for single hulls and 32 with +-3 mm for W's crest hulls (`scenes/newton_pad.py` SDF).
