@@ -34,13 +34,14 @@ def main():
     h = float(arg("h", "0.5")); nz = int(arg("nz", "6")); Er = float(arg("E", "1")); nu = float(arg("nu", "0.45"))
     kap = float(arg("kappa", "100")); xy = tuple(float(v) for v in arg("xy", "0,0").split(","))
     fields = arg("fields", None); keep = {}
+    fine = tuple(float(v) for v in arg("fine", "").split(",")) if arg("fine", "") else None  # fine-mesh half extents [mm]
     for p in pads:
         for o in objs:
             press = None
             for F in loads:
                 for ax in (axes if o in ("block16", "cube10", "bar10") else ["x"]):
                     tl = tilts if o in ("block16", "cube10") else (0.0,)
-                    c = fc.Case(p, o, F, ax, 0.0, Er * E0, nu, h, nz, kap, xy)
+                    c = fc.Case(p, o, F, ax, 0.0, Er * E0, nu, h, nz, kap, xy, fine_half_mm=fine)
                     if press is not None:
                         press.zc = None  # re-ramp from the touching pose for each load/axis (same mesh)
                         press.x = press.x0.copy()

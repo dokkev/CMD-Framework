@@ -277,8 +277,9 @@ def press_case(c: Case, tilts=None, press=None):
         f = r["f_obj"]; P = r["pts"]; a = r["active"]
         if not a.any():
             out.append({"tilt_deg": th, "valid": False}); continue
-        Fw, Mo = wr.total_wrench(P[a], f[a], None, (0, 0, 0))
-        cv = wr.cop_vertical(P[a], f[a]); la = wr.line_of_action(Fw, Mo, (0, 0, 0), 0.0)
+        o_ = np.array([c.xy_mm[0] * MM, c.xy_mm[1] * MM, 0.0])  # o under the object's centre; CoP relative to it (as tilt_measurands)
+        Fw, Mo = wr.total_wrench(P[a], f[a], None, o_)
+        cv = wr.cop_vertical(P[a], f[a]) - o_[:2]; la = wr.line_of_action(Fw, Mo, o_, 0.0) - o_[:2]
         Fz = f[a, 2]
         out.append({"tilt_deg": th, "valid": True, "F_N": Fw.tolist(), "M_o_Nmm": (Mo / MM).tolist(), "cop_vertical_mm": (cv / MM).tolist(),
                     "line_of_action_mm": (la / MM).tolist(), "indentation_mm": float((low - r["zc"]) / MM), "contact_area_mm2": float(press.Atop[a].sum() / MM ** 2),
