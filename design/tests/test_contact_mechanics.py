@@ -131,3 +131,54 @@ def test_discrete_preload_equilibrium_and_activation():
         assert G[0] == pytest.approx(2.0, rel=1e-12) and (f >= 0).all()
     f, act, _ = dc.respond(xy, k, (dc.preload_equilibrium(xy, k, 2.0, (0, np.radians(3))), 0, np.radians(3)))
     assert act.sum() < 4  # large tilt: some contacts lift off
+
+
+# ---- wrench capability (2C) -------------------------------------------------------------------------------------
+from core.contact_mechanics import capability as cap  # noqa: E402
+
+Z = np.array([0.0, 0.0, 1.0])
+
+
+def test_single_contact_tangential_capacity_is_mu_fn():
+    p = np.zeros((1, 3)); n = Z[None]
+    for m in (4, 8, 16):
+        Ft = cap.max_wrench(p, n, [1, 0, 0, 0, 0, 0], 2.0, mu=0.8, m=m)
+        assert Ft == pytest.approx(0.8 * 2.0, rel=1e-9)  # a generator points along x: exact
+        Fd = cap.max_wrench(p, n, [np.cos(np.pi / m), np.sin(np.pi / m), 0, 0, 0, 0], 2.0, mu=0.8, m=m)
+        assert Fd == pytest.approx(0.8 * 2.0 * np.cos(np.pi / m), rel=1e-6)  # between generators: inscribed
+
+
+def test_single_point_has_no_bending_or_torsion_without_explicit_torsion():
+    c = cap.capacities(np.zeros((1, 3)), Z[None], 2.0, mu=1.0)
+    assert c["M_x"] == pytest.approx(0, abs=1e-12) and c["M_z"] == pytest.approx(0, abs=1e-12)
+    c = cap.capacities(np.zeros((1, 3)), Z[None], 2.0, mu=1.0, mu_t=0.003)
+    assert c["M_z"] == pytest.approx(0.003 * 2.0, rel=1e-6)  # explicit torsional friction only
+
+
+def test_ring_torsion_and_bending_limits():
+    r, N, Fn, mu = 5e-3, 12, 3.0, 0.7
+    ph = 2 * np.pi * np.arange(N) / N
+    P = np.column_stack([r * np.cos(ph), r * np.sin(ph), np.zeros(N)]); Nn = np.tile(Z, (N, 1))
+    c = cap.capacities(P, Nn, Fn, mu=mu, m=16)
+    # mu sum r_i f_i = mu Fn r: the LP loads the ring points whose tangent coincides with a pyramid generator (exact)
+    assert c["M_z"] == pytest.approx(mu * Fn * r, rel=1e-9)
+    assert c["M_x"] == pytest.approx(Fn * r, rel=1e-9)  # all load on the outermost point in y
+
+
+def test_disk_torsion_approaches_two_thirds_mu_fn_R():
+    R, Fn, mu = 6e-3, 2.0, 1.0
+    g = np.linspace(-R, R, 41); X, Y = np.meshgrid(g, g); m_ = X**2 + Y**2 <= R**2
+    P = np.column_stack([X[m_], Y[m_], np.zeros(m_.sum())])
+    # uniform pressure: fix every contact's normal force at Fn/N by bounding; here we check the pure-torsion bound
+    # mu sum r_i f_i with the LP free to redistribute normal force, which exceeds 2/3 mu Fn R (it loads the rim)
+    Mz = cap.max_wrench(P, np.tile(Z, (len(P), 1)), [0, 0, 0, 0, 0, 1], Fn, mu=mu, m=32, fixed={0: 0, 1: 0, 3: 0, 4: 0})
+    assert Mz <= mu * Fn * R + 1e-9 and Mz > (2 / 3) * mu * Fn * R
+
+
+def test_wedge_between_steep_flanks_self_locks():
+    """Two flanks at +-60 deg from vertical with mu 1.3 (friction angle 52 deg): a rigid wedge carries unbounded lateral
+    load at finite preload; with mu 0.3 it is bounded."""
+    t = np.radians(60)
+    P = np.array([[-1e-3, 0, 0], [1e-3, 0, 0]]); N = np.array([[np.sin(t), 0, np.cos(t)], [-np.sin(t), 0, np.cos(t)]])
+    assert cap.max_wrench(P, N, [1, 0, 0, 0, 0, 0], 1.0, mu=1.3, m=16) == np.inf
+    assert np.isfinite(cap.max_wrench(P, N, [1, 0, 0, 0, 0, 0], 1.0, mu=0.3, m=16))

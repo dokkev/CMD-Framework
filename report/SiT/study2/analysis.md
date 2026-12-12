@@ -82,3 +82,50 @@ contact representation needs support points spread over the whole potentially ac
 when the normal stiffness is calibrated. This is consistent with S2-30/S2-35 (W and bump, whose features give points
 at 3.8–4 mm pitch, track the references best) and is a prediction, not yet a validated design rule: realizability by
 the collision pipeline (2E) and the morphology's own feature constraints (2D) are separate questions.
+
+## 2C. Wrench capability of generated and continuous contact sets
+
+Code `design/core/contact_mechanics/capability.py` (static LP; friction pyramid, m = 16 generators; optional explicit torsion |tau| <= mu_t f_n), tests in `test_contact_mechanics.py` (single contact mu Fn and the inscribed bound between generators; a ring's torsion mu Fn r and bending Fn r; a uniform disk's torsion between 2/3 mu Fn R and mu Fn R; wedge self-locking). Script `design/scripts/stay_in_touch/study2_capability.py`; data `analysis/capability_generated_contacts.json`. Preload 5 N, mu 1.3 (the pad's). Normalised: mu = Ft/Fn, r = M/Fn [mm]; pure capacities (the other tangential and moment components held at zero). Capability lets the normal forces redistribute freely; it is what unilateral contact and friction admit, not what a compliance law generates (response, 2A/2B).
+
+| Contact set | n | mu_x | mu_y | r_Mx | r_My | r_Mz | r_Mz with condim-4 torsion (mu_t 3 mm) |
+|---|---|---|---|---|---|---|---|
+| generated: C mccd0 sphere | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | 3.00 |
+| generated: C mccd0 cylinder_across | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | -0.00 |
+| generated: C mccd0 cube | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | 3.00 |
+| generated: C mccd1 sphere | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | 3.00 |
+| generated: C mccd1 cylinder_across | 2 | -0.00 | 1.35 | 0.44 | 0.00 | 0.00 | 0.28 |
+| generated: C mccd1 cube | 4 | 1.30 | 1.35 | 0.44 | 5.00 | 6.36 | 9.29 |
+| generated: F mccd0 sphere | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | 3.00 |
+| generated: F mccd0 cylinder_across | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | -0.00 |
+| generated: F mccd0 cube | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | 3.00 |
+| generated: F mccd1 sphere | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | 3.00 |
+| generated: F mccd1 cylinder_across | 2 | 1.30 | 1.30 | 7.02 | 0.00 | 9.13 | 12.13 |
+| generated: F mccd1 cube | 4 | 1.30 | 1.30 | 5.00 | 5.00 | 9.19 | 12.19 |
+| generated: flat mccd0 sphere | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | 3.00 |
+| generated: flat mccd0 cylinder_across | 1 | 1.30 | 1.30 | -0.00 | -0.00 | -0.00 | 3.00 |
+| generated: flat mccd0 cube | 4 | 1.30 | 1.30 | 5.00 | 5.00 | 9.19 | 12.19 |
+| generated: W mccd0 sphere | 4 | 1.40 | 1.60 | 2.86 | 2.11 | 3.91 | 7.57 |
+| generated: W mccd0 cylinder_across | 5 | 1.70 | 1.36 | 7.60 | 0.82 | 10.42 | 14.43 |
+| generated: W mccd0 cube | 6 | 6.71 | 1.47 | 3.80 | 4.45 | 8.11 | 11.94 |
+| generated: bump mccd0 sphere | 2 | 1.43 | -0.00 | -0.00 | 1.77 | -0.00 | 5.69 |
+| generated: bump mccd0 cylinder_across | 10 | 1.77 | 1.52 | 8.00 | 1.55 | 22.89 | 28.00 |
+| generated: bump mccd0 cube | 6 | 1.30 | 1.30 | 4.00 | 2.00 | 5.80 | 8.80 |
+| flat continuous footprint: cylinder_across | grid | 1.30 | 1.30 | 8.00 | 5.00 | 12.10 | – |
+| flat continuous footprint: cube | grid | 1.30 | 1.30 | 5.00 | 5.00 | 9.19 | – |
+| own face, Winkler active region: C sphere (22.6 mm2) | 2260 pts | 1.31 | 1.32 | 2.35 | 2.85 | 4.06 | – |
+| own face, Winkler active region: C cylinder_across (25.2 mm2) | 2516 pts | 1.34 | 1.37 | 3.95 | 1.86 | 5.30 | – |
+| own face, Winkler active region: C cube (50.0 mm2) | 5000 pts | 1.31 | 1.32 | 2.45 | 5.00 | 8.40 | – |
+| own face, Winkler active region: F sphere (24.8 mm2) | 2480 pts | 1.30 | 1.30 | 2.75 | 2.75 | 3.61 | – |
+| own face, Winkler active region: F cylinder_across (40.6 mm2) | 4056 pts | 2.38 | 5.16 | 7.15 | 1.35 | 19.86 | – |
+| own face, Winkler active region: F cube (100.0 mm2) | 10000 pts | 1.30 | 1.30 | 4.95 | 4.95 | 8.59 | – |
+| own face, Winkler active region: flat sphere (24.8 mm2) | 2480 pts | 1.30 | 1.30 | 2.75 | 2.75 | 3.61 | – |
+| own face, Winkler active region: flat cylinder_across (41.6 mm2) | 4160 pts | 1.30 | 1.30 | 7.95 | 1.25 | 10.34 | – |
+| own face, Winkler active region: flat cube (100.0 mm2) | 10000 pts | 1.30 | 1.30 | 4.95 | 4.95 | 8.59 | – |
+| own face, Winkler active region: W sphere (21.4 mm2) | 2144 pts | 4.08 | 4.44 | 3.88 | 3.26 | 13.59 | – |
+| own face, Winkler active region: W cylinder_across (24.8 mm2) | 2478 pts | 4.15 | 5.74 | 8.21 | 2.75 | 48.88 | – |
+| own face, Winkler active region: W cube (23.3 mm2) | 2334 pts | 6.91 | 5.38 | 4.95 | 5.08 | 26.67 | – |
+| own face, Winkler active region: bump sphere (18.2 mm2) | 1820 pts | inf | inf | inf | inf | inf | – |
+| own face, Winkler active region: bump cylinder_across (22.9 mm2) | 2288 pts | inf | inf | inf | inf | inf | – |
+| own face, Winkler active region: bump cube (21.7 mm2) | 2168 pts | inf | inf | inf | inf | inf | – |
+
+Reading. A single contact (C, F with multi-CCD off) has no bending or torsion capability; its only torsion is MuJoCo's explicit torsional friction (r = mu_t = 3 mm). Multi-CCD's four corner contacts on a flat face give the full capability of the footprint (cube: r_Mx 5.0, r_Mz 9.19 mm, as the continuous footprint) — capability follows the contacts' convex hull — while their response is three times too stiff (2B): capability and response give different verdicts on the same contact set. On the structured faces the own continuous surface has inclined normals: W's crest flanks raise the tangential and torsional capability far above a flat face's (mu_eff 4–7, r_Mz 14–49 mm), and bump's sphere flanks (up to 45 deg) with mu 1.3 self-lock (unbounded under a rigid capability model; a compliant pad bounds it). The generated W contacts keep the tangential capability (cube mu_x 6.71 vs 6.91) but carry a third of the face's torsion (8.1 vs 26.7 mm). Wedging is an interlock between object and features: useful grip, and a source of lodging and impact-capture (S2-31, S2-35) — the same geometry.
