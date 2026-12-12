@@ -1,0 +1,3557 @@
+{
+ "_meta": {
+  "k_a_Pa_per_m": 1000000000.0,
+  "tilts_deg": [
+   -4.0,
+   -2.0,
+   -1.0,
+   -0.5,
+   -0.25,
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   4.0
+  ],
+  "loads_N": [
+   2,
+   5
+  ],
+  "script": "design/scripts/stay_in_touch/study2_expA_screen.py",
+  "sparse_model": "one equal-stiffness unilateral spring per collision shape (sphere: closest point; hull: deepest vertex; box: overlap corners), stiffness fitted at block-centred 0 deg 5 N"
+ },
+ "bump_p6_R1.5_e0.8_grid": {
+  "pad": "bump_p6_R1.5_e0.8_grid",
+  "features": 22,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 6,
+   "bump_grid_mm": [
+    -18,
+    18,
+    -6,
+    6
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 1551.5150978012173,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.7644927983913348,
+      "failed": 0,
+      "active_mean": 8.3,
+      "ref_cop_shift_4deg_mm": 5.789834540998841,
+      "contact_length_mm": 13.375000000000002
+     },
+     {
+      "o_mm": [
+       3.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.6212963872732076,
+      "failed": 0,
+      "active_mean": 8.5,
+      "ref_cop_shift_4deg_mm": 4.624834575774984,
+      "contact_length_mm": 13.625000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.6570487449490013,
+      "failed": 0,
+      "active_mean": 7.525,
+      "ref_cop_shift_4deg_mm": 4.432562421970665,
+      "contact_length_mm": 7.625000000000002
+     },
+     {
+      "o_mm": [
+       3.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.6569344919485268,
+      "failed": 0,
+      "active_mean": 7.65,
+      "ref_cop_shift_4deg_mm": 3.709119721494211,
+      "contact_length_mm": 7.875000000000002
+     },
+     {
+      "o_mm": [
+       1.5,
+       1.5
+      ],
+      "cop_rms_mm": 0.5645947073287017,
+      "failed": 0,
+      "active_mean": 8.2,
+      "ref_cop_shift_4deg_mm": 5.598499280072284,
+      "contact_length_mm": 13.125000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.6595805590091193,
+      "failed": 0,
+      "active_mean": 8.25,
+      "ref_cop_shift_4deg_mm": 5.690054746525684,
+      "contact_length_mm": 13.125000000000002
+     }
+    ],
+    "cop_rms_mean_mm": 0.6528734259781543,
+    "cop_rms_worst_mm": 0.7644927983913348,
+    "cop_rms_edge_mm": 0.6595805590091193,
+    "active_mean": 8.035,
+    "ref_cop_shift_4deg_mm": 4.830970108062198,
+    "lambda": 0.5393258426966291,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 2403.919081764906,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.5691384960781297,
+      "failed": 0,
+      "active_mean": 6.1,
+      "ref_cop_shift_4deg_mm": 2.1584394504221165,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       3.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.49002078829731266,
+      "failed": 0,
+      "active_mean": 5.4,
+      "ref_cop_shift_4deg_mm": 1.7917291903332133,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.49002078829731294,
+      "failed": 0,
+      "active_mean": 5.4,
+      "ref_cop_shift_4deg_mm": 1.791729190333213,
+      "contact_length_mm": 8.125
+     },
+     {
+      "o_mm": [
+       3.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.2834943421325515,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 2.5891225019194612,
+      "contact_length_mm": 7.875000000000002
+     },
+     {
+      "o_mm": [
+       1.5,
+       1.5
+      ],
+      "cop_rms_mm": 0.41692549610550783,
+      "failed": 0,
+      "active_mean": 3.9,
+      "ref_cop_shift_4deg_mm": 2.39249508427176,
+      "contact_length_mm": 7.375000000000001
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.6016630470700968,
+      "failed": 0,
+      "active_mean": 5.3,
+      "ref_cop_shift_4deg_mm": 1.8572596222916902,
+      "contact_length_mm": 7.500000000000001
+     }
+    ],
+    "cop_rms_mean_mm": 0.44991998218216295,
+    "cop_rms_worst_mm": 0.5691384960781297,
+    "cop_rms_edge_mm": 0.6016630470700968,
+    "active_mean": 4.959999999999999,
+    "ref_cop_shift_4deg_mm": 2.1447030834559526,
+    "lambda": 0.6956521739130435,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 51.582398414611816
+ },
+ "bump_p4_R1.5_e0.8_grid": {
+  "pad": "bump_p4_R1.5_e0.8_grid",
+  "features": 46,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 4,
+   "bump_grid_mm": [
+    -16,
+    16,
+    -8,
+    8
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 753.822812607504,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.4089700268109014,
+      "failed": 0,
+      "active_mean": 20.5,
+      "ref_cop_shift_4deg_mm": 6.373298217055855,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.8869659554021955,
+      "failed": 0,
+      "active_mean": 17.6,
+      "ref_cop_shift_4deg_mm": 6.030018454073592,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.889492297934528,
+      "failed": 0,
+      "active_mean": 17.6,
+      "ref_cop_shift_4deg_mm": 6.0300184540394275,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 1.3818792601892111,
+      "failed": 0,
+      "active_mean": 14.6,
+      "ref_cop_shift_4deg_mm": 5.686738691078521,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 1.1173039811639596,
+      "failed": 0,
+      "active_mean": 17.3,
+      "ref_cop_shift_4deg_mm": 5.723221281151419,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.8866783781637125,
+      "failed": 0,
+      "active_mean": 17.6,
+      "ref_cop_shift_4deg_mm": 6.030018453978705,
+      "contact_length_mm": 13.124999999999998
+     }
+    ],
+    "cop_rms_mean_mm": 0.9369223043001591,
+    "cop_rms_worst_mm": 1.3818792601892111,
+    "cop_rms_edge_mm": 0.8866783781637125,
+    "active_mean": 17.52,
+    "ref_cop_shift_4deg_mm": 5.968659019479763,
+    "lambda": 0.281195079086116,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 1551.5150978012211,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.4787838803413259,
+      "failed": 0,
+      "active_mean": 8.7,
+      "ref_cop_shift_4deg_mm": 3.4925086021467657,
+      "contact_length_mm": 9.375000000000002
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.3700658828673029,
+      "failed": 0,
+      "active_mean": 8.8,
+      "ref_cop_shift_4deg_mm": 2.3952576376498476,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.37006588286730324,
+      "failed": 0,
+      "active_mean": 8.8,
+      "ref_cop_shift_4deg_mm": 2.3952576376498476,
+      "contact_length_mm": 5.625
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.2808166131392853,
+      "failed": 0,
+      "active_mean": 8.6,
+      "ref_cop_shift_4deg_mm": 1.4881823726456278,
+      "contact_length_mm": 5.875
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.8746871492332297,
+      "failed": 0,
+      "active_mean": 8.7,
+      "ref_cop_shift_4deg_mm": 2.6605692660727733,
+      "contact_length_mm": 8.749999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.41968544970043126,
+      "failed": 0,
+      "active_mean": 8.7,
+      "ref_cop_shift_4deg_mm": 3.372718106251261,
+      "contact_length_mm": 9.125
+     }
+    ],
+    "cop_rms_mean_mm": 0.4748838816896894,
+    "cop_rms_worst_mm": 0.8746871492332297,
+    "cop_rms_edge_mm": 0.41968544970043126,
+    "active_mean": 8.719999999999999,
+    "ref_cop_shift_4deg_mm": 2.4863551032329725,
+    "lambda": 0.5095541401273885,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 52.718082666397095
+ },
+ "bump_p3_R1.5_e0.8_grid": {
+  "pad": "bump_p3_R1.5_e0.8_grid",
+  "features": 66,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 3,
+   "bump_grid_mm": [
+    -18,
+    18,
+    -6,
+    6
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 949.4542308857884,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.7020296807470354,
+      "failed": 0,
+      "active_mean": 21.45,
+      "ref_cop_shift_4deg_mm": 5.658144530434054,
+      "contact_length_mm": 13.125000000000002
+     },
+     {
+      "o_mm": [
+       1.5,
+       0.0
+      ],
+      "cop_rms_mm": 0.6713960813083242,
+      "failed": 0,
+      "active_mean": 24.05,
+      "ref_cop_shift_4deg_mm": 6.288765077551345,
+      "contact_length_mm": 13.125000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.5
+      ],
+      "cop_rms_mm": 0.642223015167299,
+      "failed": 0,
+      "active_mean": 21.45,
+      "ref_cop_shift_4deg_mm": 5.579775456715204,
+      "contact_length_mm": 13.0
+     },
+     {
+      "o_mm": [
+       1.5,
+       1.5
+      ],
+      "cop_rms_mm": 0.6142621637185497,
+      "failed": 0,
+      "active_mean": 24.05,
+      "ref_cop_shift_4deg_mm": 6.210280725547176,
+      "contact_length_mm": 13.0
+     },
+     {
+      "o_mm": [
+       0.75,
+       0.75
+      ],
+      "cop_rms_mm": 0.7679336434761413,
+      "failed": 0,
+      "active_mean": 23.825,
+      "ref_cop_shift_4deg_mm": 5.990830352153862,
+      "contact_length_mm": 13.125000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.6422230151672991,
+      "failed": 0,
+      "active_mean": 21.45,
+      "ref_cop_shift_4deg_mm": 5.579775456715204,
+      "contact_length_mm": 13.0
+     }
+    ],
+    "cop_rms_mean_mm": 0.67956891688347,
+    "cop_rms_worst_mm": 0.7679336434761413,
+    "cop_rms_edge_mm": 0.6422230151672991,
+    "active_mean": 22.965,
+    "ref_cop_shift_4deg_mm": 5.945559228480327,
+    "lambda": 0.22944550669216063,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 1551.5150978012211,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.10731147147373551,
+      "failed": 0,
+      "active_mean": 10.8,
+      "ref_cop_shift_4deg_mm": 2.3851494466000243,
+      "contact_length_mm": 7.375
+     },
+     {
+      "o_mm": [
+       1.5,
+       0.0
+      ],
+      "cop_rms_mm": 0.14358581270879878,
+      "failed": 0,
+      "active_mean": 12.0,
+      "ref_cop_shift_4deg_mm": 2.9931765781925757,
+      "contact_length_mm": 7.375
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.5
+      ],
+      "cop_rms_mm": 0.1435858126980308,
+      "failed": 0,
+      "active_mean": 12.0,
+      "ref_cop_shift_4deg_mm": 2.9931765781925765,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       1.5,
+       1.5
+      ],
+      "cop_rms_mm": 0.21962154252700464,
+      "failed": 0,
+      "active_mean": 14.4,
+      "ref_cop_shift_4deg_mm": 3.6193767134116595,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       0.75,
+       0.75
+      ],
+      "cop_rms_mm": 0.8788298682963923,
+      "failed": 0,
+      "active_mean": 14.05,
+      "ref_cop_shift_4deg_mm": 3.062122658726678,
+      "contact_length_mm": 9.375000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.1717164814235611,
+      "failed": 0,
+      "active_mean": 9.85,
+      "ref_cop_shift_4deg_mm": 2.2563310845827367,
+      "contact_length_mm": 7.125000000000001
+     }
+    ],
+    "cop_rms_mean_mm": 0.29858690154079237,
+    "cop_rms_worst_mm": 0.8788298682963923,
+    "cop_rms_edge_mm": 0.1717164814235611,
+    "active_mean": 12.65,
+    "ref_cop_shift_4deg_mm": 3.010600395024703,
+    "lambda": 0.3418803418803419,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 52.89860987663269
+ },
+ "bump_p2_R1.5_e0.8_grid": {
+  "pad": "bump_p2_R1.5_e0.8_grid",
+  "features": 172,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 2,
+   "bump_grid_mm": [
+    -18,
+    18,
+    -8,
+    8
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 472.73831172294354,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.5205761814341722,
+      "failed": 0,
+      "active_mean": 57.6,
+      "ref_cop_shift_4deg_mm": 6.850575271429866,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       1.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.8995421141550486,
+      "failed": 0,
+      "active_mean": 55.45,
+      "ref_cop_shift_4deg_mm": 6.77042581071829,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.9146758494776359,
+      "failed": 0,
+      "active_mean": 54.85,
+      "ref_cop_shift_4deg_mm": 6.77042581071829,
+      "contact_length_mm": 14.874999999999998
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 1.2647760988113257,
+      "failed": 0,
+      "active_mean": 52.55,
+      "ref_cop_shift_4deg_mm": 6.690276350006713,
+      "contact_length_mm": 14.874999999999998
+     },
+     {
+      "o_mm": [
+       0.5,
+       0.5
+      ],
+      "cop_rms_mm": 0.8460756808506472,
+      "failed": 0,
+      "active_mean": 56.4,
+      "ref_cop_shift_4deg_mm": 6.748671032078257,
+      "contact_length_mm": 14.874999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.8969561918653656,
+      "failed": 0,
+      "active_mean": 54.25,
+      "ref_cop_shift_4deg_mm": 6.720410391488166,
+      "contact_length_mm": 14.874999999999998
+     }
+    ],
+    "cop_rms_mean_mm": 0.8891291849457659,
+    "cop_rms_worst_mm": 1.2647760988113257,
+    "cop_rms_edge_mm": 0.8969561918653656,
+    "active_mean": 55.36999999999999,
+    "ref_cop_shift_4deg_mm": 6.766074854990284,
+    "lambda": 0.1309328968903437,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 949.4542308857884,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.4361151264408151,
+      "failed": 0,
+      "active_mean": 24.2,
+      "ref_cop_shift_4deg_mm": 3.4957447505705974,
+      "contact_length_mm": 9.125000000000002
+     },
+     {
+      "o_mm": [
+       1.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.3325850982800389,
+      "failed": 0,
+      "active_mean": 26.3,
+      "ref_cop_shift_4deg_mm": 3.5534756223897546,
+      "contact_length_mm": 9.125000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.33258509828003896,
+      "failed": 0,
+      "active_mean": 26.3,
+      "ref_cop_shift_4deg_mm": 3.5534756223897546,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.503644511788927,
+      "failed": 0,
+      "active_mean": 29.4,
+      "ref_cop_shift_4deg_mm": 3.6112064942089113,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       0.5,
+       0.5
+      ],
+      "cop_rms_mm": 0.3481577606790159,
+      "failed": 0,
+      "active_mean": 28.15,
+      "ref_cop_shift_4deg_mm": 3.5427003944806748,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.42341232130891476,
+      "failed": 0,
+      "active_mean": 23.6,
+      "ref_cop_shift_4deg_mm": 3.434218834708581,
+      "contact_length_mm": 9.0
+     }
+    ],
+    "cop_rms_mean_mm": 0.3906175190937672,
+    "cop_rms_worst_mm": 0.503644511788927,
+    "cop_rms_edge_mm": 0.42341232130891476,
+    "active_mean": 26.869999999999997,
+    "ref_cop_shift_4deg_mm": 3.551320576807939,
+    "lambda": 0.20887728459530028,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 65.52352023124695
+ },
+ "bump_p8_R1.5_e0.8_grid": {
+  "pad": "bump_p8_R1.5_e0.8_grid",
+  "features": 16,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 8,
+   "bump_grid_mm": [
+    -16,
+    16,
+    -8,
+    8
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 1010.634296181808,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.45875858855331747,
+      "failed": 0,
+      "active_mean": 8.5,
+      "ref_cop_shift_4deg_mm": 6.345765994872565,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       4.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.6686066779314009,
+      "failed": 0,
+      "active_mean": 7.0,
+      "ref_cop_shift_4deg_mm": 5.455976895074421,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.0
+      ],
+      "cop_rms_mm": 0.630711843625077,
+      "failed": 0,
+      "active_mean": 6.95,
+      "ref_cop_shift_4deg_mm": 5.2557028773852235,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       4.0,
+       4.0
+      ],
+      "cop_rms_mm": 0.9162381605635711,
+      "failed": 0,
+      "active_mean": 5.85,
+      "ref_cop_shift_4deg_mm": 4.3651725442725455,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 1.0117533073689706,
+      "failed": 0,
+      "active_mean": 5.9,
+      "ref_cop_shift_4deg_mm": 4.917288838902666,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.7866078778071494,
+      "failed": 0,
+      "active_mean": 6.875,
+      "ref_cop_shift_4deg_mm": 5.7569644636105,
+      "contact_length_mm": 9.875
+     }
+    ],
+    "cop_rms_mean_mm": 0.7372137156084675,
+    "cop_rms_worst_mm": 1.0117533073689706,
+    "cop_rms_edge_mm": 0.7866078778071494,
+    "active_mean": 6.839999999999999,
+    "ref_cop_shift_4deg_mm": 5.267981430101484,
+    "lambda": 0.6517311608961304,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 5398.310011285988,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.736170058244155,
+      "failed": 0,
+      "active_mean": 2.2,
+      "ref_cop_shift_4deg_mm": 2.1474908496045444,
+      "contact_length_mm": 2.3749999999999987
+     },
+     {
+      "o_mm": [
+       4.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.5457431008471196,
+      "failed": 0,
+      "active_mean": 2.15,
+      "ref_cop_shift_4deg_mm": 2.1965677244889297,
+      "contact_length_mm": 2.125
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.0
+      ],
+      "cop_rms_mm": 0.5457431008471174,
+      "failed": 0,
+      "active_mean": 2.15,
+      "ref_cop_shift_4deg_mm": 2.196567724488929,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       4.0,
+       4.0
+      ],
+      "cop_rms_mm": 0.726234991059195,
+      "failed": 0,
+      "active_mean": 3.4,
+      "ref_cop_shift_4deg_mm": 3.694418966573637,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.7129387630065123,
+      "failed": 0,
+      "active_mean": 2.4,
+      "ref_cop_shift_4deg_mm": 2.4666624707654403,
+      "contact_length_mm": 8.125
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.7281555995671659,
+      "failed": 0,
+      "active_mean": 2.1,
+      "ref_cop_shift_4deg_mm": 2.1797322245999053,
+      "contact_length_mm": 9.5
+     }
+    ],
+    "cop_rms_mean_mm": 0.6533660028008199,
+    "cop_rms_worst_mm": 0.736170058244155,
+    "cop_rms_edge_mm": 0.7281555995671659,
+    "active_mean": 2.46,
+    "ref_cop_shift_4deg_mm": 2.540341547184296,
+    "lambda": 1.2355212355212355,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 54.49971532821655
+ },
+ "bump_p6_R1.5_e0.8_staggered": {
+  "pad": "bump_p6_R1.5_e0.8_staggered",
+  "features": 21,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 6,
+   "bump_grid_mm": [
+    -18,
+    18,
+    -6,
+    6
+   ],
+   "arrangement": "staggered",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 1642.6798191769485,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.621936355934124,
+      "failed": 0,
+      "active_mean": 7.65,
+      "ref_cop_shift_4deg_mm": 5.586799855831995,
+      "contact_length_mm": 13.375000000000002
+     },
+     {
+      "o_mm": [
+       3.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.40058122108735744,
+      "failed": 0,
+      "active_mean": 8.15,
+      "ref_cop_shift_4deg_mm": 4.999339453795535,
+      "contact_length_mm": 13.625000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.6166749042489471,
+      "failed": 0,
+      "active_mean": 7.45,
+      "ref_cop_shift_4deg_mm": 4.203980590034465,
+      "contact_length_mm": 7.625000000000002
+     },
+     {
+      "o_mm": [
+       3.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.4314036812194107,
+      "failed": 0,
+      "active_mean": 7.0,
+      "ref_cop_shift_4deg_mm": 4.087021192345659,
+      "contact_length_mm": 7.625000000000002
+     },
+     {
+      "o_mm": [
+       1.5,
+       1.5
+      ],
+      "cop_rms_mm": 0.47339633684294974,
+      "failed": 0,
+      "active_mean": 8.0,
+      "ref_cop_shift_4deg_mm": 5.684114416084577,
+      "contact_length_mm": 13.125000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.5097507639301756,
+      "failed": 0,
+      "active_mean": 7.65,
+      "ref_cop_shift_4deg_mm": 5.477636333196333,
+      "contact_length_mm": 13.125000000000002
+     }
+    ],
+    "cop_rms_mean_mm": 0.5087984998665578,
+    "cop_rms_worst_mm": 0.621936355934124,
+    "cop_rms_edge_mm": 0.5097507639301756,
+    "active_mean": 7.65,
+    "ref_cop_shift_4deg_mm": 4.9122511016184465,
+    "lambda": 0.5417607223476297,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 2344.0904436866554,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.4381170151495755,
+      "failed": 0,
+      "active_mean": 4.95,
+      "ref_cop_shift_4deg_mm": 1.7344449574051501,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       3.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.8276096108701492,
+      "failed": 0,
+      "active_mean": 6.85,
+      "ref_cop_shift_4deg_mm": 2.1916274619337566,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.29474465248055554,
+      "failed": 0,
+      "active_mean": 4.3,
+      "ref_cop_shift_4deg_mm": 2.1659296119791698,
+      "contact_length_mm": 7.875000000000002
+     },
+     {
+      "o_mm": [
+       3.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.29474465248055426,
+      "failed": 0,
+      "active_mean": 4.3,
+      "ref_cop_shift_4deg_mm": 2.1659296119791707,
+      "contact_length_mm": 7.875000000000002
+     },
+     {
+      "o_mm": [
+       1.5,
+       1.5
+      ],
+      "cop_rms_mm": 0.3237067033352259,
+      "failed": 0,
+      "active_mean": 4.1,
+      "ref_cop_shift_4deg_mm": 2.4472108762754434,
+      "contact_length_mm": 7.375000000000001
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.32944721673121685,
+      "failed": 0,
+      "active_mean": 4.4,
+      "ref_cop_shift_4deg_mm": 2.2055896950628058,
+      "contact_length_mm": 7.375000000000001
+     }
+    ],
+    "cop_rms_mean_mm": 0.435784526863212,
+    "cop_rms_worst_mm": 0.8276096108701492,
+    "cop_rms_edge_mm": 0.32944721673121685,
+    "active_mean": 4.9,
+    "ref_cop_shift_4deg_mm": 2.141028503914538,
+    "lambda": 0.6997084548104957,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 54.864296674728394
+ },
+ "bump_p4_R1.5_e0.8_staggered": {
+  "pad": "bump_p4_R1.5_e0.8_staggered",
+  "features": 44,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 4,
+   "bump_grid_mm": [
+    -16,
+    16,
+    -8,
+    8
+   ],
+   "arrangement": "staggered",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 819.372622399461,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.4425406549405898,
+      "failed": 0,
+      "active_mean": 18.95,
+      "ref_cop_shift_4deg_mm": 6.206007291315915,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.5084185373114958,
+      "failed": 0,
+      "active_mean": 18.4,
+      "ref_cop_shift_4deg_mm": 6.206007291315915,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.9952817688291283,
+      "failed": 0,
+      "active_mean": 16.2,
+      "ref_cop_shift_4deg_mm": 5.8627275283271665,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.9959441624878987,
+      "failed": 0,
+      "active_mean": 16.2,
+      "ref_cop_shift_4deg_mm": 5.862727528327166,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 1.0606917673065357,
+      "failed": 0,
+      "active_mean": 17.0,
+      "ref_cop_shift_4deg_mm": 5.855234564831623,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.9921419465133711,
+      "failed": 0,
+      "active_mean": 16.2,
+      "ref_cop_shift_4deg_mm": 5.862727528238765,
+      "contact_length_mm": 13.124999999999998
+     }
+    ],
+    "cop_rms_mean_mm": 0.8005753781751297,
+    "cop_rms_worst_mm": 1.0606917673065357,
+    "cop_rms_edge_mm": 0.9921419465133711,
+    "active_mean": 17.35,
+    "ref_cop_shift_4deg_mm": 5.998540840823557,
+    "lambda": 0.281195079086116,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 1704.9148277301397,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.22522016876977774,
+      "failed": 0,
+      "active_mean": 8.15,
+      "ref_cop_shift_4deg_mm": 2.727058399616447,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.37626442775586083,
+      "failed": 0,
+      "active_mean": 8.0,
+      "ref_cop_shift_4deg_mm": 3.3380614014707457,
+      "contact_length_mm": 9.375000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.3067857027505024,
+      "failed": 0,
+      "active_mean": 8.3,
+      "ref_cop_shift_4deg_mm": 1.9822516825828342,
+      "contact_length_mm": 5.625
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.3067857027505027,
+      "failed": 0,
+      "active_mean": 8.3,
+      "ref_cop_shift_4deg_mm": 1.9822516825828336,
+      "contact_length_mm": 5.625
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.7267781137007443,
+      "failed": 0,
+      "active_mean": 8.425,
+      "ref_cop_shift_4deg_mm": 2.6644969288799567,
+      "contact_length_mm": 8.749999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.3174234247939408,
+      "failed": 0,
+      "active_mean": 8.0,
+      "ref_cop_shift_4deg_mm": 3.2019962772995525,
+      "contact_length_mm": 9.125
+     }
+    ],
+    "cop_rms_mean_mm": 0.3883668231454776,
+    "cop_rms_worst_mm": 0.7267781137007443,
+    "cop_rms_edge_mm": 0.3174234247939408,
+    "active_mean": 8.235,
+    "ref_cop_shift_4deg_mm": 2.5388240190265634,
+    "lambda": 0.5128205128205129,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 55.8879599571228
+ },
+ "bump_p4_R1.5_e0.4_grid": {
+  "pad": "bump_p4_R1.5_e0.4_grid",
+  "features": 46,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.4,
+   "pitch_mm": 4,
+   "bump_grid_mm": [
+    -16,
+    16,
+    -8,
+    8
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 753.8228126075036,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.46361918815231223,
+      "failed": 0,
+      "active_mean": 21.3,
+      "ref_cop_shift_4deg_mm": 6.702457082941155,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.9458558563345887,
+      "failed": 0,
+      "active_mean": 18.4,
+      "ref_cop_shift_4deg_mm": 6.518208640193894,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.919225909207786,
+      "failed": 0,
+      "active_mean": 18.35,
+      "ref_cop_shift_4deg_mm": 6.441992604840001,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 1.3657154896060784,
+      "failed": 0,
+      "active_mean": 15.8,
+      "ref_cop_shift_4deg_mm": 6.257547603845794,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 1.1509295030987474,
+      "failed": 0,
+      "active_mean": 18.25,
+      "ref_cop_shift_4deg_mm": 6.469269152400563,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.9535100691930146,
+      "failed": 0,
+      "active_mean": 18.4,
+      "ref_cop_shift_4deg_mm": 6.534580142765192,
+      "contact_length_mm": 13.124999999999998
+     }
+    ],
+    "cop_rms_mean_mm": 0.9690691892799025,
+    "cop_rms_worst_mm": 1.3657154896060784,
+    "cop_rms_edge_mm": 0.9535100691930146,
+    "active_mean": 18.42,
+    "ref_cop_shift_4deg_mm": 6.477895016844282,
+    "lambda": 0.281195079086116,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 1551.5150978012155,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.41475341989798875,
+      "failed": 0,
+      "active_mean": 9.7,
+      "ref_cop_shift_4deg_mm": 3.690863517909714,
+      "contact_length_mm": 9.375000000000002
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.416869081576974,
+      "failed": 0,
+      "active_mean": 10.05,
+      "ref_cop_shift_4deg_mm": 3.3704044169068776,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.41686908157697433,
+      "failed": 0,
+      "active_mean": 10.05,
+      "ref_cop_shift_4deg_mm": 3.370404416906878,
+      "contact_length_mm": 5.625
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.48384642965081065,
+      "failed": 0,
+      "active_mean": 10.2,
+      "ref_cop_shift_4deg_mm": 3.2897065544274198,
+      "contact_length_mm": 5.875
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.9411240508152803,
+      "failed": 0,
+      "active_mean": 9.5,
+      "ref_cop_shift_4deg_mm": 3.4468758113626823,
+      "contact_length_mm": 8.749999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.4042652267751182,
+      "failed": 0,
+      "active_mean": 9.6,
+      "ref_cop_shift_4deg_mm": 3.6510613551085456,
+      "contact_length_mm": 9.125
+     }
+    ],
+    "cop_rms_mean_mm": 0.5346924127036056,
+    "cop_rms_worst_mm": 0.9411240508152803,
+    "cop_rms_edge_mm": 0.4042652267751182,
+    "active_mean": 9.9,
+    "ref_cop_shift_4deg_mm": 3.433650943502714,
+    "lambda": 0.5095541401273885,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 60.98836922645569
+ },
+ "bump_p4_R1.5_e1.2_grid": {
+  "pad": "bump_p4_R1.5_e1.2_grid",
+  "features": 46,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 1.2,
+   "pitch_mm": 4,
+   "bump_grid_mm": [
+    -16,
+    16,
+    -8,
+    8
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 753.8228126075,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.40897002663015025,
+      "failed": 0,
+      "active_mean": 20.5,
+      "ref_cop_shift_4deg_mm": 6.373298216765075,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.8959535175501602,
+      "failed": 0,
+      "active_mean": 17.4,
+      "ref_cop_shift_4deg_mm": 6.030018453905418,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.8959535175801837,
+      "failed": 0,
+      "active_mean": 17.4,
+      "ref_cop_shift_4deg_mm": 6.030018453893851,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 1.4132987048563883,
+      "failed": 0,
+      "active_mean": 14.4,
+      "ref_cop_shift_4deg_mm": 5.686738691046463,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 1.127153852893478,
+      "failed": 0,
+      "active_mean": 17.1,
+      "ref_cop_shift_4deg_mm": 5.7232212811579615,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.8959535177506792,
+      "failed": 0,
+      "active_mean": 17.4,
+      "ref_cop_shift_4deg_mm": 6.030018453835849,
+      "contact_length_mm": 13.124999999999998
+     }
+    ],
+    "cop_rms_mean_mm": 0.948265923902072,
+    "cop_rms_worst_mm": 1.4132987048563883,
+    "cop_rms_edge_mm": 0.8959535177506792,
+    "active_mean": 17.360000000000003,
+    "ref_cop_shift_4deg_mm": 5.968659019353754,
+    "lambda": 0.281195079086116,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 1551.5150978012173,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.47878388025592483,
+      "failed": 0,
+      "active_mean": 8.7,
+      "ref_cop_shift_4deg_mm": 3.4925086021406155,
+      "contact_length_mm": 9.375000000000002
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.37006588287055203,
+      "failed": 0,
+      "active_mean": 8.8,
+      "ref_cop_shift_4deg_mm": 2.3952576376500656,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.37006588287055187,
+      "failed": 0,
+      "active_mean": 8.8,
+      "ref_cop_shift_4deg_mm": 2.395257637650065,
+      "contact_length_mm": 5.625
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.276361707650794,
+      "failed": 0,
+      "active_mean": 8.6,
+      "ref_cop_shift_4deg_mm": 1.4156583728663223,
+      "contact_length_mm": 5.875
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.874687149195651,
+      "failed": 0,
+      "active_mean": 8.7,
+      "ref_cop_shift_4deg_mm": 2.6605692662295892,
+      "contact_length_mm": 8.749999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.4196854496393475,
+      "failed": 0,
+      "active_mean": 8.7,
+      "ref_cop_shift_4deg_mm": 3.3727181060996916,
+      "contact_length_mm": 9.125
+     }
+    ],
+    "cop_rms_mean_mm": 0.4739929005686948,
+    "cop_rms_worst_mm": 0.874687149195651,
+    "cop_rms_edge_mm": 0.4196854496393475,
+    "active_mean": 8.719999999999999,
+    "ref_cop_shift_4deg_mm": 2.471850303307332,
+    "lambda": 0.5095541401273885,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 48.02866816520691
+ },
+ "bump_p4_R2.5_e0.8_grid": {
+  "pad": "bump_p4_R2.5_e0.8_grid",
+  "features": 28,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 2.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 4,
+   "bump_grid_mm": [
+    -16,
+    16,
+    -4,
+    4
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 1423.92919110213,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.5104014385235898,
+      "failed": 0,
+      "active_mean": 12.9,
+      "ref_cop_shift_4deg_mm": 5.254022632984233,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.9652401228121171,
+      "failed": 0,
+      "active_mean": 11.2,
+      "ref_cop_shift_4deg_mm": 4.947909938545578,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.5015009084165304,
+      "failed": 0,
+      "active_mean": 12.95,
+      "ref_cop_shift_4deg_mm": 5.254022633067771,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.9615459899004896,
+      "failed": 0,
+      "active_mean": 11.05,
+      "ref_cop_shift_4deg_mm": 4.947909938707949,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.7593534277663797,
+      "failed": 0,
+      "active_mean": 12.075,
+      "ref_cop_shift_4deg_mm": 5.017347375463558,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.5015009084487583,
+      "failed": 0,
+      "active_mean": 12.95,
+      "ref_cop_shift_4deg_mm": 5.254022632984236,
+      "contact_length_mm": 9.624999999999998
+     }
+    ],
+    "cop_rms_mean_mm": 0.7396083774838214,
+    "cop_rms_worst_mm": 0.9652401228121171,
+    "cop_rms_edge_mm": 0.5015009084487583,
+    "active_mean": 12.035,
+    "ref_cop_shift_4deg_mm": 5.084242503753818,
+    "lambda": 0.41558441558441567,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 2046.4842284627468,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.44318713926694786,
+      "failed": 0,
+      "active_mean": 8.1,
+      "ref_cop_shift_4deg_mm": 3.767476998351181,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.43737706370128,
+      "failed": 0,
+      "active_mean": 9.0,
+      "ref_cop_shift_4deg_mm": 2.924468282183305,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.5003023847619831,
+      "failed": 0,
+      "active_mean": 7.525,
+      "ref_cop_shift_4deg_mm": 2.814047227020585,
+      "contact_length_mm": 5.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.5776836532898845,
+      "failed": 0,
+      "active_mean": 8.6,
+      "ref_cop_shift_4deg_mm": 2.0314762334119836,
+      "contact_length_mm": 8.0
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.8774466809682826,
+      "failed": 0,
+      "active_mean": 8.1,
+      "ref_cop_shift_4deg_mm": 3.0831662488864797,
+      "contact_length_mm": 8.874999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.4118464241860828,
+      "failed": 0,
+      "active_mean": 5.95,
+      "ref_cop_shift_4deg_mm": 2.799834738965968,
+      "contact_length_mm": 5.374999999999999
+     }
+    ],
+    "cop_rms_mean_mm": 0.5671993843976756,
+    "cop_rms_worst_mm": 0.8774466809682826,
+    "cop_rms_edge_mm": 0.4118464241860828,
+    "active_mean": 8.265,
+    "ref_cop_shift_4deg_mm": 2.9241269979707067,
+    "lambda": 0.4733727810650888,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 47.56367230415344
+ },
+ "bump_p4_R1_e0.8_grid": {
+  "pad": "bump_p4_R1_e0.8_grid",
+  "features": 46,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.0,
+   "relief_mm": 0.8,
+   "pitch_mm": 4,
+   "bump_grid_mm": [
+    -16,
+    16,
+    -8,
+    8
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 598.5806768421874,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.3996683081293491,
+      "failed": 0,
+      "active_mean": 21.2,
+      "ref_cop_shift_4deg_mm": 5.958955364168808,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.7883379428552516,
+      "failed": 0,
+      "active_mean": 18.0,
+      "ref_cop_shift_4deg_mm": 5.644143927856762,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.7909490482379952,
+      "failed": 0,
+      "active_mean": 18.0,
+      "ref_cop_shift_4deg_mm": 5.644143927858254,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 1.2301495428721594,
+      "failed": 0,
+      "active_mean": 15.15,
+      "ref_cop_shift_4deg_mm": 5.329332491544715,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 1.1962053942673352,
+      "failed": 0,
+      "active_mean": 14.9,
+      "ref_cop_shift_4deg_mm": 5.337786695843582,
+      "contact_length_mm": 13.124999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.7881380267871932,
+      "failed": 0,
+      "active_mean": 18.0,
+      "ref_cop_shift_4deg_mm": 5.644143927864586,
+      "contact_length_mm": 13.124999999999998
+     }
+    ],
+    "cop_rms_mean_mm": 0.8810620472724182,
+    "cop_rms_worst_mm": 1.2301495428721594,
+    "cop_rms_edge_mm": 0.7881380267871932,
+    "active_mean": 17.450000000000003,
+    "ref_cop_shift_4deg_mm": 5.582872481454425,
+    "lambda": 0.281195079086116,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 1215.944800388237,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.42078669466818164,
+      "failed": 0,
+      "active_mean": 8.9,
+      "ref_cop_shift_4deg_mm": 3.068398611274959,
+      "contact_length_mm": 9.375000000000002
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.3137985083117266,
+      "failed": 0,
+      "active_mean": 6.3,
+      "ref_cop_shift_4deg_mm": 2.073193456149462,
+      "contact_length_mm": 9.375000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.31379850831172673,
+      "failed": 0,
+      "active_mean": 6.3,
+      "ref_cop_shift_4deg_mm": 2.0731934561494616,
+      "contact_length_mm": 5.374999999999999
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.30108685710436417,
+      "failed": 0,
+      "active_mean": 5.6,
+      "ref_cop_shift_4deg_mm": 1.496525123169938,
+      "contact_length_mm": 5.625
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.8600538314899648,
+      "failed": 0,
+      "active_mean": 8.8,
+      "ref_cop_shift_4deg_mm": 2.3177233484152793,
+      "contact_length_mm": 8.625
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.3660628447697138,
+      "failed": 0,
+      "active_mean": 8.85,
+      "ref_cop_shift_4deg_mm": 2.970576573349521,
+      "contact_length_mm": 9.125
+     }
+    ],
+    "cop_rms_mean_mm": 0.4419048799771928,
+    "cop_rms_worst_mm": 0.8600538314899648,
+    "cop_rms_edge_mm": 0.3660628447697138,
+    "active_mean": 7.1800000000000015,
+    "ref_cop_shift_4deg_mm": 2.20580679903182,
+    "lambda": 0.5211726384364821,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 56.644917726516724
+ },
+ "bump_p4_R1.5_e0.8_grid_base3.2": {
+  "pad": "bump_p4_R1.5_e0.8_grid_base3.2",
+  "features": 46,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 4,
+   "bump_grid_mm": [
+    -16,
+    16,
+    -8,
+    8
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 3.2
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 1194.6455214317425,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.2810045942511039,
+      "failed": 0,
+      "active_mean": 11.6,
+      "ref_cop_shift_4deg_mm": 3.9138012079090427,
+      "contact_length_mm": 8.625
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.5955149688750097,
+      "failed": 0,
+      "active_mean": 10.35,
+      "ref_cop_shift_4deg_mm": 3.613108693682176,
+      "contact_length_mm": 8.625
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.28100459420085594,
+      "failed": 0,
+      "active_mean": 11.6,
+      "ref_cop_shift_4deg_mm": 3.9284580701749596,
+      "contact_length_mm": 8.625
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.5955149688624471,
+      "failed": 0,
+      "active_mean": 10.35,
+      "ref_cop_shift_4deg_mm": 3.627765556106085,
+      "contact_length_mm": 8.625
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.46211145849439783,
+      "failed": 0,
+      "active_mean": 10.975,
+      "ref_cop_shift_4deg_mm": 3.6480872764054837,
+      "contact_length_mm": 8.625
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.28100459420507845,
+      "failed": 0,
+      "active_mean": 11.6,
+      "ref_cop_shift_4deg_mm": 3.9138012079115145,
+      "contact_length_mm": 8.625
+     }
+    ],
+    "cop_rms_mean_mm": 0.44303011693676286,
+    "cop_rms_worst_mm": 0.5955149688750097,
+    "cop_rms_edge_mm": 0.28100459420507845,
+    "active_mean": 10.975,
+    "ref_cop_shift_4deg_mm": 3.7462441608555492,
+    "lambda": 0.463768115942029,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 1662.3099304641617,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.2815062183021245,
+      "failed": 0,
+      "active_mean": 7.6,
+      "ref_cop_shift_4deg_mm": 2.5890351609217257,
+      "contact_length_mm": 8.874999999999996
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.20927629784139792,
+      "failed": 0,
+      "active_mean": 7.9,
+      "ref_cop_shift_4deg_mm": 1.7641262412798968,
+      "contact_length_mm": 9.125000000000002
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.38319224659600076,
+      "failed": 0,
+      "active_mean": 6.2,
+      "ref_cop_shift_4deg_mm": 1.9971801411224468,
+      "contact_length_mm": 5.374999999999999
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.2630443491515474,
+      "failed": 0,
+      "active_mean": 7.2,
+      "ref_cop_shift_4deg_mm": 1.2552318904784716,
+      "contact_length_mm": 5.625
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.7071642780724177,
+      "failed": 0,
+      "active_mean": 7.6,
+      "ref_cop_shift_4deg_mm": 2.0084001189633245,
+      "contact_length_mm": 8.5
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.2829487025368936,
+      "failed": 0,
+      "active_mean": 5.7,
+      "ref_cop_shift_4deg_mm": 3.069110391495024,
+      "contact_length_mm": 4.874999999999999
+     }
+    ],
+    "cop_rms_mean_mm": 0.36883667799269765,
+    "cop_rms_worst_mm": 0.7071642780724177,
+    "cop_rms_edge_mm": 0.2829487025368936,
+    "active_mean": 7.3,
+    "ref_cop_shift_4deg_mm": 1.9227947105531729,
+    "lambda": 0.5333333333333333,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 58.2503023147583
+ },
+ "flat": {
+  "pad": "flat",
+  "features": 1,
+  "geometry": {
+   "profile": "flat",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 0.0,
+   "relief_mm": 0.0,
+   "pitch_mm": 0.0,
+   "bump_grid_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 63999.99999999852,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.0780889860843748,
+      "failed": 0,
+      "active_mean": 2.0,
+      "ref_cop_shift_4deg_mm": 7.184857389523688,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.0780889860843743,
+      "failed": 0,
+      "active_mean": 2.0,
+      "ref_cop_shift_4deg_mm": 7.184857389523689,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.094740943167929,
+      "failed": 0,
+      "active_mean": 2.0,
+      "ref_cop_shift_4deg_mm": 7.053551024119196,
+      "contact_length_mm": 15.375
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.0947409431679294,
+      "failed": 0,
+      "active_mean": 2.0,
+      "ref_cop_shift_4deg_mm": 7.053551024119194,
+      "contact_length_mm": 15.375
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 2.0780889860843748,
+      "failed": 0,
+      "active_mean": 2.0,
+      "ref_cop_shift_4deg_mm": 7.184857389523687,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 2.0780889860843743,
+      "failed": 0,
+      "active_mean": 2.0,
+      "ref_cop_shift_4deg_mm": 7.184857389523689,
+      "contact_length_mm": 15.875
+     }
+    ],
+    "cop_rms_mean_mm": 2.0847497689177965,
+    "cop_rms_worst_mm": 2.0947409431679294,
+    "cop_rms_edge_mm": 2.0780889860843743,
+    "active_mean": 2.0,
+    "ref_cop_shift_4deg_mm": 7.132334843361891,
+    "lambda": 0.2551834130781499,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 24999.999999999935,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.036304770890326,
+      "failed": 0,
+      "active_mean": 2.4,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.036304770890326,
+      "failed": 0,
+      "active_mean": 2.4,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.036304770890326,
+      "failed": 0,
+      "active_mean": 2.4,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.875000000000002
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.0363047708903257,
+      "failed": 0,
+      "active_mean": 2.4,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.875000000000002
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 2.036304770890326,
+      "failed": 0,
+      "active_mean": 2.4,
+      "ref_cop_shift_4deg_mm": 3.9695095062097425,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 2.036304770890326,
+      "failed": 0,
+      "active_mean": 2.4,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.875
+     }
+    ],
+    "cop_rms_mean_mm": 2.036304770890326,
+    "cop_rms_worst_mm": 2.036304770890326,
+    "cop_rms_edge_mm": 2.036304770890326,
+    "active_mean": 2.4,
+    "ref_cop_shift_4deg_mm": 3.969509506209743,
+    "lambda": 0.4050632911392405,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 40.75981020927429
+ },
+ "bump_p6_R1.5_e0.8_grid_base3.2": {
+  "pad": "bump_p6_R1.5_e0.8_grid_base3.2",
+  "features": 22,
+  "geometry": {
+   "profile": "bump",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 1.5,
+   "relief_mm": 0.8,
+   "pitch_mm": 6,
+   "bump_grid_mm": [
+    -18,
+    18,
+    -6,
+    6
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 3.2
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 2594.5985830023424,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.41719437210207433,
+      "failed": 0,
+      "active_mean": 3.7,
+      "ref_cop_shift_4deg_mm": 3.0316037106937515,
+      "contact_length_mm": 1.875
+     },
+     {
+      "o_mm": [
+       3.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.4331010247250573,
+      "failed": 0,
+      "active_mean": 4.8,
+      "ref_cop_shift_4deg_mm": 2.609602386427249,
+      "contact_length_mm": 2.125
+     },
+     {
+      "o_mm": [
+       0.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.4933488258968162,
+      "failed": 0,
+      "active_mean": 3.325,
+      "ref_cop_shift_4deg_mm": 3.9325030028618984,
+      "contact_length_mm": 1.875
+     },
+     {
+      "o_mm": [
+       3.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.45258885447397085,
+      "failed": 0,
+      "active_mean": 4.25,
+      "ref_cop_shift_4deg_mm": 3.273167215372241,
+      "contact_length_mm": 2.125
+     },
+     {
+      "o_mm": [
+       1.5,
+       1.5
+      ],
+      "cop_rms_mm": 0.5191576694595748,
+      "failed": 0,
+      "active_mean": 3.7,
+      "ref_cop_shift_4deg_mm": 3.2883818464163195,
+      "contact_length_mm": 1.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 0.42128662895172564,
+      "failed": 0,
+      "active_mean": 3.7,
+      "ref_cop_shift_4deg_mm": 3.355445185619442,
+      "contact_length_mm": 1.875
+     }
+    ],
+    "cop_rms_mean_mm": 0.4630781493314987,
+    "cop_rms_worst_mm": 0.5191576694595748,
+    "cop_rms_edge_mm": 0.42128662895172564,
+    "active_mean": 3.9549999999999996,
+    "ref_cop_shift_4deg_mm": 3.227051632354292,
+    "lambda": 3.0379746835443036,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 3267.061273897274,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.5547652276395716,
+      "failed": 0,
+      "active_mean": 2.95,
+      "ref_cop_shift_4deg_mm": 1.1064816480760955,
+      "contact_length_mm": 2.3749999999999987
+     },
+     {
+      "o_mm": [
+       3.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.3236040745580264,
+      "failed": 0,
+      "active_mean": 2.1,
+      "ref_cop_shift_4deg_mm": 1.2001817192425457,
+      "contact_length_mm": 2.125
+     },
+     {
+      "o_mm": [
+       0.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.4942892828898599,
+      "failed": 0,
+      "active_mean": 3.475,
+      "ref_cop_shift_4deg_mm": 1.9928734983147223,
+      "contact_length_mm": 2.3749999999999987
+     },
+     {
+      "o_mm": [
+       3.0,
+       3.0
+      ],
+      "cop_rms_mm": 0.2692036750475262,
+      "failed": 0,
+      "active_mean": 2.65,
+      "ref_cop_shift_4deg_mm": 2.3488199518454724,
+      "contact_length_mm": 2.125
+     },
+     {
+      "o_mm": [
+       1.5,
+       1.5
+      ],
+      "cop_rms_mm": 0.5038154053764857,
+      "failed": 0,
+      "active_mean": 2.65,
+      "ref_cop_shift_4deg_mm": 1.6033779548587388,
+      "contact_length_mm": 2.125
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.4591386241350099,
+      "failed": 0,
+      "active_mean": 3.475,
+      "ref_cop_shift_4deg_mm": 2.595440214583408,
+      "contact_length_mm": 6.750000000000001
+     }
+    ],
+    "cop_rms_mean_mm": 0.429135533102294,
+    "cop_rms_worst_mm": 0.5547652276395716,
+    "cop_rms_edge_mm": 0.4591386241350099,
+    "active_mean": 2.765,
+    "ref_cop_shift_4deg_mm": 1.650346954467515,
+    "lambda": 2.696629213483147,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 52.87803387641907
+ },
+ "W": {
+  "pad": "W",
+  "features": 26,
+  "geometry": {
+   "profile": "wave",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": false,
+   "ellipse_mm": 0.0,
+   "wavelength_mm": 8.0,
+   "amplitude_mm": 0.4,
+   "bump_radius_mm": 0.0,
+   "relief_mm": 0.0,
+   "pitch_mm": 0.0,
+   "bump_grid_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 1722.1515695859937,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.8170778834698552,
+      "failed": 0,
+      "active_mean": 8.825,
+      "ref_cop_shift_4deg_mm": 6.09570861012941,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.533768194193346,
+      "failed": 0,
+      "active_mean": 9.9,
+      "ref_cop_shift_4deg_mm": 6.251814714138939,
+      "contact_length_mm": 15.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 1.0869227047507155,
+      "failed": 0,
+      "active_mean": 7.55,
+      "ref_cop_shift_4deg_mm": 5.535376693039464,
+      "contact_length_mm": 12.999999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.7312524100077173,
+      "failed": 0,
+      "active_mean": 8.75,
+      "ref_cop_shift_4deg_mm": 5.759833208092152,
+      "contact_length_mm": 12.999999999999998
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.8626413035244898,
+      "failed": 0,
+      "active_mean": 9.3,
+      "ref_cop_shift_4deg_mm": 5.888505350733197,
+      "contact_length_mm": 15.374999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 1.1114187308791081,
+      "failed": 0,
+      "active_mean": 7.55,
+      "ref_cop_shift_4deg_mm": 5.6049915266440875,
+      "contact_length_mm": 12.999999999999998
+     }
+    ],
+    "cop_rms_mean_mm": 0.8063324991892248,
+    "cop_rms_worst_mm": 1.0869227047507155,
+    "cop_rms_edge_mm": 1.1114187308791081,
+    "active_mean": 8.865,
+    "ref_cop_shift_4deg_mm": 5.906247715226632,
+    "lambda": 0.27350427350427353,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 2112.9099590139776,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.6638618692043965,
+      "failed": 0,
+      "active_mean": 5.7,
+      "ref_cop_shift_4deg_mm": 2.538302102568863,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 0.5758359310459774,
+      "failed": 0,
+      "active_mean": 4.1,
+      "ref_cop_shift_4deg_mm": 2.585855701327522,
+      "contact_length_mm": 9.624999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.5392972385238397,
+      "failed": 0,
+      "active_mean": 6.7,
+      "ref_cop_shift_4deg_mm": 2.181990269830426,
+      "contact_length_mm": 9.875000000000002
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 0.4028553546399668,
+      "failed": 0,
+      "active_mean": 5.7,
+      "ref_cop_shift_4deg_mm": 2.761187388099427,
+      "contact_length_mm": 9.875000000000002
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 0.7038887215432476,
+      "failed": 0,
+      "active_mean": 4.4,
+      "ref_cop_shift_4deg_mm": 2.27912193829898,
+      "contact_length_mm": 8.749999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 0.6489090921725018,
+      "failed": 0,
+      "active_mean": 5.65,
+      "ref_cop_shift_4deg_mm": 2.401989879722879,
+      "contact_length_mm": 9.125
+     }
+    ],
+    "cop_rms_mean_mm": 0.5771478229914856,
+    "cop_rms_worst_mm": 0.7038887215432476,
+    "cop_rms_edge_mm": 0.6489090921725018,
+    "active_mean": 5.32,
+    "ref_cop_shift_4deg_mm": 2.469291480025043,
+    "lambda": 0.41884816753926696,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 61.73654341697693
+ },
+ "F": {
+  "pad": "F",
+  "features": 1,
+  "geometry": {
+   "profile": "ellipse",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": true,
+   "ellipse_mm": 6.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 0.0,
+   "relief_mm": 0.0,
+   "pitch_mm": 0.0,
+   "bump_grid_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 228000.00000096788,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.0812942984944516,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 6.766993605841201,
+      "contact_length_mm": 14.125
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.0812942984944516,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 6.7669936058412,
+      "contact_length_mm": 14.125
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.1598288386128157,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 6.446125434941752,
+      "contact_length_mm": 13.0
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.1598288386128157,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 6.446125434941752,
+      "contact_length_mm": 13.0
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 2.116380229479399,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 6.712028322250336,
+      "contact_length_mm": 14.0
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 2.1374144912955786,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 6.579308649286896,
+      "contact_length_mm": 13.500000000000002
+     }
+    ],
+    "cop_rms_mean_mm": 2.1197253007387866,
+    "cop_rms_worst_mm": 2.1598288386128157,
+    "cop_rms_edge_mm": 2.1374144912955786,
+    "active_mean": 1.0,
+    "ref_cop_shift_4deg_mm": 6.627653280763248,
+    "lambda": 0.29304029304029305,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 99999.99999999974,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.4842894377652405,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.4842894377652405,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.484289437765241,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.875000000000002
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.4842894377652405,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.875000000000002
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 2.4842894377652405,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 3.9695095062097425,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 2.4865146010437993,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 3.333250213064572,
+      "contact_length_mm": 7.500000000000001
+     }
+    ],
+    "cop_rms_mean_mm": 2.4842894377652405,
+    "cop_rms_worst_mm": 2.484289437765241,
+    "cop_rms_edge_mm": 2.4865146010437993,
+    "active_mean": 1.0,
+    "ref_cop_shift_4deg_mm": 3.969509506209743,
+    "lambda": 0.4050632911392405,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 40.107436656951904
+ },
+ "C": {
+  "pad": "C",
+  "features": 1,
+  "geometry": {
+   "profile": "ellipse",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": true,
+   "ellipse_mm": 4.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 0.0,
+   "relief_mm": 0.0,
+   "pitch_mm": 0.0,
+   "bump_grid_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 46680.47817979974,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.789276279305374,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 4.080846111789433,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.789276279305374,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 4.080846111789433,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.789276279807778,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 4.31319399355309,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.7892762798077784,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 4.31319399355309,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 2.7892762793244854,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 4.080846111827455,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 2.7892762794945427,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 4.080846111864629,
+      "contact_length_mm": 3.124999999999999
+     }
+    ],
+    "cop_rms_mean_mm": 2.7892762795101573,
+    "cop_rms_worst_mm": 2.7892762798077784,
+    "cop_rms_edge_mm": 2.7892762794945427,
+    "active_mean": 1.0,
+    "ref_cop_shift_4deg_mm": 4.1737852645025,
+    "lambda": 1.2800000000000005,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 34099.432699429766,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.2781197562240325,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 2.5771766338021487,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.2781197562240325,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 2.577176633802149,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.2806797493004094,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 2.7637922325607613,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.2806797493004094,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 2.7637922325607613,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 2.27812151838656,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 2.57716427228467,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 2.5565474299244357,
+      "failed": 0,
+      "active_mean": 1.0,
+      "ref_cop_shift_4deg_mm": 3.4104926393599344,
+      "contact_length_mm": 2.5000000000000004
+     }
+    ],
+    "cop_rms_mean_mm": 2.279144105887089,
+    "cop_rms_worst_mm": 2.2806797493004094,
+    "cop_rms_edge_mm": 2.5565474299244357,
+    "active_mean": 1.0,
+    "ref_cop_shift_4deg_mm": 2.651820401002098,
+    "lambda": 1.1034482758620685,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 40.49157357215881
+ },
+ "F+mccd": {
+  "pad": "F+mccd",
+  "features": 1,
+  "geometry": {
+   "profile": "ellipse",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": true,
+   "ellipse_mm": 6.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 0.0,
+   "relief_mm": 0.0,
+   "pitch_mm": 0.0,
+   "bump_grid_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 57000.00000024197,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 1.9814866463685132,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 6.766993605841201,
+      "contact_length_mm": 14.125
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 1.9814866463685132,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 6.7669936058412,
+      "contact_length_mm": 14.125
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.164870341199301,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 6.446125434941752,
+      "contact_length_mm": 13.0
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.164870341199301,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 6.446125434941752,
+      "contact_length_mm": 13.0
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 2.0745463867818934,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 6.712028322250336,
+      "contact_length_mm": 14.0
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 2.2364940970892273,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 6.579308649286896,
+      "contact_length_mm": 13.500000000000002
+     }
+    ],
+    "cop_rms_mean_mm": 2.073452072383504,
+    "cop_rms_worst_mm": 2.164870341199301,
+    "cop_rms_edge_mm": 2.2364940970892273,
+    "active_mean": 4.0,
+    "ref_cop_shift_4deg_mm": 6.627653280763248,
+    "lambda": 0.29304029304029305,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 24999.999999999935,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 1.9673267016050398,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 1.9673267016050395,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.874999999999998
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 1.96732670160504,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.875000000000002
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 1.9673267016050398,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 3.969509506209743,
+      "contact_length_mm": 9.875000000000002
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 1.96732670160504,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 3.9695095062097425,
+      "contact_length_mm": 9.875
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 1.936647987980308,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 3.333250213064572,
+      "contact_length_mm": 7.500000000000001
+     }
+    ],
+    "cop_rms_mean_mm": 1.96732670160504,
+    "cop_rms_worst_mm": 1.96732670160504,
+    "cop_rms_edge_mm": 1.936647987980308,
+    "active_mean": 4.0,
+    "ref_cop_shift_4deg_mm": 3.969509506209743,
+    "lambda": 0.4050632911392405,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 39.81887984275818
+ },
+ "C+mccd": {
+  "pad": "C+mccd",
+  "features": 1,
+  "geometry": {
+   "profile": "ellipse",
+   "length_mm": 40.0,
+   "width_mm": 19.0,
+   "thickness_mm": 4.0,
+   "crown_mm": 0.0,
+   "crown_wid_mm": 0.0,
+   "across_width": true,
+   "ellipse_mm": 4.0,
+   "wavelength_mm": 0.0,
+   "amplitude_mm": 0.0,
+   "bump_radius_mm": 0.0,
+   "relief_mm": 0.0,
+   "pitch_mm": 0.0,
+   "bump_grid_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrangement": "grid",
+   "base_ellipse_mm": 0.0
+  },
+  "objects": {
+   "block16": {
+    "k_N_per_m": 71576.14616330001,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.4427262300373287,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 4.080846111789433,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.454157314291349,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 4.080846111789433,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.0777848976629048,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 4.31319399355309,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 1.99186472967694,
+      "failed": 0,
+      "active_mean": 3.975,
+      "ref_cop_shift_4deg_mm": 4.31319399355309,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 1.9393859008692278,
+      "failed": 0,
+      "active_mean": 3.975,
+      "ref_cop_shift_4deg_mm": 4.080846111827455,
+      "contact_length_mm": 3.124999999999999
+     },
+     {
+      "o_mm": [
+       0.0,
+       1.4999999999999996
+      ],
+      "cop_rms_mm": 1.5127523843825854,
+      "failed": 0,
+      "active_mean": 4.0,
+      "ref_cop_shift_4deg_mm": 4.080846111864629,
+      "contact_length_mm": 3.124999999999999
+     }
+    ],
+    "cop_rms_mean_mm": 2.18118381450755,
+    "cop_rms_worst_mm": 2.454157314291349,
+    "cop_rms_edge_mm": 1.5127523843825854,
+    "active_mean": 3.9899999999999998,
+    "ref_cop_shift_4deg_mm": 4.1737852645025,
+    "lambda": 1.2800000000000005,
+    "failed_conditions": 0
+   },
+   "cube10": {
+    "k_N_per_m": 221587.3236553799,
+    "positions": [
+     {
+      "o_mm": [
+       0.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.039787688159285,
+      "failed": 0,
+      "active_mean": 3.75,
+      "ref_cop_shift_4deg_mm": 2.5771766338021487,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       2.0,
+       0.0
+      ],
+      "cop_rms_mm": 2.021914670293149,
+      "failed": 0,
+      "active_mean": 3.775,
+      "ref_cop_shift_4deg_mm": 2.577176633802149,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       0.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.039297051737347,
+      "failed": 0,
+      "active_mean": 3.9,
+      "ref_cop_shift_4deg_mm": 2.7637922325607613,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       2.0,
+       2.0
+      ],
+      "cop_rms_mm": 2.0500246593296616,
+      "failed": 0,
+      "active_mean": 3.9,
+      "ref_cop_shift_4deg_mm": 2.7637922325607613,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       1.0,
+       1.0
+      ],
+      "cop_rms_mm": 1.9716925350370118,
+      "failed": 0,
+      "active_mean": 3.825,
+      "ref_cop_shift_4deg_mm": 2.57716427228467,
+      "contact_length_mm": 3.6250000000000013
+     },
+     {
+      "o_mm": [
+       0.0,
+       4.5
+      ],
+      "cop_rms_mm": 2.4673879872129008,
+      "failed": 0,
+      "active_mean": 3.55,
+      "ref_cop_shift_4deg_mm": 3.4104926393599344,
+      "contact_length_mm": 2.5000000000000004
+     }
+    ],
+    "cop_rms_mean_mm": 2.024543320911291,
+    "cop_rms_worst_mm": 2.0500246593296616,
+    "cop_rms_edge_mm": 2.4673879872129008,
+    "active_mean": 3.8300000000000005,
+    "ref_cop_shift_4deg_mm": 2.651820401002098,
+    "lambda": 1.1034482758620685,
+    "failed_conditions": 0
+   }
+  },
+  "wall_s": 36.80142831802368
+ }
+}

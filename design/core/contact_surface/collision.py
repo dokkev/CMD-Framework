@@ -10,7 +10,7 @@ from __future__ import annotations
 import numpy as np
 
 from core.contact_surface.spec import CollisionSpec, PadGeometry, PadSpec, Shape
-from core.contact_surface.surface import bump_centres, wave_cells
+from core.contact_surface.surface import bump_base_drop, bump_centres, wave_cells
 
 MM = 1e-3
 
@@ -105,8 +105,16 @@ def collision_shapes(spec: PadSpec) -> list[Shape]:
         return out
     if rep == "primitive_array":  # bumps: base below the bump tops + sphere primitives
         rb, expo = g.bump_radius_mm * MM, g.relief_mm * MM
-        out = [Shape("box", (0.0, 0.0, -expo - (T - expo) / 2), size=(L / 2, W / 2, (T - expo) / 2))]
+        if g.base_ellipse_mm > 0:  # curved base: a half-ellipse hull (C's section) of the base thickness, relief below the apexes
+            from dataclasses import replace
+            tb = g.thickness_mm - g.relief_mm
+            bg = replace(g, profile="ellipse", thickness_mm=tb, ellipse_mm=max(g.base_ellipse_mm, tb), across_width=True)
+            pts = section_points_local((L / 2, tb * MM / 2, W / 2), bg, CollisionSpec("hull", segments=c.segments))
+            v = _local_to_pad(pts, tb * MM / 2); v[:, 2] -= expo
+            out = [Shape("hull", (0.0, 0.0, 0.0), vertices=v)]
+        else:
+            out = [Shape("box", (0.0, 0.0, -expo - (T - expo) / 2), size=(L / 2, W / 2, (T - expo) / 2))]
         for x, y in bump_centres(g):
-            out.append(Shape("sphere", (x * MM, y * MM, -rb), size=(rb,)))
+            out.append(Shape("sphere", (x * MM, y * MM, -float(bump_base_drop(g, y)) * MM - rb), size=(rb,)))
         return out
     raise ValueError(rep)

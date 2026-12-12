@@ -25,7 +25,23 @@ def wave_cells(g: PadGeometry) -> tuple[int, int, float, float]:
 
 def bump_centres(g: PadGeometry) -> list[tuple[float, float]]:
     x0, x1, y0, y1 = g.bump_grid_mm
-    return [(float(x), float(y)) for x in np.arange(x0, x1 + 1e-6, g.pitch_mm) for y in np.arange(y0, y1 + 1e-6, g.pitch_mm)]
+    out = []
+    for j, y in enumerate(np.arange(y0, y1 + 1e-6, g.pitch_mm)):
+        shift = g.pitch_mm / 2 if (g.arrangement == "staggered" and j % 2 == 1) else 0.0
+        for x in np.arange(x0 + shift, x1 + 1e-6, g.pitch_mm):
+            out.append((float(x), float(y)))
+    return out
+
+
+def bump_base_drop(g: PadGeometry, y_mm) -> np.ndarray:
+    """How far the bump envelope (apex surface) lies below z = 0 at y [mm]: 0 for a flat base; for a curved base the
+    half-ellipse across the width of height base_ellipse_mm, truncated at the base's thickness."""
+    y = np.asarray(y_mm, float)
+    if g.base_ellipse_mm <= 0:
+        return np.zeros_like(y)
+    tb, hw = g.thickness_mm - g.relief_mm, g.width_mm / 2
+    top = np.minimum(tb, g.base_ellipse_mm * np.sqrt(np.clip(1 - (y / hw) ** 2, 0, None)))
+    return min(tb, g.base_ellipse_mm) - top
 
 
 def face_height(g: PadGeometry, x_mm, y_mm) -> np.ndarray:
@@ -49,9 +65,10 @@ def face_height(g: PadGeometry, x_mm, y_mm) -> np.ndarray:
         return relief * np.maximum(0.0, np.sin(np.pi * (x + hl) / cx) * np.sin(np.pi * (y + hw) / cy)) - relief
     if g.profile == "bump":
         r = g.bump_radius_mm
-        h = np.full_like(x, -g.relief_mm)
+        h = -g.relief_mm - bump_base_drop(g, y)
         for cx, cy in bump_centres(g):
             d2 = (x - cx) ** 2 + (y - cy) ** 2
-            h = np.maximum(h, np.where(d2 < r * r, -r + np.sqrt(np.clip(r * r - d2, 0, None)), -np.inf))
+            apex = -float(bump_base_drop(g, cy))
+            h = np.maximum(h, np.where(d2 < r * r, apex - r + np.sqrt(np.clip(r * r - d2, 0, None)), -np.inf))
         return h
     raise ValueError(g.profile)

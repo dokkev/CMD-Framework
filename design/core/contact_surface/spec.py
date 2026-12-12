@@ -48,6 +48,12 @@ class PadGeometry:
     relief_mm: float = 0.0
     pitch_mm: float = 0.0
     bump_grid_mm: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
+    arrangement: str = "grid"
+    """Bump layout: ``grid`` (rows and columns at ``pitch_mm``) or ``staggered`` (every other row along y shifted by
+    half a pitch along x)."""
+    base_ellipse_mm: float = 0.0
+    """Bumps on a curved base: the bump apexes follow a half-ellipse across the width of this height (truncated at the
+    base's thickness), the base relief_mm below it; 0: a flat base (apexes at z = 0)."""
 
     def __post_init__(self) -> None:
         if self.profile not in PROFILES:
@@ -62,6 +68,10 @@ class PadGeometry:
             raise ValueError("ellipse_mm must be at least the thickness")
         if self.profile == "wave" and not (self.wavelength_mm > 0 and 0 < 2 * self.amplitude_mm < self.thickness_mm):
             raise ValueError("a wave needs a wavelength and a relief 2 amp below the thickness")
+        if self.arrangement not in ("grid", "staggered"):
+            raise ValueError("arrangement is grid or staggered")
+        if self.base_ellipse_mm and self.base_ellipse_mm < self.thickness_mm - self.relief_mm - 1e-9:
+            raise ValueError("a curved bump base needs base_ellipse_mm >= thickness - relief (C's or F's half-ellipse)")
         if self.profile == "bump" and not (self.bump_radius_mm > 0 and 0 < self.relief_mm <= self.bump_radius_mm < self.thickness_mm and self.pitch_mm > 0):
             raise ValueError("bumps need 0 < relief <= radius < thickness and a pitch")
 

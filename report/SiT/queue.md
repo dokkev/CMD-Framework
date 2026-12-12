@@ -73,3 +73,12 @@ sweeps; general sliding investigation. Low-cost Study 3 screening (Q13) is finis
 | ID | Question | Status |
 |---|---|---|
 | FIG-C | The central figure: real pad morphologies (C, F, W, bump), the contacts the solver generates on them, and the wrench response that follows (CoP / moment against tilt, opposing-contact outcome) — from S2-30/S2-31/S2-35 and S2-25 data; not the quadrature convergence plot | queued |
+
+### Experiments A–C (2026-12-11)
+
+| ID | Question | Status | Result |
+|---|---|---|---|
+| P0 | One set of wrench measurands; conventions frozen | done (S2-36) | `data/study2_tilt_measurands*.json` |
+| A | Morphology–representation screen; candidates | done | `experimental/study2_expA.md`; candidates: staggered p6, curved-base p6, grid p8 |
+| B | Candidates through MuJoCo: contacts, calibration vs own Drake reference, tilt wrench, transitions, reliability | queued | – |
+| C | Against model-side alternatives (stiffness sensitivity, multi-CCD, hydroelastic), cost | queued | – |

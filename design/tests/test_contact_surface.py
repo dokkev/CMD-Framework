@@ -80,3 +80,24 @@ def test_a_representation_that_cannot_stand_for_the_profile_is_refused():
 def test_a_spec_survives_its_json_form(name):
     spec = CATALOG[name]
     assert PadSpec.from_dict(spec.to_dict()) == spec
+
+
+@pytest.mark.parametrize("arr,base", [("staggered", 0.0), ("grid", 3.2), ("staggered", 4.8)])
+def test_curved_and_staggered_bumps_stay_inside_and_follow_their_face(arr, base):
+    g = PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=4.0, bump_grid_mm=(-18.0, 18.0, -8.0, 8.0),
+                    arrangement=arr, base_ellipse_mm=base)
+    spec = PadSpec("cand", g, CollisionSpec("primitive_array"))
+    shapes = collision_shapes(spec); T = 4 * MM
+    for s in shapes:
+        if s.kind == "sphere":
+            lo, hi = np.array(s.pos) - s.size[0], np.array(s.pos) + s.size[0]
+        elif s.kind == "box":
+            lo, hi = np.array(s.pos) - s.size, np.array(s.pos) + s.size
+        else:
+            lo, hi = (s.vertices + s.pos).min(0), (s.vertices + s.pos).max(0)
+        if s.kind == "sphere":
+            hi[2] = min(hi[2], 0.0); lo[2] = max(lo[2], -T)
+        assert hi[2] <= 1e-9 and lo[2] >= -T - 1e-9 and abs(lo[0]) <= 20 * MM + 1e-9 and abs(lo[1]) <= 9.5 * MM + 1e-9
+    xs = np.linspace(-0.45 * 40, 0.45 * 40, 151); ys = np.linspace(-0.45 * 19, 0.45 * 19, 71); X, Y = np.meshgrid(xs, ys)
+    top = _top_height(shapes, X * MM, Y * MM) / MM
+    assert np.sqrt(np.mean((top - face_height(g, X, Y)) ** 2)) < 0.06
