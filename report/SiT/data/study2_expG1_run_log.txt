@@ -1,0 +1,154 @@
+newton_hydro|F|res64|band6|red1|sub4|kh1e+09|n1024 23500 w-steps/s mem 10117 MiB contacts/world 49.4
+newton_hydro|F|res32|band1|red1|sub1|kh1e+09|n1024 90220 w-steps/s mem 10117 MiB contacts/world 53.4
+newton_hydro|F|res128|band6|red1|sub4|kh1e+09|n1024 24080 w-steps/s mem 10120 MiB contacts/world 49.5
+newton_hydro|F|res64|band6|red0|sub4|kh1e+09|n1024 21059 w-steps/s mem 9349 MiB contacts/world 10416.3
+newton_hydro|F|res64|band6|red1|sub1|kh1e+09|n1024 97820 w-steps/s mem 10117 MiB contacts/world 50.3
+newton_hydro|F|res64|band6|red1|sub4|kh3e+09|n1024 19461 w-steps/s mem 10117 MiB contacts/world 46.9
+newton_hydro|C|res64|band6|red1|sub4|kh1e+09|n1024 26670 w-steps/s mem 10121 MiB contacts/world 50.5
+newton_hydro|C|res32|band1|red1|sub1|kh1e+09|n1024 105934 w-steps/s mem 10121 MiB contacts/world 51.9
+newton_hydro|C|res128|band6|red1|sub4|kh1e+09|n1024 25353 w-steps/s mem 10124 MiB contacts/world 50.4
+newton_hydro|C|res64|band6|red0|sub4|kh1e+09|n1024 20805 w-steps/s mem 9353 MiB contacts/world 9833.9
+newton_hydro|C|res64|band6|red1|sub1|kh1e+09|n1024 103188 w-steps/s mem 10121 MiB contacts/world 52.7
+newton_hydro|C|res64|band6|red1|sub4|kh3e+09|n1024 24163 w-steps/s mem 10121 MiB contacts/world 49.3
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED bump_s6 n1024 64 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED bump_s6 n1024 32 1 1 1 1e9
+    raise ValueError(
+ValueError: Array shapes must not exceed the maximum representable value of a signed 32-bit integer, got 2694840320 in dimension 0.
+FAILED bump_s6 n1024 128 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED bump_s6 n1024 64 6 0 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED bump_s6 n1024 64 6 1 1 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED bump_s6 n1024 64 6 1 4 3e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n1024 64 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED W n1024 32 1 1 1 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n1024 128 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n1024 64 6 0 4 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n1024 64 6 1 1 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n1024 64 6 1 4 3e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED F n4096 64 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED F n4096 32 1 1 1 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED F n4096 128 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED F n4096 64 6 0 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED F n4096 64 6 1 1 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED F n4096 64 6 1 4 3e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED C n4096 64 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED C n4096 32 1 1 1 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED C n4096 128 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED C n4096 64 6 0 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED C n4096 64 6 1 1 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED C n4096 64 6 1 4 3e9
+    raise ValueError(
+ValueError: Array shapes must not exceed the maximum representable value of a signed 32-bit integer, got 5536481280 in dimension 0.
+FAILED bump_s6 n4096 64 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED bump_s6 n4096 32 1 1 1 1e9
+    raise ValueError(
+ValueError: Array shapes must not exceed the maximum representable value of a signed 32-bit integer, got 2694840320 in dimension 0.
+FAILED bump_s6 n4096 128 6 1 4 1e9
+    raise ValueError(
+ValueError: Array shapes must not exceed the maximum representable value of a signed 32-bit integer, got 5536481280 in dimension 0.
+FAILED bump_s6 n4096 64 6 0 4 1e9
+    raise ValueError(
+ValueError: Array shapes must not exceed the maximum representable value of a signed 32-bit integer, got 5536481280 in dimension 0.
+FAILED bump_s6 n4096 64 6 1 1 1e9
+    raise ValueError(
+ValueError: Array shapes must not exceed the maximum representable value of a signed 32-bit integer, got 5536481280 in dimension 0.
+FAILED bump_s6 n4096 64 6 1 4 3e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n4096 64 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_alloc_device_async, /builds/omniverse/warp/warp/native/warp.cu:843)
+    raise RuntimeError(f"Failed to allocate {size_in_bytes} bytes on device '{self.device}'")
+FAILED W n4096 32 1 1 1 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n4096 128 6 1 4 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n4096 64 6 0 4 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n4096 64 6 1 1 1e9
+Warp CUDA error 2: out of memory (in function wp_texture_create_device, /builds/omniverse/warp/warp/native/texture.cpp:205)
+    raise RuntimeError(f"Failed to create CUDA texture: {self._runtime.get_error_string()}")
+FAILED W n4096 64 6 1 4 3e9
+newton_hydro|bump_s6|res64|band6|red1|sub4|kh1e+09|n13 1834 w-steps/s mem 4538 MiB contacts/world 351.1
+newton_hydro|bump_s6|res32|band1|red1|sub1|kh1e+09|n13 12729 w-steps/s mem 701 MiB contacts/world 382.3
+newton_hydro|bump_s6|res64|band6|red0|sub4|kh1e+09|n13 1636 w-steps/s mem 3894 MiB contacts/world 111051.2
+newton_hydro|bump_s6|res64|band6|red1|sub1|kh1e+09|n13 7184 w-steps/s mem 4538 MiB contacts/world 380.0
+newton_hydro|bump_s6|res64|band6|red1|sub4|kh3e+09|n13 1756 w-steps/s mem 4538 MiB contacts/world 329.1
+newton_hydro|W|res64|band6|red1|sub4|kh1e+09|n13 3041 w-steps/s mem 4697 MiB contacts/world 423.5
+newton_hydro|W|res32|band1|red1|sub1|kh1e+09|n13 16691 w-steps/s mem 3024 MiB contacts/world 191.6
+newton_hydro|W|res64|band6|red0|sub4|kh1e+09|n13 3702 w-steps/s mem 4137 MiB contacts/world 7099.2
+newton_hydro|W|res64|band6|red1|sub1|kh1e+09|n13 8605 w-steps/s mem 4697 MiB contacts/world 472.3
+newton_hydro|W|res64|band6|red1|sub4|kh3e+09|n13 3025 w-steps/s mem 4697 MiB contacts/world 414.9
+RuntimeError: Failed to allocate 3758096384 bytes on device 'cuda:0'
+newton_hydro|bump_s6|res32|band1|red1|sub1|kh1e+09|n64 24493 w-steps/s mem 2961 MiB contacts/world 372.9
+RuntimeError: Failed to allocate 1384120324 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 3758096384 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 3758096384 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 735313924 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 805306368 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 2941255688 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 735313924 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 735313924 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 8304721920 bytes on device 'cuda:0'
+newton_hydro|bump_s6|res32|band1|red1|sub1|kh1e+09|n256 26146 w-steps/s mem 11646 MiB contacts/world 372.1
+RuntimeError: Failed to allocate 8304721920 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 8304721920 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 8304721920 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 367656960 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 8724152336 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 367656960 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 367656960 bytes on device 'cuda:0'
+RuntimeError: Failed to allocate 367656960 bytes on device 'cuda:0'
+newton_hydro|F|res64|band6|red1|sub4|kh1e+09|n256 25719 w-steps/s mem 2579 MiB contacts/world 49.5
+newton_hydro|F|res32|band1|red1|sub1|kh1e+09|n256 96283 w-steps/s mem 2579 MiB contacts/world 53.6
+newton_hydro|C|res64|band6|red1|sub4|kh1e+09|n256 28808 w-steps/s mem 2580 MiB contacts/world 50.5
+newton_hydro|C|res32|band1|red1|sub1|kh1e+09|n256 110094 w-steps/s mem 2580 MiB contacts/world 51.9
