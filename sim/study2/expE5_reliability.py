@@ -31,15 +31,15 @@ def main():
     regime = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--regime=")), None)
     taus = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--taus=")), None)
     jobs = []
-    for p, mc in CASES:
+    for p, mc in (CASES if regime is None else CASES + [("F", 0), ("F", 1), ("W", 0), ("bump_s6", 0), ("bump_s6", 1)]):
         ref = REF.get(p, p)
         if regime is None:
             jobs.append((p, mc, "nominal", 0.012))
             jobs.append((p, mc, "cal_hydro", ec.CAL[f"{ref}|mccd{mc}"]["timeconst_calibrated_s"]))
         else:
             t = json.loads((DATA / taus).read_text())
-            if f"{p}|mccd{mc}" in t:
-                jobs.append((p, mc, regime, t[f"{p}|mccd{mc}"]["timeconst_requested_s"]))
+            if f"{p}|mccd{mc}" in t and "timeconst_calibrated_s" in t[f"{p}|mccd{mc}"]:
+                jobs.append((p, mc, regime, t[f"{p}|mccd{mc}"]["timeconst_calibrated_s"]))
     path = Path(sys.argv[1]); out = json.loads(path.read_text()) if path.exists() else {}
     out["_meta"] = {"script": "sim/study2/expE5_reliability.py", "battery": "expC_sensitivity.evaluate", "mujoco": "4.1"}
     with Pool(4) as pool:

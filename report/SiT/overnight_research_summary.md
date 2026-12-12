@@ -6,24 +6,30 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
 
 ## A. Executive summary (so far)
 
-1. **Collider type is a design variable on a fixed surface.** A flat pad as a box primitive gets 4 force-bearing
-   contacts for free (CoP RMS 1.31 mm vs hydroelastic); the same flat pad as one convex mesh gets 1 (3.30 mm) unless
-   multi-CCD is on. Multi-CCD changes nothing for the box, W's hull array or S6's sphere primitives. (E1/E3)
-2. **A finer mesh is not safer with multi-CCD.** S6's bumps as 16-segment meshes behave exactly like spheres; as
-   32-segment meshes with multi-CCD, each loaded bump gets 3 contacts, triples its stiffness and unloads its
-   neighbours (CoP RMS 0.75 → 1.50 mm). Sphere primitives are immune by construction. (E3)
-3. **C is directional.** Its point-contact error is 0.22 mm for tilts across its curved width and 4.1 mm along its
-   length; multi-CCD halves only the latter. (E1)
-4. **Material may decide whether bumps stay bumps (preliminary, FEA).** With the assumed soft silicone (E = 0.29 MPa),
-   a 16 mm block at 5 N indents S6 by ~0.8 mm — the full bump relief — so the block nears the base between bumps.
-   Checking at 2 E0 and against mesh refinement (F0/F4).
+1. **Against the continuum (FEA) reference, the ranking depends on the stiffness regime.** With the soft silicone
+   assumed (E 0.29 MPa), S6 calibrated to the FEA's sphere indentation follows the FEA's block-tilt CoP within
+   0.39 mm (2 N, both axes) — better than Drake hydroelastic at its earlier stiffness (1.17–1.53 mm) and F + multi-CCD
+   (1.09 mm). At the training stiffness (12 ms) S6 is worse (2.36 mm): the real bumps compress, the stiff model's
+   support saturates early. Reliability at the soft calibrated stiffness is being tested (the earlier soft regime
+   failed the tilted rim). Preliminary: F2 at 5 N and C, flat, W still running.
+2. **Collider type is a design variable on a fixed surface.** A flat pad as a box gets 4 force-bearing contacts and a
+   stable squeeze for free; as one convex mesh it gets 1 contact and spins out of a squeeze (115 rad/s) unless
+   multi-CCD is on. S6 as sphere primitives runs 2.3x faster than the same S6 as meshes, with identical mechanics.
+3. **A finer mesh is not safer with multi-CCD.** S6's bumps as 32-segment meshes + multi-CCD get 3 contacts each,
+   triple their stiffness and unload their neighbours (CoP error doubles). Sphere primitives are immune.
+4. **S6 is not position-robust in the collision pipeline.** Its advantage holds where the object's edges fall between
+   bump rows; with a row under the edge (cell centre), MuJoCo loads the half-covered row (CoP 5.2 vs 2.0 mm at 1 deg).
+   W is more uniform over positions. Arrangement relative to object edges is a Study 3 design variable.
+5. **Point contact cannot follow the continuum's load scaling.** One stiffness matches one load: F calibrated at 5 N
+   errs by 1.3 mm at 2 and 20 N (linear contact law vs Hertz + Neo-Hookean stiffening). Under the soft silicone, S6's
+   bumps bottom out at 5 N (sphere indentation 1.6 mm > relief 0.8 mm).
 
 ## B. Study status
 
 | Study | Status |
 |---|---|
-| 2-E master comparison | E1, E3 done; E4 positions, E5 reliability, E6 cost running |
-| 2-F FEA reference | own static Neo-Hookean solver (Drake FEM too slow, dynamic); material verified; Hertz within 10% (domain truncation being checked); mesh convergence running; F2 tilt running (F, C, flat) |
+| 2-E master comparison | E1, E3, E4, E5, E6 (coupon + full hand) done; Newton hydro dynamics for S6 running |
+| 2-F FEA reference | own static Neo-Hookean solver (Drake FEM too slow); verified (material exact; Hertz radius within 5 %, indentation 8–10 % stiff); convergence h 1 / 0.5 done, 0.35 running; F1 sphere done for F, S6; F2 2 N done for F, S6; F5 calibration and reliability for F, S6 running |
 | 2-G tuned hydroelastic | queued after E/F |
 | 3, 4A, 4B, 5 | not started |
 
