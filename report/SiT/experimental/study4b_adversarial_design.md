@@ -76,3 +76,12 @@ over their sides (physically plausible on a convex face); the box flat holds eve
 same model oscillates in rotation and sinks with no action (8 control steps: tilt 13-26 mrad, z -1.8 mm and falling).
 Candidate causes: integrator treatment of joint stiffness/damping, the reset path, condim 4 / impratio 1000 on
 box-box contacts. Open for the next diagnosis step.
+
+**U2 narrowed (04:05).** Same model, same initial offset, 24 physics steps: MuJoCo-Warp 4.1 (sim env) matches CPU
+MuJoCo 4.1 (ry 23.7 vs 22.8 mrad, z -0.12 vs -0.13 mm); MuJoCo-Warp 3.12 (Isaac Lab training env) diverges from CPU
+MuJoCo 3.12 (z -1.41 vs -0.13 mm). Ablation in 3.12: slide springs + hinges with springs -1.41 / -0.13; slide springs +
+free hinges -0.74 / 0.09; slides with springs only -0.22 / -0.22; hinges with springs only -0.22 / -0.22 (GPU / CPU).
+The divergence needs a laterally loaded object that can also rotate on the pad (slides + hinges); buffer sizes do
+not matter. A free-jointed cube at rest was stable in 3.12 (v1/v2 at zero action). Relevance to the hand (free objects,
+actuated finger joints): not shown; the training engine is MuJoCo-Warp 3.12, so this is a check to make on the walk
+task's audits before attributing a contact failure to the morphology.
