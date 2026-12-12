@@ -196,3 +196,20 @@ ones (base: 18-27 k world-steps/s at 1,024 worlds, 10 GB).
 - Limits: Newton 1.9 only, one GPU (16 GB), the FEA's assumed material, the block-tilt and Newton-scene reliability
   tests; the point and hydroelastic cost workloads differ (flat vs tilted blocks; 1 vs 1-4 substeps), so ratios are
   orders of magnitude, not exact. Figure: `figures/study2/figG_fidelity_cost.png`.
+
+## G-R — hydroelastic re-calibrated at each resolution (researcher's addition; Drake, CPU)
+
+`sim/study2/expG_drake.py --res=<hint>`: at each resolution hint the pad's k is re-fitted to the FEA R10 / 5 N
+indentation, then the S2-36 tilt is run at that hint (`study2_expG_drake_calibration_res*.json`,
+`study2_expG_drake_tilt_calfea_res*.json`). Drake builds a compliant hydroelastic Convex from the hull itself and
+ignores the hint for C and F (their k and errors are identical at every hint: C 0.31, F 0.83 mm), so only S6's
+spheres are resolution-dependent:
+
+| S6 hint [mm] | k re-fitted [Pa/m] | tilt CoP RMS vs FEA [mm] (44) |
+|---|---|---|
+| 0.25 | 1.58e8 | 0.42 |
+| 1 | 1.60e8 | 0.50 |
+| 2 | 1.67e8 | 0.73 |
+
+Re-fitting k absorbs the stiffness change (k moves 6 %), and the remaining loss at 2 mm (0.42 -> 0.73 mm) is the
+geometry's resolution. (The G2 table's S6 row used 0.5 mm for the press and 1 mm for the tilt.)
