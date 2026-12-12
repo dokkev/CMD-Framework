@@ -182,3 +182,28 @@ def test_wedge_between_steep_flanks_self_locks():
     P = np.array([[-1e-3, 0, 0], [1e-3, 0, 0]]); N = np.array([[np.sin(t), 0, np.cos(t)], [-np.sin(t), 0, np.cos(t)]])
     assert cap.max_wrench(P, N, [1, 0, 0, 0, 0, 0], 1.0, mu=1.3, m=16) == np.inf
     assert np.isfinite(cap.max_wrench(P, N, [1, 0, 0, 0, 0, 0], 1.0, mu=0.3, m=16))
+
+
+# ---- common wrench measurands ----------------------------------------------------------------------------------
+from core.contact_mechanics import wrench as wr  # noqa: E402
+
+
+def test_vertical_cop_and_line_of_action_agree_for_vertical_forces():
+    rng = np.random.default_rng(1)
+    P = np.column_stack([rng.uniform(-8e-3, 8e-3, (6, 2)), np.zeros(6)]); f = np.column_stack([np.zeros((6, 2)), rng.uniform(0.1, 1, 6)])
+    F, M = wr.total_wrench(P, f, o=(1e-3, -2e-3, 0))
+    assert np.allclose(wr.cop_vertical(P, f), wr.line_of_action(F, M, o=(1e-3, -2e-3, 0)), atol=1e-12)
+
+
+def test_line_of_action_differs_with_inclined_forces_and_is_reference_invariant():
+    P = np.array([[-4e-3, 0, -0.5e-3], [4e-3, 0, -0.5e-3]]); f = np.array([[0.3, 0, 1.0], [0.3, 0, 1.0]])
+    F, M0 = wr.total_wrench(P, f, o=(0, 0, 0)); F2, M2 = wr.total_wrench(P, f, o=(2e-3, 1e-3, 3e-3))
+    a = wr.line_of_action(F, M0, (0, 0, 0)); b = wr.line_of_action(F2, M2, (2e-3, 1e-3, 3e-3))
+    assert np.allclose(a, b, atol=1e-12)
+    assert not np.allclose(a, wr.cop_vertical(P, f))  # inclined forces: line of action at z=0 shifts from the CoP
+
+
+def test_moment_reference_transfer():
+    P = np.array([[1e-3, 2e-3, 0], [-3e-3, 1e-3, 0]]); f = np.array([[0.1, 0, 1], [0, -0.2, 2]]); tau = np.array([[0, 0, 1e-4], [0, 0, -2e-4]])
+    F, Ma = wr.total_wrench(P, f, tau, o=(0, 0, 0)); _, Mb = wr.total_wrench(P, f, tau, o=(1e-3, -1e-3, 2e-3))
+    assert np.allclose(Mb, Ma - np.cross(np.array([1e-3, -1e-3, 2e-3]), F))

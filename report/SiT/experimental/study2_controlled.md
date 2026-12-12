@@ -1241,3 +1241,35 @@ Tilt wrench, Drake-calibrated time constants, load ramped over 0.5 s (360 steps,
 | bump | OFF | x | 5 | 11 | 15.4 / 11.5 | 0.93 |
 | bump | OFF | y | 2 | 11 | 8.0 / 7.2 | 0.10 |
 | bump | OFF | y | 5 | 11 | 9.8 / 8.5 | 0.14 |
+
+## S2-36. One set of wrench measurands for MuJoCo and Drake (P0, 2026-12-11)
+
+Script `sim/study2/tilt_measurands.py` (measurands from `design/core/contact_mechanics/wrench.py`). Data `report/SiT/data/study2_tilt_measurands.json`, summary `..._summary.json`. Conventions frozen from here on: reference point o = (0, 0, 0), the pad's top under the block's nominal centre; reference plane z = 0; F = sum f_i, M_o = sum (p_i - o) x f_i + tau_i; primary CoP = vertical-force-weighted (sum f_z,i p_i / sum f_z,i; Drake: pressure at each contact-surface face centroid x face area x face normal); secondary = line of action of (F, M_o) at z = 0; secant stiffness over +-0.25 deg reported with whether MuJoCo's force-bearing contact set is the same at -0.25, 0, +0.25 deg (if not: finite-angle effective stiffness, not infinitesimal).
+Setup as S2-35 (MuJoCo: Drake-calibrated time constants, load ramped; Drake: S2-29/S2-30 settings). S2-29 to S2-35 compared MuJoCo's vertical CoP with Drake's line of action; the two differ by 0.3–1 mm in Drake (friction and inclined surface normals) and by < 0.05 mm in MuJoCo.
+
+| Pad | Multi-CCD | Axis | F (N) | Valid / 10 | Vertical-CoP RMS vs Drake (mm) | Line-of-action RMS (mm) | Secant k MuJoCo / Drake (N mm/deg) | MuJoCo active set unchanged over +-0.25 deg |
+|---|---|---|---|---|---|---|---|---|
+| C | OFF | x | 2 | 10 | 0.23 | 0.20 | 0.0 / 1.0 | False |
+| C | OFF | x | 5 | 10 | 0.24 | 0.24 | 0.0 / 1.6 | False |
+| C | OFF | y | 2 | 10 | 3.80 | 3.95 | 63.8 / 14.5 | False |
+| C | OFF | y | 5 | 10 | 4.79 | 4.91 | 159.6 / 19.4 | False |
+| F | OFF | x | 2 | 10 | 2.33 | 2.55 | 56.2 / 23.5 | False |
+| F | OFF | x | 5 | 10 | 3.81 | 3.73 | 140.4 / 27.6 | False |
+| F | OFF | y | 2 | 10 | 2.34 | 2.47 | 63.8 / 31.9 | False |
+| F | OFF | y | 5 | 10 | 4.21 | 4.04 | 159.6 / 34.3 | False |
+| F | ON | x | 2 | 10 | 1.68 | 1.80 | 28.0 / 23.5 | True |
+| F | ON | x | 5 | 10 | 1.59 | 1.65 | 30.9 / 27.6 | True |
+| F | ON | y | 2 | 10 | 1.63 | 1.72 | 36.2 / 31.9 | True |
+| F | ON | y | 5 | 10 | 1.98 | 2.01 | 39.8 / 34.3 | True |
+| flat | OFF | x | 2 | 10 | 1.77 | 2.06 | 36.2 / 28.5 | True |
+| flat | OFF | x | 5 | 10 | 1.98 | 2.29 | 39.8 / 35.1 | True |
+| flat | OFF | y | 2 | 10 | 1.39 | 1.41 | 36.2 / 37.3 | True |
+| flat | OFF | y | 5 | 10 | 1.74 | 1.72 | 39.8 / 54.4 | True |
+| W | OFF | x | 2 | 10 | 0.30 | 0.63 | 9.3 / 7.9 | False |
+| W | OFF | x | 5 | 10 | 0.53 | 0.94 | 12.3 / 7.1 | False |
+| W | OFF | y | 2 | 10 | 0.52 | 0.19 | 6.4 / 6.4 | True |
+| W | OFF | y | 5 | 10 | 0.53 | 0.21 | 8.5 / 6.1 | False |
+| bump | OFF | x | 2 | 10 | 0.96 | 1.19 | 12.8 / 8.7 | False |
+| bump | OFF | x | 5 | 10 | 0.75 | 1.00 | 15.4 / 11.5 | False |
+| bump | OFF | y | 2 | 10 | 0.24 | 0.11 | 8.0 / 7.2 | True |
+| bump | OFF | y | 5 | 10 | 0.47 | 0.15 | 9.8 / 8.5 | True |

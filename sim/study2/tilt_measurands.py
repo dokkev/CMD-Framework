@@ -1,0 +1,159 @@
+"""SiT Study 2 P0: the controlled block tilt with one set of wrench measurands for MuJoCo and Drake
+(``core.contact_mechanics.wrench``), so the two are compared on the same quantities.
+
+Block 16 x 16 x 8 mm, 30 g, pose held except its height; tilt theta about x or y; F = 2, 5 N incl. gravity.
+Reference point o = (0, 0, 0): the pad's top under the block's nominal centre; reference plane z = 0.
+Measurands per (model, pad, axis, F, theta): F (world), M_o (incl. explicit contact torques), the vertical-force-
+weighted CoP, the line of action of the resultant at z = 0, indentation, active contacts (MuJoCo) / contact faces
+(Drake). Secant stiffness over +-0.25 deg with a flag whether the active set is the same at -0.25, 0, +0.25 deg.
+
+MuJoCo 4.1 (native CPU): training contact model, Drake-calibrated time constant (S2-33), load ramped over 0.5 s, mean
+over the last 60 of 360 steps. Drake 1.58: as S2-29/S2-30 (k 1e9 Pa/m per shape; resolution 0.5 mm, bump 1 mm), SAP
+1 ms, 0.3 s, mean of the last 0.05 s; the vertical CoP from the pressure on each contact-surface face (pressure at the
+face centroid x area x face normal), F and M from the reported spatial forces (incl. friction).
+
+    uv run python study2/tilt_measurands.py out.json
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import scenes  # noqa: E402,F401
+from core.contact_mechanics import wrench as wr  # noqa: E402
+
+MM = 1e-3
+HALF = np.array([8, 8, 4]) * MM
+TILTS = (-4.0, -2.0, -1.0, -0.5, -0.25, 0.0, 0.25, 0.5, 1.0, 2.0, 4.0)
+CAL = Path(__file__).resolve().parents[2] / "report/SiT/data/study2_calibration_native_drake_mj41.json"
+MJ_CASES = [("C", 0), ("F", 0), ("F", 1), ("flat", 0), ("W", 0), ("bump", 0)]
+DR_PADS = ("C", "F", "flat", "W", "bump")
+
+
+def _rot(axis, th):
+    from scipy.spatial.transform import Rotation
+    return Rotation.from_euler(axis, th, degrees=True).as_matrix()
+
+
+def low_z(axis, th):
+    c = np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]) * HALF
+    return -(c @ _rot(axis, th).T)[:, 2].min()
+
+
+def mujoco_case(args):
+    p, mc, axis, F, th = args
+    import mujoco
+    from core.contact_surface import pad
+    from scenes.coupon import CouponScene, ObjectSpec
+    from scenes.mjcf import to_mjcf
+    from scenes.physics import TRAINING
+    tc = json.loads(CAL.read_text())[f"{'flat' if p == 'split4' else p}|mccd{mc}"]["timeconst_calibrated_s"]
+    o = ObjectSpec("box", tuple(HALF), tilt_deg=th if axis == "x" else 0.0)
+    sc = CouponScene(pad=pad(p), obj=o, fixture="z_only", obj_z=low_z(axis, th) + 0.3 * MM,
+                     physics=dataclasses.replace(TRAINING, multiccd=bool(mc), timeconst_s=tc))
+    xml = to_mjcf(sc)
+    if axis == "y":
+        xml = xml.replace(f'euler="0.0 0 {o.yaw_deg}"', f'euler="0 {th} {o.yaw_deg}"')
+    m = mujoco.MjModel.from_xml_string(xml); d = mujoco.MjData(m)
+    b = m.body("obj").id; og = m.geom("obj").id; f6 = np.zeros(6)
+    rows, sets = [], []
+    for k in range(360):
+        d.xfrc_applied[b, 2] = -((F - 0.030 * 9.81) * min(1.0, (k + 1) / 120))
+        mujoco.mj_step(m, d)
+        if k < 300:
+            continue
+        P, Fs, T, act = [], [], [], set()
+        for i in range(d.ncon):
+            c = d.contact[i]
+            if og not in (c.geom1, c.geom2):
+                continue
+            mujoco.mj_contactForce(m, d, i, f6); Rf = c.frame.reshape(3, 3); s = 1.0 if c.geom2 == og else -1.0
+            P.append(c.pos.copy()); Fs.append(s * (Rf.T @ f6[:3])); T.append(s * (Rf.T @ f6[3:]))
+            if f6[0] > 1e-4:
+                act.add((c.geom1, c.geom2, tuple(np.round(c.pos / MM, 0))))
+        if not P:
+            rows.append([np.nan] * 11); continue
+        Fw, Mo = wr.total_wrench(P, Fs, T, (0, 0, 0))
+        cv = wr.cop_vertical(P, Fs); la = wr.line_of_action(Fw, Mo, (0, 0, 0), 0.0)
+        rows.append([*Fw, *Mo, *cv, *la]); sets.append(frozenset(act))
+    a = np.nanmean(np.array(rows), 0)
+    zc = float(m.body("obj").pos[2]) + d.qpos[m.joint("z").qposadr[0]]
+    return ("mujoco", p, mc, axis, F, th), {"F_N": a[0:3].tolist(), "M_o_Nmm": (a[3:6] / MM).tolist(), "cop_vertical_mm": (a[6:8] / MM).tolist(),
+                                             "line_of_action_mm": (a[8:10] / MM).tolist(), "indentation_mm": float((low_z(axis, th) - zc) / MM),
+                                             "Fz_over_F": float(a[2] / F), "active": len(sets[-1]) if sets else 0, "active_key": sorted(map(str, sets[-1])) if sets else []}
+
+
+def drake_case(args):
+    p, axis, F, th = args
+    from pydrake.geometry import AddContactMaterial, AddRigidHydroelasticProperties, Box, ProximityProperties
+    from pydrake.math import RigidTransform, RollPitchYaw
+    from pydrake.multibody.plant import AddMultibodyPlantSceneGraph, CoulombFriction, DiscreteContactApproximation
+    from pydrake.multibody.tree import PrismaticJoint, SpatialInertia, UnitInertia
+    from pydrake.systems.analysis import Simulator
+    from pydrake.systems.framework import DiagramBuilder
+    from core.contact_surface import pad
+    from scenes.drake_pad import add_pad_shapes
+    t = np.radians(th)
+    builder = DiagramBuilder(); plant, sg = AddMultibodyPlantSceneGraph(builder, time_step=1e-3)
+    plant.set_discrete_contact_approximation(DiscreteContactApproximation.kSap)
+    add_pad_shapes(plant, plant.world_body(), pad(p), RigidTransform(), "hydro", 1.0e9, 1.3, resolution_hint=1e-3 if p == "bump" else 0.5e-3)
+    blk = plant.AddRigidBody("blk", SpatialInertia(0.030, np.zeros(3), UnitInertia.SolidBox(*(2 * HALF))))
+    jz = plant.AddJoint(PrismaticJoint("z", plant.world_frame(), blk.body_frame(), [0, 0, 1])); plant.AddJointActuator("fz", jz)
+    pr = ProximityProperties(); AddRigidHydroelasticProperties(resolution_hint=0.5e-3, properties=pr); AddContactMaterial(friction=CoulombFriction(0.5, 0.5), properties=pr)
+    plant.RegisterCollisionGeometry(blk, RigidTransform(RollPitchYaw(t, 0, 0) if axis == "x" else RollPitchYaw(0, t, 0), [0, 0, 0]), Box(*(2 * HALF)), "blk", pr)
+    plant.Finalize(); diagram = builder.Build(); sim = Simulator(diagram); ctx = sim.get_mutable_context(); pc = plant.GetMyMutableContextFromRoot(ctx)
+    z0 = low_z(axis, th) + 0.05 * MM; jz.set_translation(pc, z0)
+    plant.get_actuation_input_port().FixValue(pc, np.array([-(F - 0.030 * 9.81)]))
+    rows = []; nf = 0
+    for k in range(300):
+        sim.AdvanceTo((k + 1) * 1e-3)
+        if k < 250:
+            continue
+        cr = plant.get_contact_results_output_port().Eval(pc)
+        Fw = np.zeros(3); Mo = np.zeros(3); qp, qf = [], []; nf = 0
+        for i in range(cr.num_hydroelastic_contacts()):
+            info = cr.hydroelastic_contact_info(i); s = info.contact_surface(); sf = info.F_Ac_W(); Ac = s.centroid()
+            Fw += sf.translational(); Mo += sf.rotational() + np.cross(Ac, sf.translational())
+            e = s.tri_e_MN() if s.is_triangle() else s.poly_e_MN()
+            for fi in range(s.num_faces()):
+                cfi = s.centroid(fi); pr_ = e.EvaluateCartesian(fi, cfi); qp.append(cfi); qf.append(pr_ * s.area(fi) * s.face_normal(fi)); nf += 1
+        if Fw[2] < 0:
+            Fw, Mo = -Fw, -Mo
+        qf = np.array(qf); qf = qf if qf[:, 2].sum() > 0 else -qf
+        cv = wr.cop_vertical(np.array(qp), qf); la = wr.line_of_action(Fw, Mo, (0, 0, 0), 0.0)
+        rows.append([*Fw, *Mo, *cv, *la, jz.get_translation(pc)])
+    a = np.mean(np.array(rows), 0)
+    return ("drake", p, None, axis, F, th), {"F_N": a[0:3].tolist(), "M_o_Nmm": (a[3:6] / MM).tolist(), "cop_vertical_mm": (a[6:8] / MM).tolist(),
+                                             "line_of_action_mm": (a[8:10] / MM).tolist(), "indentation_mm": float((low_z(axis, th) - a[10]) / MM),
+                                             "Fz_over_F": float(a[2] / F), "faces": nf}
+
+
+def main():
+    jobs_m = [(p, mc, ax, F, th) for p, mc in MJ_CASES for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
+    jobs_d = [(p, ax, F, th) for p in DR_PADS for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
+    out = {"_meta": {"reference_point": [0, 0, 0], "reference_plane_z": 0.0, "measurands": "core.contact_mechanics.wrench",
+                     "script": "sim/study2/tilt_measurands.py", "calibration": "study2_calibration_native_drake_mj41.json"}}
+    with Pool(4) as pool:
+        for key, r in pool.imap_unordered(mujoco_case, jobs_m):
+            out["|".join(map(str, key))] = r
+        for key, r in pool.imap_unordered(drake_case, jobs_d):
+            out["|".join(map(str, key))] = r
+    # secant stiffness about the tilt axis over +-0.25 deg and whether the active set changed
+    for key in [k for k in out if k.endswith("|0.0") and not k.startswith("_")]:
+        base = key[: -len("|0.0")]; m_, p_ = out[f"{base}|-0.25"], out[f"{base}|0.25"]
+        ax = 0 if "|x|" in base else 1
+        out[base] = {"secant_k_Nmm_per_deg": float(wr.secant_stiffness(m_["M_o_Nmm"][ax], p_["M_o_Nmm"][ax], 0.25)),
+                     "active_set_unchanged": (m_.get("active_key") == out[key].get("active_key") == p_.get("active_key")) if "active_key" in out[key] else None}
+    Path(sys.argv[1]).write_text(json.dumps(out, indent=1, default=float))
+    print(len(jobs_m) + len(jobs_d), "runs")
+
+
+if __name__ == "__main__":
+    main()

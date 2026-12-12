@@ -1,0 +1,194 @@
+{
+ "C|mccd0|x|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.22868725786993005,
+  "line_of_action_rms_mm": 0.2007299833217413,
+  "secant_k_mujoco": 6.908646960871752e-10,
+  "secant_k_drake": 0.9728798011649054,
+  "mujoco_active_set_unchanged": false
+ },
+ "C|mccd0|x|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.2353050981648339,
+  "line_of_action_rms_mm": 0.24268368202786225,
+  "secant_k_mujoco": 1.7271617398297145e-09,
+  "secant_k_drake": 1.624508815348321,
+  "mujoco_active_set_unchanged": false
+ },
+ "C|mccd0|y|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 3.8000444789161896,
+  "line_of_action_rms_mm": 3.945548696001369,
+  "secant_k_mujoco": 63.84110746769903,
+  "secant_k_drake": 14.507375464929506,
+  "mujoco_active_set_unchanged": false
+ },
+ "C|mccd0|y|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 4.789179285902804,
+  "line_of_action_rms_mm": 4.905855915170928,
+  "secant_k_mujoco": 159.58512485047643,
+  "secant_k_drake": 19.429926111603944,
+  "mujoco_active_set_unchanged": false
+ },
+ "F|mccd0|x|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 2.3324620541802172,
+  "line_of_action_rms_mm": 2.551370660014275,
+  "secant_k_mujoco": 56.16360889475425,
+  "secant_k_drake": 23.467478332350268,
+  "mujoco_active_set_unchanged": false
+ },
+ "F|mccd0|x|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 3.8138401543679517,
+  "line_of_action_rms_mm": 3.7335340897238045,
+  "secant_k_mujoco": 140.40902223339407,
+  "secant_k_drake": 27.561072171247808,
+  "mujoco_active_set_unchanged": false
+ },
+ "F|mccd0|y|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 2.3370114191250613,
+  "line_of_action_rms_mm": 2.468499490811483,
+  "secant_k_mujoco": 63.84132033084075,
+  "secant_k_drake": 31.892723487214603,
+  "mujoco_active_set_unchanged": false
+ },
+ "F|mccd0|y|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 4.208407251140469,
+  "line_of_action_rms_mm": 4.04277545639856,
+  "secant_k_mujoco": 159.58574987212387,
+  "secant_k_drake": 34.26423597599606,
+  "mujoco_active_set_unchanged": false
+ },
+ "F|mccd1|x|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 1.6775935290144137,
+  "line_of_action_rms_mm": 1.7955104314285009,
+  "secant_k_mujoco": 27.987596308842882,
+  "secant_k_drake": 23.467478332350268,
+  "mujoco_active_set_unchanged": true
+ },
+ "F|mccd1|x|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 1.5945416812999338,
+  "line_of_action_rms_mm": 1.649318454735628,
+  "secant_k_mujoco": 30.90462294922365,
+  "secant_k_drake": 27.561072171247808,
+  "mujoco_active_set_unchanged": true
+ },
+ "F|mccd1|y|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 1.6266572808637974,
+  "line_of_action_rms_mm": 1.722995545166776,
+  "secant_k_mujoco": 36.207775211697715,
+  "secant_k_drake": 31.892723487214603,
+  "mujoco_active_set_unchanged": true
+ },
+ "F|mccd1|y|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 1.975306605316318,
+  "line_of_action_rms_mm": 2.0105206929876096,
+  "secant_k_mujoco": 39.76585011127613,
+  "secant_k_drake": 34.26423597599606,
+  "mujoco_active_set_unchanged": true
+ },
+ "flat|mccd0|x|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 1.765526495941108,
+  "line_of_action_rms_mm": 2.055447980978264,
+  "secant_k_mujoco": 36.20777520822075,
+  "secant_k_drake": 28.483165513082227,
+  "mujoco_active_set_unchanged": true
+ },
+ "flat|mccd0|x|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 1.9826352006534955,
+  "line_of_action_rms_mm": 2.2885317898656146,
+  "secant_k_mujoco": 39.76585010257442,
+  "secant_k_drake": 35.05113381279979,
+  "mujoco_active_set_unchanged": true
+ },
+ "flat|mccd0|y|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 1.3892355864430455,
+  "line_of_action_rms_mm": 1.408730524135555,
+  "secant_k_mujoco": 36.20777520822104,
+  "secant_k_drake": 37.27962856020659,
+  "mujoco_active_set_unchanged": true
+ },
+ "flat|mccd0|y|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 1.7446352077823233,
+  "line_of_action_rms_mm": 1.7229804404728104,
+  "secant_k_mujoco": 39.765850102567086,
+  "secant_k_drake": 54.37270348674679,
+  "mujoco_active_set_unchanged": true
+ },
+ "W|mccd0|x|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.2971730657216221,
+  "line_of_action_rms_mm": 0.6290156589662008,
+  "secant_k_mujoco": 9.259217767282262,
+  "secant_k_drake": 7.9170797027024555,
+  "mujoco_active_set_unchanged": false
+ },
+ "W|mccd0|x|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.5324173935431935,
+  "line_of_action_rms_mm": 0.9377092825600893,
+  "secant_k_mujoco": 12.323403382748435,
+  "secant_k_drake": 7.143253253172057,
+  "mujoco_active_set_unchanged": false
+ },
+ "W|mccd0|y|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.516346662529728,
+  "line_of_action_rms_mm": 0.19301244595761563,
+  "secant_k_mujoco": 6.3576039314546,
+  "secant_k_drake": 6.425012614578028,
+  "mujoco_active_set_unchanged": true
+ },
+ "W|mccd0|y|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.5343679221273007,
+  "line_of_action_rms_mm": 0.2110048667116361,
+  "secant_k_mujoco": 8.462919529395467,
+  "secant_k_drake": 6.082517314886726,
+  "mujoco_active_set_unchanged": false
+ },
+ "bump|mccd0|x|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.9594332588412467,
+  "line_of_action_rms_mm": 1.1891786275184815,
+  "secant_k_mujoco": 12.754969796676608,
+  "secant_k_drake": 8.706421621983177,
+  "mujoco_active_set_unchanged": false
+ },
+ "bump|mccd0|x|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.7482986684304518,
+  "line_of_action_rms_mm": 1.0023374315572104,
+  "secant_k_mujoco": 15.447298688086857,
+  "secant_k_drake": 11.537012642665072,
+  "mujoco_active_set_unchanged": false
+ },
+ "bump|mccd0|y|F2": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.24420767298963356,
+  "line_of_action_rms_mm": 0.1091290693302015,
+  "secant_k_mujoco": 8.047672029463019,
+  "secant_k_drake": 7.204225571832042,
+  "mujoco_active_set_unchanged": true
+ },
+ "bump|mccd0|y|F5": {
+  "valid": 10,
+  "cop_vertical_rms_mm": 0.4717798968066613,
+  "line_of_action_rms_mm": 0.145351118625805,
+  "secant_k_mujoco": 9.821596820436877,
+  "secant_k_drake": 8.531027650629973,
+  "mujoco_active_set_unchanged": true
+ }
+}
