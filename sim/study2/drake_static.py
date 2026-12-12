@@ -24,6 +24,7 @@ import scenes  # noqa: E402,F401
 
 MM = 1e-3
 K_PAD = 1.0e9
+RES_HINT = None  # G-R: the pad's hydroelastic resolution hint [m] (None: drake_pad's default 0.5 mm)
 OBJECTS = {"sphere": ("sphere", (10 * MM,)), "cylinder_across": ("cylinder", (5 * MM, 8 * MM, 0.0)),
            "cylinder_along": ("cylinder", (5 * MM, 8 * MM, 90.0)), "cube": ("box", (5 * MM,) * 3), "bar": ("box", (5 * MM, 35 * MM, 5 * MM))}
 LOADS = (2.0, 5.0, 20.0)
@@ -48,7 +49,7 @@ def press(args):
     plant, sg = AddMultibodyPlantSceneGraph(builder, time_step=1e-3)
     plant.set_discrete_contact_approximation(DiscreteContactApproximation.kSap)
     spec = pad(pad_name); g = spec.geometry
-    add_pad_shapes(plant, plant.world_body(), spec, RigidTransform(), "hydro", K_PAD, 1.3)
+    add_pad_shapes(plant, plant.world_body(), spec, RigidTransform(), "hydro", K_PAD, 1.3, **({"resolution_hint": RES_HINT} if RES_HINT else {}))
     pr = ProximityProperties(); AddRigidHydroelasticProperties(resolution_hint=5e-4, properties=pr)
     AddContactMaterial(friction=CoulombFriction(0.5, 0.5), properties=pr)
     plant.RegisterCollisionGeometry(plant.world_body(), RigidTransform([0, 0, -g.thickness_mm * MM - 0.005]),

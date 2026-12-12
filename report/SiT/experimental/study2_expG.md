@@ -20,38 +20,40 @@ elliptic, impratio 10, 20 iterations), block 16 mm at 5 N on a z-only prismatic 
 holds tilt w mod 13 (x: 0, +-0.5..4; y: 0.5..4, -1, -4); wrench of the first 13 worlds from the CONTACT_F observable
 (mean of the last 30 of 150 steps); cost from 40 CUDA-graph steps; damping generated with tau 20 ms (G0). Data
 `study2_expG1_newton_hydro.json` (successful runs), `study2_expG1_run_log.txt` (failures), summary
-`study2_expG_summary.json` (`expG_analysis.py`). Error: tilt CoP RMS against the FEA (E0) over these 13 conditions.
+`study2_expG_summary.json` (`expG_analysis.py`). Error: tilt CoP RMS against the FEA (E0) over these 13 conditions. Valid: carries the load (|Fz/F - 1| < 0.05) and
+its CoP lies under the block (|CoP| <= 8 mm); a CoP outside the block is a corrupted contact set (seen with reduced
+buffers, G stage 3) and counts as failed.
 
-| Pad | Worlds | SDF res | band [mm] | reduce | substeps | kh | CoP RMS vs FEA, 5 N [mm] (valid) | world-steps/s | mempool [MiB] | contacts/world |
-|---|---|---|---|---|---|---|---|---|---|---|
-| C | 256 | 64 | 6 | 1 | 4 | 1e+09 | 2.66 (13/13) | 28808 | 2580 | 51 |
-| C | 256 | 32 | 1 | 1 | 1 | 1e+09 | 2.41 (13/13) | 110094 | 2580 | 52 |
-| C | 1024 | 128 | 6 | 1 | 4 | 1e+09 | 2.70 (13/13) | 25353 | 10124 | 50 |
-| C | 1024 | 64 | 6 | 1 | 4 | 1e+09 | 2.66 (13/13) | 26670 | 10121 | 51 |
-| C | 1024 | 64 | 6 | 0 | 4 | 1e+09 | 1.25 (10/13) | 20805 | 9353 | 9834 |
-| C | 1024 | 64 | 6 | 1 | 1 | 1e+09 | 2.33 (13/13) | 103188 | 10121 | 53 |
-| C | 1024 | 64 | 6 | 1 | 4 | 3e+09 | 2.91 (13/13) | 24163 | 10121 | 49 |
-| C | 1024 | 32 | 1 | 1 | 1 | 1e+09 | 2.41 (13/13) | 105934 | 10121 | 52 |
-| F | 256 | 64 | 6 | 1 | 4 | 1e+09 | 3.38 (13/13) | 25719 | 2579 | 49 |
-| F | 256 | 32 | 1 | 1 | 1 | 1e+09 | 2.72 (13/13) | 96283 | 2579 | 54 |
-| F | 1024 | 128 | 6 | 1 | 4 | 1e+09 | 3.38 (13/13) | 24080 | 10120 | 50 |
-| F | 1024 | 64 | 6 | 1 | 4 | 1e+09 | 3.38 (13/13) | 23500 | 10117 | 49 |
-| F | 1024 | 64 | 6 | 0 | 4 | 1e+09 | 1.28 (13/13) | 21059 | 9349 | 10416 |
-| F | 1024 | 64 | 6 | 1 | 1 | 1e+09 | 3.10 (13/13) | 97820 | 10117 | 50 |
-| F | 1024 | 64 | 6 | 1 | 4 | 3e+09 | 3.44 (13/13) | 19461 | 10117 | 47 |
-| F | 1024 | 32 | 1 | 1 | 1 | 1e+09 | 2.73 (13/13) | 90220 | 10117 | 53 |
-| W | 13 | 64 | 6 | 1 | 4 | 1e+09 | 3.25 (13/13) | 3041 | 4697 | 424 |
-| W | 13 | 64 | 6 | 0 | 4 | 1e+09 | n/a (0/13) | 3702 | 4137 | 7099 |
-| W | 13 | 64 | 6 | 1 | 1 | 1e+09 | 2.58 (13/13) | 8605 | 4697 | 472 |
-| W | 13 | 64 | 6 | 1 | 4 | 3e+09 | 3.48 (13/13) | 3025 | 4697 | 415 |
-| W | 13 | 32 | 1 | 1 | 1 | 1e+09 | 3.32 (13/13) | 16691 | 3024 | 192 |
-| bump_s6 | 13 | 64 | 6 | 1 | 4 | 1e+09 | 1.21 (11/13) | 1834 | 4538 | 351 |
-| bump_s6 | 13 | 64 | 6 | 0 | 4 | 1e+09 | n/a (0/13) | 1636 | 3894 | 111051 |
-| bump_s6 | 13 | 64 | 6 | 1 | 1 | 1e+09 | 0.73 (11/13) | 7184 | 4538 | 380 |
-| bump_s6 | 13 | 64 | 6 | 1 | 4 | 3e+09 | 2.31 (11/13) | 1756 | 4538 | 329 |
-| bump_s6 | 13 | 32 | 1 | 1 | 1 | 1e+09 | 0.80 (11/13) | 12729 | 701 | 382 |
-| bump_s6 | 64 | 32 | 1 | 1 | 1 | 1e+09 | 3.05 (10/13) | 24493 | 2961 | 373 |
-| bump_s6 | 256 | 32 | 1 | 1 | 1 | 1e+09 | 1.57 (11/13) | 26146 | 11646 | 372 |
+| Pad | Worlds | SDF res | band [mm] | reduce | extra | substeps | kh | CoP RMS vs FEA, 5 N [mm] (valid) | world-steps/s | mempool [MiB] | contacts/world |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C | 256 | 64 | 6 | 1 | - | 4 | 1e+09 | 2.66 (13/13) | 28808 | 2580 | 51 |
+| C | 256 | 32 | 1 | 1 | - | 1 | 1e+09 | 2.41 (13/13) | 110094 | 2580 | 52 |
+| C | 1024 | 128 | 6 | 1 | - | 4 | 1e+09 | 2.70 (13/13) | 25353 | 10124 | 50 |
+| C | 1024 | 64 | 6 | 1 | - | 4 | 1e+09 | 2.66 (13/13) | 26670 | 10121 | 51 |
+| C | 1024 | 64 | 6 | 0 | - | 4 | 1e+09 | 1.25 (10/13) | 20805 | 9353 | 9834 |
+| C | 1024 | 64 | 6 | 1 | - | 1 | 1e+09 | 2.33 (13/13) | 103188 | 10121 | 53 |
+| C | 1024 | 64 | 6 | 1 | - | 4 | 3e+09 | 2.91 (13/13) | 24163 | 10121 | 49 |
+| C | 1024 | 32 | 1 | 1 | - | 1 | 1e+09 | 2.41 (13/13) | 105934 | 10121 | 52 |
+| F | 256 | 64 | 6 | 1 | - | 4 | 1e+09 | 3.38 (13/13) | 25719 | 2579 | 49 |
+| F | 256 | 32 | 1 | 1 | - | 1 | 1e+09 | 2.72 (13/13) | 96283 | 2579 | 54 |
+| F | 1024 | 128 | 6 | 1 | - | 4 | 1e+09 | 3.38 (13/13) | 24080 | 10120 | 50 |
+| F | 1024 | 64 | 6 | 1 | - | 4 | 1e+09 | 3.38 (13/13) | 23500 | 10117 | 49 |
+| F | 1024 | 64 | 6 | 0 | - | 4 | 1e+09 | 1.28 (13/13) | 21059 | 9349 | 10416 |
+| F | 1024 | 64 | 6 | 1 | - | 1 | 1e+09 | 3.10 (13/13) | 97820 | 10117 | 50 |
+| F | 1024 | 64 | 6 | 1 | - | 4 | 3e+09 | 3.44 (13/13) | 19461 | 10117 | 47 |
+| F | 1024 | 32 | 1 | 1 | - | 1 | 1e+09 | 2.73 (13/13) | 90220 | 10117 | 53 |
+| W | 13 | 64 | 6 | 1 | - | 4 | 1e+09 | 3.25 (13/13) | 3041 | 4697 | 424 |
+| W | 13 | 64 | 6 | 0 | - | 4 | 1e+09 | n/a (0/13) | 3702 | 4137 | 7099 |
+| W | 13 | 64 | 6 | 1 | - | 1 | 1e+09 | 2.58 (13/13) | 8605 | 4697 | 472 |
+| W | 13 | 64 | 6 | 1 | - | 4 | 3e+09 | 3.48 (13/13) | 3025 | 4697 | 415 |
+| W | 13 | 32 | 1 | 1 | - | 1 | 1e+09 | 3.32 (13/13) | 16691 | 3024 | 192 |
+| bump_s6 | 13 | 64 | 6 | 1 | - | 4 | 1e+09 | 1.21 (11/13) | 1834 | 4538 | 351 |
+| bump_s6 | 13 | 64 | 6 | 0 | - | 4 | 1e+09 | n/a (0/13) | 1636 | 3894 | 111051 |
+| bump_s6 | 13 | 64 | 6 | 1 | - | 1 | 1e+09 | 0.73 (11/13) | 7184 | 4538 | 380 |
+| bump_s6 | 13 | 64 | 6 | 1 | - | 4 | 3e+09 | 2.31 (11/13) | 1756 | 4538 | 329 |
+| bump_s6 | 13 | 32 | 1 | 1 | - | 1 | 1e+09 | 0.80 (11/13) | 12729 | 701 | 382 |
+| bump_s6 | 64 | 32 | 1 | 1 | - | 1 | 1e+09 | 3.05 (10/13) | 24493 | 2961 | 373 |
+| bump_s6 | 256 | 32 | 1 | 1 | - | 1 | 1e+09 | 1.57 (11/13) | 26146 | 11646 | 372 |
 
 Out of memory (16 GB): S6 and W at 1,024 worlds in every setting, and at 64 / 256 worlds in every setting but the
 cheapest (SDF 32, band 1 mm, 1 substep); SDF 128 for S6 exceeds Warp's 32-bit array size; F and C at 4,096 worlds.
@@ -81,3 +83,76 @@ spheres; W: the hulls), as in every earlier Drake reference.
 For comparison, the point-contact configurations calibrated the same way (F5) miss the held-out normal points by
 (RMS, mm): F|mccd0 1.10, C|mccd1 1.04, flat|mccd0 0.99, F|mccd1 0.98, C|mccd0 1.13, flat|mccd1 0.99, bump_s6|mccd0 1.56, bump_s6|mccd1 1.56, W|mccd0 2.94, W|mccd1 3.64, bump_s6_mesh16|mccd0 1.36, bump_s6_mesh16|mccd1 1.36. One compliance parameter carries the continuum's load scaling for hydroelastic (pressure over a
 growing area) but not for a point contact. Dynamic reliability of the calibrated Drake hydroelastic: not tested.
+
+
+## G stages 1-3 — sequential tuning on C and F (researcher's G specification, 2026-12-12 01:10)
+
+`run_expG_seq.sh` (stage 1: SDF 16/32/64/128 x 1/4 substeps, band 2 mm, 64 worlds), `run_expG_seq2.sh` (stage 2:
+reduction variants moment_matching / anchor_contact / off; stage 3: batch 1..1024 and buffer_fraction 0.25 / 0.5);
+data `study2_expG_seq.json`, summary `study2_expG_seq_summary.json`. Acceptance fixed before the runs: tilt CoP RMS
+against the FEA at or below S6 point contact's on the same 13 conditions (1.48 mm, nominal), all 13 valid, and the
+reliability tests passed (stage 4).
+
+| Pad | Worlds | SDF res | band [mm] | reduce | extra | substeps | kh | CoP RMS vs FEA, 5 N [mm] (valid) | world-steps/s | mempool [MiB] | contacts/world |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C | 1 | 32 | 2 | 1 | - | 1 | 1e+09 | 0.10 (1/1) | 3077 | 77 | 53 |
+| C | 1 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 0.12 (1/1) | 2617 | 77 | 53 |
+| C | 4 | 32 | 2 | 1 | - | 1 | 1e+09 | 0.10 (4/4) | 10925 | 106 | 52 |
+| C | 4 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 0.08 (4/4) | 9881 | 107 | 52 |
+| C | 16 | 32 | 2 | 1 | - | 1 | 1e+09 | 2.40 (13/13) | 35234 | 224 | 51 |
+| C | 16 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 2.05 (12/13) | 30785 | 230 | 53 |
+| C | 64 | 128 | 2 | 1 | - | 1 | 1e+09 | 2.35 (13/13) | 80476 | 695 | 52 |
+| C | 64 | 128 | 2 | 1 | - | 4 | 1e+09 | 2.69 (13/13) | 21000 | 695 | 51 |
+| C | 64 | 64 | 2 | 1 | - | 1 | 1e+09 | 2.32 (13/13) | 79947 | 695 | 53 |
+| C | 64 | 64 | 2 | 1 | - | 4 | 1e+09 | 2.66 (13/13) | 21855 | 695 | 51 |
+| C | 64 | 32 | 2 | 1 | - | 1 | 1e+09 | 2.40 (13/13) | 87575 | 695 | 51 |
+| C | 64 | 32 | 2 | 1 | - | 4 | 1e+09 | 2.72 (13/13) | 21044 | 695 | 50 |
+| C | 64 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 2.08 (13/13) | 73256 | 719 | 52 |
+| C | 64 | 32 | 2 | 1 | anchor_contact | 1 | 1e+09 | 2.40 (13/13) | 83875 | 695 | 51 |
+| C | 64 | 32 | 2 | 0 | - | 1 | 1e+09 | 1.19 (3/13) | 70774 | 647 | 850 |
+| C | 64 | 32 | 2 | 1 | moment_matching | 4 | 1e+09 | 2.82 (12/13) | 18964 | 719 | 52 |
+| C | 64 | 32 | 2 | 1 | anchor_contact | 4 | 1e+09 | 2.72 (13/13) | 21501 | 695 | 50 |
+| C | 64 | 32 | 2 | 0 | - | 4 | 1e+09 | 0.37 (3/13) | 18824 | 647 | 895 |
+| C | 64 | 16 | 2 | 1 | - | 1 | 1e+09 | 2.25 (13/13) | 84687 | 695 | 52 |
+| C | 64 | 16 | 2 | 1 | - | 4 | 1e+09 | 2.67 (13/13) | 21279 | 695 | 51 |
+| C | 256 | 32 | 2 | 1 | - | 1 | 1e+09 | 2.39 (13/13) | 111547 | 2580 | 52 |
+| C | 256 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 2.06 (12/13) | 105716 | 2676 | 51 |
+| C | 1024 | 32 | 2 | 1 | - | 1 | 1e+09 | 2.41 (13/13) | 107563 | 10121 | 51 |
+| C | 1024 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 2.05 (12/13) | 106405 | 10505 | 52 |
+| C | 1024 | 32 | 2 | 1 | buffer_fraction | 1 | 1e+09 | 0.61 (11/13) | 228912 | 2713 | 26 |
+| C | 1024 | 32 | 2 | 1 | buffer_fraction | 1 | 1e+09 | 1.10 (8/13) | 114969 | 5182 | 46 |
+| F | 1 | 32 | 2 | 1 | - | 1 | 1e+09 | 0.23 (1/1) | 2557 | 77 | 64 |
+| F | 1 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 2.97 (1/1) | 2265 | 77 | 65 |
+| F | 4 | 32 | 2 | 1 | - | 1 | 1e+09 | 1.77 (4/4) | 9381 | 106 | 59 |
+| F | 4 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 1.98 (4/4) | 8343 | 107 | 53 |
+| F | 16 | 32 | 2 | 1 | - | 1 | 1e+09 | 2.92 (13/13) | 29606 | 224 | 53 |
+| F | 16 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 1.85 (10/13) | 26110 | 230 | 54 |
+| F | 64 | 128 | 2 | 1 | - | 1 | 1e+09 | 3.11 (13/13) | 66672 | 695 | 51 |
+| F | 64 | 128 | 2 | 1 | - | 4 | 1e+09 | 3.38 (13/13) | 17505 | 695 | 50 |
+| F | 64 | 64 | 2 | 1 | - | 1 | 1e+09 | 3.10 (13/13) | 71106 | 695 | 51 |
+| F | 64 | 64 | 2 | 1 | - | 4 | 1e+09 | 3.38 (13/13) | 18545 | 695 | 50 |
+| F | 64 | 32 | 2 | 1 | - | 1 | 1e+09 | 2.91 (13/13) | 70941 | 695 | 54 |
+| F | 64 | 32 | 2 | 1 | - | 4 | 1e+09 | 3.20 (13/13) | 18865 | 695 | 50 |
+| F | 64 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 2.25 (12/13) | 56756 | 719 | 57 |
+| F | 64 | 32 | 2 | 1 | anchor_contact | 1 | 1e+09 | 3.14 (13/13) | 71231 | 695 | 54 |
+| F | 64 | 32 | 2 | 0 | - | 1 | 1e+09 | 1.12 (3/13) | 76225 | 647 | 999 |
+| F | 64 | 32 | 2 | 1 | moment_matching | 4 | 1e+09 | 2.18 (8/13) | 14514 | 719 | 53 |
+| F | 64 | 32 | 2 | 1 | anchor_contact | 4 | 1e+09 | 3.20 (13/13) | 18510 | 695 | 50 |
+| F | 64 | 32 | 2 | 0 | - | 4 | 1e+09 | 2.01 (3/13) | 18750 | 647 | 1038 |
+| F | 64 | 16 | 2 | 1 | - | 1 | 1e+09 | 2.99 (13/13) | 72700 | 695 | 51 |
+| F | 64 | 16 | 2 | 1 | - | 4 | 1e+09 | 3.10 (13/13) | 19299 | 695 | 50 |
+| F | 256 | 32 | 2 | 1 | - | 1 | 1e+09 | 2.91 (13/13) | 96933 | 2579 | 53 |
+| F | 256 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 2.24 (11/13) | 90950 | 2675 | 55 |
+| F | 1024 | 32 | 2 | 1 | - | 1 | 1e+09 | 2.91 (13/13) | 87487 | 10117 | 53 |
+| F | 1024 | 32 | 2 | 1 | moment_matching | 1 | 1e+09 | 2.03 (11/13) | 85767 | 10501 | 54 |
+| F | 1024 | 32 | 2 | 1 | buffer_fraction | 1 | 1e+09 | 1.58 (8/13) | 196460 | 2709 | 30 |
+| F | 1024 | 32 | 2 | 1 | buffer_fraction | 1 | 1e+09 | 7.71 (1/13) | 102023 | 5178 | 48 |
+
+
+Readings: SDF resolution 16-128 changes neither cost nor error for C and F (the reduced contact set sets the error);
+1 substep costs a quarter of 4; memory grows ~10 MB per world (695 MiB at 64, 10.1 GB at 1024) and throughput
+saturates near 0.1 M world-steps/s from 256 worlds; moment matching helps C (2.40 -> 2.08 mm) and breaks F (7.7 mm,
+15 mm at 4 substeps); no reduction at 64 worlds leaves 3-4 of 13 tilts valid (buffer overflow); buffer_fraction 0.25 /
+0.5 cuts memory to 2.7 / 5.2 GB but corrupts 2-12 of 13 tilts (CoP outside the block). No configuration met the
+acceptance criterion: the only one under 1.48 mm with all 13 valid is F without reduction at 1,024 worlds, SDF 64
+(1.28 mm, 21 k world-steps/s, 9.3 GB), ~400x slower than S6 point contact (8.2 M at 4,096 worlds, < 1 GB).

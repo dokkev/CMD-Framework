@@ -35,9 +35,11 @@ def main():
             if (ax, th) not in ref:
                 continue
             n += 1
-            if not v.get("valid") or abs(v["F_N"][2] / 5.0 - 1) > 0.05:
-                continue
             i = 1 if ax == "x" else 0
+            # valid: carries the load and its CoP lies under the block (|CoP| <= 8 mm); a CoP outside the block is a
+            # corrupted contact set (seen with reduced contact buffers), counted as failed, never scored
+            if not v.get("valid") or abs(v["F_N"][2] / 5.0 - 1) > 0.05 or abs(v["cop_vertical_mm"][i]) > 8.0:
+                continue
             e.append(v["cop_vertical_mm"][i] - ref[(ax, th)]["cop_vertical_mm"][i])
         out[k] = {"pad": r["pad"], "worlds": r["worlds"], "sdf_res": r["sdf_res"], "band_mm": r["band_mm"], "reduce": r["reduce"], "substeps": r["substeps"],
                   "kh": r["kh_Pa_per_m"], "hydro_config": r.get("hydro_config", {}), "sim_s_per_wall_s": r["sim_s_per_wall_s"], "cop_rms_vs_fea_mm": float(np.sqrt(np.mean(np.square(e)))) if e else None, "valid": len(e), "of": n,

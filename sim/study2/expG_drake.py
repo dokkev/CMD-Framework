@@ -20,6 +20,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 D = HERE.parents[1] / "report/SiT/data"
 PADS = ("F", "C", "W", "bump_s6", "flat")
+RES = next((float(a[6:]) for a in sys.argv if a.startswith("--res=")), None)  # G-R: resolution hint [m]
+if RES:
+    PADS = ("F", "C", "bump_s6")
 OBJ = {"sphere10": "sphere", "cube10": "cube", "bar10": "bar"}
 
 
@@ -34,7 +37,7 @@ def fea(pad):
 
 def depth(pad, k, obj="sphere", F=5.0):
     import drake_static as ds
-    ds.K_PAD = k
+    ds.K_PAD = k; ds.RES_HINT = RES
     _, _, res = ds.press((pad, obj))
     return next((r["depth_mm"] for r in res if r["F"] == F and not r["lost"]), None), res
 
@@ -63,15 +66,16 @@ def job(pad):
 
 
 def main():
-    path = D / "study2_expG_drake_calibration.json"; out = json.loads(path.read_text()) if path.exists() else {}
+    tag = f"_res{RES * 1e3:g}mm" if RES else ""
+    path = D / f"study2_expG_drake_calibration{tag}.json"; out = json.loads(path.read_text()) if path.exists() else {}
     todo = [p for p in PADS if "k_Pa_per_m" not in out.get(p, {})]
     with Pool(2) as pool:
         for p, r in pool.imap_unordered(job, todo):
             out[p] = r; path.write_text(json.dumps(out, indent=1, default=float)); print(p, {k: v for k, v in r.items() if k != "depths"}, flush=True)
     for p in PADS:
         if "k_Pa_per_m" in out.get(p, {}):
-            subprocess.run([sys.executable, str(HERE / "tilt_measurands.py"), str(D / "study2_expG_drake_tilt_calfea.json"), f"--pads={p}", "--drake-only",
-                            f"--drake-k={out[p]['k_Pa_per_m']}"], check=False)
+            subprocess.run([sys.executable, str(HERE / "tilt_measurands.py"), str(D / f"study2_expG_drake_tilt_calfea{tag}.json"), f"--pads={p}", "--drake-only",
+                            f"--drake-k={out[p]['k_Pa_per_m']}"] + ([f"--drake-res={RES}"] if RES else []), check=False)
 
 
 if __name__ == "__main__":
