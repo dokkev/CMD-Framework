@@ -48,13 +48,13 @@ def low_z(axis, th):
 
 
 def mujoco_case(args):
-    p, mc, axis, F, th = args
+    p, mc, axis, F, th = args[:5]  # optional 6th: the solref time constant (default: the pad's Drake-calibrated one)
     import mujoco
     from core.contact_surface import pad
     from scenes.coupon import CouponScene, ObjectSpec
     from scenes.mjcf import to_mjcf
     from scenes.physics import TRAINING
-    tc = json.loads(CAL.read_text())[f"{'flat' if p == 'split4' else p}|mccd{mc}"]["timeconst_calibrated_s"]
+    tc = args[5] if len(args) > 5 else json.loads(CAL.read_text())[f"{'flat' if p == 'split4' else p}|mccd{mc}"]["timeconst_calibrated_s"]
     o = ObjectSpec("box", tuple(HALF), tilt_deg=th if axis == "x" else 0.0)
     sc = CouponScene(pad=pad(p), obj=o, fixture="z_only", obj_z=low_z(axis, th) + 0.3 * MM,
                      physics=dataclasses.replace(TRAINING, multiccd=bool(mc), timeconst_s=tc))

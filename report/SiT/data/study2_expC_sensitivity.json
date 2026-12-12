@@ -1,0 +1,410 @@
+{
+ "F|mccd0|k0.5": {
+  "tc_s": 0.009372198260448758,
+  "ball_depth_5N_mm": 0.4934078986629353,
+  "normal_heldout_rms_mm": 0.35691593717957676,
+  "tilt_cop_rms_mm": 3.2841959887442607,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16426.56
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.49,
+    "cube": 0.49
+   },
+   "squeeze_max_spin": 98.00104218076854,
+   "squeeze_max_pen_mm": 5.739036660521677,
+   "squeeze_backing": 0.023809523809523808
+  },
+  "achieved_stiffness_factor": 0.8965863782099543
+ },
+ "F|mccd0|k1": {
+  "tc_s": 0.006627144944588082,
+  "ball_depth_5N_mm": 0.4423828008423853,
+  "normal_heldout_rms_mm": 0.30539451032276826,
+  "tilt_cop_rms_mm": 3.2847400932886823,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16340.9
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.44,
+    "cube": 0.44
+   },
+   "squeeze_max_spin": 108.64320340669836,
+   "squeeze_max_pen_mm": 5.6831747412671,
+   "squeeze_backing": 0.03571428571428571
+  },
+  "achieved_stiffness_factor": 1.0
+ },
+ "F|mccd0|k2": {
+  "tc_s": 0.004686099130224379,
+  "ball_depth_5N_mm": 0.4423828008423853,
+  "normal_heldout_rms_mm": 0.30539451032276826,
+  "tilt_cop_rms_mm": 3.2847400932886823,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16340.9
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.44,
+    "cube": 0.44
+   },
+   "squeeze_max_spin": 108.64320340669836,
+   "squeeze_max_pen_mm": 5.6831747412671,
+   "squeeze_backing": 0.03571428571428571
+  },
+  "achieved_stiffness_factor": 1.0
+ },
+ "F|mccd0|train12ms": {
+  "tc_s": 0.012,
+  "ball_depth_5N_mm": 0.5980690231273261,
+  "normal_heldout_rms_mm": 0.4913060575933132,
+  "tilt_cop_rms_mm": 3.2830387429837877,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16595.17
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.6,
+    "cube": 0.6
+   },
+   "squeeze_max_spin": 105.51790392611946,
+   "squeeze_max_pen_mm": 7.0172635639999985,
+   "squeeze_backing": 0.7797619047619048
+  },
+  "achieved_stiffness_factor": 0.7396851930721114
+ },
+ "F|mccd1|k0.5": {
+  "tc_s": 0.009372198260448758,
+  "ball_depth_5N_mm": 0.4934078986629353,
+  "normal_heldout_rms_mm": 0.1447158386413278,
+  "tilt_cop_rms_mm": 1.4000891281701573,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16479.58
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.49,
+    "cube": 0.2
+   },
+   "squeeze_max_spin": 1.9272924854665838,
+   "squeeze_max_pen_mm": 0.4498095702257614,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 0.8965863782099543
+ },
+ "F|mccd1|k1": {
+  "tc_s": 0.006627144944588082,
+  "ball_depth_5N_mm": 0.4423828008423853,
+  "normal_heldout_rms_mm": 0.10412148412195418,
+  "tilt_cop_rms_mm": 1.7251618269301094,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16390.03
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.44,
+    "cube": 0.16
+   },
+   "squeeze_max_spin": 1.7426852039262335,
+   "squeeze_max_pen_mm": 0.40449025252762755,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 1.0
+ },
+ "F|mccd1|k2": {
+  "tc_s": 0.004686099130224379,
+  "ball_depth_5N_mm": 0.4423828008423853,
+  "normal_heldout_rms_mm": 0.10412148412195418,
+  "tilt_cop_rms_mm": 1.7251618269301094,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16390.03
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.44,
+    "cube": 0.16
+   },
+   "squeeze_max_spin": 1.7426852039262335,
+   "squeeze_max_pen_mm": 0.40449025252762755,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 1.0
+ },
+ "F|mccd1|train12ms": {
+  "tc_s": 0.012,
+  "ball_depth_5N_mm": 0.5980690231273261,
+  "normal_heldout_rms_mm": 0.23883747855754198,
+  "tilt_cop_rms_mm": 1.2871062434677303,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16648.42
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.6,
+    "cube": 0.29
+   },
+   "squeeze_max_spin": 2.4949788121551455,
+   "squeeze_max_pen_mm": 0.6285534707545389,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 0.7396851930721114
+ },
+ "W|mccd0|k0.5": {
+  "tc_s": 0.025407931442525865,
+  "ball_depth_5N_mm": 1.0804912228954429,
+  "normal_heldout_rms_mm": 0.8989706320999895,
+  "tilt_cop_rms_mm": 0.928823750322406,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     7058.98
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 8.04,
+    "cube": 9.47
+   },
+   "squeeze_max_spin": 4.637378368692568,
+   "squeeze_max_pen_mm": 2.488722343564712,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 0.8678842158256029
+ },
+ "W|mccd0|k1": {
+  "tc_s": 0.017966120618932938,
+  "ball_depth_5N_mm": 0.9377412776890581,
+  "normal_heldout_rms_mm": 0.11166271565755398,
+  "tilt_cop_rms_mm": 0.4806097855958494,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     7930.57
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.95,
+    "cube": 0.49
+   },
+   "squeeze_max_spin": 1.8525530291963275,
+   "squeeze_max_pen_mm": 0.776291074781087,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 1.0
+ },
+ "W|mccd0|k2": {
+  "tc_s": 0.012703965721262932,
+  "ball_depth_5N_mm": 0.8346522036128053,
+  "normal_heldout_rms_mm": 0.25803649097303916,
+  "tilt_cop_rms_mm": 0.8253173821848832,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "held",
+     1.01
+    ],
+    [
+     20.0,
+     "held",
+     1.34
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.81,
+    "cube": 0.36
+   },
+   "squeeze_max_spin": 2.506110263529364,
+   "squeeze_max_pen_mm": 0.7010130728618339,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 1.1235114142513853
+ },
+ "W|mccd0|train12ms": {
+  "tc_s": 0.012,
+  "ball_depth_5N_mm": 0.8104048411396135,
+  "normal_heldout_rms_mm": 0.27904958551134845,
+  "tilt_cop_rms_mm": 0.958232393969029,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "held",
+     0.99
+    ],
+    [
+     20.0,
+     "held",
+     1.31
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.8,
+    "cube": 0.32
+   },
+   "squeeze_max_spin": 2.1068193587123387,
+   "squeeze_max_pen_mm": 0.6548142426901987,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 1.1571269445656083
+ },
+ "_meta": {
+  "script": "sim/study2/expC_sensitivity.py",
+  "rule": "tau = tau_cal / sqrt(f) (depth ~ tau^2, Study 0); achieved factor from the ball depth"
+ },
+ "bump_s6|mccd0|k0.5": {
+  "tc_s": 0.024878502410371036,
+  "ball_depth_5N_mm": 1.1368600068464747,
+  "normal_heldout_rms_mm": 0.23125975574986254,
+  "tilt_cop_rms_mm": 0.632580104552365,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     13544.58
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 7.72,
+    "cube": 8.62
+   },
+   "squeeze_max_spin": 2.792938086005064,
+   "squeeze_max_pen_mm": 1.1514496760578243,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 0.8591875827265056
+ },
+ "bump_s6|mccd0|k1": {
+  "tc_s": 0.01759175776013923,
+  "ball_depth_5N_mm": 0.9767760011808613,
+  "normal_heldout_rms_mm": 0.15672422026568894,
+  "tilt_cop_rms_mm": 0.14593989978119665,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     14282.75
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 1.01,
+    "cube": 0.61
+   },
+   "squeeze_max_spin": 1.9861315526533276,
+   "squeeze_max_pen_mm": 0.8515105361215367,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 1.0
+ },
+ "bump_s6|mccd0|k2": {
+  "tc_s": 0.012439251205185518,
+  "ball_depth_5N_mm": 0.831482968125765,
+  "normal_heldout_rms_mm": 0.3096916898514073,
+  "tilt_cop_rms_mm": 0.7189323002351694,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "held",
+     2.07
+    ],
+    [
+     20.0,
+     "held",
+     2.47
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.89,
+    "cube": 0.46
+   },
+   "squeeze_max_spin": 1.4629915192541005,
+   "squeeze_max_pen_mm": 0.705967708908707,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 1.1747396382425
+ },
+ "bump_s6|mccd0|train12ms": {
+  "tc_s": 0.012,
+  "ball_depth_5N_mm": 0.8191976884794703,
+  "normal_heldout_rms_mm": 0.324247850784919,
+  "tilt_cop_rms_mm": 0.8128473241333412,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "held",
+     2.04
+    ],
+    [
+     20.0,
+     "held",
+     2.38
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.88,
+    "cube": 0.45
+   },
+   "squeeze_max_spin": 1.5594479181432814,
+   "squeeze_max_pen_mm": 0.6888164020687716,
+   "squeeze_backing": 0.0
+  },
+  "achieved_stiffness_factor": 1.192356881516445
+ }
+}
