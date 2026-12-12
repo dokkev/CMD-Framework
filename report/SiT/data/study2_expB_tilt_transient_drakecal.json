@@ -1,0 +1,443 @@
+{
+ "_meta": {
+  "mujoco": "4.1.0",
+  "contact_model": {
+   "timeconst_s": 0.012,
+   "dampratio": 1.0,
+   "solimp": [
+    0.95,
+    0.99,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "pad_mu": 1.3,
+   "object_mu": 0.5,
+   "rigid_mu": 0.5,
+   "torsional_m": 0.003,
+   "condim_pad_object": 4,
+   "condim_rigid": 3,
+   "impratio": 1000.0,
+   "cone": "elliptic",
+   "integrator": "implicitfast",
+   "solver": "Newton",
+   "iterations": 100,
+   "tolerance": 1e-06,
+   "dt": 0.004166666666666667,
+   "multiccd": false,
+   "margin": 0.0,
+   "gap": 0.0
+  },
+  "script": "sim/study2/tilt_transient.py"
+ },
+ "tilted|W|mccd0": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 7930.572184370058,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|W|ball|mccd0": {
+  "peak_depth_mm": 4.654413450319347,
+  "final_depth_mm": 0.9481654772831133,
+  "overshoot_mm": 3.7062479730362337,
+  "status": "ok",
+  "active_median": 4.0,
+  "backing_active_frac": 0.0
+ },
+ "approach|W|ball|mccd0": {
+  "peak_depth_mm": 5.611084220809195,
+  "final_depth_mm": 0.9497272692815318,
+  "overshoot_mm": 4.661356951527663,
+  "status": "ok",
+  "active_median": 4.0,
+  "backing_active_frac": 0.0
+ },
+ "step|W|cube|mccd0": {
+  "peak_depth_mm": 5.8899615907454805,
+  "final_depth_mm": 0.4895157197573596,
+  "overshoot_mm": 5.400445870988121,
+  "status": "ok",
+  "active_median": 10.0,
+  "backing_active_frac": 0.1875
+ },
+ "approach|W|cube|mccd0": {
+  "peak_depth_mm": 6.719825899692852,
+  "final_depth_mm": 0.48945061807159834,
+  "overshoot_mm": 6.230375281621254,
+  "status": "ok",
+  "active_median": 10.0,
+  "backing_active_frac": 0.24166666666666667
+ },
+ "tilted|W|mccd1": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 10122.243588621093,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|W|ball|mccd1": {
+  "peak_depth_mm": 4.654413450319347,
+  "final_depth_mm": 0.9481654772831133,
+  "overshoot_mm": 3.7062479730362337,
+  "status": "ok",
+  "active_median": 4.0,
+  "backing_active_frac": 0.0
+ },
+ "approach|W|ball|mccd1": {
+  "peak_depth_mm": 5.611084220809195,
+  "final_depth_mm": 0.9497272692815318,
+  "overshoot_mm": 4.661356951527663,
+  "status": "ok",
+  "active_median": 4.0,
+  "backing_active_frac": 0.0
+ },
+ "step|W|cube|mccd1": {
+  "peak_depth_mm": 6.228415686919262,
+  "final_depth_mm": 5.493753948676058,
+  "overshoot_mm": 0.7346617382432044,
+  "status": "lodged",
+  "active_median": 32.0,
+  "backing_active_frac": 0.9916666666666667
+ },
+ "approach|W|cube|mccd1": {
+  "peak_depth_mm": 7.171762403489875,
+  "final_depth_mm": 7.150891517879939,
+  "overshoot_mm": 0.020870885609935996,
+  "status": "lodged",
+  "active_median": 32.0,
+  "backing_active_frac": 0.9916666666666667
+ },
+ "tilted|bump|mccd0": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 10432.857560662715,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|bump|ball|mccd0": {
+  "peak_depth_mm": 7.184970172621943,
+  "final_depth_mm": 6.86500669662484,
+  "overshoot_mm": 0.3199634759971035,
+  "status": "lodged",
+  "active_median": 25.0,
+  "backing_active_frac": 0.9875
+ },
+ "approach|bump|ball|mccd0": {
+  "peak_depth_mm": 9.15087838370975,
+  "final_depth_mm": 8.562967969684093,
+  "overshoot_mm": 0.5879104140256572,
+  "status": "lodged",
+  "active_median": 28.0,
+  "backing_active_frac": 0.9875
+ },
+ "step|bump|cube|mccd0": {
+  "peak_depth_mm": 7.770293530418082,
+  "final_depth_mm": 7.766061268902315,
+  "overshoot_mm": 0.004232261515766389,
+  "status": "lodged",
+  "active_median": 20.0,
+  "backing_active_frac": 0.9916666666666667
+ },
+ "approach|bump|cube|mccd0": {
+  "peak_depth_mm": 9.377178693061026,
+  "final_depth_mm": 9.374604907913193,
+  "overshoot_mm": 0.0025737851478329077,
+  "status": "lodged",
+  "active_median": 20.0,
+  "backing_active_frac": 0.9916666666666667
+ },
+ "tilted|bump|mccd1": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 11233.522947713469,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|bump|ball|mccd1": {
+  "peak_depth_mm": 7.184970172621943,
+  "final_depth_mm": 6.86500669662484,
+  "overshoot_mm": 0.3199634759971035,
+  "status": "lodged",
+  "active_median": 25.0,
+  "backing_active_frac": 0.9875
+ },
+ "approach|bump|ball|mccd1": {
+  "peak_depth_mm": 9.15087838370975,
+  "final_depth_mm": 8.562967969684093,
+  "overshoot_mm": 0.5879104140256572,
+  "status": "lodged",
+  "active_median": 28.0,
+  "backing_active_frac": 0.9875
+ },
+ "step|bump|cube|mccd1": {
+  "peak_depth_mm": 7.770293530418082,
+  "final_depth_mm": 7.766061268902315,
+  "overshoot_mm": 0.004232261515766389,
+  "status": "lodged",
+  "active_median": 20.0,
+  "backing_active_frac": 0.9916666666666667
+ },
+ "approach|bump|cube|mccd1": {
+  "peak_depth_mm": 9.377178693061026,
+  "final_depth_mm": 9.374604907913193,
+  "overshoot_mm": 0.0025737851478329077,
+  "status": "lodged",
+  "active_median": 20.0,
+  "backing_active_frac": 0.9916666666666667
+ },
+ "tilted|bump_s6|mccd0": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 14282.750663614794,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|bump_s6|ball|mccd0": {
+  "peak_depth_mm": 4.76559172082944,
+  "final_depth_mm": 1.0127164838515421,
+  "overshoot_mm": 3.752875236977898,
+  "status": "lodged",
+  "active_median": 3.0,
+  "backing_active_frac": 0.0
+ },
+ "approach|bump_s6|ball|mccd0": {
+  "peak_depth_mm": 5.953340641154204,
+  "final_depth_mm": 1.0117004879322489,
+  "overshoot_mm": 4.941640153221956,
+  "status": "lodged",
+  "active_median": 3.0,
+  "backing_active_frac": 0.03333333333333333
+ },
+ "step|bump_s6|cube|mccd0": {
+  "peak_depth_mm": 5.540822867929647,
+  "final_depth_mm": 0.6087520787632968,
+  "overshoot_mm": 4.9320707891663496,
+  "status": "ok",
+  "active_median": 4.0,
+  "backing_active_frac": 0.06666666666666667
+ },
+ "approach|bump_s6|cube|mccd0": {
+  "peak_depth_mm": 6.333703597830155,
+  "final_depth_mm": 0.5978674547173486,
+  "overshoot_mm": 5.735836143112806,
+  "status": "ok",
+  "active_median": 3.0,
+  "backing_active_frac": 0.0875
+ },
+ "tilted|bump_s6|mccd1": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 14279.523981729042,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|bump_s6|ball|mccd1": {
+  "peak_depth_mm": 4.76559172082944,
+  "final_depth_mm": 1.0127164838515421,
+  "overshoot_mm": 3.752875236977898,
+  "status": "lodged",
+  "active_median": 3.0,
+  "backing_active_frac": 0.0
+ },
+ "approach|bump_s6|ball|mccd1": {
+  "peak_depth_mm": 5.953340641154204,
+  "final_depth_mm": 1.0117004879322489,
+  "overshoot_mm": 4.941640153221956,
+  "status": "lodged",
+  "active_median": 3.0,
+  "backing_active_frac": 0.03333333333333333
+ },
+ "step|bump_s6|cube|mccd1": {
+  "peak_depth_mm": 5.540822867929647,
+  "final_depth_mm": 0.6087520787632968,
+  "overshoot_mm": 4.9320707891663496,
+  "status": "ok",
+  "active_median": 4.0,
+  "backing_active_frac": 0.06666666666666667
+ },
+ "approach|bump_s6|cube|mccd1": {
+  "peak_depth_mm": 6.333703597830155,
+  "final_depth_mm": 0.5978674547173486,
+  "overshoot_mm": 5.735836143112806,
+  "status": "ok",
+  "active_median": 3.0,
+  "backing_active_frac": 0.0875
+ },
+ "tilted|bump_c6|mccd0": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 12912.355155926736,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|bump_c6|ball|mccd0": {
+  "peak_depth_mm": 7.9338115806024065,
+  "final_depth_mm": 1.0745215573755578,
+  "overshoot_mm": 6.8592900232268486,
+  "status": "lodged",
+  "active_median": 2.0,
+  "backing_active_frac": 0.15833333333333333
+ },
+ "approach|bump_c6|ball|mccd0": {
+  "peak_depth_mm": 11.018967736349383,
+  "final_depth_mm": 10.97637340109717,
+  "overshoot_mm": 0.0425943352522129,
+  "status": "fell_through",
+  "active_median": 11.0,
+  "backing_active_frac": 0.9875
+ },
+ "step|bump_c6|cube|mccd0": {
+  "peak_depth_mm": 8.326615252778682,
+  "final_depth_mm": 1.6814517381270855,
+  "overshoot_mm": 6.645163514651596,
+  "status": "lodged",
+  "active_median": 12.0,
+  "backing_active_frac": 0.5375
+ },
+ "approach|bump_c6|cube|mccd0": {
+  "peak_depth_mm": 10.112332272922401,
+  "final_depth_mm": 1.9271025953300382,
+  "overshoot_mm": 8.185229677592364,
+  "status": "lodged",
+  "active_median": 13.0,
+  "backing_active_frac": 0.5958333333333333
+ },
+ "tilted|bump_c6|mccd1": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 14171.643596447282,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|bump_c6|ball|mccd1": {
+  "peak_depth_mm": 7.9338115806024065,
+  "final_depth_mm": 1.0745215573755578,
+  "overshoot_mm": 6.8592900232268486,
+  "status": "lodged",
+  "active_median": 2.0,
+  "backing_active_frac": 0.15833333333333333
+ },
+ "approach|bump_c6|ball|mccd1": {
+  "peak_depth_mm": 11.018967736349383,
+  "final_depth_mm": 10.97637340109717,
+  "overshoot_mm": 0.0425943352522129,
+  "status": "fell_through",
+  "active_median": 11.0,
+  "backing_active_frac": 0.9875
+ },
+ "step|bump_c6|cube|mccd1": {
+  "peak_depth_mm": 9.592648628581195,
+  "final_depth_mm": 9.55799252052393,
+  "overshoot_mm": 0.03465610805726449,
+  "status": "lodged",
+  "active_median": 17.0,
+  "backing_active_frac": 0.9833333333333333
+ },
+ "approach|bump_c6|cube|mccd1": {
+  "peak_depth_mm": 10.415915214024357,
+  "final_depth_mm": 9.558834572851636,
+  "overshoot_mm": 0.8570806411727219,
+  "status": "lodged",
+  "active_median": 16.0,
+  "backing_active_frac": 0.9875
+ },
+ "tilted|bump_p8|mccd0": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 10658.301204927939,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|bump_p8|ball|mccd0": {
+  "peak_depth_mm": 7.442749013194804,
+  "final_depth_mm": 1.0196586476946716,
+  "overshoot_mm": 6.423090365500133,
+  "status": "lodged",
+  "active_median": 2.0,
+  "backing_active_frac": 0.058333333333333334
+ },
+ "approach|bump_p8|ball|mccd0": {
+  "peak_depth_mm": 9.440034008174528,
+  "final_depth_mm": 1.0196677430759362,
+  "overshoot_mm": 8.420366265098592,
+  "status": "lodged",
+  "active_median": 2.0,
+  "backing_active_frac": 0.1375
+ },
+ "step|bump_p8|cube|mccd0": {
+  "peak_depth_mm": 6.962649100988613,
+  "final_depth_mm": 0.9565789321803585,
+  "overshoot_mm": 6.006070168808255,
+  "status": "ok",
+  "active_median": 5.0,
+  "backing_active_frac": 0.0
+ },
+ "approach|bump_p8|cube|mccd0": {
+  "peak_depth_mm": 9.976492560230744,
+  "final_depth_mm": 9.56251420971672,
+  "overshoot_mm": 0.4139783505140233,
+  "status": "lodged",
+  "active_median": 9.0,
+  "backing_active_frac": 0.9833333333333333
+ },
+ "tilted|bump_p8|mccd1": [
+  {
+   "F": 5.0,
+   "status": "fell_through",
+   "sink_mm": 13781.232043947144,
+   "active": 0.0,
+   "backing_active_frac": 0.0
+  }
+ ],
+ "step|bump_p8|ball|mccd1": {
+  "peak_depth_mm": 7.442749013194804,
+  "final_depth_mm": 1.0196586476946716,
+  "overshoot_mm": 6.423090365500133,
+  "status": "lodged",
+  "active_median": 2.0,
+  "backing_active_frac": 0.058333333333333334
+ },
+ "approach|bump_p8|ball|mccd1": {
+  "peak_depth_mm": 9.440034008174528,
+  "final_depth_mm": 1.0196677430759362,
+  "overshoot_mm": 8.420366265098592,
+  "status": "lodged",
+  "active_median": 2.0,
+  "backing_active_frac": 0.1375
+ },
+ "step|bump_p8|cube|mccd1": {
+  "peak_depth_mm": 6.962649100988613,
+  "final_depth_mm": 0.9565789321803585,
+  "overshoot_mm": 6.006070168808255,
+  "status": "ok",
+  "active_median": 5.0,
+  "backing_active_frac": 0.0
+ },
+ "approach|bump_p8|cube|mccd1": {
+  "peak_depth_mm": 9.976492560230744,
+  "final_depth_mm": 9.56251420971672,
+  "overshoot_mm": 0.4139783505140233,
+  "status": "lodged",
+  "active_median": 9.0,
+  "backing_active_frac": 0.9833333333333333
+ }
+}

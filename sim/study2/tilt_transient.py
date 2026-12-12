@@ -36,6 +36,16 @@ from scenes.physics import TRAINING  # noqa: E402
 
 MM = 1e-3
 PADS = ("C", "F", "W", "bump", "flat")
+_PADS_ARG = next((a_[7:].split(",") for a_ in sys.argv if a_.startswith("--pads=")), None)
+if _PADS_ARG:
+    PADS = tuple(_PADS_ARG)
+DRAKE_CAL = "--drake-cal" in sys.argv  # each pad's Drake-calibrated time constant (S2-33) instead of the training 12 ms
+_CAL = json.loads((Path(__file__).resolve().parents[2] / "report/SiT/data/study2_calibration_native_drake_mj41.json").read_text()) if DRAKE_CAL else None
+
+
+def _phys(p, mc):
+    tc = _CAL[f"{'flat' if p == 'split4' else p}|mccd{int(mc)}"]["timeconst_calibrated_s"] if DRAKE_CAL else TRAINING.timeconst_s
+    return dataclasses.replace(TRAINING, multiccd=bool(mc), timeconst_s=tc)
 CYL = ObjectSpec("cylinder", (15 * MM, 35 * MM), tilt_deg=24.0)
 OBJ = {"ball": ObjectSpec("sphere", (10 * MM,)), "cube": ObjectSpec("box", (5 * MM,) * 3)}
 
@@ -74,7 +84,7 @@ class Rig:
 
 
 def tilted(pad_name, mc):
-    phys = dataclasses.replace(TRAINING, multiccd=mc)
+    phys = _phys(pad_name, mc)
     low = lowest_rim(CYL.tilt_deg)
     g = pad(pad_name).geometry
     y_off = (g.width_mm / 2 - 2.0) * MM - low[1]; z0 = -low[2] + 0.5 * MM
@@ -94,7 +104,7 @@ def tilted(pad_name, mc):
 
 
 def transient(pad_name, oname, mc, kind):
-    phys = dataclasses.replace(TRAINING, multiccd=mc)
+    phys = _phys(pad_name, mc)
     o = OBJ[oname]; h = o.bottom_offset()
     z_start = h + (0.3 * MM if kind == "step" else 2 * MM)
     r = Rig(CouponScene(pad=pad(pad_name), obj=o, fixture="slides", obj_z=z_start, physics=phys))

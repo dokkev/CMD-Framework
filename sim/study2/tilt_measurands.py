@@ -12,7 +12,7 @@ over the last 60 of 360 steps. Drake 1.58: as S2-29/S2-30 (k 1e9 Pa/m per shape;
 1 ms, 0.3 s, mean of the last 0.05 s; the vertical CoP from the pressure on each contact-surface face (pressure at the
 face centroid x area x face normal), F and M from the reported spatial forces (incl. friction).
 
-    uv run python study2/tilt_measurands.py out.json
+    uv run python study2/tilt_measurands.py out.json [--pads=a,b]  (appends to out.json)
 """
 
 from __future__ import annotations
@@ -103,7 +103,7 @@ def drake_case(args):
     t = np.radians(th)
     builder = DiagramBuilder(); plant, sg = AddMultibodyPlantSceneGraph(builder, time_step=1e-3)
     plant.set_discrete_contact_approximation(DiscreteContactApproximation.kSap)
-    add_pad_shapes(plant, plant.world_body(), pad(p), RigidTransform(), "hydro", 1.0e9, 1.3, resolution_hint=1e-3 if p == "bump" else 0.5e-3)
+    add_pad_shapes(plant, plant.world_body(), pad(p), RigidTransform(), "hydro", 1.0e9, 1.3, resolution_hint=1e-3 if p.startswith("bump") else 0.5e-3)
     blk = plant.AddRigidBody("blk", SpatialInertia(0.030, np.zeros(3), UnitInertia.SolidBox(*(2 * HALF))))
     jz = plant.AddJoint(PrismaticJoint("z", plant.world_frame(), blk.body_frame(), [0, 0, 1])); plant.AddJointActuator("fz", jz)
     pr = ProximityProperties(); AddRigidHydroelasticProperties(resolution_hint=0.5e-3, properties=pr); AddContactMaterial(friction=CoulombFriction(0.5, 0.5), properties=pr)
@@ -136,9 +136,13 @@ def drake_case(args):
 
 
 def main():
-    jobs_m = [(p, mc, ax, F, th) for p, mc in MJ_CASES for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
-    jobs_d = [(p, ax, F, th) for p in DR_PADS for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
-    out = {"_meta": {"reference_point": [0, 0, 0], "reference_plane_z": 0.0, "measurands": "core.contact_mechanics.wrench",
+    pads = next((a[7:].split(",") for a in sys.argv if a.startswith("--pads=")), None)  # e.g. --pads=bump_s6,bump_c6 (multi-CCD off)
+    mj_cases = [(p, 0) for p in pads] if pads else MJ_CASES
+    dr_pads = pads if pads else DR_PADS
+    jobs_m = [(p, mc, ax, F, th) for p, mc in mj_cases for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
+    jobs_d = [(p, ax, F, th) for p in dr_pads for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
+    path = Path(sys.argv[1]); prev = json.loads(path.read_text()) if path.exists() else {}
+    out = {**prev, "_meta": {"reference_point": [0, 0, 0], "reference_plane_z": 0.0, "measurands": "core.contact_mechanics.wrench",
                      "script": "sim/study2/tilt_measurands.py", "calibration": "study2_calibration_native_drake_mj41.json"}}
     with Pool(4) as pool:
         for key, r in pool.imap_unordered(mujoco_case, jobs_m):
@@ -151,7 +155,7 @@ def main():
         ax = 0 if "|x|" in base else 1
         out[base] = {"secant_k_Nmm_per_deg": float(wr.secant_stiffness(m_["M_o_Nmm"][ax], p_["M_o_Nmm"][ax], 0.25)),
                      "active_set_unchanged": (m_.get("active_key") == out[key].get("active_key") == p_.get("active_key")) if "active_key" in out[key] else None}
-    Path(sys.argv[1]).write_text(json.dumps(out, indent=1, default=float))
+    path.write_text(json.dumps(out, indent=1, default=float))
     print(len(jobs_m) + len(jobs_d), "runs")
 
 

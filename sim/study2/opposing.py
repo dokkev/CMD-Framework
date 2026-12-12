@@ -33,6 +33,16 @@ from scenes.physics import TRAINING  # noqa: E402
 
 MM = 1e-3
 PADS = ("C", "F", "W", "bump", "flat")
+_PADS_ARG = next((a_[7:].split(",") for a_ in sys.argv if a_.startswith("--pads=")), None)
+if _PADS_ARG:
+    PADS = tuple(_PADS_ARG)
+DRAKE_CAL = "--drake-cal" in sys.argv  # each pad's Drake-calibrated time constant (S2-33) instead of the training 12 ms
+_CAL = json.loads((Path(__file__).resolve().parents[2] / "report/SiT/data/study2_calibration_native_drake_mj41.json").read_text()) if DRAKE_CAL else None
+
+
+def _phys(p, mc):
+    tc = _CAL[f"{'flat' if p == 'split4' else p}|mccd{int(mc)}"]["timeconst_calibrated_s"] if DRAKE_CAL else TRAINING.timeconst_s
+    return dataclasses.replace(TRAINING, multiccd=bool(mc), timeconst_s=tc)
 OBJECTS = {"ball": ObjectSpec("sphere", (10 * MM,)), "cylinder": ObjectSpec("cylinder", (5 * MM, 8 * MM)),
            "cube": ObjectSpec("box", (5 * MM,) * 3)}
 T_CLOSE, T_HOLD, T_RAMP, T_SHEAR, T_DROP, T_LIFT = 0.3, 0.5, 0.1, 0.6, 0.1, 0.3
@@ -42,7 +52,7 @@ V_SHEAR = 0.010
 def run(pad_name: str, oname: str, multiccd: bool, F: float) -> dict:
     o = OBJECTS[oname]; h = o.bottom_offset()
     sc = CouponScene(pad=pad(pad_name), obj=o, fixture="free", opposing=True, top_z=2 * h + 0.3 * MM + 1.0 * MM,
-                     physics=dataclasses.replace(TRAINING, multiccd=multiccd))
+                     physics=_phys(pad_name, multiccd))
     m = mujoco.MjModel.from_xml_string(to_mjcf(sc)); d = mujoco.MjData(m)
     dt = m.opt.timestep; ob = m.body("obj").id; tb = m.body("top").id; og = m.geom("obj").id
     names = [mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, i) or "" for i in range(m.ngeom)]

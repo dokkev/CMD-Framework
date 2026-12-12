@@ -17,6 +17,10 @@ CATALOG: dict[str, PadSpec] = {
     "F": PadSpec("F", PadGeometry("ellipse", ellipse_mm=6.0, across_width=True), HULL),
     "W": PadSpec("W", PadGeometry("wave", wavelength_mm=8.0, amplitude_mm=0.4), CollisionSpec("hull_array", dome_grid=(5, 5))),
     "bump": PadSpec("bump", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=4.0, bump_grid_mm=(-18.0, 18.0, -8.0, 8.0)), CollisionSpec("primitive_array")),
+    # SiT Study 2 Experiment A candidates (experimental/study2_expA.md)
+    "bump_s6": PadSpec("bump_s6", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=6.0, bump_grid_mm=(-18.0, 18.0, -6.0, 6.0), arrangement="staggered"), CollisionSpec("primitive_array")),
+    "bump_c6": PadSpec("bump_c6", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=6.0, bump_grid_mm=(-18.0, 18.0, -6.0, 6.0), base_ellipse_mm=3.2), CollisionSpec("primitive_array")),
+    "bump_p8": PadSpec("bump_p8", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=8.0, bump_grid_mm=(-16.0, 16.0, -8.0, 8.0)), CollisionSpec("primitive_array")),
     "flat": PadSpec("flat", PadGeometry("flat"), CollisionSpec("box")),
     "flat_hull": PadSpec("flat_hull", PadGeometry("flat"), HULL),
     "split4": PadSpec("split4", PadGeometry("flat"), CollisionSpec("split_box", n_split=4)),
