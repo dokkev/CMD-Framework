@@ -30,8 +30,15 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
 |---|---|
 | 2-E master comparison | E1, E3, E4, E5, E6 (coupon + full hand) done; Newton hydro dynamics for S6 running |
 | 2-F FEA reference | own static Neo-Hookean solver (Drake FEM too slow); verified (material exact; Hertz radius within 5 %, indentation 8–10 % stiff); convergence h 1 / 0.5 done, 0.35 running; F1 sphere done for F, S6; F2 2 N done for F, S6; F5 calibration and reliability for F, S6 running |
-| 2-G tuned hydroelastic | queued after E/F |
+| 2-G tuned hydroelastic | G1 (Newton, GPU) running in parallel by permission: F, C fit 1,024 worlds (~10 GB, 20–100 k world-steps/s); S6 and W run out of memory at 1,024 (one SDF per feature; SDF 128 exceeds 32-bit array size) -> rerun at 13 / 64 / 256; Newton soft fields (kh <= 1e8) creep without settling, so Newton kh cannot be calibrated to the FEA (blocker, documented); G2 (Drake calibrated to FEA) after the FEA |
 | 3, 4A, 4B, 5 | not started |
+
+## Researcher decisions received (2026-12-12 00:00)
+
+- G1 may run on the idle GPU in parallel; FEA-based comparisons wait for the FEA.
+- E0 = 0.29 MPa stays nominal; sensitivity at E = 0.145, 0.58, 1.16 MPa (0.5, 2, 4 E0) on representative indentation
+  and tilt conditions; check deformation/base contact, fidelity, calibration generalization, reliability, rankings.
+- Verify the FEA indentation discrepancy and separate total indentation from feature compression and base contact.
 
 ## C. Unexpected findings
 See A.2 (mesh resolution × multi-CCD stacks contacts) and A.4 (bump relief vs material compliance).
