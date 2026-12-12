@@ -1,6 +1,6 @@
 # SiT Study 2 — controlled contact experiments (raw records)
 
-Raw data and setup for [SiT Study 2](../study2/study2.md); readings are in the study report. Data in `report/SiT/data/`, scripts in `sim/newton19/`.
+Raw data and setup for [SiT Study 2](../study2/study2.md); readings are in [study2_working.md](study2_working.md). Data in `report/SiT/data/`, scripts in `sim/newton19/`.
 
 ## Common setup
 

@@ -71,11 +71,11 @@ hydroelastic 가로지르기: 구는 충돌체 2개 이상에서 깊이 변화 0
 
 ### 읽기
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ### 다른 설명과 확인할 것
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ### 수치 실패 (버리지 않고 기록)
 
@@ -138,7 +138,7 @@ C2의 이음매 효과(옆으로 밀림, 걸림)가 물체가 움직일 때도 �
 
 ### 읽기
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ### 수치 실패
 

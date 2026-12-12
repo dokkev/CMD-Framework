@@ -31,7 +31,7 @@ L = 16 * MM
 A = L * L
 TILTS = np.array([0.0, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0])
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "report/SiT/study2/analysis/sparse_representation.json"
+OUT = ROOT / "report/SiT/data/study2_analysis/sparse_representation.json"
 FIG = ROOT / "report/SiT/figures/study2/figA_sparse_representation.png"
 
 

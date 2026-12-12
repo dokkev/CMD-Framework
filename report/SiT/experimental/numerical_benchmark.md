@@ -71,7 +71,7 @@ Python에서 substep마다 호출하면 모든 point contact 조건이 W = 1–4
 
 ### 읽기
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ## E2. 손 환경의 계산 비용 (2026-12-11)
 

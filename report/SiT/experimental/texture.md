@@ -81,11 +81,11 @@ Newton 1.9 독립 장면. 40 × 19 mm pad(두께 4 mm), 질감은 반구 돌기(
 
 ## 읽기
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ## 다른 설명
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ## 다음
 

@@ -26,7 +26,7 @@ evaluation > Study 2 batched sweeps > benchmarks. CPU: native MuJoCo 4.1 (`sim/`
 | Q11b | Is the sliding hop a drive artefact? | 2 | velocity vs position drives | CPU | Q2 | high | done | [S2-24](experimental/study2_controlled.md), `data/study2_slide_drive_mj41.json` | no: any drive that makes it slide shows it |
 | Q12 | Bump in the full hand | 3 | builder support for sphere-primitive pads (Phase 5 infrastructure) | – | – | low | queued | – | only if the pilot shows a reason |
 
-### Co-design extension (2026-12-11; formulation §9)
+### Co-design extension (2026-12-11; experimental/study2_working.md)
 
 | ID | Question | Track | Configuration | Resource | Depends on | Priority | Status | Result | Design implication |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ evaluation > Study 2 batched sweeps > benchmarks. CPU: native MuJoCo 4.1 (`sim/`
 | B5 | Settle the W / bump hydroelastic reference | B | one crest / one sphere vs analytic; Newton vs Drake | CPU + GPU | – | high | W done (S2-32: Drake right, Newton SDF too coarse); bump open | `data/study2_hydro_single_feature.json` | F10 |
 | C1 | Joint comparison of the five strategies | C | fidelity, reliability, cost, memory, utility | CPU + GPU | A2, B1–B3 | medium | queued | – | – |
 
-### Representation refocus (2026-12-11, report §0)
+### Representation refocus (2026-12-11, experimental/study2_working.md §0)
 
 | ID | Question | Aspect | Configuration | Resource | Priority | Status | Result |
 |---|---|---|---|---|---|---|---|
@@ -51,7 +51,7 @@ evaluation > Study 2 batched sweeps > benchmarks. CPU: native MuJoCo 4.1 (`sim/`
 | R3a | Wrench continuity while rolling | R3 | point vs Drake hydro, 1–2 N, 20 mm/s | CPU | P0 | done (S2-34) | `data/study2_roll_wrench.json` |
 | M1 | Cheaper hydroelastic baseline carrying the same wrench | model-side | Newton profile, SDF resolution/band, substeps | GPU | deferred | suspended 2026-12-11 (analytical-first; first profile kept: host overhead 70%, contact-surface generation 58% of GPU time) | – |
 
-### Analytical-first stages (2026-12-11; formulation §10, record `study2/analysis.md`)
+### Analytical-first stages (2026-12-11; plan in `experimental/study2_working.md`, record `experimental/study2_analysis.md`)
 
 | ID | Question | Stage | Status | Result |
 |---|---|---|---|---|

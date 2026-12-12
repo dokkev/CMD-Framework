@@ -1,6 +1,6 @@
 # SiT Study 2 evidence inventory
 
-2026-12-11. Which existing records feed the 2 × 3 comparison of [formulation.md](formulation.md), how, and what must
+2026-12-11. Which existing records feed the 2 × 3 comparison of [formulation.md](../study2/formulation.md), how, and what must
 still run. Records are not moved or rewritten; paths are their canonical locations. Provider: N = Newton collision +
 MuJoCo solver (Newton 1.9 standalone), H = Newton hydroelastic, M = native MJWarp (Isaac Lab / Newton 1.6.1).
 
@@ -88,7 +88,7 @@ contacts, prescribed-velocity sliding in the scene, torsion, mass.
 ## Representation refocus (2026-12-11)
 
 The study report's §0 classifies every experiment by R1 (geometry), R2 (mechanics), R3 (time) and marks what is
-supported, contradicted and missing. New records: S2-29 to S2-34 in `../experimental/study2_controlled.md`
+supported, contradicted and missing. New records: S2-29 to S2-34 in `study2_controlled.md`
 (tilt wrench, contact geometry, single-feature hydroelastic reference, Drake calibration, rolling wrench); figures
 `../figures/study2/fig1_contact_geometry.png`, `fig2_tilt_wrench.png`. Superseded: S2-17's multiplicity reading of the
 sliding hop (S2-19); S2-20's W calibration against Newton (S2-32, S2-33: Newton's SDF too coarse for the crests).

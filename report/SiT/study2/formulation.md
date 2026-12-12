@@ -1,6 +1,6 @@
 # SiT Study 2 formulation — Contact morphology and representation
 
-2026-12-11. Formal protocol for [SiT Study 2](study2.md). It fixes the variables, controls, calibration, measurands
+2026-12-11. Formal protocol for [SiT Study 2](study2.md) (working plans and perspectives: [experimental/study2_working.md](../experimental/study2_working.md)). It fixes the variables, controls, calibration, measurands
 and acceptance criteria before the remaining experiments; it does not pre-register numerical thresholds, which are
 set from the controlled experiments (§6) and frozen before the final SiT Study 3 comparison. Direction:
 [North Star](../../../paper-iros/north-star.md). Mechanics and measurands: [SiT Study 0](../study0/study0.md).
@@ -83,7 +83,7 @@ Each pair answers one question:
 - **P3.12 vs H4.1:** representation fidelity in the actual training environment.
 
 Version equivalence is established **only for static indentation with a held indenter**: point contact in MuJoCo-Warp
-3.12 and 4.1 agrees within 0.002 mm in every tested case ([study2.md §3.0b](study2.md)). Dynamic contact, friction,
+3.12 and 4.1 agrees within 0.002 mm in every tested case ([experimental/study2_working.md §3.0b](../experimental/study2_working.md)). Dynamic contact, friction,
 wrench and contact transitions are not yet shown to match. P3.12 vs H4.1 differences are therefore read as contact
 model differences only where the version check covers the condition.
 
@@ -241,86 +241,3 @@ follows the final claims; not every simulated condition is measured.
 
 Out of scope: VBD or other solvers in the primary matrix; RL training; full-hand manipulation; sim-to-real policy
 transfer.
-
-## 9. Working perspective (2026-12-11): contact morphology–contact model co-design
-
-(Refocused the same day: Study 2's question stays representation — R1 geometry, R2 mechanics, R3 time, report §0. The co-design view below is a working perspective for choosing baselines, not a contribution; model-side tuning (multi-CCD, a cheaper hydroelastic) is the fair baseline a morphology change must beat.)
-
-The physical contact interface θ and its computational representation φ are both design variables. Question: how
-should θ and φ be chosen together so that learned manipulation is computationally efficient, physically faithful and
-reliable? This extends Study 2; Study 3 decides what matters for manipulation. No separate study.
-
-**Design spaces (kept apart in the SSoT).** θ — physical, `design/core/contact_surface` `PadGeometry` (curvature,
-thickness, feature pitch, feature radius, relief, arrangement) and material. φ — computational, `CollisionSpec` (hull,
-hull array, primitive array, split) and `sim/scenes/physics.py` plus engine settings (point / hydroelastic, multi-CCD,
-SDF resolution and band, hydroelastic contact reduction, contact stiffness and damping, friction formulation, collision
-frequency, time step, solver). A change in numerical contact stiffness is never a change in material stiffness.
-
-**Hypothesis (to test, not assumed).** A structured surface (W, bump) may discretize contact in hardware: its
-features produce distributed contacts that cheap point contact can represent, in place of numerical discretization of
-a smooth surface (multi-CCD, hydroelastic pressure quadrature). W is not taken as equivalent to coarse hydroelastic
-contact: its feature forces are not pressure quadrature weights and its mechanics differ from a smooth surface's.
-
-**Tracks.**
-- A — hydroelastic baseline: profile the cost by stage (broad phase, SDF/contact-surface generation, reduction,
-  solver, memory, host overhead) before tuning; sweep the supported settings (Newton: SDF resolution, voxel size,
-  narrow band, contact reduction, substeps, solver iterations, buffers; Drake: mesh resolution) with geometry and
-  pressure parameters fixed; accept a configuration only without truncation, overflow, missed contact, excess
-  penetration, divergence or lost wrench information; build an accuracy–cost frontier (reference, balanced, cheapest
-  acceptable), allowing for Newton's run-to-run spread (≈ 0.05 mm).
-- B — hardware-induced discretization: C, F (point, multi-CCD off/on), flat, split4 (decomposition control), W, bump,
-  and fine / coarse hydroelastic for each. Contact wrench, not only depth: net normal and tangential force, restoring
-  moment against tilt, torsion, centre of pressure and its motion, force-bearing contact distribution, effective
-  stiffness, transition continuity; moments from distributed forces kept apart from torsional friction. Three
-  experiments first: force–displacement, restoring moment against tilt (controlled pose sweep), contact transitions at
-  Study 3's speeds and loads. Feature pitch/radius variations only if these support the hypothesis, separating
-  discretization from aggregate stiffness.
-- C — meeting point: smooth + fine hydro, smooth + coarse hydro, smooth + multi-CCD point, structured + point,
-  structured + coarse hydro.
-
-**Two comparisons, never mixed.** Representation fidelity: each φ against the best reference for the same θ.
-Manipulation utility: different θ under the same manipulation requirement. Matching another morphology's response is
-not simulating one's own accurately.
-
-**Evidence levels.** (1) agreement between representations, (2) between independent implementations (Newton, Drake),
-(3) with physical contact. Hydroelastic is a provisional reference for C and F (Newton–Drake agree, S2-26), unsettled
-for W and bump. One calibration protocol, held-out conditions.
-
-**Common record per (θ, φ).** Physical fidelity (force, displacement, wrench errors), dynamic reliability (support
-loss, excess overlap, instability), cost (time per step, throughput), memory (peak, safe batch), manipulation utility
-(scripted task), learning relevance (policy behaviour, failure modes), manufacturability. No weighted score: Pareto
-dominance only.
-
-**Outcomes, all valid.** Coarse hydro suffices; structured point contact suffices; smooth multi-CCD suffices; structured
-+ coarse hydro is best; no configuration keeps every property (a trade-off to characterise); physical tests contradict
-the numerical agreement.
-
-**Relevance test.** Every substantial experiment answers at least one of: can this interface be simulated more
-efficiently; does this model keep the mechanics manipulation needs; does the morphology reduce the model complexity
-needed; does the combination make learning-based manipulation more feasible.
-
-## 10. Analytical-first stages (2026-12-11)
-
-Study 2's question stays: how should the physical interface be designed so that inexpensive contact represents the
-mechanics manipulation needs? The simulator becomes the validation tool. Internal stages (numbering of the study
-unchanged):
-
-- **2A Continuous reference.** Unilateral Winkler foundation p = k_a [delta]_+ on the SSoT face; wrench F, M by
-  integration; preload equilibrium by root finding; closed forms for flat, cylindrical, spherical indenters as unit
-  tests. An analytical reference under stated assumptions, not physical ground truth.
-- **2B Ideal discrete representation.** Independent normal springs; K = sum k b b^T; Schur reduction at fixed
-  preload = stiffness-weighted spatial covariance; equal total stiffness when comparing locations; quadrature view
-  (zeroth/first/second moments), with the positive part moving the support.
-- **2C Wrench capability.** Response (wrench generated by a displacement) vs capability (wrenches admissible under
-  unilateral contact and friction at a preload): static LP/SOCP; tangential, bending, torsional capacity, coupled
-  sections; distributed-force moments vs explicit torsional constraints.
-- **2D Morphology.** C, F, W, bump, flat, split-flat from the SSoT: continuous response, morphology-constrained discrete
-  sets; ideal vs morphology-constrained vs implementation-constrained representation, their gaps the result.
-- **2E Collision queries.** The contacts the pipeline actually generates, compared with 2A–2D; force resolution
-  separated (Study 0's A, R).
-- **2F Targeted validation.** Quasi-static then dynamic, only for analytical predictions or a named open question.
-
-Baseline hierarchy: analytical continuous → ideal sparse → morphology-constrained → hydroelastic (independent
-distributed comparison) → MuJoCo/MJWarp point (the target implementation) → physical coupon. Suspended: large RL,
-broad parameter sweeps, hydroelastic performance optimisation, unstructured morphology sweeps, general sliding
-investigation. Record: [analysis.md](analysis.md).

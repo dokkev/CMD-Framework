@@ -42,8 +42,8 @@ for k, r in G.items():
     o = np.r_[P[:, :2].mean(0), P[:, 2].max()]
     out[k] = {"n_contacts": len(act), "no_torsion": norm(cap.capacities(P, N, FN, MU, 16, 0.0, o)),
               "with_torsion": norm(cap.capacities(P, N, FN, MU, 16, MT, o))}
-(ROOT / "report/SiT/study2/analysis").mkdir(parents=True, exist_ok=True)
-(ROOT / "report/SiT/study2/analysis/capability_generated_contacts.json").write_text(json.dumps(out, indent=1))
+(ROOT / "report/SiT/data/study2_analysis").mkdir(parents=True, exist_ok=True)
+(ROOT / "report/SiT/data/study2_analysis/capability_generated_contacts.json").write_text(json.dumps(out, indent=1))
 f = lambda v: "  –  " if v is None else f"{v:5.2f}"
 print("key                       n | mu_x  mu_y | rMx  rMy  rMz (mm) | rMz with condim-4 torsion")
 for k, v in out.items():
@@ -70,4 +70,4 @@ for p in ("C", "F", "flat", "W", "bump"):
         c = norm(cap.capacities(P, N, FN, MU, 16, 0.0, oo))
         out[f"face|{p}|{o}"] = {"n_points": int(act.sum()), "active_area_mm2": float(act.sum() * fnd.dA / MM**2), "no_torsion": c}
         print(f"face|{p:4s}|{o:16s} area {act.sum() * fnd.dA / MM**2:6.2f} mm2 | {f(c['Ft_x'])} {f(c['Ft_y'])} | {f(c['M_x'])} {f(c['M_y'])} {f(c['M_z'])}")
-(ROOT / "report/SiT/study2/analysis/capability_generated_contacts.json").write_text(json.dumps(out, indent=1))
+(ROOT / "report/SiT/data/study2_analysis/capability_generated_contacts.json").write_text(json.dumps(out, indent=1))

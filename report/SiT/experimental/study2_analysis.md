@@ -1,8 +1,8 @@
 # SiT Study 2A–2B: analytical contact representation (record)
 
-2026-12-11. The analytical-first stages of Study 2 ([formulation §10](formulation.md)). Code
+2026-12-11. The analytical-first stages of Study 2 ([plan](study2_working.md)). Code
 `design/core/contact_mechanics/` (`foundation.py`, `discrete.py`), tests `design/tests/test_contact_mechanics.py`,
-script `design/scripts/stay_in_touch/study2_sparse_representation.py`, data `analysis/sparse_representation.json`,
+script `design/scripts/stay_in_touch/study2_sparse_representation.py`, data `report/SiT/data/study2_analysis/sparse_representation.json`,
 figure `../figures/study2/figA_sparse_representation.png`. Levels kept apart: analytical reference (stated
 assumptions) — numerical distributed-contact reference (hydroelastic) — physical reference (none yet).
 
@@ -85,7 +85,7 @@ the collision pipeline (2E) and the morphology's own feature constraints (2D) ar
 
 ## 2C. Wrench capability of generated and continuous contact sets
 
-Code `design/core/contact_mechanics/capability.py` (static LP; friction pyramid, m = 16 generators; optional explicit torsion |tau| <= mu_t f_n), tests in `test_contact_mechanics.py` (single contact mu Fn and the inscribed bound between generators; a ring's torsion mu Fn r and bending Fn r; a uniform disk's torsion between 2/3 mu Fn R and mu Fn R; wedge self-locking). Script `design/scripts/stay_in_touch/study2_capability.py`; data `analysis/capability_generated_contacts.json`. Preload 5 N, mu 1.3 (the pad's). Normalised: mu = Ft/Fn, r = M/Fn [mm]; pure capacities (the other tangential and moment components held at zero). Capability lets the normal forces redistribute freely; it is what unilateral contact and friction admit, not what a compliance law generates (response, 2A/2B).
+Code `design/core/contact_mechanics/capability.py` (static LP; friction pyramid, m = 16 generators; optional explicit torsion |tau| <= mu_t f_n), tests in `test_contact_mechanics.py` (single contact mu Fn and the inscribed bound between generators; a ring's torsion mu Fn r and bending Fn r; a uniform disk's torsion between 2/3 mu Fn R and mu Fn R; wedge self-locking). Script `design/scripts/stay_in_touch/study2_capability.py`; data `report/SiT/data/study2_analysis/capability_generated_contacts.json`. Preload 5 N, mu 1.3 (the pad's). Normalised: mu = Ft/Fn, r = M/Fn [mm]; pure capacities (the other tangential and moment components held at zero). Capability lets the normal forces redistribute freely; it is what unilateral contact and friction admit, not what a compliance law generates (response, 2A/2B).
 
 | Contact set | n | mu_x | mu_y | r_Mx | r_My | r_Mz | r_Mz with condim-4 torsion (mu_t 3 mm) |
 |---|---|---|---|---|---|---|---|

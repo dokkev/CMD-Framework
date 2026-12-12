@@ -127,11 +127,11 @@ pad를 지나간 조건 (깊이 > 4.6 mm, 하중별 값은 데이터 파일):
 
 ### 읽기
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ### 다른 설명
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ## A6. 학습 정책의 pad 관통 상태를 한 접촉으로 줄이기 (2026-12-11)
 
@@ -170,7 +170,7 @@ continuous pad 걷기 정책(seed 20)의 pad 관통은 어디서 생기고, pad 
 
 ### 읽기
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ### 다음
 
@@ -250,7 +250,7 @@ hydroelastic 기준에서도 구가 경사를 따라 옆으로 미끄러진다(�
 
 ### 읽기
 
-> 해석은 [SiT Study 2](../study2/study2.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
+> 해석은 [SiT Study 2](study2_working.md#interpretations-moved-from-the-experimental-records-2026-12-11)로 옮겼다 (2026-12-11). 이 문서는 raw 데이터와 세부를 남긴다.
 
 ### 다음
 
