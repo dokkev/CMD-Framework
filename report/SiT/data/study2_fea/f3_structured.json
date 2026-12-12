@@ -1,0 +1,550 @@
+{
+ "bump_s6|E1|F5": {
+  "0": {
+   "base_share": 0.01879191505460284,
+   "base_surface_uz_mean_mm": -0.027904139766901835,
+   "feature_compression_mm": -0.7484597961834724,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.633,
+    0.633,
+    0.614,
+    0.614,
+    0.603,
+    0.603,
+    0.603,
+    0.603
+   ],
+   "apex_uz_loaded_mean_mm": -0.7763639359503742,
+   "apex_uz_far_mean_mm": 0.007172971167130033,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0071,
+    0.0099,
+    0.0196,
+    0.0191,
+    0.007,
+    0.0098
+   ],
+   "coupling_far_over_loaded": -0.009239186462659872,
+   "contact_area_mm2": 88.00341704781489,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.7835285415672861,
+   "cop_y_mm": -0.034943374597436766,
+   "M_x_Nmm": -0.17471687299432662
+  },
+  "1": {
+   "base_share": 0.07230333743356769,
+   "base_surface_uz_mean_mm": -0.03180686949416729,
+   "feature_compression_mm": -0.7127337018955611,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.728,
+    0.716,
+    0.716,
+    0.585,
+    0.585,
+    0.441,
+    0.434,
+    0.434
+   ],
+   "apex_uz_loaded_mean_mm": -0.7445405713897284,
+   "apex_uz_far_mean_mm": 0.0072265738135213016,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0083,
+    0.0118,
+    0.0201,
+    0.0198,
+    0.0056,
+    0.0077
+   ],
+   "coupling_far_over_loaded": -0.009706084653026336,
+   "contact_area_mm2": 79.24422858047089,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.889186888699258,
+   "cop_y_mm": -1.4406726096885503,
+   "M_x_Nmm": -7.270631098812827
+  },
+  "4": {
+   "base_share": 0.26667055280716173,
+   "base_surface_uz_mean_mm": -0.040283117003687356,
+   "feature_compression_mm": -0.7757540499324611,
+   "features_loaded_gt5pct": 5,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.932,
+    0.919,
+    0.916,
+    0.38,
+    0.38,
+    0.047,
+    0.046,
+    0.046
+   ],
+   "apex_uz_loaded_mean_mm": -0.8160371669361485,
+   "apex_uz_far_mean_mm": 0.0070255410006775446,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0115,
+    0.0163,
+    0.0193,
+    0.019,
+    0.0023,
+    0.003
+   ],
+   "coupling_far_over_loaded": -0.00860933948272881,
+   "contact_area_mm2": 66.90852498091452,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 1.1098394464050938,
+   "cop_y_mm": -4.9566884576295145,
+   "M_x_Nmm": -25.102673529646214
+  }
+ },
+ "bump_s6|E0.5|F5": {
+  "0": {
+   "base_share": 0.35915305858595414,
+   "base_surface_uz_mean_mm": -0.1000911338888339,
+   "feature_compression_mm": -0.7840351240695216,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.419,
+    0.418,
+    0.4,
+    0.399,
+    0.392,
+    0.392,
+    0.391,
+    0.391
+   ],
+   "apex_uz_loaded_mean_mm": -0.8841262579583555,
+   "apex_uz_far_mean_mm": 0.01051571461325585,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0128,
+    0.0183,
+    0.0209,
+    0.0155,
+    0.0125,
+    0.0179
+   ],
+   "coupling_far_over_loaded": -0.011893906010142688,
+   "contact_area_mm2": 192.43250868056913,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.8918368345742608,
+   "cop_y_mm": -0.009467816390374981,
+   "M_x_Nmm": -0.04733908200820592
+  },
+  "1": {
+   "base_share": 0.3706505767986595,
+   "base_surface_uz_mean_mm": -0.09958801612637817,
+   "feature_compression_mm": -0.7772223164274824,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.475,
+    0.466,
+    0.464,
+    0.413,
+    0.412,
+    0.31,
+    0.304,
+    0.303
+   ],
+   "apex_uz_loaded_mean_mm": -0.8768103325538605,
+   "apex_uz_far_mean_mm": 0.010590427238876772,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0154,
+    0.0221,
+    0.0216,
+    0.0163,
+    0.0099,
+    0.0139
+   ],
+   "coupling_far_over_loaded": -0.012078355883455816,
+   "contact_area_mm2": 176.61240934758678,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 1.022053842445797,
+   "cop_y_mm": -1.6138030211541206,
+   "M_x_Nmm": -8.148226844269203
+  },
+  "4": {
+   "base_share": 0.4610723733285481,
+   "base_surface_uz_mean_mm": -0.09957707642434098,
+   "feature_compression_mm": -0.9027982491395917,
+   "features_loaded_gt5pct": 5,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.629,
+    0.593,
+    0.587,
+    0.317,
+    0.316,
+    0.085,
+    0.084,
+    0.084
+   ],
+   "apex_uz_loaded_mean_mm": -1.0023753255639327,
+   "apex_uz_far_mean_mm": 0.013088586822934496,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0201,
+    0.0286,
+    0.036,
+    0.0333,
+    0.0053,
+    0.0072
+   ],
+   "coupling_far_over_loaded": -0.013057570841112738,
+   "contact_area_mm2": 115.27831076514823,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 1.297300763710657,
+   "cop_y_mm": -4.236496261936796,
+   "M_x_Nmm": -21.523169906253916
+  }
+ },
+ "bump_s6|E2|F5": {
+  "0": {
+   "base_share": 0.0,
+   "base_surface_uz_mean_mm": -0.01402789049350122,
+   "feature_compression_mm": -0.50058550273681,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.638,
+    0.637,
+    0.626,
+    0.625,
+    0.619,
+    0.619,
+    0.618,
+    0.618
+   ],
+   "apex_uz_loaded_mean_mm": -0.5146133932303112,
+   "apex_uz_far_mean_mm": 0.003823636358169045,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0037,
+    0.0051,
+    0.0107,
+    0.0106,
+    0.0036,
+    0.005
+   ],
+   "coupling_far_over_loaded": -0.007430114350828422,
+   "contact_area_mm2": 20.47415359042822,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.5207596181735713,
+   "cop_y_mm": -0.026347652639785554,
+   "M_x_Nmm": -0.13173826310569556
+  },
+  "1": {
+   "base_share": 0.0,
+   "base_surface_uz_mean_mm": -0.013892724505390265,
+   "feature_compression_mm": -0.49594416018182674,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.815,
+    0.804,
+    0.804,
+    0.63,
+    0.63,
+    0.443,
+    0.437,
+    0.437
+   ],
+   "apex_uz_loaded_mean_mm": -0.509836884687217,
+   "apex_uz_far_mean_mm": 0.003829678999449876,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0044,
+    0.0062,
+    0.0107,
+    0.0106,
+    0.0029,
+    0.004
+   ],
+   "coupling_far_over_loaded": -0.007511576966031734,
+   "contact_area_mm2": 24.13587246905901,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.6536812156284709,
+   "cop_y_mm": -1.3699067044221396,
+   "M_x_Nmm": -6.896190730098444
+  },
+  "4": {
+   "base_share": 0.07203849618321795,
+   "base_surface_uz_mean_mm": -0.014781180473160117,
+   "feature_compression_mm": -0.6134289467302626,
+   "features_loaded_gt5pct": 5,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    1.283,
+    1.268,
+    1.268,
+    0.41,
+    0.41
+   ],
+   "apex_uz_loaded_mean_mm": -0.6282101272034227,
+   "apex_uz_far_mean_mm": 0.003864980376125863,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0065,
+    0.0092,
+    0.0106,
+    0.0105,
+    0.001,
+    0.0014
+   ],
+   "coupling_far_over_loaded": -0.006152368783565202,
+   "contact_area_mm2": 26.159365097974,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.9209569250378836,
+   "cop_y_mm": -5.226565478242837,
+   "M_x_Nmm": -26.392551400744225
+  }
+ },
+ "bump_s6|E4|F5": {
+  "0": {
+   "base_share": 0.0,
+   "base_surface_uz_mean_mm": -0.007464871534932598,
+   "feature_compression_mm": -0.3201165441863369,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.638,
+    0.638,
+    0.625,
+    0.625,
+    0.619,
+    0.619,
+    0.618,
+    0.618
+   ],
+   "apex_uz_loaded_mean_mm": -0.3275814157212695,
+   "apex_uz_far_mean_mm": 0.001945611706330077,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0018,
+    0.0026,
+    0.0054,
+    0.0055,
+    0.0018,
+    0.0026
+   ],
+   "coupling_far_over_loaded": -0.005939322601821672,
+   "contact_area_mm2": 20.47415359042822,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.33264378366725833,
+   "cop_y_mm": -0.01089566897609852,
+   "M_x_Nmm": -0.0544783449928221
+  },
+  "1": {
+   "base_share": 0.0,
+   "base_surface_uz_mean_mm": -0.007324970130098897,
+   "feature_compression_mm": -0.3128415058713003,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.941,
+    0.932,
+    0.932,
+    0.614,
+    0.614,
+    0.325,
+    0.321,
+    0.321
+   ],
+   "apex_uz_loaded_mean_mm": -0.3201664760013992,
+   "apex_uz_far_mean_mm": 0.0019556583125674215,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0025,
+    0.0035,
+    0.0055,
+    0.0055,
+    0.0012,
+    0.0017
+   ],
+   "coupling_far_over_loaded": -0.006108254483704518,
+   "contact_area_mm2": 16.908585646392467,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.46302828618147857,
+   "cop_y_mm": -2.2463685395013107,
+   "M_x_Nmm": -11.263300438474497
+  },
+  "4": {
+   "base_share": 0.0,
+   "base_surface_uz_mean_mm": -0.006625910455522972,
+   "feature_compression_mm": -0.5798054870834481,
+   "features_loaded_gt5pct": 3,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    1.523,
+    1.51,
+    1.509,
+    0.229,
+    0.229
+   ],
+   "apex_uz_loaded_mean_mm": -0.5864313975389711,
+   "apex_uz_far_mean_mm": 0.002044089896213732,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0037,
+    0.0051,
+    0.0054,
+    0.0053,
+    0.0005,
+    0.0007
+   ],
+   "coupling_far_over_loaded": -0.0034856419775475826,
+   "contact_area_mm2": 11.693652458377938,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.710682620953423,
+   "cop_y_mm": -5.542654162634,
+   "M_x_Nmm": -27.907291584222435
+  }
+ },
+ "bump_s6|E1|F2": {
+  "0": {
+   "base_share": 0.0,
+   "base_surface_uz_mean_mm": -0.011569476521551334,
+   "feature_compression_mm": -0.4294000822498803,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.255,
+    0.255,
+    0.25,
+    0.25,
+    0.247,
+    0.247,
+    0.247,
+    0.247
+   ],
+   "apex_uz_loaded_mean_mm": -0.4409695587714316,
+   "apex_uz_far_mean_mm": 0.0030787505612178807,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0029,
+    0.0041,
+    0.0086,
+    0.0086,
+    0.0029,
+    0.0041
+   ],
+   "coupling_far_over_loaded": -0.006981775725733698,
+   "contact_area_mm2": 20.47415359042822,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.44672487227335717,
+   "cop_y_mm": -0.019427276845692048,
+   "M_x_Nmm": -0.03885455371041258
+  },
+  "1": {
+   "base_share": 0.0,
+   "base_surface_uz_mean_mm": -0.011312798419079511,
+   "feature_compression_mm": -0.42833041612796396,
+   "features_loaded_gt5pct": 8,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.337,
+    0.334,
+    0.334,
+    0.254,
+    0.254,
+    0.164,
+    0.161,
+    0.161
+   ],
+   "apex_uz_loaded_mean_mm": -0.43964321454704347,
+   "apex_uz_far_mean_mm": 0.0030921820772627684,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0036,
+    0.0051,
+    0.0087,
+    0.0086,
+    0.0022,
+    0.0031
+   ],
+   "coupling_far_over_loaded": -0.007033389746384663,
+   "contact_area_mm2": 20.47415359042822,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.5831719048026052,
+   "cop_y_mm": -1.6000656570874348,
+   "M_x_Nmm": -3.216487621025918
+  },
+  "4": {
+   "base_share": 0.02086531908931032,
+   "base_surface_uz_mean_mm": -0.010685967406717336,
+   "feature_compression_mm": -0.5537621705264232,
+   "features_loaded_gt5pct": 5,
+   "features_under_block": 8,
+   "force_per_feature_N": [
+    0.554,
+    0.548,
+    0.548,
+    0.154,
+    0.154
+   ],
+   "apex_uz_loaded_mean_mm": -0.5644481379331405,
+   "apex_uz_far_mean_mm": 0.0031947786418666468,
+   "apex_uz_neighbour_untouched_mm": [
+    0.0054,
+    0.0077,
+    0.0088,
+    0.0086,
+    0.0008,
+    0.0011
+   ],
+   "coupling_far_over_loaded": -0.005660003864243542,
+   "contact_area_mm2": 20.54663776882067,
+   "footprint_area_under_block_mm2": 44.23362456254428,
+   "indentation_mm": 0.8569330896117675,
+   "cop_y_mm": -5.210783948076691,
+   "M_x_Nmm": -10.516343700859544
+  }
+ },
+ "W|E1|F5": {
+  "0": {
+   "trough_share": 0.008903038990124752,
+   "crest_share": 0.9910969610098752,
+   "contact_area_mm2": 53.110678616113965,
+   "indentation_mm": 0.5949270196281913,
+   "cop_y_mm": -0.027178852954103286,
+   "M_x_Nmm": -0.13589426477108485
+  },
+  "1": {
+   "trough_share": 0.029906770253733127,
+   "crest_share": 0.970093229746267,
+   "contact_area_mm2": 55.35259140965288,
+   "indentation_mm": 0.7264806576568502,
+   "cop_y_mm": -1.2587777165003855,
+   "M_x_Nmm": -6.3467559710258765
+  },
+  "4": {
+   "trough_share": 0.21873266128429866,
+   "crest_share": 0.7812673387157014,
+   "contact_area_mm2": 58.34298846951688,
+   "indentation_mm": 0.9958033801203926,
+   "cop_y_mm": -4.684965135324074,
+   "M_x_Nmm": -23.69741967369366
+  }
+ },
+ "W|E4|F5": {
+  "0": {
+   "trough_share": 0.0,
+   "crest_share": 0.9999999999999998,
+   "contact_area_mm2": 19.338647040787688,
+   "indentation_mm": 0.26759529979165786,
+   "cop_y_mm": -0.025000406381790515,
+   "M_x_Nmm": -0.12500203193644202
+  },
+  "1": {
+   "trough_share": 0.0,
+   "crest_share": 1.0,
+   "contact_area_mm2": 19.355190360082855,
+   "indentation_mm": 0.3953311335785003,
+   "cop_y_mm": -2.429151791058198,
+   "M_x_Nmm": -12.17161479688137
+  },
+  "4": {
+   "trough_share": 0.0,
+   "crest_share": 1.0,
+   "contact_area_mm2": 14.846738843840923,
+   "indentation_mm": 0.625723002554708,
+   "cop_y_mm": -5.896195938493704,
+   "M_x_Nmm": -29.65388794257101
+  }
+ }
+}
