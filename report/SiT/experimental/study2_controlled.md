@@ -1185,3 +1185,59 @@ Script `sim/study2/roll_wrench.py`. Data `report/SiT/data/study2_roll_wrench.jso
 | point | flat | OFF | 2 | 0.000 | 0.000 | +0.002 ± 0.024 | -0.00 ± 0.01 | 0.06 | 1.0 | 0 | 0.00 |
 
 Hydroelastic contact surfaces count as one active entry per surface. Drake's hydroelastic dissipation was left at its default; the rolling resistance it shows is not checked against a physical measurement.
+
+## S2-35. The lodging in S2-33 was the sudden load: W's load range, and the tilt wrench with the load ramped (2026-12-11)
+
+Scripts `sim/study2/w_load_range.py` (data `report/SiT/data/study2_w_load_range_mj41.json`) and `sim/study2/tilt_wrench.py --drake-cal --ramp` (data `report/SiT/data/study2_tilt_wrench_drakecal_ramp_mj41.json`, summary `..._ramp_summary.json`). S2-30 and S2-33 applied the load from the first step; S2-31 shows a load applied at once sinks objects through W and bump.
+
+W, multi-CCD off, staged loads 1–10 N (90 steps each), lodged if depth > 0.85 mm; held-out RMS against Drake (S2-20 protocol):
+
+| tc (ms) | Held-out RMS vs Drake (mm) | Largest load without lodging, block / cube / bar, centred and offset (N) |
+|---|---|---|
+| 12 | 0.279 | block16 centred 10, block16 offset 10, cube10 centred 10, cube10 offset 10, bar10 centred 10, bar10 offset 10 |
+| 13 | 0.251 | block16 centred 10, block16 offset 10, cube10 centred 10, cube10 offset 10, bar10 centred 10, bar10 offset 10 |
+| 14 | 0.220 | block16 centred 10, block16 offset 10, cube10 centred 10, cube10 offset 10, bar10 centred 10, bar10 offset 10 |
+| 15 | 0.194 | block16 centred 10, block16 offset 10, cube10 centred 10, cube10 offset 10, bar10 centred 10, bar10 offset 10 |
+| 16 | 0.165 | block16 centred 10, block16 offset 10, cube10 centred 10, cube10 offset 10, bar10 centred 10, bar10 offset 10 |
+| 17.97 | 0.112 | block16 centred 10, block16 offset 10, cube10 centred 10, cube10 offset 10, bar10 centred 10, bar10 offset 10 |
+
+Tilt wrench, Drake-calibrated time constants, load ramped over 0.5 s (360 steps, last 60):
+
+| Pad | Multi-CCD | Axis | F (N) | Valid / 11 | k_cop point / Drake (N mm/deg) | CoP RMS (mm) |
+|---|---|---|---|---|---|---|
+| C | OFF | x | 2 | 11 | -0.0 / 1.0 | 0.19 |
+| C | OFF | x | 5 | 11 | -0.0 / 1.6 | 0.23 |
+| C | OFF | y | 2 | 11 | 63.8 / 14.5 | 4.14 |
+| C | OFF | y | 5 | 11 | 159.6 / 19.4 | 4.68 |
+| C | ON | x | 2 | 11 | 3.1 / 1.0 | 0.27 |
+| C | ON | x | 5 | 11 | 8.4 / 1.6 | 0.33 |
+| C | ON | y | 2 | 11 | 35.1 / 14.5 | 2.91 |
+| C | ON | y | 5 | 11 | 38.8 / 19.4 | 2.64 |
+| F | OFF | x | 2 | 11 | 56.2 / 23.5 | 2.43 |
+| F | OFF | x | 5 | 11 | 140.4 / 27.6 | 3.56 |
+| F | OFF | y | 2 | 11 | 63.8 / 31.9 | 2.35 |
+| F | OFF | y | 5 | 11 | 159.6 / 34.3 | 3.85 |
+| F | ON | x | 2 | 11 | 28.0 / 23.5 | 1.71 |
+| F | ON | x | 5 | 11 | 30.9 / 27.6 | 1.57 |
+| F | ON | y | 2 | 11 | 36.2 / 31.9 | 1.64 |
+| F | ON | y | 5 | 11 | 39.8 / 34.3 | 1.92 |
+| flat | OFF | x | 2 | 11 | 36.2 / 28.5 | 1.96 |
+| flat | OFF | x | 5 | 11 | 39.8 / 35.1 | 2.18 |
+| flat | OFF | y | 2 | 11 | 36.2 / 37.3 | 1.34 |
+| flat | OFF | y | 5 | 11 | 39.8 / 54.4 | 1.64 |
+| split4 | OFF | x | 2 | 11 | 63.8 / 28.5 | 2.69 |
+| split4 | OFF | x | 5 | 11 | 73.2 / 35.1 | 2.95 |
+| split4 | OFF | y | 2 | 11 | 33.2 / 37.3 | 0.91 |
+| split4 | OFF | y | 5 | 11 | 36.6 / 54.4 | 1.06 |
+| W | OFF | x | 2 | 11 | 9.3 / 7.9 | 0.59 |
+| W | OFF | x | 5 | 11 | 12.3 / 7.1 | 0.89 |
+| W | OFF | y | 2 | 11 | 6.4 / 6.4 | 0.19 |
+| W | OFF | y | 5 | 11 | 8.5 / 6.1 | 0.20 |
+| W | ON | x | 2 | 11 | 9.3 / 7.9 | 0.59 |
+| W | ON | x | 5 | 11 | 12.3 / 7.1 | 0.89 |
+| W | ON | y | 2 | 11 | 6.4 / 6.4 | 0.19 |
+| W | ON | y | 5 | 11 | 8.5 / 6.1 | 0.20 |
+| bump | OFF | x | 2 | 11 | 12.8 / 8.7 | 1.11 |
+| bump | OFF | x | 5 | 11 | 15.4 / 11.5 | 0.93 |
+| bump | OFF | y | 2 | 11 | 8.0 / 7.2 | 0.10 |
+| bump | OFF | y | 5 | 11 | 9.8 / 8.5 | 0.14 |

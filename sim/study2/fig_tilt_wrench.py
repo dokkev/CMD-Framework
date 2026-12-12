@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-P = json.loads((ROOT / "report/SiT/data/study2_tilt_wrench_mj41.json").read_text())
+P = json.loads((ROOT / "report/SiT/data/study2_tilt_wrench_drakecal_ramp_mj41.json").read_text())  # Drake-calibrated, load ramped (S2-35)
 D = json.loads((ROOT / "report/SiT/data/study2_drake_tilt_wrench.json").read_text())
 T = [-4, -2, -1, -0.5, -0.25, 0, 0.25, 0.5, 1, 2, 4]
 RELIEF = {"W": 0.8, "bump": 0.8}
@@ -56,7 +56,7 @@ for col, (ref, title, series) in enumerate(panels):
             ax.legend(fontsize=7.5, frameon=False, loc="upper right")
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
-fig.text(0.01, 0.005, "Block 16 x 16 x 8 mm, pose held, free in height; point contact with each pad's calibrated stiffness (S2-20). "
+fig.text(0.01, 0.005, "Block 16 x 16 x 8 mm, pose held, free in height; point contact calibrated against Drake (S2-33), load ramped (S2-35). "
          "x on the zero line: no valid equilibrium (lodged in the features or not settled). Dotted: the block's edges (+-8 mm).",
          fontsize=8, color=MUTED)
 fig.tight_layout(rect=(0, 0.03, 1, 1))

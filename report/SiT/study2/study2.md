@@ -39,8 +39,11 @@ pressure against tilt and compared with Drake hydroelastic on the same pad:
 - W (multi-CCD off) follows the reference most closely. Against the Newton-calibrated stiffness its CoP error is
   0.5–1.5 mm at twice the reference stiffness; recalibrated against Drake (the right W reference, S2-32/S2-33) it
   matches Drake at 2 N (CoP error 0.19–0.59 mm, small-tilt stiffness 9.3 vs 7.9 and 6.4 vs 6.4 N mm/deg), better
-  than F with multi-CCD (1.6–1.7 mm). At that stiffness a 5 N press lodges the block between the crests: W's
-  representation is the best of the tested pads within a load range bounded by lodging. Bump lodges at 5 N. Explicit torsional friction contributes nothing to tilt moments: the moment comes from distributed forces.
+  than F with multi-CCD (1.6–1.7 mm). With the load raised gradually (S2-35) it stays valid at 5 N as well
+  (CoP error 0.19–0.89 mm; it carries 10 N without lodging); the lodging seen first came from applying the load at
+  once (R3). Bump, also Drake-calibrated and loaded gradually, errs by 0.10–1.11 mm (against a reference still open).
+  With plain point contact, the structured pads represent rotational support more closely than any smooth pad
+  representation tested (smooth: 1.3–4.7 mm). Explicit torsional friction contributes nothing to tilt moments: the moment comes from distributed forces.
 - The squeeze failures of S2-25 (cubes and cylinders spinning and sinking through single-contact C and F; removed by
   multi-CCD; absent on W and bump) are where the missing lever arm shows in manipulation.
 

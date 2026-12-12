@@ -20,7 +20,7 @@ Jacobian diagnostics (explanatory only). For the force-bearing contacts, the obj
 J_n,i = [n_i^T, ((r_i x n_i)/L_c)^T] with L_c = 8 mm (the block's half-width); their singular values, and the
 rows' sensitivity to the tilt rotation |sum_i f_i (r_i x n_i) . axis| / |F|.
 
-    uv run python study2/tilt_wrench.py out.json [--contacts] [--drake-cal] [--pads=W,F]
+    uv run python study2/tilt_wrench.py out.json [--contacts] [--drake-cal] [--ramp] [--pads=W,F]
 """
 
 from __future__ import annotations
@@ -70,10 +70,12 @@ def press(pad_name, mc, axis, theta, F, tc, keep_contacts=False):
     ax = np.array([1.0, 0, 0]) if axis == "x" else np.array([0, 1.0, 0])
     lever = np.array([0, 1.0, 0]) if axis == "x" else np.array([1.0, 0, 0])  # CoP coordinate across the tilt axis
     f6 = np.zeros(6); rows = []; contacts = []; fails = 0
-    for k in range(240):
-        d.xfrc_applied[b, 2] = -(F - 0.030 * 9.81)
+    ramp = "--ramp" in sys.argv  # quasi-static: the load raised over 0.5 s (a load applied at once lodges W and bump: S2-31)
+    n_total = 360 if ramp else 240
+    for k in range(n_total):
+        d.xfrc_applied[b, 2] = -((F - 0.030 * 9.81) * (min(1.0, (k + 1) / 120) if ramp else 1.0))
         mujoco.mj_step(m, d)
-        if k < 180:
+        if k < n_total - 60:
             continue
         c0 = d.xpos[b].copy(); Fw = np.zeros(3); Md = np.zeros(3); Mt = np.zeros(3); cop = 0.0; act = 0; pen = 0.0; J = []; sens = 0.0
         step_contacts = []
@@ -96,7 +98,7 @@ def press(pad_name, mc, axis, theta, F, tc, keep_contacts=False):
             fails += 1
         sv = np.linalg.svd(np.array(J), compute_uv=False).tolist() if J else []
         rows.append([*Fw, *Md, *Mt, cop / Fw[2] if Fw[2] > 1e-6 else np.nan, act, pen, c0[2], abs(sens) / max(np.linalg.norm(Fw), 1e-9)])
-        if keep_contacts and k == 239:
+        if keep_contacts and k == n_total - 1:
             contacts = step_contacts; last_sv = sv
     a = np.array(rows); mean = np.nanmean(a, 0); std = np.nanstd(a, 0)
     Fx, Fy, Fz = mean[0:3]; Md_ = mean[3:6]; Mt_ = mean[6:9]
