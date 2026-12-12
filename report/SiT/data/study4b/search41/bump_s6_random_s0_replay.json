@@ -1,0 +1,402 @@
+[
+ {
+  "gpu_pen_mm": 5.24491024017334,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.5475834784952924,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.91898,
+   0.46401,
+   6.14373,
+   -1.88654,
+   0.87688,
+   -0.0029,
+   0.00155,
+   0.51276,
+   27.94402
+  ],
+  "edge_dist_mm": 2.1342999132761697
+ },
+ {
+  "gpu_pen_mm": 4.387394905090332,
+  "gpu_through": false,
+  "cpu_pen_mm": 2.751476091627039,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   0.4335,
+   0.29209,
+   6.11339,
+   -1.70513,
+   -1.01438,
+   0.00045,
+   -0.00063,
+   0.99202,
+   27.78862
+  ],
+  "edge_dist_mm": 3.331639811469161
+ },
+ {
+  "gpu_pen_mm": 2.1511752605438232,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.9185666017469676,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.64358,
+   0.16997,
+   4.76588,
+   -0.9754,
+   -1.70937,
+   -0.00289,
+   0.00048,
+   0.19111,
+   29.29046
+  ],
+  "edge_dist_mm": 3.8201385581945733
+ },
+ {
+  "gpu_pen_mm": 2.841224193572998,
+  "gpu_through": false,
+  "cpu_pen_mm": 2.7957260853983454,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   0.98149,
+   -0.47061,
+   8.30694,
+   -1.30755,
+   0.34551,
+   0.00275,
+   0.0013,
+   0.98051,
+   17.66214
+  ],
+  "edge_dist_mm": 1.259147889245785
+ },
+ {
+  "gpu_pen_mm": 3.7445602416992188,
+  "gpu_through": false,
+  "cpu_pen_mm": 5.014157676784662,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   -0.65984,
+   0.1544,
+   5.35899,
+   0.68761,
+   1.04195,
+   -0.00234,
+   0.00075,
+   0.41396,
+   18.81184
+  ],
+  "edge_dist_mm": 3.882416408107275
+ },
+ {
+  "gpu_pen_mm": 2.2730908393859863,
+  "gpu_through": false,
+  "cpu_pen_mm": 2.2735447110235025,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   -0.714,
+   -0.97252,
+   4.33891,
+   1.04879,
+   0.45663,
+   -0.00106,
+   0.0013,
+   0.48451,
+   29.98554
+  ],
+  "edge_dist_mm": 0.6099028689318287
+ },
+ {
+  "gpu_pen_mm": 2.370619058609009,
+  "gpu_through": false,
+  "cpu_pen_mm": 2.370609233697628,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   0.73686,
+   -0.36799,
+   5.08064,
+   0.3775,
+   0.88951,
+   -0.00212,
+   -0.00131,
+   0.73071,
+   17.47758
+  ],
+  "edge_dist_mm": 3.0280398860819275
+ },
+ {
+  "gpu_pen_mm": 3.031141519546509,
+  "gpu_through": false,
+  "cpu_pen_mm": 3.0288742475612636,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   0.51024,
+   -0.02975,
+   7.08702,
+   -0.73128,
+   1.55946,
+   -0.00141,
+   -0.00296,
+   0.72117,
+   20.62153
+  ],
+  "edge_dist_mm": 4.381017405517124
+ },
+ {
+  "gpu_pen_mm": 3.58329701423645,
+  "gpu_through": false,
+  "cpu_pen_mm": 0.3481197032218805,
+  "cpu_through": false,
+  "cpu_off_pad": true,
+  "reproduced": false,
+  "params": [
+   -0.14126,
+   -0.72647,
+   6.63684,
+   0.99982,
+   -1.34423,
+   0.00114,
+   -0.00087,
+   0.91512,
+   22.79465
+  ],
+  "edge_dist_mm": 1.5941382785417044
+ },
+ {
+  "gpu_pen_mm": 2.374213218688965,
+  "gpu_through": false,
+  "cpu_pen_mm": 2.3742595960439203,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   -0.98122,
+   -0.41449,
+   4.00745,
+   1.8818,
+   -1.71437,
+   0.00169,
+   -0.00015,
+   0.12987,
+   11.61633
+  ],
+  "edge_dist_mm": 1.2629303493931054
+ },
+ {
+  "gpu_pen_mm": 6.965210914611816,
+  "gpu_through": false,
+  "cpu_pen_mm": 3.4121829748254235,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   -0.70158,
+   -0.82511,
+   7.37168,
+   1.44165,
+   1.56145,
+   6e-05,
+   -0.00208,
+   0.22566,
+   14.15219
+  ],
+  "edge_dist_mm": 1.199560939757509
+ },
+ {
+  "gpu_pen_mm": 2.312182903289795,
+  "gpu_through": false,
+  "cpu_pen_mm": 2.302130325319098,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   -0.75114,
+   0.23248,
+   2.71207,
+   -0.45939,
+   -1.30469,
+   0.00157,
+   0.00213,
+   0.1328,
+   15.98821
+  ],
+  "edge_dist_mm": 3.5700659976235904
+ },
+ {
+  "gpu_pen_mm": 4.452466011047363,
+  "gpu_through": false,
+  "cpu_pen_mm": 4.473445904291654,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   -0.83293,
+   0.31596,
+   7.16605,
+   -0.51104,
+   -1.15446,
+   -0.00054,
+   -0.00037,
+   0.9953,
+   25.89462
+  ],
+  "edge_dist_mm": 3.2361408460873875
+ },
+ {
+  "gpu_pen_mm": 3.134328842163086,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.3768417198875,
+  "cpu_through": false,
+  "cpu_off_pad": true,
+  "reproduced": false,
+  "params": [
+   0.68056,
+   -0.22453,
+   8.14224,
+   -0.89144,
+   0.82443,
+   0.00027,
+   -0.00036,
+   0.65644,
+   1.38833
+  ],
+  "edge_dist_mm": 3.601866034162917
+ },
+ {
+  "gpu_pen_mm": 4.426093578338623,
+  "gpu_through": false,
+  "cpu_pen_mm": 4.464746287852088,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   0.28354,
+   -0.31031,
+   5.59773,
+   -1.91392,
+   0.25065,
+   0.00214,
+   -0.00253,
+   0.38332,
+   5.78105
+  ],
+  "edge_dist_mm": 3.2587466914000363
+ },
+ {
+  "gpu_pen_mm": 2.3413078784942627,
+  "gpu_through": false,
+  "cpu_pen_mm": 5.8154692563248815,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   -0.72938,
+   -0.77356,
+   5.22246,
+   0.27497,
+   0.07474,
+   0.00068,
+   0.00227,
+   0.5042,
+   11.99528
+  ],
+  "edge_dist_mm": 1.405759086650244
+ },
+ {
+  "gpu_pen_mm": 6.224204063415527,
+  "gpu_through": false,
+  "cpu_pen_mm": 3.305244149050333,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   0.89671,
+   -0.3756,
+   7.5648,
+   -0.85718,
+   1.07136,
+   -0.00289,
+   -0.00222,
+   0.25926,
+   26.23267
+  ],
+  "edge_dist_mm": 2.4461019234276673
+ },
+ {
+  "gpu_pen_mm": 2.4862256050109863,
+  "gpu_through": false,
+  "cpu_pen_mm": 5.5249622290661,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   -0.9293,
+   0.48593,
+   7.90158,
+   1.86052,
+   -1.85688,
+   0.00188,
+   -0.00098,
+   0.66659,
+   27.11625
+  ],
+  "edge_dist_mm": 1.9898584692768964
+ },
+ {
+  "gpu_pen_mm": 2.520479202270508,
+  "gpu_through": false,
+  "cpu_pen_mm": 2.50335159594687,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   0.93935,
+   -0.46887,
+   6.60496,
+   1.03912,
+   -1.41325,
+   0.00222,
+   3e-05,
+   0.9563,
+   26.80104
+  ],
+  "edge_dist_mm": 1.8491612477051067
+ },
+ {
+  "gpu_pen_mm": 2.927590847015381,
+  "gpu_through": false,
+  "cpu_pen_mm": 3.023563575640077,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": true,
+  "params": [
+   -0.76214,
+   -0.24619,
+   5.0818,
+   0.60893,
+   -0.65505,
+   -0.00151,
+   0.00245,
+   0.00807,
+   29.45547
+  ],
+  "edge_dist_mm": 3.515228094400211
+ }
+]

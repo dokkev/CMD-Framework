@@ -134,3 +134,36 @@ the contact's penetration depth relative to the distance to the collider's side 
 morphology. Design consequence, stated as a hypothesis for the hand: keep contacts at least ~4-6 mm from collision
 side faces at the training stiffness (collision geometry wider than the expected contact area, e.g. the link structure
 continuing past the pad's edge), or keep the contact stiff near edges; a softer contact model widens the danger zone.
+
+
+## Search comparison in MuJoCo-Warp 4.1 (`sim/study4b/search41.py`, `replay41.py`; `data/study4b/search41/`)
+
+Held cube (x, y slides 300 N/m; three hinges 0.01 N m/rad) on the pad, MuJoCo-Warp 4.1 (matches CPU for this scene at
+rest, U2), training contact model; episode parameters: start position, press 0-10 N with a 0-100 % 1-30 Hz
+modulation, lateral +-2 N, tilting torque +-0.003 N m. Failure (cube fully over the pad): penetration > 2 mm or below the
+mounting plane. Budget 2048 episodes per run (16 batches of 128). Learning-based search: cross-entropy method (elite
+10 %). Every run's first 20 failures replayed on the CPU (MuJoCo 4.1, same program): reproduced = CPU also > 2 mm or
+passed through.
+
+| Pad | Method | Seed | First failure (episode) | Failures / 2048 | GPU pass-through | Lowest press among failures [N] | Failures by start distance from the nearest edge [mm]: 0-1 / 1-2 / 2-3 / 3-4 / 4-6 | CPU-reproduced (of 20) |
+|---|---|---|---|---|---|---|---|---|
+| bump_s6 | cem | 0 | 5 | 912 | 16 | 3.12716 | 15 / 202 / 175 / 355 / 165 | 19/20 |
+| bump_s6 | cem | 1 | 4 | 833 | 25 | 2.47567 | 17 / 351 / 252 / 177 / 36 | 20/20 |
+| bump_s6 | random | 0 | 13 | 230 | 1 | 2.38568 | 25 / 91 / 52 / 47 / 15 | 16/20 |
+| bump_s6 | random | 1 | 11 | 229 | 4 | 2.43368 | 25 / 79 / 69 / 44 / 12 | 19/20 |
+| bump_s6 | scripted | 0 | 3 | 115 | 0 | 2.0 | 46 / 0 / 69 / 0 / 0 | 20/20 |
+| flat | cem | 0 | 1 | 1172 | 829 | 2.27976 | 43 / 314 / 252 / 397 / 166 | 12/20 |
+| flat | cem | 1 | 4 | 1164 | 742 | 1.58633 | 76 / 312 / 247 / 359 / 170 | 13/20 |
+| flat | random | 0 | 4 | 460 | 170 | 0.78279 | 50 / 164 / 105 / 105 / 36 | 16/20 |
+| flat | random | 1 | 3 | 485 | 172 | 1.29681 | 54 / 168 / 140 / 80 / 43 | 13/20 |
+| flat | scripted | 0 | 4 | 46 | 0 | 2.0 | 46 / 0 / 0 / 0 / 0 | 0/20 |
+| flat | scripted | 1 | 4 | 46 | 0 | 2.0 | 46 / 0 / 0 / 0 / 0 | 0/20 |
+
+Readings. (1) All three methods find a failure within the first batch (<= 13 episodes): under these bounds the
+failures are not hidden. (2) The learning-based search concentrates on failures (CEM 830-1,170 of 2,048 vs random
+230-490) and, on the flat pad, on GPU-only ones (60-65 % reproduced on the CPU vs random 65-80 %); the designer's
+scripted set found only edge failures (0-1 mm from the edge), none reproduced on the CPU. (3) GPU pass-through is
+frequent on the flat box (742-829 per CEM run) and rare on S6 (16-25); S6's failures are deep penetrations that the
+CPU reproduces (95-100 %), and they need more press (lowest 2.5-3.1 N vs 1.6-2.3 N on flat). (4) Failures sit within
+~6 mm of the pad's long edges (the U1 zone). (5) No pass-through reproduced on the CPU in any replay: the
+pass-throughs are a property of the GPU engine at the edge, the deep penetrations of the contact model.

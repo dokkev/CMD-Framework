@@ -1,0 +1,402 @@
+[
+ {
+  "gpu_pen_mm": 2.306983470916748,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.49176954308144,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.3069863319396973,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814393,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.3069849014282227,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814715,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306985378265381,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.491769543081465,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.3069872856140137,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.49176954308144,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.3069863319396973,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814393,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.3069872856140137,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814715,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306985855102539,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.491769543081465,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.3069839477539062,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.49176954308144,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306983470916748,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814393,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.3069849014282227,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814715,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306987762451172,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.491769543081465,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306985378265381,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.49176954308144,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306985378265381,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814393,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306983470916748,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814715,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306985378265381,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.491769543081465,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.3069849014282227,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.49176954308144,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306985378265381,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814393,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   -0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306985378265381,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.4917695430814715,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   -1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ },
+ {
+  "gpu_pen_mm": 2.306985378265381,
+  "gpu_through": false,
+  "cpu_pen_mm": 1.491769543081465,
+  "cpu_through": false,
+  "cpu_off_pad": false,
+  "reproduced": false,
+  "params": [
+   0.9,
+   1.0,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.0,
+   1.0
+  ],
+  "edge_dist_mm": 0.5
+ }
+]
