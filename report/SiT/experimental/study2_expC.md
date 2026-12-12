@@ -26,3 +26,26 @@ Script `sim/study2/expC_sensitivity.py`; data `report/SiT/data/study2_expC_sensi
 | bump_s6 OFF | k1 | 17.6 | 1.00 | 0.157 | 0.15 [40] | 5 N fell_through | 1.01, 0.61 | 2.0, 0.85, 0.00 |
 | bump_s6 OFF | k2 | 12.4 | 1.17 | 0.310 | 0.72 [40] | 5 N held 2.07, 20 N held 2.47 | 0.89, 0.46 | 1.5, 0.71, 0.00 |
 | bump_s6 OFF | train12ms | 12.0 | 1.19 | 0.324 | 0.81 [40] | 5 N held 2.04, 20 N held 2.38 | 0.88, 0.45 | 1.6, 0.69, 0.00 |
+
+## C3/C4 — hydroelastic alternative and coupon-level cost
+
+Script `sim/study2/expC_cost.py` (point: MuJoCo-Warp 4.1 from the coupon MJCF; block 16 x 16 x 8 mm with mass 5 N / g resting on the pad, pose held but for its height, Drake-calibrated tau, dt 1/240 s, nconmax 64, njmax 512; 60 warm-up steps, 120 steps replayed from a CUDA graph) and `sim/study2/hydro_profile.run` (Newton 1.9 hydroelastic, F with a cube pressed by its weight (5 N), 4 substeps of 1/240 s, SDF resolution and band as named, contact reduction on; separate processes). Data `report/SiT/data/study2_expC_cost.json`. GPU RTX 4070 Ti SUPER 16 GB. Memory: Warp's mempool high-water mark; for the point runs it accumulates across runs in one process and is not comparable per strategy.
+
+| Strategy | Worlds | World-steps/s | Wall s per simulated s | Contacts per world | Note |
+|---|---|---|---|---|---|
+| point F OFF | 1024 | 4,266,449 | 0.058 | 1.0 | – |
+| point F OFF | 4096 | 9,690,059 | 0.101 | 1.0 | – |
+| point F ON | 1024 | 3,632,994 | 0.068 | 4.0 | – |
+| point F ON | 4096 | 8,551,666 | 0.115 | 4.0 | – |
+| point W OFF | 1024 | 2,772,868 | 0.089 | 10.0 | – |
+| point W OFF | 4096 | 4,013,089 | 0.245 | 10.0 | – |
+| point bump_s6 OFF | 1024 | 4,635,534 | 0.053 | 8.0 | – |
+| point bump_s6 OFF | 4096 | 8,623,629 | 0.114 | 8.0 | – |
+| hydroelastic F res64 band6 | 1024 | – | – | – | RuntimeError: Failed to allocate 2147483656 bytes on device  (same process as the point runs (mempool held); not used) |
+| hydroelastic F res64 band6 | 4096 | – | – | – | RuntimeError: Failed to allocate 12884901888 bytes on device (same process as the point runs (mempool held); not used) |
+| hydroelastic F res32 band1 | 1024 | – | – | – | RuntimeError: Failed to allocate 1073741828 bytes on device  |
+| hydroelastic F res32 band1 | 4096 | – | – | – | RuntimeError: Failed to allocate 12884901888 bytes on device (same process as the point runs (mempool held); not used) |
+| hydroelastic F res64 band0.006 | 256 | 9,090 | 6.8 | – | mempool 6829 MiB; GPU time: contact-surface generation 86%, solver 1.5%; cube depth 0.066 mm |
+| hydroelastic F res64 band0.006 | 1024 | – | – | – | Failed to allocate 1073741828 bytes on device 'cuda:0' |
+| hydroelastic F res32 band0.001 | 256 | 9,151 | 6.7 | – | mempool 6829 MiB; GPU time: contact-surface generation 86%, solver 1.5%; cube depth 0.066 mm |
+| hydroelastic F res32 band0.001 | 1024 | – | – | – | Failed to allocate 1073741828 bytes on device 'cuda:0' |

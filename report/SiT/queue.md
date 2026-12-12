@@ -80,5 +80,6 @@ sweeps; general sliding investigation. Low-cost Study 3 screening (Q13) is finis
 |---|---|---|---|
 | P0 | One set of wrench measurands; conventions frozen | done (S2-36) | `data/study2_tilt_measurands*.json` |
 | A | Morphology–representation screen; candidates | done | `experimental/study2_expA.md`; candidates: staggered p6, curved-base p6, grid p8 |
-| B | Candidates through MuJoCo: contacts, calibration vs own Drake reference, tilt wrench, transitions, reliability | queued | – |
-| C | Against model-side alternatives (stiffness sensitivity, multi-CCD, hydroelastic), cost | queued | – |
+| B | Candidates through MuJoCo: calibration vs own Drake reference, tilt wrench, reliability | done (B2, B3, B5; B1 static contact overlay and B4 rolling pending) | `experimental/study2_expB.md`: bump_s6 selected |
+| C | Against model-side alternatives (stiffness sensitivity, multi-CCD, hydroelastic), cost | done (C1, C3/C4 coupon level) | `experimental/study2_expC.md` |
+| D | Full-hand bump_s6: builder support for sphere-primitive pads, reliability and throughput in the training pipeline | queued (next) | – |

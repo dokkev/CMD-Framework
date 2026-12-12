@@ -1,0 +1,114 @@
+{
+ "_meta": {
+  "script": "sim/study2/expC_cost.py",
+  "warp": "1.20.0",
+  "hydro_note": "hydroelastic measured in separate processes (256 and 1024 worlds); 1024 ran out of the 16 GB GPU"
+ },
+ "point|F|mccd0|n1024": {
+  "world_steps_per_s": 4266449.49253559,
+  "wall_s_per_sim_s": 0.05760293200000888,
+  "contacts_per_world": 1.0,
+  "mempool_high_MiB": 400.0447015762329,
+  "ngeom": 3
+ },
+ "point|F|mccd0|n4096": {
+  "world_steps_per_s": 9690059.2595283,
+  "wall_s_per_sim_s": 0.1014482959981251,
+  "contacts_per_world": 1.0,
+  "mempool_high_MiB": 1600.150170326233,
+  "ngeom": 3
+ },
+ "point|F|mccd1|n1024": {
+  "world_steps_per_s": 3632994.472750084,
+  "wall_s_per_sim_s": 0.06764667599782115,
+  "contacts_per_world": 4.0,
+  "mempool_high_MiB": 1600.150170326233,
+  "ngeom": 3
+ },
+ "point|F|mccd1|n4096": {
+  "world_steps_per_s": 8551665.967264134,
+  "wall_s_per_sim_s": 0.11495303999981843,
+  "contacts_per_world": 4.0,
+  "mempool_high_MiB": 1908.150170326233,
+  "ngeom": 3
+ },
+ "point|W|mccd0|n1024": {
+  "world_steps_per_s": 2772868.054788481,
+  "wall_s_per_sim_s": 0.08863025399841717,
+  "contacts_per_world": 10.0,
+  "mempool_high_MiB": 1908.150170326233,
+  "ngeom": 28
+ },
+ "point|W|mccd0|n4096": {
+  "world_steps_per_s": 4013088.5865316633,
+  "wall_s_per_sim_s": 0.24495845999990706,
+  "contacts_per_world": 10.0,
+  "mempool_high_MiB": 1908.150170326233,
+  "ngeom": 28
+ },
+ "point|bump_s6|mccd0|n1024": {
+  "world_steps_per_s": 4635533.621229774,
+  "wall_s_per_sim_s": 0.05301654999857419,
+  "contacts_per_world": 8.0,
+  "mempool_high_MiB": 1908.150170326233,
+  "ngeom": 23
+ },
+ "point|bump_s6|mccd0|n4096": {
+  "world_steps_per_s": 8623629.017209487,
+  "wall_s_per_sim_s": 0.11399377199995797,
+  "contacts_per_world": 8.0,
+  "mempool_high_MiB": 1908.150170326233,
+  "ngeom": 23
+ },
+ "hydro|F|res64|band6|n1024": {
+  "error": "RuntimeError: Failed to allocate 2147483656 bytes on device 'cuda:0'",
+  "note": "same process as the point runs (mempool held); not used"
+ },
+ "hydro|F|res64|band6|n4096": {
+  "error": "RuntimeError: Failed to allocate 12884901888 bytes on device 'cuda:0'",
+  "note": "same process as the point runs (mempool held); not used"
+ },
+ "hydro|F|res32|band1|n1024": {
+  "error": "RuntimeError: Failed to allocate 1073741828 bytes on device 'cuda:0'"
+ },
+ "hydro|F|res32|band1|n4096": {
+  "error": "RuntimeError: Failed to allocate 12884901888 bytes on device 'cuda:0'",
+  "note": "same process as the point runs (mempool held); not used"
+ },
+ "hydro|F|res64|band0.006|n256": {
+  "world_steps_per_s_graph": 9089.919491567727,
+  "world_steps_per_s_nograph": 6843.213334483627,
+  "depth_mm": 0.06582960796852957,
+  "mem_high_MiB": 6829.44802570343,
+  "kernel_share": {
+   "newton_other": 0.04859136856406755,
+   "broad": 0.0007217529340196039,
+   "collision_other": 0.016142248172555086,
+   "reduction": 0.0613346126819387,
+   "hydro_surface": 0.8585045761419451,
+   "mujoco_warp": 0.014705441505474008
+  },
+  "substeps": 4
+ },
+ "hydro|F|res64|band0.006|n1024": {
+  "error": "Failed to allocate 1073741828 bytes on device 'cuda:0'"
+ },
+ "hydro|F|res32|band0.001|n256": {
+  "world_steps_per_s_graph": 9150.514914659325,
+  "world_steps_per_s_nograph": 6856.2627027857525,
+  "depth_mm": 0.06562553967038795,
+  "mem_high_MiB": 6829.447659492493,
+  "kernel_share": {
+   "newton_other": 0.04906645162983996,
+   "broad": 0.0011922489821762792,
+   "collision_other": 0.016160533856424304,
+   "reduction": 0.05936616667296805,
+   "hydro_surface": 0.8589255649968847,
+   "mujoco_warp": 0.015289033861706793
+  },
+  "substeps": 4
+ },
+ "hydro|F|res32|band0.001|n1024": {
+  "error": "Failed to allocate 1073741828 bytes on device 'cuda:0'"
+ }
+}
