@@ -3,6 +3,11 @@
 The working record of SiT Study 2: readings, cycles, superseded interpretations and plans. Only established results
 are in [study2/study2.md](../study2/study2.md). Moved here 2026-12-11.
 
+Paper framing (user, 2026-12-11): the analytical results are Study 0's foundation (§7b, half to one page, three
+messages: normal compliance is not enough; contact locations decide the representable wrench; a nominally exact
+representation fails when the contact region changes); derivations and quadrature analysis go to supplementary material.
+The central figure shows real morphologies, their generated contact distributions and the resulting wrench response.
+
 # (former report) SiT Study 2: Contact morphology and representation
 
 **Status: Formal study, refocused on representation (2026-12-11; §0).** Structure, protocol and evidence are consolidated; the 2 × 3
@@ -688,4 +693,4 @@ unchanged):
 Baseline hierarchy: analytical continuous → ideal sparse → morphology-constrained → hydroelastic (independent
 distributed comparison) → MuJoCo/MJWarp point (the target implementation) → physical coupon. Suspended: large RL,
 broad parameter sweeps, hydroelastic performance optimisation, unstructured morphology sweeps, general sliding
-investigation. Record: [study2_analysis.md](study2_analysis.md).
+investigation. Record: [study2_analysis.md](study0_analysis.md).

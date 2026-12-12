@@ -2,18 +2,26 @@
 
 **Status (2026-12-11).** Established results only. Working readings, cycles, superseded interpretations, plans and
 open hypotheses are in [experimental/study2_working.md](../experimental/study2_working.md); the analytical record in
-[experimental/study2_analysis.md](../experimental/study2_analysis.md); raw records S2-1 to S2-35 in
+[experimental/study0_analysis.md](../experimental/study0_analysis.md); raw records S2-1 to S2-35 in
 [experimental/study2_controlled.md](../experimental/study2_controlled.md). Protocol: [formulation.md](formulation.md).
 
 ## Question
 
-When a robot hand's pad is simulated with inexpensive point contact, which contact information does the solver
-receive, which forces and moments can it then represent, and does that hold while the object moves — and how does
-the pad's physical morphology change the answer? Pads: C (half-ellipse across the width), F (rounded flat), W (sine
-wave), bump (sphere bumps), flat box, split flat; 40 x 19 x 4 mm, from the geometry SSoT
-(`design/core/contact_surface`). Point contact: MuJoCo 4.1 and MuJoCo-Warp with the training hand's contact model.
-References: Drake 1.58 hydroelastic (a distributed-contact comparison, not physical ground truth) and an analytical
-Winkler foundation.
+Study 0 (§7b) says what a pad must give an inexpensive contact model: contact points whose locations and spread
+carry the needed wrench, and that keep doing so as the contact region changes. Study 2 finds out how a physical pad
+can do that, through the actual collision detector and solver:
+
+| Known from Study 0 (derivable) | Found in Study 2 (experimental) |
+|---|---|
+| The contact distribution sets the rotational stiffness | Which physical surface produces a suitable contact distribution? |
+| The contacts' locations bound the centre of pressure | Which morphology lets the centre of pressure move naturally? |
+| Sparse representations have structural limits | How far can hardware design relieve them? |
+| Capability and response differ | Does the real detector and solver give a useful response? |
+
+Pads: C (half-ellipse across the width), F (rounded flat), W (sine wave), bump (sphere bumps), flat box, split flat;
+40 x 19 x 4 mm, from the geometry SSoT (`design/core/contact_surface`). Point contact: MuJoCo 4.1 and MuJoCo-Warp with
+the training hand's contact model. References: Drake 1.58 hydroelastic (a distributed-contact comparison, not physical
+ground truth) and Study 0's analytical foundation.
 
 ## Established results
 
@@ -60,12 +68,8 @@ S2-23, S2-31, S2-35.
 7.5 GB; 4,096 envs do not fit 16 GB); the W hand needs about 2x the C hand with multi-CCD off and does not fit 2,048
 envs with it on. Evidence: S3-1.
 
-**8. Analytical (verified against closed forms and numerically).** For independent normal contacts at fixed preload,
-rotational stiffness is the stiffness-weighted spatial covariance of the contact locations; a single central contact
-has none; two equal contacts at +-L/(2 sqrt 3) reproduce a uniform face's normal and rotational stiffness. A 16 mm
-block on a foundation of 1e9 Pa/m lifts off at 0.06 deg (2 N) and 0.14 deg (5 N), so practical tilts are partial
-contact; there, uniform coverage of the potentially active area converges as about N^-2 in CoP error, while the
-second-moment-matched pair does not. Code `design/core/contact_mechanics`, tests `design/tests/test_contact_mechanics.py`.
+The analytical basis for reading results 1–3 (rotational stiffness as the spatial covariance of the contacts,
+bounds of the centre of pressure, partial contact) is Study 0 §7b.
 
 ## For the hand designer
 

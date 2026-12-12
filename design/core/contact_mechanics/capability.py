@@ -1,4 +1,4 @@
-"""Contact wrench capability (Study 2C): which wrenches a contact set can support at a given normal preload.
+"""Contact wrench capability (SiT Study 0 §7b): which wrenches a contact set can support at a given normal preload.
 
 Static linear programs (scipy ``linprog``), not dynamics. Contact i at p_i with unit normal n_i (into the object) and
 friction coefficient mu: its force lies in the friction cone, approximated by an inscribed pyramid of ``m`` generators

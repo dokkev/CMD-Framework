@@ -33,7 +33,7 @@ Start with sparse experiments. Expand only if the additional evidence can resolv
 
 - [Study 0 formulation](study0/formulation.md)
 - [Study 1 formulation](study1/formulation.md)
-- [Study 2 formulation](study2/formulation.md); working record [experimental/study2_working.md](experimental/study2_working.md), [evidence inventory](experimental/study2_evidence_inventory.md), [analysis](experimental/study2_analysis.md)
+- [Study 2 formulation](study2/formulation.md); working record [experimental/study2_working.md](experimental/study2_working.md), [evidence inventory](experimental/study2_evidence_inventory.md), [analysis](experimental/study0_analysis.md)
 - Studies 3–4 contain research questions and desired observations only; protocols and conclusions remain open.
 - Physical verification is distributed across Study 1 (bridge fabrication, loading and ROM) and Study 2 (pad response and fidelity). Studies 3 and 4 evaluate reliability and manipulation capability in simulation; actual hardware manipulation and policy transfer remain reach goals.
 - **Two tiers.** `experimental/`: raw data first, with every detail needed to rerun or reanalyse (setup, versions, parameters, denominators, failures, paths); no conclusions beyond reading the tables. `studyN/`: leads with what will interest the paper's readers and what is new; raw tables may appear, with their sources in `experimental/` and `data/` cited.

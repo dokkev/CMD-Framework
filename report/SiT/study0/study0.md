@@ -116,6 +116,38 @@ A real contact can legitimately open or switch. Distinguish unintended contact l
 
 **Study 1 insight:** control where the object meets the hand and whether a rigid direct hit is possible. **Study 2 insight:** stable contact generation and force resolution must survive realistic changes in object pose, moving seams and load, not only static presses.
 
+## 7b. Spatial representation of a distributed contact (analytical foundation for morphology design)
+
+A foundation for designing pads, not a contribution: each result follows from the static equilibrium of a unilateral
+elastic foundation and of independent normal contacts. Derivations, code and verification are supplementary
+([experimental/study0_analysis.md](../experimental/study0_analysis.md); `design/core/contact_mechanics`, tests
+`design/tests/test_contact_mechanics.py`). Three messages carry into the design:
+
+1. **Normal compliance is not enough.** Calibrating contact stiffness fixes the normal force–depth response; it does
+   not fix the moments. A single contact at the centre of a face has no rotational stiffness at any calibration.
+2. **Where the contacts are decides which wrench can be represented.** At fixed preload, rotational stiffness is the
+   stiffness-weighted spatial covariance of the contact locations; the centre of pressure, and the moments the set can
+   carry, are bounded by the contacts' convex hull. Capability (what unilateral contact and friction admit) and
+   response (what the compliance law generates) are different quantities.
+3. **A representation exact at the nominal configuration fails when the contact region changes.** Two contacts at the
+   2-point Gauss positions reproduce a face's normal and rotational stiffness in full contact, but a 16 mm face on a
+   1e9 Pa/m foundation lifts off at 0.06 deg (2 N) to 0.14 deg (5 N); beyond that the active region shrinks and only a
+   distribution covering the potentially active area keeps the centre of pressure right (error falling about as
+   N^-2 with uniform coverage).
+
+| Analytical result | Role in the design |
+|---|---|
+| Continuous Winkler foundation | Analytical reference for distributed contact |
+| Continuous-to-discrete approximation | Representation limit of point contact |
+| Spatial covariance and rotational stiffness | Basis for placing contact points |
+| Gauss-point approximation | Accuracy at the nominal configuration |
+| Partial contact and lift-off | Why a changing contact region matters |
+| Centre-of-pressure convergence | Why a spatial contact distribution is needed |
+| Wrench capability formulation | Range of forces and moments a contact set admits |
+
+What Study 0 tells the designer is *what* a pad must give the solver; Study 2 tests *which* physical surfaces give it,
+through the actual collision detector and solver.
+
 ## 8. From mechanics to morphology
 
 | Mechanism | Study 1: where contact occurs | Study 2: how contact is represented |

@@ -1,4 +1,5 @@
-"""Analytical contact representation (SiT Study 2A–2C): static, simulator-independent.
+"""Analytical contact representation (SiT Study 0 §7b, the foundation for morphology design): static,
+simulator-independent.
 
 - :mod:`foundation` — the continuous reference: a unilateral elastic (Winkler) foundation on the pad's physical face
   (``core.contact_surface.face_height``), p = k_a [delta]_+, pressed by a rigid indenter (flat block, cylinder,

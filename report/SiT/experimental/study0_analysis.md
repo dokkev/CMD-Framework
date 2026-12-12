@@ -1,4 +1,9 @@
-# SiT Study 2A–2B: analytical contact representation (record)
+# SiT Study 0 supplementary: analytical contact representation (derivations, verification)
+
+Supplementary to [Study 0 §7b](../study0/study0.md) (formerly Study 2A–2C, moved 2026-12-11: the analytical results
+are a foundation for morphology design, not a contribution). Further analytical work only when a design decision needs it.
+
+# (former title) SiT Study 2A–2B: analytical contact representation (record)
 
 2026-12-11. The analytical-first stages of Study 2 ([plan](study2_working.md)). Code
 `design/core/contact_mechanics/` (`foundation.py`, `discrete.py`), tests `design/tests/test_contact_mechanics.py`,

@@ -51,19 +51,25 @@ evaluation > Study 2 batched sweeps > benchmarks. CPU: native MuJoCo 4.1 (`sim/`
 | R3a | Wrench continuity while rolling | R3 | point vs Drake hydro, 1–2 N, 20 mm/s | CPU | P0 | done (S2-34) | `data/study2_roll_wrench.json` |
 | M1 | Cheaper hydroelastic baseline carrying the same wrench | model-side | Newton profile, SDF resolution/band, substeps | GPU | deferred | suspended 2026-12-11 (analytical-first; first profile kept: host overhead 70%, contact-surface generation 58% of GPU time) | – |
 
-### Analytical-first stages (2026-12-11; plan in `experimental/study2_working.md`, record `experimental/study2_analysis.md`)
+### Analytical-first stages (2026-12-11; the analytical results 2A–2C are Study 0 §7b, a design foundation, not a contribution; plan in `experimental/study2_working.md`, record `experimental/study0_analysis.md`)
 
 | ID | Question | Stage | Status | Result |
 |---|---|---|---|---|
 | 2A-1 | Continuous Winkler reference with closed-form tests | 2A | done | `design/core/contact_mechanics/foundation.py`; lift-off 0.06–0.14 deg for a 16 mm block |
 | 2A-2 | Winkler vs Drake vs point on the tilt test | 2A | done | C agrees; Drake 1–2 mm inward on flat faces (F19, open) |
 | 2B-1 | Ideal sparse sets under preload (1, 2 Gauss, 2 edges, N uniform) | 2B | done | coverage of the potentially active area, CoP error ~N^-2 (F18) |
-| 2B-2 | 2D: unequal stiffness, coupling between rotation axes | 2B | queued | – |
+| 2B-2 | 2D: unequal stiffness, coupling between rotation axes | Study 0 | dropped (2026-12-11: analytical work only when a design decision needs it) | – |
 | 2C-1 | Capability LP, generated and continuous sets | 2C | done | capability follows the hull; wedging on flanks (F20) |
-| 2C-2 | Compliant (bounded) wedging capacity; preload sweep of capability | 2C | queued | – |
+| 2C-2 | Compliant (bounded) wedging capacity; preload sweep of capability | Study 0 | dropped unless a design decision needs it | – |
 | 2D-1 | Morphology-constrained discrete sets for W and bump across positions relative to features | 2D | queued | – |
 | 2E-1 | Static collision queries (no time integration) vs 2D predictions; force resolution separated | 2E | queued | – |
 | 2F | Targeted simulator validation | 2F | only after 2D/2E predictions | – |
 
 Suspended (2026-12-11): large RL; broad MuJoCo sweeps; hydroelastic performance optimisation; unstructured morphology
 sweeps; general sliding investigation. Low-cost Study 3 screening (Q13) is finishing (existing-policy evaluation).
+
+### Paper figure (2026-12-11)
+
+| ID | Question | Status |
+|---|---|---|
+| FIG-C | The central figure: real pad morphologies (C, F, W, bump), the contacts the solver generates on them, and the wrench response that follows (CoP / moment against tilt, opposing-contact outcome) — from S2-30/S2-31/S2-35 and S2-25 data; not the quadrature convergence plot | queued |

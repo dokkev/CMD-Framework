@@ -1,4 +1,4 @@
-"""Continuous reference: a unilateral elastic (Winkler) foundation on the pad's physical face (Study 2A).
+"""Continuous reference: a unilateral elastic (Winkler) foundation on the pad's physical face (SiT Study 0 §7b).
 
 Assumptions (stated, not a constitutive model of an elastomer): local pressure p = k_a [delta]_+ with k_a [Pa/m] the
 foundation stiffness per unit area; no coupling between neighbouring points; compression measured along z (the pad's

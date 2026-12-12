@@ -1,4 +1,4 @@
-"""Discrete normal contact springs and their generalized stiffness (Study 2B).
+"""Discrete normal contact springs and their generalized stiffness (SiT Study 0 §7b).
 
 Model: contacts i at pad-frame points (x_i, y_i) [m], parallel normals +z, stiffness k_i [N/m], independent, unilateral
 f_i = k_i [delta_i]_+. With u = (d, alpha_x, alpha_y) (approach into the pad; small rotations of the indenter about x and
