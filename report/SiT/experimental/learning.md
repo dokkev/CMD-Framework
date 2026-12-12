@@ -107,3 +107,18 @@ Penetration audit (geometric, independent of the simulator's contacts; eps_pad 1
 Walk evaluation (1,024 envs): 733 / 737 mm (eval seeds 94000 / 95000), dropped 0.012 / 0.010. Contact usage (64 envs): slip > 5 mm/s in 29.6% and > 20 mm/s in 12.4% of touching steps; normal force p99 66.8 N; pad penetration p99 2.79 mm; rigid contacts 0%. Audit (4 mm pads): C0 3.25%, C1 63.18%, C3 29.31%, C4 4.26%; 64/64 episodes with a C3+ step.
 
 The rest of the matched pilot (V1EC ON, V1EFR ON, V1W OFF at 2,048 envs) was stopped by decision (2026-12-11: RL suspended in favour of cheaper screening).
+
+## S3-2. Low-cost screening: the same motion on every face (2026-12-11)
+
+Driver `sim/isaaclab/scripts/stay_in_touch/run_s3_cheap.sh`; data `report/SiT/data/study3_screen/` (eval, contact-usage JSON; audit-check summaries). Hands V1EC (C), V1EFR (F), V1W (W) on V1E's base, multi-CCD off / on (`CODE_MULTICCD`). A: the C-face walk policy (V1EC, multi-CCD off, 4,096 envs, 200 iterations, S3-1) run zero-shot: walk evaluation (1,024 envs, eval seed 94000, pad mu 1.3), contact usage (64 envs), penetration audit (64 envs, 4 mm pads). B: the scripted walk controller (`scripted_walk.py`, no learning): contact usage and audit.
+
+| Hand | Multi-CCD | Policy: walked mm, dropped | Policy: slip > 5 / > 20 mm/s (touching steps) | Policy: Fn p99 (N), pad pen p99 (mm), spin p99 (rad/s), rigid | Policy audit C3 / C4 (%) | Scripted: walked mm, slip > 5, Fn p99 (N), pen p99 (mm) | Scripted audit C3 / C4 (%) |
+|---|---|---|---|---|---|---|---|
+| V1EC | OFF | 721, 0.02 | 0.28 / 0.12 | 32.3, 2.32, 13.9, 0.00 | 34.81 / 5.91 | 89, 0.00, 119.0, 1.15 | 24.02 / 0.00 |
+| V1EC | ON | 716, 0.02 | 0.28 / 0.12 | 43.5, 2.22, 14.1, 0.00 | 34.05 / 4.92 | 80, 0.00, 107.5, 1.15 | 29.73 / 0.00 |
+| V1EFR | OFF | 708, 0.03 | 0.28 / 0.12 | 34.1, 2.38, 14.1, 0.00 | 36.75 / 5.83 | 92, 0.00, 0.8, 1.15 | 25.39 / 0.00 |
+| V1EFR | ON | 695, 0.04 | 0.29 / 0.12 | 30.0, 2.39, 14.2, 0.00 | 36.41 / 4.83 | 91, 0.00, 0.7, 1.15 | 24.22 / 0.00 |
+| V1W | OFF | 49, 0.13 | 0.14 / 0.08 | 0.7, 2.68, 10.4, 0.00 | 27.98 / 4.48 | 2, 0.00, 0.7, 0.70 | 0.01 / 0.00 |
+| V1W | ON | eval failed: Warp CUDA out of memory at 1,024 envs | 0.12 / 0.07 | 0.6, 2.68, 9.9, 0.01 | 29.32 / 2.43 | 2, 0.00, 0.7, 0.71 | 1.41 / 0.00 |
+
+The C-face policy transfers to F and to multi-CCD on unchanged (695–721 mm, the same slip shares and audit classes); on W it does not walk (49 mm, 13% dropped) — a zero-shot policy's sensitivity, not evidence about W's representation. The scripted controller walks 80–92 mm on C and F and 2 mm on W in 10 s; its V1EC Fn p99 of 107–119 N against 0.7–0.8 N on the others is not explained (unchecked).

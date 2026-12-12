@@ -1,0 +1,8 @@
+auditP_V1EFRm0.npz: 18617 live steps x envs; eps_pad 1.0, eps_rigid 0.2 mm
+  C0:   2.55% of steps
+  C1:  54.87% of steps
+  C2:   0.00% of steps
+  C3:  36.75% of steps
+  C4:   5.83% of steps
+  C5:   0.00% of steps
+  episodes with an unacceptable step (C3+): 64/64

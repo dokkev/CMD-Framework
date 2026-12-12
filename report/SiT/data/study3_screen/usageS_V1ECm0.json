@@ -1,0 +1,51 @@
+{
+ "task": "CoDe-Finger-Walk-V1EC-Eval",
+ "checkpoint": "scripted",
+ "num_envs": 64,
+ "eval_seed": 94000,
+ "steps": 299,
+ "multiccd": false,
+ "control_dt_s": 0.03333333333333333,
+ "walked_mm_mean": 88.5308609008789,
+ "in_play_share": 1.0,
+ "pad_active": {
+  "median": 3.0,
+  "p90": 6.0,
+  "p99": 6.0,
+  "max": 8.0
+ },
+ "rigid_active_step_share": 0.0,
+ "normal_force_N": {
+  "median": 0.4003148078918457,
+  "p90": 118.62569427490234,
+  "p99": 118.98330688476562,
+  "max": 120.18351745605469
+ },
+ "pen_pad_mm": {
+  "median": 0.027356218546628952,
+  "p90": 1.1139817237854004,
+  "p99": 1.1510088443756104,
+  "max": 1.1656190156936646
+ },
+ "pen_rigid_mm": {
+  "median": 0.0,
+  "p90": 0.0,
+  "p99": 0.0,
+  "max": 0.0
+ },
+ "spin_rad_s": {
+  "median": 0.7261353731155396,
+  "p90": 1.8405930995941162,
+  "p99": 2.856997489929199,
+  "max": 6.379806041717529
+ },
+ "slip_mm_s_when_touching": {
+  "median": 0.006654696073383093,
+  "p90": 0.054383568465709686,
+  "p99": 1.5841786861419678,
+  "share_over_5": 0.0019857859531772575,
+  "share_over_20": 5.225752508361204e-05
+ },
+ "contact_count_changes_per_s": 3.4165268456375837,
+ "note": "contacts read after each control step (every decimation x substeps physics steps), not every physics step"
+}
