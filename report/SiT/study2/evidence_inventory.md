@@ -85,3 +85,10 @@ Stage B (after the configuration decision): calibration generalization recalibra
 tilted-cylinder state; rolling; transient; full-hand buffer with the setting verified in the hand; then opposing
 contacts, prescribed-velocity sliding in the scene, torsion, mass.
 
+## Representation refocus (2026-12-11)
+
+The study report's §0 classifies every experiment by R1 (geometry), R2 (mechanics), R3 (time) and marks what is
+supported, contradicted and missing. New records: S2-29 to S2-34 in `../experimental/study2_controlled.md`
+(tilt wrench, contact geometry, single-feature hydroelastic reference, Drake calibration, rolling wrench); figures
+`../figures/study2/fig1_contact_geometry.png`, `fig2_tilt_wrench.png`. Superseded: S2-17's multiplicity reading of the
+sliding hop (S2-19); S2-20's W calibration against Newton (S2-32, S2-33: Newton's SDF too coarse for the crests).

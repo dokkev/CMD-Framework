@@ -34,8 +34,19 @@ evaluation > Study 2 batched sweeps > benchmarks. CPU: native MuJoCo 4.1 (`sim/`
 | A2 | How coarse can hydroelastic go before fidelity breaks? | A | SDF resolution 64/48/32/24, band, reduction, substeps 4/2/1 | GPU | A1 | high | sparse part in A1 | – | – |
 | A3 | Drake resolution baseline | A | resolution hint 0.5/1/2 mm | CPU | – | high | done (S2-29): acts on spheres only | `data/study2_drake_restoring.json` | F16 |
 | B1 | Force–displacement against fine/coarse hydro | B | existing indentation objects | CPU + GPU | A2 | high | queued | – | – |
-| B2 | Restoring moment against tilt | B | block 16 mm, 0–8 deg, 2 and 5 N; point (all pads) vs Drake hydro | CPU | – | high | done (S2-29) | `data/study2_restoring_moment_mj41.json` | F15 |
-| B3 | Contact transitions at Study 3's speeds and loads | B | roll / slide 10–100 mm/s, 0.3–3.5 N with wrench and CoP | CPU | – | medium | queued | – | – |
+| B2 | Restoring moment against tilt (R2) | B | block 16 mm, +-4 deg, both axes, 2 and 5 N; calibrated (Newton and Drake refs) and nominal; vs Drake | CPU | – | high | done (S2-29, S2-30, S2-33) | `data/study2_tilt_wrench_*` | F15, F17 |
+| B3 | Contact transitions (R3) | B | rolling wrench vs Drake (S2-34); sliding at policy operating points (S2-27/28) | CPU | – | medium | partial: rolling done | `data/study2_roll_wrench.json` | smooth point loses rolling resistance; W/bump keep part |
 | B4 | Feature pitch / radius | B | only if B1–B3 support the hypothesis | CPU | B1–B3 | low | queued | – | – |
-| B5 | Settle the W / bump hydroelastic reference | B | one crest / one sphere vs analytic; Newton vs Drake | CPU | – | high | queued | – | F10 |
+| B5 | Settle the W / bump hydroelastic reference | B | one crest / one sphere vs analytic; Newton vs Drake | CPU + GPU | – | high | W done (S2-32: Drake right, Newton SDF too coarse); bump open | `data/study2_hydro_single_feature.json` | F10 |
 | C1 | Joint comparison of the five strategies | C | fidelity, reliability, cost, memory, utility | CPU + GPU | A2, B1–B3 | medium | queued | – | – |
+
+### Representation refocus (2026-12-11, report §0)
+
+| ID | Question | Aspect | Configuration | Resource | Priority | Status | Result |
+|---|---|---|---|---|---|---|---|
+| R1a | What contacts does the solver receive per object and pad? | R1 | ball, cylinder, cube at 5 N, calibrated | CPU | P0 | done (S2-31, Figure 1) | `data/study2_contact_geometry_mj41.json` |
+| R2a | Calibration against the right W reference | R2 | S2-20 protocol vs Drake | CPU | P0 | done (S2-33) | `data/study2_calibration_native_drake_mj41.json` |
+| R2b | W's usable load range at the Drake-calibrated stiffness | R2/R3 | block and cube, 1–5 N, staged and sudden | CPU | P1 | queued | – |
+| R2c | Bump's reference (why Drake and Newton differ for the full pad when one sphere agrees) | R2 | sphere array vs one sphere; base box overlap | CPU + GPU | P1 | queued | – |
+| R3a | Wrench continuity while rolling | R3 | point vs Drake hydro, 1–2 N, 20 mm/s | CPU | P0 | done (S2-34) | `data/study2_roll_wrench.json` |
+| M1 | Cheaper hydroelastic baseline carrying the same wrench | model-side | Newton profile, SDF resolution/band, substeps; the tilt and roll tests on the cheaper settings | GPU | P1 | running (sparse profile) | `data/study2_hydro_profile.json` |
