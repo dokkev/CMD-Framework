@@ -59,6 +59,6 @@ for col, (ref, title, series) in enumerate(panels):
 fig.text(0.01, 0.005, "Block 16 x 16 x 8 mm, pose held, free in height; point contact calibrated against Drake (S2-33), load ramped (S2-35). "
          "x on the zero line: no valid equilibrium (lodged in the features or not settled). Dotted: the block's edges (+-8 mm).",
          fontsize=8, color=MUTED)
-fig.tight_layout(rect=(0, 0.03, 1, 1))
+fig.tight_layout(rect=(0, 0.05, 1, 1))
 fig.savefig(sys.argv[1], dpi=160)
 print("wrote", sys.argv[1])
