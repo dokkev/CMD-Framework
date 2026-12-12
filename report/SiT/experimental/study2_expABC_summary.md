@@ -40,9 +40,9 @@ smoothly, and costs what multi-CCD costs (half of W).
 (114 sphere primitives, multi-CCD off). Its memory equals the C hand's (13.6 GB at 4,096 envs) with the default
 contact buffers; but within the training model's 10 mm gap the spheres raise the candidate contacts to 255–297 per
 env (5–9 carrying force), above the default per-world share, and buffers sized for them (as W's) double the memory
-(4,096 envs do not fit 16 GB). The existing C-face policy does not transfer zero-shot (74 mm). Open: a smaller gap
-for the pad spheres, or a buffer between the two, to keep 4,096 envs without dropping contacts; a policy trained on
-V1S6 (Study 3).
+(4,096 envs do not fit 16 GB). The existing C-face policy does not transfer zero-shot (74 mm). D2: a 2 mm contact gap
+on the sphere pads alone keeps the candidates within the default buffers (196–221 per env), so 4,096 envs fit at the
+C hand's memory (13.6 GB) with the walk rollouts unchanged. Open: a policy trained on V1S6 (Study 3).
 
 **Limits.** One coupon size, the walk task's objects, the training contact model; hydroelastic and the Winkler
 foundation are references, not physical measurements; full-hand integration, throughput and memory (Experiment D)

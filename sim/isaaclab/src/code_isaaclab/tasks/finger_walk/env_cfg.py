@@ -289,8 +289,10 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
         self.episode_length_s = EPISODE_S
         self.sim.physics = HandPhysicsCfg()
         apply_hand_buffers(self.sim.physics, spec.mjwarp_buffers)
-        if self.hand_key == "V1S6":  # 114 sphere bumps: 255-297 candidate contacts per env within the 10 mm gap against a
-            # 256-per-world share (SiT Study 2 Experiment D, hand_buffer), 5-9 carrying force; sized as V1W
+        if self.hand_key == "V1S6" and float(os.environ.get("CODE_SPHERE_PAD_GAP", "0.002")) > 0.005:  # 114 sphere bumps:
+            # with a sphere-pad gap near Newton's 10 mm default, 255-297 candidate contacts per env exceed the 256-per-world
+            # share (SiT Study 2 Experiment D); size the buffers as V1W's. The default 2 mm gap (contact_model) keeps the
+            # default buffers (Experiment D2).
             apply_hand_buffers(self.sim.physics, {"njmax": 2600, "nconmax": 600})
         if self.hand_key == "V1W":  # 183 crests: an object touches tens of them at once (the default 70 contacts overflow,
             # and the dropped contacts let the object through)

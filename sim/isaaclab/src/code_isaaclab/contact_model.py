@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 
 from isaaclab_newton.physics.mjwarp_manager import NewtonMJWarpManager
 
@@ -49,6 +50,11 @@ KD = 2.0 / SOLREF_TIMECONST_S
 KE = (KD / 2.0) ** 2
 NJMAX_SCALE = 1.6
 MULTICCD = os.environ.get("CODE_MULTICCD", "0") == "1"
+SPHERE_PAD_GAP = float(os.environ.get("CODE_SPHERE_PAD_GAP", "0.002"))
+"""Contact gap [m] of sphere-bump pad shapes (``*_b<i>_pad``, SiT V1S6), default 2 mm: Newton's default 10 mm makes every
+bump within 10 mm a candidate contact (255-297 per env, over the buffer's per-world share); 2 mm keeps them at 196-221
+with the force-bearing contacts and the walk unchanged (SiT Study 2 Experiment D2). Only sphere pads are affected (no
+earlier hand has them)."""
 """MuJoCo-Warp multi-CCD (up to 4 contacts per convex pair). Off by default: the historical training runs (disableflags
 524288). SiT Study 2/3 compare ``CODE_MULTICCD=1``."""
 """condim 4 adds a constraint row per contact; the probe ran with 1.6 x the hand's ``njmax``."""
@@ -60,7 +66,7 @@ def describe() -> dict:
         "name": NAME, "pad_mu": PAD_MU, "bridge_mu": BRIDGE_MU, "cube_mu": CUBE_MU, "hand_mu": HAND_MU, "torsional_m": TORSIONAL_M,
         "condim_pad_cube": CONDIM, "cone": "elliptic", "impratio": IMPRATIO, "solimp": list(SOLIMP),
         "solref_timeconst_s": SOLREF_TIMECONST_S, "solref_dampratio": 1.0, "shape_ke": KE, "shape_kd": KD,
-        "multiccd": MULTICCD,
+        "multiccd": MULTICCD, "sphere_pad_gap_m": SPHERE_PAD_GAP,
     }  # fmt: skip
 
 
@@ -102,6 +108,8 @@ class NewtonMJWarpContactManager(NewtonMJWarpManager):
             if kind in ("pad", "cube"):
                 builder.shape_material_mu_torsional[i] = TORSIONAL_M
                 condim.values[i] = CONDIM
+            if kind == "pad" and re.search(r"_b\d+_pad$", label):
+                builder.shape_gap[i] = SPHERE_PAD_GAP
         if not counts["pad"] or not counts["cube"]:
             raise RuntimeError(f"contact model {NAME}: no pad or cube shapes found ({counts})")
         logger.info(f"contact model {NAME} applied to shapes {counts}")

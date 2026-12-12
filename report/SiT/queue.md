@@ -83,4 +83,4 @@ sweeps; general sliding investigation. Low-cost Study 3 screening (Q13) is finis
 | B | Candidates through MuJoCo: calibration vs own Drake reference, tilt wrench, reliability | done (B2, B3, B5; B1 static contact overlay and B4 rolling pending) | `experimental/study2_expB.md`: bump_s6 selected |
 | C | Against model-side alternatives (stiffness sensitivity, multi-CCD, hydroelastic), cost | done (C1, C3/C4 coupon level) | `experimental/study2_expC.md` |
 | D | Full-hand bump_s6: builder support for sphere-primitive pads, reliability and throughput in the training pipeline | done (first pass) | `experimental/study2_expD.md`: builds and runs; memory = C hand with default buffers, 2x with buffers sized for the gap's candidates |
-| D2 | Smaller gap for pad spheres (or an intermediate buffer): 4,096 envs without dropped contacts | queued | – |
+| D2 | Smaller gap for pad spheres: 4,096 envs without dropped contacts | done | 2 mm sphere-pad gap (default now): candidates 196–221, 13.6 GB at 4,096 envs, rollouts unchanged |

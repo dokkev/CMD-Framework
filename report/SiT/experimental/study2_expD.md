@@ -26,3 +26,22 @@ pad penetration p99 2.51 mm, spin p99 10.1 rad/s, rigid contacts 0%.
 Audit (4 mm pads): C0 0.45%, C1 75.66%, C3 22.32%, C4 1.56%; 58/64 episodes with a C3+ step. Scripted walk: walked
 1 mm, pad penetration p99 0.76 mm. The policy does not transfer to V1S6 (as to W, S3-2), so its rollouts
 are a different motion from V1EC's and their audit classes are not compared.
+
+
+## D2 — the sphere pads' contact gap
+
+Newton gives every shape a 10 mm contact gap (MuJoCo-Warp `geom_gap`; margin 0), so every bump within 10 mm of an object
+is a candidate contact. A switch in the contact model sets the sphere pads' gap only (`CODE_SPHERE_PAD_GAP`,
+`contact_model.py`; other shapes keep 10 mm). Scripted walk, 64 envs, default buffers (per-world share 256):
+
+| Sphere-pad gap | Candidates per env, median / p99 / max | Force-bearing per env, median / max | Over the share | Pooled overflow |
+|---|---|---|---|---|
+| 10 mm (default) | 255 / 297 / 297 | 5 / 9 | 39% of env-steps | 0 |
+| 2 mm | 196 / 221 / 221 | 5 / 8 | 0% | 0 |
+| 0.5 mm | 188 / 218 / 220 | 5 / 7 | 0% | 0 |
+
+At 2 mm with default buffers: training memory at 4,096 envs 13,637 MiB (passed; the C hand 13,641). The C-face policy's
+rollouts are unchanged by the gap (10 mm -> 2 mm: walked 74 -> 79 mm, dropped 0.059 -> 0.062, pad penetration p50 / p99
+0.033 / 2.51 -> 0.033 / 2.53 mm, spin p99 10.1 -> 10.0 rad/s, force-bearing pad contacts median 4 -> 4). Data
+`hand_buffer_V1S6_gap*.json`, `eval_V1S6_gap2mm.json`, `usage_V1S6_gap2mm.json`. The 2 mm sphere-pad gap is now the
+default (only sphere pads, which no earlier hand has); buffers are enlarged only if a gap above 5 mm is requested.

@@ -15,5 +15,9 @@
   "peak_MiB": 13634,
   "status": "passed"
  },
- "_note": "run_s3_memory.sh (5 iterations, nvidia-smi peak, idle ~1 GB); default buffers run with the V1S6 buffer override temporarily removed; comparison V1EC OFF 4096: 13,641 MiB, V1W OFF 2048: 15,633 MiB (study3_pilot_gpu_memory.json)"
+ "_note": "run_s3_memory.sh (5 iterations, nvidia-smi peak, idle ~1 GB); default buffers run with the V1S6 buffer override temporarily removed; comparison V1EC OFF 4096: 13,641 MiB, V1W OFF 2048: 15,633 MiB (study3_pilot_gpu_memory.json)",
+ "V1S6|sphere_pad_gap_2mm|default_buffers|n4096": {
+  "peak_MiB": 13637,
+  "status": "passed"
+ }
 }
