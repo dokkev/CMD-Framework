@@ -42,7 +42,11 @@ def low_z(axis, th):
     return -(c @ Rotation.from_euler(axis, th, degrees=True).as_matrix().T)[:, 2].min()
 
 
-def build(pad_name, worlds, res, band, reduce, kh, F):
+ITERS = 20
+TAU_DAMP = 0.02  # s: hydroelastic damping = stiffness x tau (pad kd/ke; object 0): near-critical for the 0.5 kg load at ~5 kN/m
+
+
+def build(pad_name, worlds, res, band, reduce, kh, F, obj="block", tau=None):
     import newton
     import warp as wp
     from newton.geometry import HydroelasticSDF
@@ -52,7 +56,9 @@ def build(pad_name, worlds, res, band, reduce, kh, F):
     from scenes.newton_pad import add_pad_shapes
 
     def cfg(kind, mesh=False):
-        c = newton.ModelBuilder.ShapeConfig(mu=1.3 if kind == "pad" else 0.5, margin=0.0, gap=0.001, density=1.0)
+        t_ = TAU_DAMP if tau is None else tau
+        c = newton.ModelBuilder.ShapeConfig(mu=1.3 if kind == "pad" else 0.5, margin=0.0, gap=0.001, density=1.0,
+                                            ke=1.0, kd=t_ if kind == "pad" else 0.0)
         c.is_hydroelastic = True; c.kh = kh if kind == "pad" else 1e11
         if not mesh:
             c.sdf_max_resolution = res if kind == "pad" else 64
@@ -63,10 +69,15 @@ def build(pad_name, worlds, res, band, reduce, kh, F):
     for w in range(worlds):
         ax, th = TILTS[w % len(TILTS)]
         one = newton.ModelBuilder(gravity=(0.0, 0.0, -9.81))
+        if obj == "sphere":
+            ax, th = "x", 0.0
         Rm = Rotation.from_euler(ax, th, degrees=True); q = Rm.as_quat()  # x y z w
-        z0 = low_z(ax, th) + 0.0002
+        z0 = (low_z(ax, th) if obj != "sphere" else 0.010) + 0.0002
         body = one.add_link(xform=wp.transform((0.0, 0.0, z0), wp.quat(*q)))  # no automatic free joint
-        one.add_shape_box(body, hx=HALF[0], hy=HALF[1], hz=HALF[2], cfg=cfg("obj"))
+        if obj == "sphere":  # R10 calibration object (S2-20 / F5 condition), on the same z-only joint
+            one.add_shape_sphere(body, radius=0.010, cfg=cfg("obj"))
+        else:
+            one.add_shape_box(body, hx=HALF[0], hy=HALF[1], hz=HALF[2], cfg=cfg("obj"))
         m = F / 9.81
         one.body_mass[body] = m; one.body_inv_mass[body] = 1 / m
         # joint frame = the tilted body frame at z0; its axis R^T e_z is the world vertical: translation along world z only
@@ -77,9 +88,9 @@ def build(pad_name, worlds, res, band, reduce, kh, F):
         add_pad_shapes(one, spec, cfg, True, body=-1, sdf=dict(max_resolution=res, narrow_band_range=(-band, band), margin=0.005))
         main.add_world(one) if hasattr(main, "add_world") else main.add_builder(one)
     model = main.finalize()
-    pipe = newton.CollisionPipeline(model, sdf_hydroelastic_config=HydroelasticSDF.Config(reduce_contacts=reduce))
+    pipe = newton.CollisionPipeline(model, sdf_hydroelastic_config=HydroelasticSDF.Config(reduce_contacts=reduce, generate_damping=True))
     solver = newton.solvers.SolverMuJoCo(model, use_mujoco_contacts=False, solver="newton", integrator="implicitfast", cone="elliptic",
-                                         iterations=20, ls_iterations=50, impratio=10.0, njmax=600, nconmax=300)
+                                         iterations=ITERS, ls_iterations=50, impratio=10.0, njmax=600, nconmax=300)
     return model, pipe, solver
 
 
@@ -109,23 +120,22 @@ def run(pad_name, worlds, res, band, reduce, sub, kh, F=5.0, steps=150):
             n = int(con.rigid_contact_count.numpy()[0]); f6 = obs.contact_f.numpy()[:n]
             s0_ = con.rigid_contact_shape0.numpy()[:n]; s1_ = con.rigid_contact_shape1.numpy()[:n]
             p0 = con.rigid_contact_point0.numpy()[:n]; p1 = con.rigid_contact_point1.numpy()[:n]
-            bq = s0.body_q.numpy(); sb = model.shape_body.numpy(); sw = model.shape_world.numpy()
+            bq = s0.body_q.numpy(); sb = model.shape_body.numpy(); sw = model.shape_world.numpy()  # one body per world: body i = world i
+            w0 = sw[s0_]; w1 = sw[s1_]; wc = np.where(w0 >= 0, w0, w1)
+            b0 = sb[s0_]; pts = p0.copy()
+            mov = b0 >= 0
+            if mov.any():  # shape0 on the block: body-frame point to world
+                from scipy.spatial.transform import Rotation
+                q = bq[b0[mov]]; pts[mov] = q[:, :3] + Rotation.from_quat(q[:, 3:]).apply(p0[mov])
             for i in range(n_t):
-                P, Fs = [], []
-                for c in range(n):
-                    if sw[s0_[c]] != i and sw[s1_[c]] != i:
-                        continue
-                    # world point: transform the body-frame point of shape0 (pad on the world body: already world)
-                    b0 = sb[s0_[c]]; pt = p0[c]
-                    if b0 >= 0:
-                        from scipy.spatial.transform import Rotation
-                        pt = bq[b0][:3] + Rotation.from_quat(bq[b0][3:]).apply(pt)
-                    P.append(pt); Fs.append(f6[c][:3])
-                if P:
-                    Fw, Mo = wr.total_wrench(P, Fs, None, (0, 0, 0))
-                    if Fw[2] < 0:
-                        Fs = [-f for f in Fs]; Fw, Mo = -Fw, -Mo
-                    acc[i].append([*Fw, *Mo, *wr.cop_vertical(P, Fs), float(bq[i][2]), len(P)])
+                m = wc == i
+                if not m.any():
+                    continue
+                P, Fs = pts[m], f6[m, :3]
+                Fw, Mo = wr.total_wrench(P, Fs, None, (0, 0, 0))
+                if Fw[2] < 0:
+                    Fs = -Fs; Fw, Mo = -Fw, -Mo
+                acc[i].append([*Fw, *Mo, *wr.cop_vertical(P, Fs), float(bq[i][2]), int(m.sum())])
     out = {}
     for i in range(n_t):
         ax, th = TILTS[i]
@@ -166,3 +176,31 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def sphere_depth(pad_name, kh, res=64, band=6 * MM, reduce=True, sub=4, F=5.0, steps=200):
+    """Indentation [mm] of the R10 sphere at F (one world): the F5 calibration condition."""
+    import newton
+    model, pipe, solver = build(pad_name, 1, res, band, reduce, kh, F, obj="sphere")
+    con = pipe.contacts(); s0, s1, ctl = model.state(), model.state(), model.control()
+    newton.eval_fk(model, model.joint_q, model.joint_qd, s0); zs = []
+    for k in range(steps):
+        for _ in range(sub):
+            pipe.collide(s0, con); solver.step(s0, s1, ctl, con, 1 / 240 / sub); s0, s1 = s1, s0
+        if k >= steps - 30:
+            zs.append(float(s0.body_q.numpy()[0][2]))
+    z = np.mean(zs)
+    return float((0.010 - z) / MM) if np.isfinite(z) else None
+
+
+def calibrate(pad_name, target_mm, **kw):
+    """kh [Pa/m] matching the FEA sphere indentation: bisection in log kh (depth falls with kh)."""
+    lo, hi = 1e6, 1e11
+    for _ in range(14):
+        mid = np.sqrt(lo * hi); d = sphere_depth(pad_name, mid, **kw)
+        if d is None or d > target_mm:
+            lo = mid
+        else:
+            hi = mid
+    kh = np.sqrt(lo * hi)
+    return kh, sphere_depth(pad_name, kh, **kw)

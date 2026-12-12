@@ -22,13 +22,15 @@ CASES = [("C", 0), ("C", 1), ("F", 0), ("F", 1), ("flat", 0), ("flat", 1), ("W",
 REF = {"bump_s6_mesh16": "bump_s6", "bump_s6_mesh32": "bump_s6", "flat_hull": "flat"}
 OBJ = {"sphere10": "sphere", "cube10": "cube", "bar10": "bar"}
 FLOOR = 2 / 240
+E_REL = next((float(a[4:]) for a in sys.argv if a.startswith("--E=")), 1.0)  # material sensitivity: E = E_REL x E0
+SRC = "f1_normal.json" if E_REL == 1.0 else f"f4_material_E{E_REL:g}.json"
 
 
 def fea_depths(pad):
-    d = json.loads((D / "f1_normal.json").read_text()); out = {}
+    d = json.loads((D / SRC).read_text()); out = {}
     for k, v in d.items():
         p = k.split("|")
-        if len(p) == 11 and p[1] == pad and p[6] == "E1" and p[7] == "nu0.45" and v.get("valid"):
+        if len(p) == 11 and p[1] == pad and p[6] == f"E{E_REL:g}" and p[7] == "nu0.45" and p[5] == "0" and v.get("valid"):
             out[(p[2], float(p[4][1:]))] = v["indentation_mm"]
     return out
 
@@ -66,11 +68,11 @@ def job(c):
 
 
 def main():
-    out = {"_meta": {"script": "sim/study2/expF5_calibrate.py", "reference": "f1_normal.json (E0, nu 0.45, h 0.5)", "floor_s": FLOOR}}
+    out = {"_meta": {"script": "sim/study2/expF5_calibrate.py", "reference": f"{SRC} (E = {E_REL:g} E0, nu 0.45, h 0.5)", "floor_s": FLOOR}}
     with Pool(4) as pool:
         for k, r in pool.imap_unordered(job, CASES):
             out[k] = r; print(k, {kk: v for kk, v in r.items() if kk != "depths"}, flush=True)
-    (D / "f5_calibration.json").write_text(json.dumps(out, indent=1, default=float))
+    (D / ("f5_calibration.json" if E_REL == 1.0 else f"f5_calibration_E{E_REL:g}.json")).write_text(json.dumps(out, indent=1, default=float))
 
 
 if __name__ == "__main__":

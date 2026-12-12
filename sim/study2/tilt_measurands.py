@@ -38,6 +38,7 @@ XY = next((np.array([float(v) for v in a[5:].split(",")]) * MM for a in sys.argv
 if any(a == "--obj=cube10" for a in sys.argv):
     HALF = np.array([5, 5, 5]) * MM
 O = np.array([XY[0], XY[1], 0.0])
+DRAKE_K = next((float(a[10:]) for a in sys.argv if a.startswith("--drake-k=")), 1.0e9)  # G2: the pad's hydroelastic k
 TILTS = (-4.0, -2.0, -1.0, -0.5, -0.25, 0.0, 0.25, 0.5, 1.0, 2.0, 4.0)
 CAL = Path(__file__).resolve().parents[2] / "report/SiT/data/study2_calibration_native_drake_mj41.json"
 MJ_CASES = [("C", 0), ("F", 0), ("F", 1), ("flat", 0), ("W", 0), ("bump", 0)]
@@ -111,7 +112,7 @@ def drake_case(args):
     t = np.radians(th)
     builder = DiagramBuilder(); plant, sg = AddMultibodyPlantSceneGraph(builder, time_step=1e-3)
     plant.set_discrete_contact_approximation(DiscreteContactApproximation.kSap)
-    add_pad_shapes(plant, plant.world_body(), pad(p), RigidTransform(), "hydro", 1.0e9, 1.3, resolution_hint=1e-3 if p.startswith("bump") else 0.5e-3)
+    add_pad_shapes(plant, plant.world_body(), pad(p), RigidTransform(), "hydro", DRAKE_K, 1.3, resolution_hint=1e-3 if p.startswith("bump") else 0.5e-3)
     blk = plant.AddRigidBody("blk", SpatialInertia(0.030, np.zeros(3), UnitInertia.SolidBox(*(2 * HALF))))
     jz = plant.AddJoint(PrismaticJoint("z", plant.world_frame(), blk.body_frame(), [0, 0, 1])); plant.AddJointActuator("fz", jz)
     pr = ProximityProperties(); AddRigidHydroelasticProperties(resolution_hint=0.5e-3, properties=pr); AddContactMaterial(friction=CoulombFriction(0.5, 0.5), properties=pr)
@@ -176,7 +177,7 @@ def main():
                      "script": "sim/study2/tilt_measurands.py", "args": sys.argv[2:],
                      "calibration": "study2_calibration_native_drake_mj41.json" if tc is None else (tcfile if tcfile else f"none: requested time constant {tc} s"),
                      "friction": "training (pad 1.3)" if mu is None else f"all {mu}",
-                     "object_xy_mm": (XY / MM).tolist(), "object_half_mm": (HALF / MM).tolist(), "o": "pad top under the object centre; CoP relative to o"}}
+                     "object_xy_mm": (XY / MM).tolist(), "drake_k_Pa_per_m": DRAKE_K, "object_half_mm": (HALF / MM).tolist(), "o": "pad top under the object centre; CoP relative to o"}}
     with Pool(4) as pool:
         for key, r in pool.imap_unordered(mujoco_case, jobs_m):
             out["|".join(map(str, key))] = r
