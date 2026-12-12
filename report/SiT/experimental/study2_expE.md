@@ -205,3 +205,26 @@ S6 by tilt direction (block, CoP RMS x tilts / y tilts [mm]): (0, 0) 0.80 / 0.75
 vs -5.22 — MuJoCo puts the load on the half-covered edge row (sphere-box contacts at the block's edge), Drake gives
 those bumps only the part of their cap under the block. Across all S6 positions MuJoCo's CoP travel is larger than
 Drake's (4 deg at (0, 0): 6.09 vs 5.64 mm).
+
+## E6 — full-hand cost (finger-walk task, scripted controller)
+
+`sim/isaaclab/scripts/stay_in_touch/run_expE6_hand.sh` -> `hand_cost.py` (Isaac Lab, Newton 1.6.1 / MuJoCo-Warp 3.12,
+physics=newton_mjwarp): after build and reset, 100 warm-up and 300 timed control steps (the full environment step:
+observation, action, physics with its substeps); contacts counted afterwards; GPU memory of the process (nvidia-smi).
+Physics-only throughput is not separated. V1S6 runs with the D2 default sphere-pad gap 2 mm (the other hands keep
+Newton's 10 mm) and default buffers; V1W with its enlarged buffers (env_cfg). Data `study2_expE6_hand/`.
+
+| Config | Envs | env-steps/s | ms per control step | contacts per env (nacon) | process GPU memory [MB] | Status |
+|---|---|---|---|---|---|---|
+| V1EC MCCD OFF | 2048 | 13840 | 148 | 80 | 6274 | ran |
+| V1EC MCCD ON | 2048 | 12289 | 167 | 80 | 9256 | ran |
+| V1EFR MCCD ON | 2048 | 12324 | 166 | 80 | 8168 | ran |
+| V1W MCCD OFF | 2048 | 4566 | 448 | 378 | 14402 | ran |
+| V1S6 MCCD OFF | 2048 | 11591 | 177 | 183 | 6402 | ran |
+| V1EC MCCD OFF | 4096 | 15658 | 262 | 81 | 12196 | ran |
+| V1EC MCCD ON | 4096 | – | – | – | – | out of memory (CUDA graph creation) |
+| V1EFR MCCD ON | 4096 | – | – | – | – | out of memory (CUDA graph creation) |
+| V1W MCCD OFF | 4096 | – | – | – | – | out of memory (CUDA graph creation) |
+| V1S6 MCCD OFF | 4096 | 13228 | 310 | 184 | 12484 | ran |
+
+Maximum tested batch on the 16 GB GPU: 4096 for V1EC (OFF) and V1S6; 2048 for V1EC and V1EFR with multi-CCD and for V1W.

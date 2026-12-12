@@ -1,0 +1,13 @@
+{
+ "task": "CoDe-Finger-Walk-V1EFR",
+ "num_envs": 2048,
+ "decimation": 4,
+ "sim_dt": 0.008333333333333333,
+ "build_s": 17.257564052000816,
+ "warmup100_s": 19.22756811200088,
+ "ms_per_control_step": 166.18267521333715,
+ "env_steps_per_s": 12323.787647363832,
+ "contacts_per_env": 80.346884765625,
+ "gpu_mem_MB": 8168.0,
+ "torch_max_alloc_MB": 12.8662109375
+}
