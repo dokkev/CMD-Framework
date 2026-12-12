@@ -65,3 +65,39 @@ CoDe v1 세트(V1, V1C, V1R)이고, 학습 규약(보상, 관측, 네트워크)�
 
 - 돌고 있는 것: pad-joint-pad 구간별 감사, continuous pad 시드 21, 세 손의 학습 연장(pad-joint-pad 3구간, 나머지 2구간).
 - F5 반사실: 같은 정책을 접촉 강성 2배와 절반으로 돌려 걸은 거리와 침투가 함께 변하는지.
+
+## S3-1. Study 3 exploratory pilot, cycle 1 (2026-12-11)
+
+Driver `sim/isaaclab/scripts/stay_in_touch/run_s3_pilot.sh`; Isaac Lab environment (Newton 1.6.1, MuJoCo-Warp 3.12), commit b79a02c onwards. Task `CoDe-Finger-Walk-<hand>`: the finger walk unchanged (reward, observations, actions, PPO `FingerWalkPPORunnerCfg`, episode 10 s, control 30 Hz, physics 1/240 s), training contact model `pad13_condim4_v1`, multi-CCD from `CODE_MULTICCD`. Hands on V1E's base (continuous pad, flat bridges): V1EC (C), V1EFR (F), V1W (W). Planned: V1EC OFF, V1EC ON, V1EFR ON, V1W ON; seed 20; 200 iterations at 4,096 envs; evaluation 2 x 1,024 envs (eval seeds 94000, 95000, pad mu 1.3); penetration audit 64 envs (`audit_walk.py`, checked by `audit_check.py --pad_thick_mm 4`); contact usage 64 envs (`contact_usage.py`).
+
+Outcome: V1EC OFF trained (1,627 s). The three multi-CCD ON runs failed at start-up: Warp CUDA error 2, out of memory at CUDA-graph creation (`sim/isaaclab/logs/train_2026-12-11_18-1*_*m1s20_seg1.log`).
+
+### Peak GPU memory (5-iteration training runs, `run_s3_memory.sh`; data `data/study3_pilot_gpu_memory.json`; idle 989 MiB, 16,376 MiB total)
+
+| Hand | Multi-CCD | 2,048 envs | 3,072 envs | 4,096 envs |
+|---|---|---|---|---|
+| V1EC | OFF | 7532 MiB | 10649 MiB | 13641 MiB |
+| V1EC | ON | 10495 MiB | 15165 MiB | out of memory |
+| V1W | OFF | 15633 MiB | out of memory | – |
+| V1W | ON | out of memory | out of memory | – |
+
+### V1EC, multi-CCD OFF, seed 20, 200 iterations, 4,096 envs (data `data/study3_pilot_V1ECm0s20.json`)
+
+| Eval seed | Walked mm (mean; p10 / p50 / p90) | Goals per episode | Dropped | Touch share index / middle / ring |
+|---|---|---|---|---|
+| 94000 | 715; 637 / 732 / 796 | 33.8 | 0.023 | 0.175 / 0.008 / 0.124 |
+| 95000 | 720; 639 / 734 / 800 | 34.0 | 0.018 | 0.176 / 0.008 / 0.123 |
+
+Contact usage (64 envs, eval seed 94000, contacts read after each control step; in play 96.1% of env-steps):
+
+| Quantity | median | p90 | p99 | max |
+|---|---|---|---|---|
+| Force-carrying pad contacts on the object | 3 | 3 | 5 | 8 |
+| Total normal force on the object (N) | 0.29 | 3.07 | 33.9 | 67.8 |
+| Deepest pad penetration (mm) | 0.10 | 0.77 | 2.19 | 5.24 |
+| Object angular speed (rad/s) | 5.3 | 9.3 | 14.0 | 31.3 |
+| Slip speed at force-carrying pad contacts, steps touching (mm/s) | 0.61 | 22.9 | 200 | – |
+
+Slip > 5 mm/s: 27.9% of touching steps; > 20 mm/s: 11.0%. Rigid-geom contacts carrying force: 0.0% of steps. Contact-count changes: 19.4 /s.
+
+Penetration audit (geometric, independent of the simulator's contacts; eps_pad 1 mm, eps_rigid 0.2 mm, pad thickness 4 mm; 18,927 live env-steps): C0 2.86%, C1 58.11%, C2 0%, C3 33.80%, C4 5.23%, C5 0%; episodes with a C3+ step 64/64. Pad overlaps beyond eps_pad within 3 mm of a pad end: 30.1% (the MCP cover pads nearly all).

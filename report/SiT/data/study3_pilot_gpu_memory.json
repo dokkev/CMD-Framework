@@ -1,0 +1,49 @@
+{
+ "V1EC|mccd0|n2048": {
+  "peak_MiB": 7532,
+  "status": "passed"
+ },
+ "V1W|mccd0|n2048": {
+  "peak_MiB": 15633,
+  "status": "passed"
+ },
+ "V1W|mccd1|n2048": {
+  "peak_MiB": 15843,
+  "status": "failed"
+ },
+ "V1EC|mccd0|n3072": {
+  "peak_MiB": 10649,
+  "status": "passed"
+ },
+ "V1W|mccd1|n3072": {
+  "peak_MiB": 15858,
+  "status": "failed"
+ },
+ "V1EC|mccd1|n2048": {
+  "peak_MiB": 10495,
+  "status": "passed"
+ },
+ "V1EC|mccd1|n3072": {
+  "peak_MiB": 15165,
+  "status": "passed"
+ },
+ "V1W|mccd0|n3072": {
+  "peak_MiB": 15852,
+  "status": "failed"
+ },
+ "V1EC|mccd0|n4096": {
+  "peak_MiB": 13641,
+  "status": "passed",
+  "note": "nvidia-smi during the pilot run (17:52)"
+ },
+ "V1EC|mccd1|n4096": {
+  "status": "failed",
+  "note": "Warp CUDA error 2: out of memory at graph creation (pilot, 18:19)"
+ },
+ "_meta": {
+  "gpu": "RTX 4070 Ti SUPER 16376 MiB",
+  "idle_MiB": 989,
+  "how": "nvidia-smi every 1 s during a 5-iteration training run (train.py), peak over the run",
+  "script": "sim/isaaclab/scripts/stay_in_touch/run_s3_memory.sh"
+ }
+}

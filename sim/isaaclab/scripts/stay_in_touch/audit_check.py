@@ -36,6 +36,7 @@ def main() -> int:
     ap.add_argument("raw", type=Path)
     ap.add_argument("--eps_pad", type=float, default=1.0)
     ap.add_argument("--eps_rigid", type=float, default=0.2)
+    ap.add_argument("--pad_thick_mm", type=float, default=PAD_THICK_MM, help="pad thickness (CoDe v1 hands: 4 mm)")
     args = ap.parse_args()
     z = np.load(args.raw, allow_pickle=True)
     body_q, obj = z["body_q"], z["obj_pose"]  # (T, nbodies, 7) xyz + quat xyzw; (T, n, 7)
@@ -92,7 +93,7 @@ def main() -> int:
     cls[(pad_d > 0) | (rig_d > 0)] = 1
     cls[(rig_d > 0) & (rig_d <= args.eps_rigid)] = np.maximum(cls[(rig_d > 0) & (rig_d <= args.eps_rigid)], 2)
     cls[pad_d > args.eps_pad] = 3
-    cls[(pad_d > PAD_THICK_MM) | (rig_d > args.eps_rigid)] = 4
+    cls[(pad_d > args.pad_thick_mm) | (rig_d > args.eps_rigid)] = 4
     cls[worst > radius * 1e3] = 5
     al = alive
     print(f"{args.raw.name}: {al.sum()} live steps x envs; eps_pad {args.eps_pad}, eps_rigid {args.eps_rigid} mm")
