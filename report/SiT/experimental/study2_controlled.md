@@ -1094,3 +1094,61 @@ Script `sim/study2/hydro_single_feature.py`. Data `report/SiT/data/study2_hydro_
 | crest | newton res32 band1 | 0.048 / 0.062 / 0.082 / 0.110 / 0.165 |
 
 Study 2's Newton scenes used resolution 64 with a +-6 mm band for single hulls and 32 with +-3 mm for W's crest hulls (`scenes/newton_pad.py` SDF).
+
+## S2-33. Calibration against Drake, and the tilt wrench at the Drake-calibrated stiffness (2026-12-11)
+
+Scripts `sim/study2/calibrate_native.py --drake` (data `report/SiT/data/study2_calibration_native_drake_mj41.json`: S2-20's protocol with Drake's S2-26 depths as the reference) and `sim/study2/tilt_wrench.py --drake-cal` (data `report/SiT/data/study2_tilt_wrench_drakecal_mj41.json`, summary `..._drakecal_summary.json`). Reason: S2-32 shows Newton's W reference is too stiff and Drake's matches the ideal field.
+
+| Pad | Multi-CCD | tc vs Newton ref (ms) | tc vs Drake ref (ms) | Held-out RMS vs Drake, nominal / calibrated (mm) |
+|---|---|---|---|---|
+| C | OFF | 8.22 | 8.47 | 0.398 / 0.231 |
+| C | ON | 8.22 | 8.47 | 0.233 / 0.136 |
+| F | OFF | 5.60 | 6.63 | 0.491 / 0.305 |
+| F | ON | 5.60 | 6.63 | 0.239 / 0.104 |
+| W | OFF | 13.22 | 17.97 | 0.279 / 0.112 |
+| W | ON | 13.22 | 17.97 | 0.279 / 1.297 |
+| bump | OFF | 13.85 | 22.45 | 0.288 / 1.486 |
+| bump | ON | 13.85 | 22.45 | 0.288 / 1.481 |
+| flat | OFF | 5.79 | 6.31 | 0.375 / 0.218 |
+| flat | ON | 5.79 | 6.31 | 0.273 / 0.140 |
+
+Tilt wrench at the Drake-calibrated time constant (same protocol as S2-30):
+
+| Pad | Multi-CCD | Axis | F (N) | Valid / 11 | k_cop point / Drake (N mm/deg) | CoP RMS (mm) |
+|---|---|---|---|---|---|---|
+| C | OFF | x | 2 | 11 | -0.0 / 1.0 | 0.19 |
+| C | OFF | x | 5 | 11 | -0.0 / 1.6 | 0.23 |
+| C | OFF | y | 2 | 11 | 63.8 / 14.5 | 4.14 |
+| C | OFF | y | 5 | 11 | 159.6 / 19.4 | 4.68 |
+| C | ON | x | 2 | 11 | 3.1 / 1.0 | 0.27 |
+| C | ON | x | 5 | 11 | 8.4 / 1.6 | 0.33 |
+| C | ON | y | 2 | 11 | 35.1 / 14.5 | 2.91 |
+| C | ON | y | 5 | 11 | 38.8 / 19.4 | 2.64 |
+| F | OFF | x | 2 | 11 | 56.2 / 23.5 | 2.43 |
+| F | OFF | x | 5 | 11 | 140.4 / 27.6 | 3.56 |
+| F | OFF | y | 2 | 11 | 63.8 / 31.9 | 2.35 |
+| F | OFF | y | 5 | 11 | 159.6 / 34.3 | 3.85 |
+| F | ON | x | 2 | 11 | 28.0 / 23.5 | 1.71 |
+| F | ON | x | 5 | 11 | 30.9 / 27.6 | 1.57 |
+| F | ON | y | 2 | 11 | 36.2 / 31.9 | 1.64 |
+| F | ON | y | 5 | 11 | 39.8 / 34.3 | 1.92 |
+| flat | OFF | x | 2 | 11 | 36.2 / 28.5 | 1.96 |
+| flat | OFF | x | 5 | 11 | 39.8 / 35.1 | 2.18 |
+| flat | OFF | y | 2 | 11 | 36.2 / 37.3 | 1.34 |
+| flat | OFF | y | 5 | 11 | 39.8 / 54.4 | 1.64 |
+| split4 | OFF | x | 2 | 11 | 63.8 / 28.5 | 2.69 |
+| split4 | OFF | x | 5 | 11 | 73.2 / 35.1 | 2.95 |
+| split4 | OFF | y | 2 | 11 | 33.2 / 37.3 | 0.91 |
+| split4 | OFF | y | 5 | 11 | 36.6 / 54.4 | 1.06 |
+| W | OFF | x | 2 | 11 | 9.3 / 7.9 | 0.59 |
+| W | OFF | x | 5 | 0 | – / 7.1 | – |
+| W | OFF | y | 2 | 11 | 6.4 / 6.4 | 0.19 |
+| W | OFF | y | 5 | 0 | – / 6.1 | – |
+| W | ON | x | 2 | 11 | 9.3 / 7.9 | 0.59 |
+| W | ON | x | 5 | 0 | – / 7.1 | – |
+| W | ON | y | 2 | 11 | 6.4 / 6.4 | 0.19 |
+| W | ON | y | 5 | 0 | – / 6.1 | – |
+| bump | OFF | x | 2 | 9 | 12.8 / 8.7 | 1.02 |
+| bump | OFF | x | 5 | 0 | – / 11.5 | – |
+| bump | OFF | y | 2 | 11 | 8.0 / 7.2 | 0.10 |
+| bump | OFF | y | 5 | 0 | – / 8.5 | – |

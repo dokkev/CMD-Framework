@@ -11,7 +11,7 @@ Reference: Newton 1.9 hydroelastic depths of the same pads and objects (``report
 at 5 N matches the reference (5 iterations, depth ~ timeconst^2), then frozen; generalization: the other objects and
 loads. One protocol for every pad and both multi-CCD settings.
 
-    uv run python study2/calibrate_native.py out.json [pads]
+    uv run python study2/calibrate_native.py out.json [pads] [--drake]
 """
 
 from __future__ import annotations
@@ -81,11 +81,16 @@ def rms_vs(ref: dict, got: dict, objects) -> float | None:
 
 
 def main() -> None:
-    path = Path(sys.argv[1]); pads = sys.argv[2].split(",") if len(sys.argv) > 2 else PADS
+    path = Path(sys.argv[1]); pads = sys.argv[2].split(",") if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else PADS
+    drake = "--drake" in sys.argv  # reference: Drake hydroelastic (S2-26), for W where Newton's SDF is too coarse (S2-32)
     ref = json.loads(REF.read_text())
+    if drake:
+        D = json.loads((REF.parent / "study2_drake_static.json").read_text())
+        ref = {p: {"hydro": D[p]} for p in D if not p.startswith("_")}
     res = json.loads(path.read_text()) if path.exists() else {}
     res["_meta"] = {"mujoco": mujoco.__version__, "contact_model": dataclasses.asdict(TRAINING), "loads_N": LOADS,
-                    "reference": str(REF.relative_to(REF.parents[3])), "script": "sim/study2/calibrate_native.py"}
+                    "reference": "report/SiT/data/study2_drake_static.json" if "--drake" in sys.argv else str(REF.relative_to(REF.parents[3])),
+                    "script": "sim/study2/calibrate_native.py" + (" --drake" if "--drake" in sys.argv else "")}
     held_out = [o for o in OBJECTS if o != "sphere"]
     for p in pads:
         H = ref[p]["hydro"]

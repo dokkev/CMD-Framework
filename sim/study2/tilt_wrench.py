@@ -20,7 +20,7 @@ Jacobian diagnostics (explanatory only). For the force-bearing contacts, the obj
 J_n,i = [n_i^T, ((r_i x n_i)/L_c)^T] with L_c = 8 mm (the block's half-width); their singular values, and the
 rows' sensitivity to the tilt rotation |sum_i f_i (r_i x n_i) . axis| / |F|.
 
-    uv run python study2/tilt_wrench.py out.json [--contacts]
+    uv run python study2/tilt_wrench.py out.json [--contacts] [--drake-cal] [--pads=W,F]
 """
 
 from __future__ import annotations
@@ -120,11 +120,13 @@ def _rot(tx, ty):
 
 def main():
     path = Path(sys.argv[1]); keep = "--contacts" in sys.argv
-    cal = json.loads(CAL.read_text())
+    cal_path = CAL.parent / "study2_calibration_native_drake_mj41.json" if "--drake-cal" in sys.argv else CAL
+    cal = json.loads(cal_path.read_text())
+    cases = [c for c in CASES if not any(a.startswith("--pads=") for a in sys.argv) or c[0] in next(a for a in sys.argv if a.startswith("--pads="))[7:].split(",")]
     out = {"_meta": {"mujoco": mujoco.__version__, "block_half_mm": (HALF / MM).tolist(), "tilts_deg": TILTS, "loads_N": LOADS,
-                     "calibration": str(CAL.relative_to(CAL.parents[3])), "L_c_mm": LC / MM, "script": "sim/study2/tilt_wrench.py",
+                     "calibration": str(cal_path.relative_to(cal_path.parents[3])), "L_c_mm": LC / MM, "script": "sim/study2/tilt_wrench.py",
                      "contact_model": dataclasses.asdict(TRAINING)}}
-    for p, mc in CASES:
+    for p, mc in cases:
         ck = "flat" if p == "split4" else p
         tcs = {"calibrated": cal[f"{ck}|mccd{mc}"]["timeconst_calibrated_s"], "nominal": TRAINING.timeconst_s}
         for tag, tc in tcs.items():

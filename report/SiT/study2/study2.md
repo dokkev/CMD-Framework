@@ -36,8 +36,11 @@ pressure against tilt and compared with Drake hydroelastic on the same pad:
   the reference, CoP error 1.3–2.2 mm.
 - Splitting the box into four colliders (no physical change) doubles the error across one axis: collider
   decomposition changes the wrench the solver can carry.
-- W (multi-CCD off) follows the reference most closely (CoP error 0.5–1.5 mm) with twice its stiffness; bump lodges
-  at 5 N. Explicit torsional friction contributes nothing to tilt moments: the moment comes from distributed forces.
+- W (multi-CCD off) follows the reference most closely. Against the Newton-calibrated stiffness its CoP error is
+  0.5–1.5 mm at twice the reference stiffness; recalibrated against Drake (the right W reference, S2-32/S2-33) it
+  matches Drake at 2 N (CoP error 0.19–0.59 mm, small-tilt stiffness 9.3 vs 7.9 and 6.4 vs 6.4 N mm/deg), better
+  than F with multi-CCD (1.6–1.7 mm). At that stiffness a 5 N press lodges the block between the crests: W's
+  representation is the best of the tested pads within a load range bounded by lodging. Bump lodges at 5 N. Explicit torsional friction contributes nothing to tilt moments: the moment comes from distributed forces.
 - The squeeze failures of S2-25 (cubes and cylinders spinning and sinking through single-contact C and F; removed by
   multi-CCD; absent on W and bump) are where the missing lever arm shows in manipulation.
 
@@ -49,7 +52,8 @@ through W with multi-CCD on; bump holds it.
 
 **References.** Drake and Newton hydroelastic agree on C, F and the flat box; for W, Newton's SDF is too coarse for
 0.8 mm crests (2–3x too stiff) and Drake matches the ideal field (S2-32), so W's comparisons use Drake and its S2-20
-calibration must be redone; bump's reference is still open.
+calibration is redone against Drake (S2-33: W multi-CCD off reaches 0.11 mm held-out error with plain point contact, level
+with F + multi-CCD at 0.10 mm; W with multi-CCD and bump cannot be calibrated to Drake without lodging, 1.3–1.5 mm); bump's reference is still open.
 
 **Evidence map.**
 
