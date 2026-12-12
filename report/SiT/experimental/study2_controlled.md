@@ -1041,3 +1041,33 @@ Scripts `sim/study2/tilt_wrench.py` (MuJoCo 4.1 native CPU; data `report/SiT/dat
 | bump | OFF | y | 5 | 4 | – | 8.5 | 1.02 | – |
 
 Nominal-stiffness rows are in the summary file (`|nominal|` keys). Invalid points (calibrated): W ON at 5 N all 22 (both axes), bump at 5 N 18 of 22 and at 2 N 2 of 22 (x, +-4 deg), all by lodging (indentation past the relief, CoP outside the block).
+
+## S2-31. R1 — the contacts the solver receives per object and pad (2026-12-11)
+
+Script `sim/study2/contact_geometry.py` (native CPU MuJoCo 4.1, S2-20's held-indenter press, each pad's calibrated time constant). Data `report/SiT/data/study2_contact_geometry_mj41.json` (staged load: 2 N for 90 steps, then 5 N for 90) and `..._sudden5N_mj41.json` (5 N from the first step). Figure `report/SiT/figures/study2/fig1_contact_geometry.png` (`sim/study2/fig_contact_geometry.py`). Recorded at the last step: every contact on the object with position, normal, force, collider, distance; active = normal force > 1e-4 N.
+
+| Pad | Multi-CCD | Object | Active contacts | Depth (mm), staged | Colliders touched | Depth (mm), sudden 5 N | Active, sudden |
+|---|---|---|---|---|---|---|---|
+| C | OFF | sphere | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| C | OFF | cylinder_across | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| C | OFF | cube | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| C | ON | sphere | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| C | ON | cylinder_across | 2 | 0.294 | pad_0 | 0.294 | 2 |
+| C | ON | cube | 4 | 0.167 | pad_0 | 0.167 | 4 |
+| F | OFF | sphere | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| F | OFF | cylinder_across | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| F | OFF | cube | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| F | ON | sphere | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| F | ON | cylinder_across | 2 | 0.285 | pad_0 | 0.285 | 2 |
+| F | ON | cube | 4 | 0.159 | pad_0 | 0.159 | 4 |
+| flat | OFF | sphere | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| flat | OFF | cylinder_across | 1 | 0.442 | pad_0 | 0.442 | 1 |
+| flat | OFF | cube | 4 | 0.159 | pad_0 | 0.159 | 4 |
+| W | OFF | sphere | 4 | 0.849 | pad_0, pad_12, pad_14, pad_15 | 0.834 | 4 |
+| W | OFF | cylinder_across | 5 | 0.545 | pad_11, pad_12, pad_13, pad_14, pad_15 | 4.376 | 12 |
+| W | OFF | cube | 6 | 0.328 | pad_10, pad_12, pad_14, pad_15, pad_17, pad_9 | 0.393 | 6 |
+| bump | OFF | sphere | 2 | 0.679 | pad_23, pad_28 | 0.697 | 2 |
+| bump | OFF | cylinder_across | 10 | 0.460 | pad_21, pad_22, pad_23, pad_24, pad_25, pad_26 ... | 4.584 | 22 |
+| bump | OFF | cube | 6 | 0.268 | pad_22, pad_23, pad_24, pad_27, pad_28, pad_29 | 4.559 | 20 |
+
+With 5 N applied from the first step, the cylinder sinks through W and bump to the backing (4.38, 4.58 mm) and the cube through bump (4.56 mm); staged, every object settles within 0.27–0.85 mm. On W the ball's staged depth (0.85 mm) exceeds the 0.8 mm relief: it rests on the base between crests (collider pad_0).
