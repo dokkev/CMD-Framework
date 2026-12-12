@@ -1,0 +1,55 @@
+{
+ "F|mccd1|cal_fea_E4": {
+  "tc_s": 0.009434687452757908,
+  "ball_depth_5N_mm": 0.496184121319191,
+  "normal_heldout_rms_mm": 0.1470852549621698,
+  "tilt_cop_rms_mm": 1.3840311743518958,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16484.26
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.5,
+    "cube": 0.2
+   },
+   "squeeze_max_spin": 1.8162568574835103,
+   "squeeze_max_pen_mm": 0.48167319485120325,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "F"
+ },
+ "_meta": {
+  "script": "sim/study2/expE5_reliability.py",
+  "battery": "expC_sensitivity.evaluate",
+  "mujoco": "4.1"
+ },
+ "bump_s6|mccd0|cal_fea_E4": {
+  "tc_s": 0.02312925150073446,
+  "ball_depth_5N_mm": 1.101697561874119,
+  "normal_heldout_rms_mm": 0.17591202500426528,
+  "tilt_cop_rms_mm": 0.5604687193488813,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     13524.85
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 7.11,
+    "cube": 0.73
+   },
+   "squeeze_max_spin": 2.3285128199321634,
+   "squeeze_max_pen_mm": 1.0561768323722716,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "bump_s6"
+ }
+}

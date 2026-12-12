@@ -1,0 +1,247 @@
+{
+ "C|mccd0|cal_fea_E2": {
+  "tc_s": 0.01741601364109099,
+  "ball_depth_5N_mm": 0.7694657993364776,
+  "normal_heldout_rms_mm": 0.9869023478587452,
+  "tilt_cop_rms_mm": 3.0573901354729127,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     14601.72
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.77,
+    "cube": 0.77
+   },
+   "squeeze_max_spin": 47.28701676718943,
+   "squeeze_max_pen_mm": 5.888908593568648,
+   "squeeze_backing": 0.7857142857142857
+  },
+  "reference_pad": "C"
+ },
+ "C|mccd1|cal_fea_E2": {
+  "tc_s": 0.01741601364109099,
+  "ball_depth_5N_mm": 0.7694657993364776,
+  "normal_heldout_rms_mm": 0.560048727736412,
+  "tilt_cop_rms_mm": 1.1028306469007345,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     14596.2
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.77,
+    "cube": 0.47
+   },
+   "squeeze_max_spin": 3.2507195532644215,
+   "squeeze_max_pen_mm": 0.7085201534967875,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "C"
+ },
+ "F|mccd0|cal_fea_E2": {
+  "tc_s": 0.015454289748241487,
+  "ball_depth_5N_mm": 0.7115593407165457,
+  "normal_heldout_rms_mm": 0.8426085944687117,
+  "tilt_cop_rms_mm": 3.281823280938288,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16760.16
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.71,
+    "cube": 0.71
+   },
+   "squeeze_max_spin": 93.57683544958579,
+   "squeeze_max_pen_mm": 7.779053124751418,
+   "squeeze_backing": 1.0
+  },
+  "reference_pad": "F"
+ },
+ "F|mccd1|cal_fea_E2": {
+  "tc_s": 0.015454289748241487,
+  "ball_depth_5N_mm": 0.7115593407165457,
+  "normal_heldout_rms_mm": 0.34953511380751234,
+  "tilt_cop_rms_mm": 1.3486156839382868,
+  "tilt_valid_of_40": 40,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     16812.56
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 0.71,
+    "cube": 0.41
+   },
+   "squeeze_max_spin": 3.013600419938089,
+   "squeeze_max_pen_mm": 0.6660014742436239,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "F"
+ },
+ "W|mccd0|cal_fea_E2": {
+  "tc_s": 0.029646330293861562,
+  "ball_depth_5N_mm": 1.252192489143239,
+  "normal_heldout_rms_mm": 1.6670002378279472,
+  "tilt_cop_rms_mm": 1.0711007419047938,
+  "tilt_valid_of_40": 39,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     5097.26
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 9.49,
+    "cube": 9.87
+   },
+   "squeeze_max_spin": 7.757433121909223,
+   "squeeze_max_pen_mm": 2.928453943017915,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "W"
+ },
+ "W|mccd1|cal_fea_E2": {
+  "tc_s": 0.029646330293861562,
+  "ball_depth_5N_mm": 1.252192489143239,
+  "normal_heldout_rms_mm": 2.601667002578162,
+  "tilt_cop_rms_mm": 1.07110074088176,
+  "tilt_valid_of_40": 39,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     7301.46
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 9.49,
+    "cube": 10.55
+   },
+   "squeeze_max_spin": 3.5340723231133055,
+   "squeeze_max_pen_mm": 2.6112543237624326,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "W"
+ },
+ "_meta": {
+  "script": "sim/study2/expE5_reliability.py",
+  "battery": "expC_sensitivity.evaluate",
+  "mujoco": "4.1"
+ },
+ "bump_s6_mesh16|mccd0|cal_fea_E2": {
+  "tc_s": 0.03392169854537209,
+  "ball_depth_5N_mm": 1.3160979315777892,
+  "normal_heldout_rms_mm": 2.187558544427714,
+  "tilt_cop_rms_mm": 0.9347271427822949,
+  "tilt_valid_of_40": 36,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     12543.8
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 11.87,
+    "cube": 9.99
+   },
+   "squeeze_max_spin": 2.3864598525826457,
+   "squeeze_max_pen_mm": 1.427080014061561,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "bump_s6"
+ },
+ "bump_s6_mesh16|mccd1|cal_fea_E2": {
+  "tc_s": 0.03392169854537209,
+  "ball_depth_5N_mm": 1.3160979315777892,
+  "normal_heldout_rms_mm": 2.1204813594503773,
+  "tilt_cop_rms_mm": 0.9349033841330426,
+  "tilt_valid_of_40": 36,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     13125.15
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 11.87,
+    "cube": 9.99
+   },
+   "squeeze_max_spin": 2.8054557980556547,
+   "squeeze_max_pen_mm": 1.448028820394332,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "bump_s6"
+ },
+ "bump_s6|mccd0|cal_fea_E2": {
+  "tc_s": 0.0348072421555327,
+  "ball_depth_5N_mm": 1.3150313633065753,
+  "normal_heldout_rms_mm": 2.229234626168032,
+  "tilt_cop_rms_mm": 0.9027618250579563,
+  "tilt_valid_of_40": 36,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     12263.17
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 12.22,
+    "cube": 10.01
+   },
+   "squeeze_max_spin": 4.104160248050961,
+   "squeeze_max_pen_mm": 1.5912535166239514,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "bump_s6"
+ },
+ "bump_s6|mccd1|cal_fea_E2": {
+  "tc_s": 0.0348072421555327,
+  "ball_depth_5N_mm": 1.3150313633065753,
+  "normal_heldout_rms_mm": 2.232949649459246,
+  "tilt_cop_rms_mm": 0.9027618250579563,
+  "tilt_valid_of_40": 36,
+  "reliability": {
+   "rim": [
+    [
+     5.0,
+     "fell_through",
+     13131.71
+    ]
+   ],
+   "step_final_mm": {
+    "ball": 12.22,
+    "cube": 10.01
+   },
+   "squeeze_max_spin": 4.104160248050961,
+   "squeeze_max_pen_mm": 1.5912535166239514,
+   "squeeze_backing": 0.0
+  },
+  "reference_pad": "bump_s6"
+ }
+}

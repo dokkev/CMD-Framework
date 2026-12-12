@@ -20,3 +20,19 @@ independent agent checks that the weakness is gone. The method does not depend o
   distinct failure mechanisms, severity, lowest failure-inducing load (an observed bound, not a global minimum).
 - A discovery rate under an adversarial objective is not an operational failure rate; finding no failure is not
   proof of absence.
+
+## Unresolved failures handed over from Study 2 (candidates for step 3, diagnosis)
+
+**U1 — tilted-rim pass-through.** The Study 2 tilted-rim test (cylinder R 15 x 70 mm at 24 deg, rim 2 mm inside the
+pad edge, 5 N, slides fixture) reports "fell_through" for most configurations softer than ~12 ms, and for flat and F
+even at 12 ms. Diagnosis so far (2026-12-12 02:40, `scratchpad rimdiag/rimthick`, MuJoCo 4.1):
+- It is not slipping off the edge: the object leaves within the first 20 steps (83 ms), falling > 200 mm while its
+  lateral offset is 8-9 mm toward the pad centre.
+- It is not collider thickness: a flat box pad of 2, 4, 6 and 8 mm thickness fails identically at 12 and 20 ms (the
+  4-8 mm trajectories coincide), so the "penetration exceeds half the collider" hypothesis is rejected.
+- It depends on collider type and stiffness: box flat holds at 6.3 ms (sink 0.9 mm), C's hull at 12 ms (3.5 mm), S6's
+  spheres at 12 ms (2.0 mm) but not at 14 ms; F + multi-CCD fails from 6.6 to 35 ms and at the 4 E0-calibrated 9.4 ms.
+- Static fidelity against the FEA improves monotonically as the contact softens, so U1 is the binding constraint of
+  the fidelity-reliability trade-off (Study 2 F6).
+Open: which contact (cylinder side vs rim vs backing) carries the load in the first steps, and why trajectories do
+not depend on pad thickness.
