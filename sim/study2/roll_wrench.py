@@ -28,6 +28,9 @@ MM = 1e-3
 R, HALF_L, MASS = 15 * MM, 35 * MM, 0.030
 X0, X1, V = -12 * MM, 12 * MM, 0.020
 PADS = ("C", "F", "flat", "W", "bump")
+_ARG = next((a[7:].split(",") for a in sys.argv if a.startswith("--pads=")), None)
+if _ARG:
+    PADS = tuple(_ARG)
 CAL = Path(__file__).resolve().parents[2] / "report/SiT/data/study2_calibration_native_drake_mj41.json"
 
 
@@ -90,7 +93,7 @@ def drake_run(args):
     dt = 1e-3
     builder = DiagramBuilder(); plant, sg = AddMultibodyPlantSceneGraph(builder, time_step=dt)
     plant.set_discrete_contact_approximation(DiscreteContactApproximation.kSap)
-    add_pad_shapes(plant, plant.world_body(), pad(pad_name), RigidTransform(), "hydro", 1.0e9, 1.3, resolution_hint=1e-3 if pad_name == "bump" else 5e-4)
+    add_pad_shapes(plant, plant.world_body(), pad(pad_name), RigidTransform(), "hydro", 1.0e9, 1.3, resolution_hint=1e-3 if pad_name.startswith("bump") else 5e-4)
     light = SpatialInertia(1e-4, np.zeros(3), UnitInertia.SolidSphere(1e-3))
     bx = plant.AddRigidBody("bx", light); bz = plant.AddRigidBody("bz", light)
     obj = plant.AddRigidBody("obj", SpatialInertia(MASS, np.zeros(3), UnitInertia.SolidCylinder(R, 2 * HALF_L, [0, 1, 0])))
@@ -125,7 +128,8 @@ def drake_run(args):
 
 
 def main():
-    out = {"_meta": {"script": "sim/study2/roll_wrench.py", "speed_mm_s": V / MM, "traverse_mm": [X0 / MM, X1 / MM], "calibration": "study2_calibration_native_drake_mj41.json"}}
+    path = Path(sys.argv[1]); prev = json.loads(path.read_text()) if path.exists() else {}
+    out = {**prev, "_meta": {"script": "sim/study2/roll_wrench.py", "speed_mm_s": V / MM, "traverse_mm": [X0 / MM, X1 / MM], "calibration": "study2_calibration_native_drake_mj41.json"}}
     pjobs = [(p, mc, F) for p in PADS for mc in ((0, 1) if p in ("C", "F") else (0,)) for F in (1.0, 2.0)]
     djobs = [(p, F) for p in PADS for F in (1.0, 2.0)]
     with Pool(4) as pool:
@@ -134,7 +138,7 @@ def main():
         for k, r in pool.imap_unordered(drake_run, djobs):
             out[k] = r
     out = dict(sorted(out.items()))
-    Path(sys.argv[1]).write_text(json.dumps(out, indent=1))
+    path.write_text(json.dumps(out, indent=1))
     for k, r in out.items():
         if not k.startswith("_"):
             print(f"{k:22s} Fz std/F {r['Fz_std_over_F']:.3f} jump/F {r['Fz_max_step_over_F']:.3f} | Fx {r['Fx_mean_N']:+.3f}±{r['Fx_std_N']:.3f} N | "

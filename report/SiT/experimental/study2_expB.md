@@ -74,3 +74,26 @@ Scripts `sim/study2/opposing.py` and `sim/study2/tilt_transient.py` with `--pads
 | drakecal | bump_s6 | 2.0, 0.89, 0.00, 0 | 5 N fell_through | 1.01 (lodged) / 0.61 (ok) / 1.01 (lodged) / 0.60 (ok) |
 | drakecal | bump_c6 | 2.4, 1.44, 0.00, 0 | 5 N fell_through | 1.07 (lodged) / 1.68 (lodged) / 10.98 (fell_through) / 1.93 (lodged) |
 | drakecal | bump_p8 | 2.8, 1.38, 0.00, 0 | 5 N fell_through | 1.02 (lodged) / 0.96 (ok) / 1.02 (lodged) / 9.56 (lodged) |
+
+## B4 — rolling the task cylinder over bump_s6 (wrench continuity)
+
+Script `sim/study2/roll_wrench.py --pads=bump_s6` (appended to `report/SiT/data/study2_roll_wrench.json`; protocol S2-34): point at the Drake-calibrated tau (17.6 ms) and Drake hydroelastic on bump_s6. A one-off rerun at the training tau 12 ms for bump_s6 and W (printed, from the same function):
+
+| Model | Pad | F (N) | Fz std / F | largest Fz step / F | CoP offset mean ± std (mm) | largest CoP step (mm) | Active |
+|---|---|---|---|---|---|---|---|
+| hydro  | bump_s6 | 1 | 0.001 | 0.002 | +1.20 ± 0.57 | 0.14 | 3.2 |
+| hydro  | bump_s6 | 2 | 0.000 | 0.001 | +1.39 ± 0.51 | 0.11 | 3.7 |
+| point (Drake-cal) | bump_s6 | 1 | 0.007 | 0.024 | +0.48 ± 0.45 | 1.00 | 2.5 |
+| point (Drake-cal) | bump_s6 | 2 | 0.069 | 1.515 | +0.45 ± 0.46 | 1.00 | 3.1 |
+| hydro  | W | 1 | 0.001 | 0.005 | +0.88 ± 0.79 | 0.33 | 3.6 |
+| hydro  | W | 2 | 0.000 | 0.002 | +1.11 ± 0.74 | 0.19 | 4.1 |
+| point (Drake-cal) | W | 1 | 0.003 | 0.009 | +0.34 ± 0.97 | 1.09 | 2.9 |
+| point (Drake-cal) | W | 2 | 0.004 | 0.033 | +0.42 ± 0.73 | 0.74 | 3.5 |
+| point (12 ms) | bump_s6 | 1 | 0.004 | 0.019 | +0.32 ± 0.57 | 0.81 | 2.0 |
+| point (12 ms) | bump_s6 | 2 | 0.001 | 0.007 | +0.37 ± 0.41 | 0.62 | 2.6 |
+| point (12 ms) | W | 1 | 0.003 | 0.025 | +0.18 ± 1.08 | 1.68 | 2.7 |
+| point (12 ms) | W | 2 | 0.001 | 0.007 | +0.23 ± 0.93 | 0.77 | 3.0 |
+
+## B1 / central figure — generated contacts and wrench at one common setting
+
+Script `sim/study2/central_figure.py`; data `report/SiT/data/study2_central_figure.json`; figure `report/SiT/figures/study2/fig3_central_morphology_contacts_wrench.png`. Training contact model (tau 12 ms), block at 5 N ramped, tilt about x; contacts recorded at +1 deg; CoP vs Drake on the same pad. CoP RMS over +-4 deg: F (1 contact) 3.64 mm, F + multi-CCD 1.08 mm, W 1.02 mm, bump_s6 0.59 mm; force-bearing contacts at +1 deg: 1, 4, 8, 8 (bump_s6: one per sphere under the block, on the spheres' apexes).

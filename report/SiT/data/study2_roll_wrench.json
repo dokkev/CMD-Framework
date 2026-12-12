@@ -86,6 +86,32 @@
   "active_changes_per_s": 10.0,
   "support_lost_frac": 0.0
  },
+ "hydro|bump_s6|F1": {
+  "Fz_mean_N": 1.0009741048089658,
+  "Fz_std_over_F": 0.0006975366562159963,
+  "Fz_max_step_over_F": 0.0019129867307090542,
+  "Fx_mean_N": -0.08340344099550148,
+  "Fx_std_N": 0.03930930652856766,
+  "cop_offset_mean_mm": 1.2018474990848322,
+  "cop_offset_std_mm": 0.5744348212301168,
+  "cop_max_step_mm": 0.14444473625895796,
+  "active_mean": 3.2058333333333335,
+  "active_changes_per_s": 13.333333333333334,
+  "support_lost_frac": 0.0
+ },
+ "hydro|bump_s6|F2": {
+  "Fz_mean_N": 2.0009548430717405,
+  "Fz_std_over_F": 0.0004138141847516737,
+  "Fz_max_step_over_F": 0.0007150350244451431,
+  "Fx_mean_N": -0.1945732558960709,
+  "Fx_std_N": 0.07099943700470986,
+  "cop_offset_mean_mm": 1.3949459306311636,
+  "cop_offset_std_mm": 0.5145427191128206,
+  "cop_max_step_mm": 0.10509308233765731,
+  "active_mean": 3.7058333333333335,
+  "active_changes_per_s": 13.333333333333334,
+  "support_lost_frac": 0.0
+ },
  "hydro|bump|F1": {
   "Fz_mean_N": 1.0009751368734545,
   "Fz_std_over_F": 0.001543601823354783,
@@ -287,6 +313,36 @@
   "support_lost_frac": 0.0,
   "timeconst_s": 0.017966120618932938,
   "features_touched": 18
+ },
+ "point|bump_s6|mccd0|F1": {
+  "Fz_mean_N": 0.9994489391282789,
+  "Fz_std_over_F": 0.006672080145050215,
+  "Fz_max_step_over_F": 0.024423124228814985,
+  "Fx_mean_N": -0.02810250476863198,
+  "Fx_std_N": 0.04707813341100891,
+  "cop_offset_mean_mm": 0.47703644247260446,
+  "cop_offset_std_mm": 0.44620836950853265,
+  "cop_max_step_mm": 0.9977586970362348,
+  "active_mean": 2.5416666666666665,
+  "active_changes_per_s": 12.5,
+  "support_lost_frac": 0.0,
+  "timeconst_s": 0.01759175776013923,
+  "features_touched": 13
+ },
+ "point|bump_s6|mccd0|F2": {
+  "Fz_mean_N": 1.9996494560903766,
+  "Fz_std_over_F": 0.06947627915806948,
+  "Fz_max_step_over_F": 1.5151916493022304,
+  "Fx_mean_N": -0.05554693746253955,
+  "Fx_std_N": 0.06930121293689266,
+  "cop_offset_mean_mm": 0.4488817342202743,
+  "cop_offset_std_mm": 0.46311469989114834,
+  "cop_max_step_mm": 0.995841906643853,
+  "active_mean": 3.0590277777777777,
+  "active_changes_per_s": 15.833333333333334,
+  "support_lost_frac": 0.003472222222222222,
+  "timeconst_s": 0.01759175776013923,
+  "features_touched": 15
  },
  "point|bump|mccd0|F1": {
   "Fz_mean_N": 1.0001520629426055,
