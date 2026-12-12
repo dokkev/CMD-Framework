@@ -50,6 +50,13 @@ that fast in 28–30% of its touching steps (S3-1). A 5 N load applied at once s
 the backing (staged loading does not); the tilted rim falls through F and the flat box with either setting and
 through W with multi-CCD on; bump holds it.
 
+**Wrench while rolling (S2-34).** Rolled at 20 mm/s, the hydroelastic reference shows rolling resistance on every
+pad (CoP 0.4–1.0 mm ahead of the axis, 0.03–0.16 N resisting). Point contact on a smooth pad loses it entirely (one
+contact under the axis, no resisting force); on W and bump it keeps 30–40% of it and the CoP swings over the features
+with the reference's amplitude (0.7–1.0 mm), but in steps 2–3x larger than the reference's (0.7–1.6 vs 0.2–0.5 mm),
+and on bump at 2 N the normal force jumps by 9% of the load where the reference's moves by 0.3%. Contact changes
+(10–12 /s, one per feature) are not themselves failures; the larger steps are what the solver sees as discontinuity.
+
 **References.** Drake and Newton hydroelastic agree on C, F and the flat box; for W, Newton's SDF is too coarse for
 0.8 mm crests (2–3x too stiff) and Drake matches the ideal field (S2-32), so W's comparisons use Drake and its S2-20
 calibration is redone against Drake (S2-33: W multi-CCD off reaches 0.11 mm held-out error with plain point contact, level

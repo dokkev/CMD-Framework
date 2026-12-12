@@ -1152,3 +1152,36 @@ Tilt wrench at the Drake-calibrated time constant (same protocol as S2-30):
 | bump | OFF | x | 5 | 0 | – / 11.5 | – |
 | bump | OFF | y | 2 | 11 | 8.0 / 7.2 | 0.10 |
 | bump | OFF | y | 5 | 0 | – / 8.5 | – |
+
+## S2-34. R3 — contact wrench while the task cylinder rolls: point (Drake-calibrated) vs Drake hydroelastic (2026-12-11)
+
+Script `sim/study2/roll_wrench.py`. Data `report/SiT/data/study2_roll_wrench.json`. Cylinder R 15 x 70 mm, 30 g, across the pad; x driven at 20 mm/s (ramped), z free under F (incl. gravity), rotation about its axis free; x -12 to +12 mm. Point: native MuJoCo 4.1, velocity actuator kv 3000, each pad's Drake-calibrated time constant (S2-33), dt 1/240 s. Hydroelastic: Drake 1.58 SAP 1 ms, pad shapes compliant (k 1e9 Pa/m per shape; resolution 0.5 mm, bump 1 mm), PD velocity servo (d 3000), revolute axis. Per step after the ramp: Fz, Fx (on the cylinder; negative = resisting the motion), CoP x offset from the axis (vertical-force weighted; Drake: moment about the axis line / Fz, the lateral lever ignored), force-bearing contacts (Drake: hydroelastic contact surfaces).
+
+| Model | Pad | Multi-CCD | F (N) | Fz std / F | largest Fz step / F | Fx mean ± std (N) | CoP offset mean ± std (mm) | largest CoP step (mm) | Active | Changes /s | Support lost |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hydro | C | – | 1 | 0.000 | 0.000 | -0.056 ± 0.001 | +0.81 ± 0.02 | 0.01 | 1.0 | 0 | 0.00 |
+| hydro | C | – | 2 | 0.000 | 0.000 | -0.135 ± 0.003 | +0.98 ± 0.03 | 0.01 | 1.0 | 0 | 0.00 |
+| hydro | F | – | 1 | 0.000 | 0.001 | -0.028 ± 0.004 | +0.40 ± 0.06 | 0.03 | 1.0 | 0 | 0.00 |
+| hydro | F | – | 2 | 0.000 | 0.000 | -0.078 ± 0.005 | +0.56 ± 0.04 | 0.02 | 1.0 | 0 | 0.00 |
+| hydro | W | – | 1 | 0.001 | 0.005 | -0.061 ± 0.054 | +0.88 ± 0.79 | 0.33 | 3.6 | 10 | 0.00 |
+| hydro | W | – | 2 | 0.000 | 0.002 | -0.155 ± 0.101 | +1.11 ± 0.74 | 0.19 | 4.1 | 10 | 0.00 |
+| hydro | bump | – | 1 | 0.002 | 0.007 | -0.049 ± 0.064 | +0.71 ± 0.95 | 0.53 | 6.6 | 10 | 0.00 |
+| hydro | bump | – | 2 | 0.001 | 0.003 | -0.130 ± 0.123 | +0.93 ± 0.90 | 0.31 | 7.4 | 10 | 0.00 |
+| hydro | flat | – | 1 | 0.000 | 0.002 | -0.024 ± 0.004 | +0.33 ± 0.06 | 0.04 | 1.0 | 0 | 0.00 |
+| hydro | flat | – | 2 | 0.000 | 0.001 | -0.067 ± 0.006 | +0.48 ± 0.04 | 0.02 | 1.0 | 0 | 0.00 |
+| point | C | OFF | 1 | 0.000 | 0.001 | +0.002 ± 0.024 | -0.00 ± 0.03 | 0.12 | 1.0 | 0 | 0.00 |
+| point | C | OFF | 2 | 0.000 | 0.001 | +0.002 ± 0.025 | -0.00 ± 0.03 | 0.12 | 1.0 | 0 | 0.00 |
+| point | C | ON | 1 | 0.000 | 0.002 | -0.002 ± 0.024 | +0.00 ± 0.00 | 0.00 | 2.0 | 0 | 0.00 |
+| point | C | ON | 2 | 0.000 | 0.001 | -0.006 ± 0.024 | +0.00 ± 0.00 | 0.00 | 2.0 | 0 | 0.00 |
+| point | F | OFF | 1 | 0.000 | 0.001 | +0.002 ± 0.024 | -0.01 ± 0.03 | 0.12 | 1.0 | 0 | 0.00 |
+| point | F | OFF | 2 | 0.000 | 0.001 | +0.002 ± 0.025 | -0.01 ± 0.03 | 0.12 | 1.0 | 0 | 0.00 |
+| point | F | ON | 1 | 0.000 | 0.000 | +0.002 ± 0.024 | -0.00 ± 0.00 | 0.00 | 2.0 | 0 | 0.00 |
+| point | F | ON | 2 | 0.000 | 0.000 | +0.002 ± 0.024 | -0.00 ± 0.00 | 0.00 | 2.0 | 0 | 0.00 |
+| point | W | OFF | 1 | 0.003 | 0.009 | -0.019 ± 0.078 | +0.34 ± 0.97 | 1.09 | 2.9 | 10 | 0.00 |
+| point | W | OFF | 2 | 0.004 | 0.033 | -0.052 ± 0.113 | +0.42 ± 0.73 | 0.74 | 3.5 | 10 | 0.00 |
+| point | bump | OFF | 1 | 0.002 | 0.009 | -0.011 ± 0.076 | +0.23 ± 0.91 | 1.00 | 5.6 | 10 | 0.00 |
+| point | bump | OFF | 2 | 0.019 | 0.089 | -0.054 ± 0.097 | +0.43 ± 0.72 | 1.60 | 6.6 | 12 | 0.00 |
+| point | flat | OFF | 1 | 0.000 | 0.001 | +0.002 ± 0.024 | -0.00 ± 0.01 | 0.05 | 1.0 | 0 | 0.00 |
+| point | flat | OFF | 2 | 0.000 | 0.000 | +0.002 ± 0.024 | -0.00 ± 0.01 | 0.06 | 1.0 | 0 | 0.00 |
+
+Hydroelastic contact surfaces count as one active entry per surface. Drake's hydroelastic dissipation was left at its default; the rolling resistance it shows is not checked against a physical measurement.
