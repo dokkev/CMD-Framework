@@ -184,7 +184,7 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
         desc_path = HANDS[self.hand_key]
         desc = Description.load(desc_path)
         profile = PadProfile("dome1x1", crown_mm=1.0, crown_wid_mm=1.0)
-        if self.hand_key in ("OC", "OB", "V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):  # Stay in Touch: added boxes stay flat; the six pads keep the dome
+        if self.hand_key in ("OC", "OB", "V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1S6", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):  # Stay in Touch: added boxes stay flat; the six pads keep the dome
             meta = json.loads(Path(desc_path).read_text())
             meta_bodies, meta_pads = meta["bodies"], meta["pads"]
             meta = meta.get("stay_in_touch_cover") or meta["code_v1"]
@@ -203,13 +203,15 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
                     # ellipse 1.5 x the thickness, truncated) on V1W's base (V1E, flat bridges), so only the face differs
                     t = float(meta_pads["thickness_mm"])
                     profile = PadProfile("ellipse", ellipse_mm=t * (1.5 if self.hand_key == "V1EFR" else 1.0), across_width=True, pads=names)
+            if "bumps" in meta:  # V1S6: sphere-bump pads; the base boxes stay flat (spheres are primitives, no profile)
+                profile = PadProfile("flat", pads=tuple(n_ for body in meta_bodies for n_ in [b_["name"] for b_ in body.get("boxes", []) if b_["name"].endswith("_pad")]))
             if "wave" in meta:  # V1W: every crest of the sine face is a small dome of the wave's amplitude
                 a_mm = 2.0 * float(meta["wave"]["amp_mm"])  # a crest is 2 amp high on the trough-level base
                 profile = PadProfile("wave", crown_mm=a_mm, crown_wid_mm=a_mm, dome_grid=(5, 5), pads=tuple(meta["original_pads"]))
         o, r = face_frame(desc, 0.0)
         rot = np.asarray(r).reshape(3, 3)
         sx = 1.0
-        if self.hand_key in ("V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):  # Stay in Touch: CoDe v1's proximal pad is shorter than O's (44 mm):
+        if self.hand_key in ("V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1S6", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):  # Stay in Touch: CoDe v1's proximal pad is shorter than O's (44 mm):
             # the start range and the targets scale with where it ends, so the targets keep their place relative to
             # the pad's end (V1 and V1C 39.8 mm: 0.905; V1R, the 2R-DD's pad from 9.5 to 38.9 mm: 0.884)
             sx = float(json.loads(Path(desc_path).read_text())["pads"]["proximal_end_mm"]) / 44.0
@@ -287,6 +289,9 @@ class FingerWalkEnvCfg(ManagerBasedRLEnvCfg):
         self.episode_length_s = EPISODE_S
         self.sim.physics = HandPhysicsCfg()
         apply_hand_buffers(self.sim.physics, spec.mjwarp_buffers)
+        if self.hand_key == "V1S6":  # 114 sphere bumps: 255-297 candidate contacts per env within the 10 mm gap against a
+            # 256-per-world share (SiT Study 2 Experiment D, hand_buffer), 5-9 carrying force; sized as V1W
+            apply_hand_buffers(self.sim.physics, {"njmax": 2600, "nconmax": 600})
         if self.hand_key == "V1W":  # 183 crests: an object touches tens of them at once (the default 70 contacts overflow,
             # and the dropped contacts let the object through)
             apply_hand_buffers(self.sim.physics, {"njmax": 2600, "nconmax": 600})
@@ -321,7 +326,7 @@ OBS_NOISE = {"ObsS": {"pos_amp_m": 0.002, "delay_steps": (3, 6)},
 for _v, _noise in OBS_NOISE.items():
     _n = f"FingerWalkO{_v}EnvCfg"
     globals()[_n] = configclass(type(_n, (FingerWalkEnvCfg,), {"hand_key": "O", "object_noise": _noise}))
-    for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC", "OB", "V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):
+    for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC", "OB", "V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1S6", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):
         _n = f"FingerWalk{_key}{_v}EvalEnvCfg"
         globals()[_n] = configclass(type(_n, (FingerWalkEnvCfg,), {"hand_key": _key, "object_noise": _noise,
                                                                     "evaluation": True}))
@@ -331,19 +336,19 @@ FingerWalkOBEnvCfg = configclass(type("FingerWalkOBEnvCfg", (FingerWalkEnvCfg,),
 FingerWalkV1EnvCfg = configclass(type("FingerWalkV1EnvCfg", (FingerWalkEnvCfg,), {"hand_key": "V1"}))
 FingerWalkV1CEnvCfg = configclass(type("FingerWalkV1CEnvCfg", (FingerWalkEnvCfg,), {"hand_key": "V1C"}))
 FingerWalkV1REnvCfg = configclass(type("FingerWalkV1REnvCfg", (FingerWalkEnvCfg,), {"hand_key": "V1R"}))
-for _key in ("V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):  # Stay in Touch: ball rolling (the walk with a ball between two fingers)
+for _key in ("V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1S6", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):  # Stay in Touch: ball rolling (the walk with a ball between two fingers)
     globals()[f"FingerBall{_key}EnvCfg"] = configclass(type(f"FingerBall{_key}EnvCfg", (FingerWalkEnvCfg,),
                                                            {"hand_key": _key, "object_shape": "sphere"}))
     globals()[f"FingerBall{_key}EvalEnvCfg"] = configclass(type(f"FingerBall{_key}EvalEnvCfg", (FingerWalkEnvCfg,),
                                                                {"hand_key": _key, "object_shape": "sphere",
                                                                 "evaluation": True}))
-for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC", "OB", "V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):
+for _key in ("O", "R", "U", "R5", "U5", "R9", "U9", "OC", "OB", "V1", "V1C", "V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1S6", "V1B", "V1CB", "V1CB2", "V1RB", "V1R"):
     for _v, _obs, _dir in (("", True, False), ("Touch", False, False), ("TouchDir", False, True)):
         _n = f"FingerWalk{_key}{_v}EvalEnvCfg"
         globals()[_n] = configclass(type(_n, (FingerWalkEnvCfg,), {"hand_key": _key, "object_observed": _obs,
                                                                     "direction_observed": _dir, "evaluation": True}))
 
-for _key in ("V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1B", "V1CB", "V1CB2", "V1RB"):  # SiT: training
+for _key in ("V1E", "V1W", "V1EF", "V1ED", "V1EA1", "V1EA3", "V1EC", "V1EFR", "V1S6", "V1B", "V1CB", "V1CB2", "V1RB"):  # SiT: training
     # configurations of the hands registered for training without one (V1, V1C, V1R, OC, OB have theirs above)
     globals()[f"FingerWalk{_key}EnvCfg"] = configclass(type(f"FingerWalk{_key}EnvCfg", (FingerWalkEnvCfg,), {"hand_key": _key}))
 

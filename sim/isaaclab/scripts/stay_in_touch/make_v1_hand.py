@@ -287,6 +287,44 @@ def wave(d, lam=WAVE_LAMBDA, amp=WAVE_AMP):
     return d
 
 
+def bumps(d, pitch=6.0, radius=1.5, relief=0.8, arrangement="staggered"):
+    """SiT Study 2 Experiment D: V1E with the pad faces (six pads and bridges) as sphere-bump arrays (the coupon's
+    ``bump_s6``: staggered, pitch 6 mm, R 1.5 mm, relief 0.8 mm). Each pad box keeps its name and becomes the base,
+    its palmar face raised by the relief; the bumps are sphere primitives whose apexes sit on the pad's nominal face.
+    Bump centres from the geometry SSoT (``core.contact_surface.surface.bump_centres``) for each pad's own length and
+    width, so the layout rule is the coupon's."""
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "design"))
+    from core.contact_surface import PadGeometry
+    from core.contact_surface.surface import bump_centres
+    d = copy.deepcopy(d)
+    names, mm = [], 1e-3
+    for body in d["bodies"]:
+        out, sph = [], []
+        for box in body.get("boxes", []):
+            if not (box["name"].endswith("_proximal_pad") or box["name"].endswith("_distal_pad") or box["name"].endswith("_bridge_pad")):
+                out.append(box)
+                continue
+            c, (hx, hy, hz) = np.array(box["center"], float), box["half_extents"]
+            face = c[2] - hy  # palmar: -z
+            out.append({**box, "center": [c[0], c[1], c[2] + relief * mm / 2], "half_extents": [hx, hy - relief * mm / 2, hz]})
+            nx = int(np.floor((hx / mm - radius) / pitch)); ny = int(np.floor((hz / mm - radius) / pitch))
+            g = PadGeometry("bump", length_mm=2 * hx / mm, width_mm=2 * hz / mm, thickness_mm=2 * hy / mm, bump_radius_mm=radius, relief_mm=relief,
+                            pitch_mm=pitch, bump_grid_mm=(-nx * pitch, nx * pitch, -ny * pitch, ny * pitch), arrangement=arrangement)
+            stem = box["name"][:-4]
+            for i, (x, y) in enumerate(bump_centres(g)):
+                name = f"{stem}_b{i}_pad"
+                sph.append({"name": name, "center": [c[0] + x * mm, c[1] + y * mm, face + radius * mm], "radius": radius * mm})
+                names.append(name)
+        if "boxes" in body:
+            body["boxes"] = out
+        if sph:
+            body["spheres"] = body.get("spheres", []) + sph
+    d["code_v1"]["original_pads"] = names
+    d["code_v1"]["bumps"] = {"pitch_mm": pitch, "radius_mm": radius, "relief_mm": relief, "arrangement": arrangement, "count": len(names)}
+    return d
+
+
 PALM_X, PALM_Y, PALM_T = (-0.064, 0.024), (-0.062, 0.012), 4.0e-3  # m: the palm pad footprint (to 6 mm short of the MCP axes) and thickness
 
 
@@ -477,6 +515,7 @@ def main() -> int:
     base["servo_colliders"] = ["pip", "fe"]  # the MCP flexion servos collide too (user, 2026-12-10)
     OUT.mkdir(parents=True, exist_ok=True)
     for name, d in (("code_v1.json", base), ("code_v1_cont.json", cover(base)), ("code_v1_env.json", envelope(cover(base))), ("code_v1_wave.json", wave(envelope(cover(base, crown=0.0)))),
+                    ("code_v1_bump_s6.json", bumps(envelope(cover(base, crown=0.0)))),
                     # the pad-shape comparison (section 32): the bridge's face at the pad ends' height for a flat pad
                     # (crown 0) and a 3 mm dome; run with CODE_WALK_CROWN_MM=0 / 3
                     ("code_v1_env_flat.json", envelope(cover(base, crown=0.0))), ("code_v1_env_dome3.json", envelope(cover(base, crown=3.0e-3))),

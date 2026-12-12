@@ -463,6 +463,16 @@ def write_usd(
                 mesh_.CreateDisplayColorAttr([Gf.Vec3f(*srgb_to_linear(PAD_RGB if is_pad(hull_) else LINK_RGB))])
                 mesh_.CreatePurposeAttr(UsdGeom.Tokens.guide)
 
+        for sph in body.get("spheres", []):  # sphere primitives in the hand frame [m] (SiT bump pads: one per bump, pad class)
+            sp = UsdGeom.Sphere.Define(stage, f"/code_hand/{body['name']}/{sph['name']}")
+            sp.CreateRadiusAttr(float(sph["radius"]))
+            sp.AddTranslateOp().Set(Gf.Vec3d(*(np.asarray(sph["center"], dtype=float) - origin[body["name"]])))
+            if colliders:
+                UsdPhysics.CollisionAPI.Apply(sp.GetPrim())
+            if visuals:
+                sp.CreateDisplayColorAttr([Gf.Vec3f(*srgb_to_linear(PAD_RGB))])
+                sp.CreatePurposeAttr(UsdGeom.Tokens.guide)
+
         for cyl in body.get("cylinders", []):  # rigid cylinders (V1R's knuckles) as convex prisms; none elsewhere
             verts, faces = cylinder_collider(cyl, origin[body["name"]])
             hull = UsdGeom.Mesh.Define(stage, f"/code_hand/{body['name']}/{cyl['name']}")
