@@ -87,3 +87,22 @@ times the area of the band along the edges, not by the arrangement. Irregular ar
 bad, not how many: the jitter that was best at the three tested positions has a worse 95th percentile (5) than S6 (4).
 No jittered arrangement (seeds 0-199, amplitude 1.5 and 2 mm) kept the largest gap <= 5.2 mm with spacing >= 4 mm.
 Implication: the three-position ranking may be position luck; a random-position comparison is running.
+
+## Results 4 — random feasible positions (correction to Results 1 and to Study 2 E4)
+
+Eight positions drawn uniformly where the 16 mm block stays on the pad (x in +-12, y in +-1.5 mm; seed 7), 5 N, tilts
+0, +-0.25, +-1, +-4 deg about both axes, MuJoCo (12 ms) vs Drake of the same arrangement (`data/study3/random/`):
+
+| Arrangement | Mean CoP RMS [mm] | Worst [mm] |
+|---|---|---|
+| S6 (staggered) | 0.78 | 1.05 |
+| Halton | 0.85 | 1.10 |
+| jitter | 0.95 | 1.38 |
+
+Correction: the 19 mm pad lets the 16 mm block move only +-1.5 mm across the width. The "cell centre" (0, 2) of Study 2
+E4 and of Results 1 overhangs the pad by 0.5 mm and is the position that put S6's y = -6 row under the block's edge.
+Within the feasible range S6's rows (y = 0, +-6) stay 2-3.5 mm inside the block's edges (y0 +- 8) and the staggered
+columns avoid the x edges, so S6 is the most position-robust of the three for this block. The design rule that
+survives: the error follows edge-coincident features (r = 0.81), so an arrangement should keep feature rows away from
+the edges of the objects at the positions they can actually take — a task-dependent choice (object sizes and pad
+width), not a universal arrangement. Open: the 10 mm cube, whose feasible range (y in +-4.5 mm) does reach S6's rows.
