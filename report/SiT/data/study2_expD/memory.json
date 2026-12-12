@@ -1,0 +1,19 @@
+{
+ "V1S6|sized_buffers(nconmax600,njmax2600)|n2048": {
+  "peak_MiB": 15212,
+  "status": "passed"
+ },
+ "V1S6|sized|n3072": {
+  "peak_MiB": 15843,
+  "status": "failed"
+ },
+ "V1S6|sized|n4096": {
+  "peak_MiB": 15849,
+  "status": "failed"
+ },
+ "V1S6|default_buffers|n4096": {
+  "peak_MiB": 13634,
+  "status": "passed"
+ },
+ "_note": "run_s3_memory.sh (5 iterations, nvidia-smi peak, idle ~1 GB); default buffers run with the V1S6 buffer override temporarily removed; comparison V1EC OFF 4096: 13,641 MiB, V1W OFF 2048: 15,633 MiB (study3_pilot_gpu_memory.json)"
+}

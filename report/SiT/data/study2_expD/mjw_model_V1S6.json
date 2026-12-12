@@ -1,0 +1,7266 @@
+{
+ "opt": {
+  "ccd_iterations": 35,
+  "ccd_tolerance": 9.999999974752427e-07,
+  "cone": 1,
+  "density": 0.0,
+  "disableactuator": 0,
+  "disableflags": 524288,
+  "enableflags": 0,
+  "gravity": [
+   0.0,
+   0.0,
+   -9.8100004196167
+  ],
+  "impratio": 1000.0,
+  "integrator": 3,
+  "iterations": 100,
+  "jacobian": 2,
+  "ls_iterations": 50,
+  "ls_tolerance": 0.009999999776482582,
+  "magnetic": [
+   0.0,
+   -0.5,
+   0.0
+  ],
+  "noslip_iterations": 0,
+  "noslip_tolerance": 1e-06,
+  "o_friction": [
+   1.0,
+   1.0,
+   0.005,
+   0.0001,
+   0.0001
+  ],
+  "o_margin": 0.0,
+  "o_solimp": [
+   0.9,
+   0.95,
+   0.001,
+   0.5,
+   2.0
+  ],
+  "o_solref": [
+   0.02,
+   1.0
+  ],
+  "sdf_initpoints": 40,
+  "sdf_iterations": 10,
+  "sleep_tolerance": 0.0010000000474974513,
+  "solver": 2,
+  "timestep": 0.002,
+  "tolerance": 1e-06,
+  "viscosity": 0.0,
+  "wind": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "ngeom": 166,
+ "nbody": 22,
+ "geoms": [
+  {
+   "id": 0,
+   "name": "/World/envs/env_0/Robot/palm/palm_hood_133",
+   "body": "_World_envs_env_0_Robot_palm",
+   "body_id": 1,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.011750000180291476,
+    0.017258550594262272,
+    0.03650000098093327
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": -2,
+   "dataid": 0,
+   "mesh_nvert": 56,
+   "body_mass": 0.30000001192092896,
+   "body_inertia": [
+    6.25000029685907e-05,
+    6.25000029685907e-05,
+    6.25000029685907e-05
+   ]
+  },
+  {
+   "id": 1,
+   "name": "/World/envs/env_0/Robot/palm/palm_block_134",
+   "body": "_World_envs_env_0_Robot_palm",
+   "body_id": 1,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.005324699943428063,
+    0.009508550197200136,
+    0.036500001060648254
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": -3,
+   "dataid": 1,
+   "mesh_nvert": 56,
+   "body_mass": 0.30000001192092896,
+   "body_inertia": [
+    6.25000029685907e-05,
+    6.25000029685907e-05,
+    6.25000029685907e-05
+   ]
+  },
+  {
+   "id": 2,
+   "name": "/World/envs/env_0/Robot/palm/palm_bridge_135",
+   "body": "_World_envs_env_0_Robot_palm",
+   "body_id": 1,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.015013437718153095,
+    0.01507470023400254,
+    0.016750000978594276
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": -5,
+   "dataid": 2,
+   "mesh_nvert": 56,
+   "body_mass": 0.30000001192092896,
+   "body_inertia": [
+    6.25000029685907e-05,
+    6.25000029685907e-05,
+    6.25000029685907e-05
+   ]
+  },
+  {
+   "id": 3,
+   "name": "/World/envs/env_0/Robot/palm/palm_heel_136",
+   "body": "_World_envs_env_0_Robot_palm",
+   "body_id": 1,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.01175000152440882,
+    0.02075000016696741,
+    0.03688665117035806
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": 3,
+   "mesh_nvert": 56,
+   "body_mass": 0.30000001192092896,
+   "body_inertia": [
+    6.25000029685907e-05,
+    6.25000029685907e-05,
+    6.25000029685907e-05
+   ]
+  },
+  {
+   "id": 4,
+   "name": "/World/envs/env_0/Robot/palm/palm_pad0_pad_137",
+   "body": "_World_envs_env_0_Robot_palm",
+   "body_id": 1,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.002000000094994905,
+    0.013000000268220919,
+    0.03700000047683721
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": -17,
+   "dataid": 4,
+   "mesh_nvert": 8,
+   "body_mass": 0.30000001192092896,
+   "body_inertia": [
+    6.25000029685907e-05,
+    6.25000029685907e-05,
+    6.25000029685907e-05
+   ]
+  },
+  {
+   "id": 5,
+   "name": "/World/envs/env_0/Robot/palm/palm_pad1_pad_138",
+   "body": "_World_envs_env_0_Robot_palm",
+   "body_id": 1,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.002000000094994905,
+    0.014000000432133694,
+    0.024000000208616288
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32,
+   "conaffinity": -33,
+   "dataid": 5,
+   "mesh_nvert": 8,
+   "body_mass": 0.30000001192092896,
+   "body_inertia": [
+    6.25000029685907e-05,
+    6.25000029685907e-05,
+    6.25000029685907e-05
+   ]
+  },
+  {
+   "id": 6,
+   "name": "/World/envs/env_0/Robot/palm/palm_pad2_pad_139",
+   "body": "_World_envs_env_0_Robot_palm",
+   "body_id": 1,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.002000000094994905,
+    0.01700000092387202,
+    0.03700000047683721
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 64,
+   "conaffinity": -65,
+   "dataid": 6,
+   "mesh_nvert": 8,
+   "body_mass": 0.30000001192092896,
+   "body_inertia": [
+    6.25000029685907e-05,
+    6.25000029685907e-05,
+    6.25000029685907e-05
+   ]
+  },
+  {
+   "id": 7,
+   "name": "/World/envs/env_0/Robot/index_mcp/capsule_114",
+   "body": "_World_envs_env_0_Robot_index_mcp",
+   "body_id": 2,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.006000000052154064,
+    0.0144292451441288,
+    0.006000000052154064
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": -2,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    2.4290363853651797e-06,
+    2.4290363853651797e-06,
+    2.4290363853651797e-06
+   ]
+  },
+  {
+   "id": 8,
+   "name": "/World/envs/env_0/Robot/index_mcp/index_mcp_cover_pad_140",
+   "body": "_World_envs_env_0_Robot_index_mcp",
+   "body_id": 2,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.00150000001303852,
+    0.009499999694526222,
+    0.009999999776482608
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": -3,
+   "dataid": 7,
+   "mesh_nvert": 8,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    2.4290363853651797e-06,
+    2.4290363853651797e-06,
+    2.4290363853651797e-06
+   ]
+  },
+  {
+   "id": 9,
+   "name": "/World/envs/env_0/Robot/index_mcp/index_fe_servo_body_collider_141",
+   "body": "_World_envs_env_0_Robot_index_mcp",
+   "body_id": 2,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.00949999977765309,
+    0.010999999940395355,
+    0.01847295249790219
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": -5,
+   "dataid": 8,
+   "mesh_nvert": 38,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    2.4290363853651797e-06,
+    2.4290363853651797e-06,
+    2.4290363853651797e-06
+   ]
+  },
+  {
+   "id": 10,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b0_pad_0",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": -2,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 11,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b1_pad_1",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": -3,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 12,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b2_pad_2",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": -5,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 13,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b3_pad_3",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 14,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b4_pad_4",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": -17,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 15,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b5_pad_5",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32,
+   "conaffinity": -33,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 16,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b6_pad_6",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 64,
+   "conaffinity": -65,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 17,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b7_pad_7",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 128,
+   "conaffinity": -129,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 18,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b8_pad_8",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 256,
+   "conaffinity": -257,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 19,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b9_pad_9",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 512,
+   "conaffinity": -513,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 20,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b10_pad_10",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1024,
+   "conaffinity": -1025,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 21,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b11_pad_11",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2048,
+   "conaffinity": -2049,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 22,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b12_pad_12",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4096,
+   "conaffinity": -4097,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 23,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b13_pad_13",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8192,
+   "conaffinity": -8193,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 24,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b14_pad_14",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16384,
+   "conaffinity": -16385,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 25,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b15_pad_15",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32768,
+   "conaffinity": -32769,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 26,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b16_pad_16",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 65536,
+   "conaffinity": -65537,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 27,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b17_pad_17",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 131072,
+   "conaffinity": -131073,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 28,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b18_pad_18",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 262144,
+   "conaffinity": -262145,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 29,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_b19_pad_19",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 524288,
+   "conaffinity": -524289,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 30,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_bridge_b0_pad_20",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1048576,
+   "conaffinity": -1048577,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 31,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_bridge_b1_pad_21",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2097152,
+   "conaffinity": -2097153,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 32,
+   "name": "/World/envs/env_0/Robot/index_proximal/capsule_115",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.004000000189989805,
+    0.017899999395012856,
+    0.004000000189989805
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4194304,
+   "conaffinity": -4194305,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 33,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_pad_142",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806046,
+    0.009499999694526222,
+    0.019899999722838454
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 67108864,
+   "conaffinity": -67108865,
+   "dataid": 9,
+   "mesh_nvert": 8,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 34,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_proximal_bridge_pad_143",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806024,
+    0.0054999999701976846,
+    0.009499999694526208
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 134217728,
+   "conaffinity": -134217729,
+   "dataid": 10,
+   "mesh_nvert": 8,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 35,
+   "name": "/World/envs/env_0/Robot/index_proximal/index_pip_servo_body_collider_144",
+   "body": "_World_envs_env_0_Robot_index_proximal",
+   "body_id": 3,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.009500000497037041,
+    0.010999999940395402,
+    0.018472953686010724
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 268435456,
+   "conaffinity": -268435457,
+   "dataid": 11,
+   "mesh_nvert": 38,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 36,
+   "name": "/World/envs/env_0/Robot/index_driver_link/capsule_117",
+   "body": "_World_envs_env_0_Robot_index_driver_link",
+   "body_id": 4,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.00019999999494757503,
+    0.011799999512732029,
+    0.00019999999494757503
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": -2,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.003000000026077032,
+   "body_inertia": [
+    1.3924000086262822e-07,
+    1.3924000086262822e-07,
+    1.3924000086262822e-07
+   ]
+  },
+  {
+   "id": 37,
+   "name": "/World/envs/env_0/Robot/index_servo_link/capsule_116",
+   "body": "_World_envs_env_0_Robot_index_servo_link",
+   "body_id": 5,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.00019999999494757503,
+    0.015149999409914017,
+    0.00019999999494757503
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": -2,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.003000000026077032,
+   "body_inertia": [
+    2.2952249878471775e-07,
+    2.2952249878471775e-07,
+    2.2952249878471775e-07
+   ]
+  },
+  {
+   "id": 38,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b0_pad_22",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": -2,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 39,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b1_pad_23",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": -3,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 40,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b2_pad_24",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": -5,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 41,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b3_pad_25",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 42,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b4_pad_26",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": -17,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 43,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b5_pad_27",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32,
+   "conaffinity": -33,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 44,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b6_pad_28",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 64,
+   "conaffinity": -65,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 45,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b7_pad_29",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 128,
+   "conaffinity": -129,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 46,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b8_pad_30",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 256,
+   "conaffinity": -257,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 47,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b9_pad_31",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 512,
+   "conaffinity": -513,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 48,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b10_pad_32",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1024,
+   "conaffinity": -1025,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 49,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b11_pad_33",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2048,
+   "conaffinity": -2049,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 50,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b12_pad_34",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4096,
+   "conaffinity": -4097,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 51,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_b13_pad_35",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8192,
+   "conaffinity": -8193,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 52,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_bridge_b0_pad_36",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16384,
+   "conaffinity": -16385,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 53,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_bridge_b1_pad_37",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32768,
+   "conaffinity": -32769,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 54,
+   "name": "/World/envs/env_0/Robot/index_distal/capsule_118",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.004000000189989805,
+    0.016857342794537544,
+    0.004000000189989805
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 65536,
+   "conaffinity": -65537,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 55,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_pad_145",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806046,
+    0.009499999694526222,
+    0.014700000174343626
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 131072,
+   "conaffinity": -131073,
+   "dataid": 12,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 56,
+   "name": "/World/envs/env_0/Robot/index_distal/index_distal_bridge_pad_146",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806024,
+    0.0054999999701976846,
+    0.009499999694526208
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 262144,
+   "conaffinity": -262145,
+   "dataid": 13,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 57,
+   "name": "/World/envs/env_0/Robot/index_distal/index_tip_cap_pad_147",
+   "body": "_World_envs_env_0_Robot_index_distal",
+   "body_id": 6,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.003000000026077036,
+    0.009499999694526208,
+    0.009899999946355834
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 524288,
+   "conaffinity": -524289,
+   "dataid": 14,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 58,
+   "name": "/World/envs/env_0/Robot/middle_mcp/capsule_119",
+   "body": "_World_envs_env_0_Robot_middle_mcp",
+   "body_id": 7,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.006000000052154064,
+    0.0144292451441288,
+    0.006000000052154064
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8388608,
+   "conaffinity": -8388609,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    2.4290363853651797e-06,
+    2.4290363853651797e-06,
+    2.4290363853651797e-06
+   ]
+  },
+  {
+   "id": 59,
+   "name": "/World/envs/env_0/Robot/middle_mcp/middle_mcp_cover_pad_148",
+   "body": "_World_envs_env_0_Robot_middle_mcp",
+   "body_id": 7,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.00150000001303852,
+    0.009499999694526222,
+    0.009999999776482608
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 536870912,
+   "conaffinity": -536870913,
+   "dataid": 15,
+   "mesh_nvert": 8,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    2.4290363853651797e-06,
+    2.4290363853651797e-06,
+    2.4290363853651797e-06
+   ]
+  },
+  {
+   "id": 60,
+   "name": "/World/envs/env_0/Robot/middle_mcp/middle_fe_servo_body_collider_149",
+   "body": "_World_envs_env_0_Robot_middle_mcp",
+   "body_id": 7,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.00949999977765309,
+    0.010999999940395355,
+    0.01847295249790219
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1073741824,
+   "conaffinity": -1073741825,
+   "dataid": 16,
+   "mesh_nvert": 38,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    2.4290363853651797e-06,
+    2.4290363853651797e-06,
+    2.4290363853651797e-06
+   ]
+  },
+  {
+   "id": 61,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b0_pad_38",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": -17,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 62,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b1_pad_39",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32,
+   "conaffinity": -33,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 63,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b2_pad_40",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 64,
+   "conaffinity": -65,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 64,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b3_pad_41",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 128,
+   "conaffinity": -129,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 65,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b4_pad_42",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 256,
+   "conaffinity": -257,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 66,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b5_pad_43",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 512,
+   "conaffinity": -513,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 67,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b6_pad_44",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1024,
+   "conaffinity": -1025,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 68,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b7_pad_45",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2048,
+   "conaffinity": -2049,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 69,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b8_pad_46",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4096,
+   "conaffinity": -4097,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 70,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b9_pad_47",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8192,
+   "conaffinity": -8193,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 71,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b10_pad_48",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16384,
+   "conaffinity": -16385,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 72,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b11_pad_49",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32768,
+   "conaffinity": -32769,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 73,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b12_pad_50",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 65536,
+   "conaffinity": -65537,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 74,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b13_pad_51",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 131072,
+   "conaffinity": -131073,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 75,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b14_pad_52",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 262144,
+   "conaffinity": -262145,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 76,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b15_pad_53",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 524288,
+   "conaffinity": -524289,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 77,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b16_pad_54",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1048576,
+   "conaffinity": -1048577,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 78,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b17_pad_55",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2097152,
+   "conaffinity": -2097153,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 79,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b18_pad_56",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4194304,
+   "conaffinity": -4194305,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 80,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_b19_pad_57",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8388608,
+   "conaffinity": -8388609,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 81,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_bridge_b0_pad_58",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 67108864,
+   "conaffinity": -67108865,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 82,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_bridge_b1_pad_59",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 134217728,
+   "conaffinity": -134217729,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 83,
+   "name": "/World/envs/env_0/Robot/middle_proximal/capsule_120",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.004000000189989805,
+    0.017899999395012856,
+    0.004000000189989805
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 84,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_pad_150",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806046,
+    0.009499999694526222,
+    0.019899999722838454
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 268435456,
+   "conaffinity": -268435457,
+   "dataid": 17,
+   "mesh_nvert": 8,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 85,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_proximal_bridge_pad_151",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806024,
+    0.0054999999701976846,
+    0.009499999694526208
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 536870912,
+   "conaffinity": -536870913,
+   "dataid": 18,
+   "mesh_nvert": 8,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 86,
+   "name": "/World/envs/env_0/Robot/middle_proximal/middle_pip_servo_body_collider_152",
+   "body": "_World_envs_env_0_Robot_middle_proximal",
+   "body_id": 8,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.009500000497037041,
+    0.010999999940395402,
+    0.018472953686010724
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1073741824,
+   "conaffinity": -1073741825,
+   "dataid": 19,
+   "mesh_nvert": 38,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 87,
+   "name": "/World/envs/env_0/Robot/middle_driver_link/capsule_122",
+   "body": "_World_envs_env_0_Robot_middle_driver_link",
+   "body_id": 9,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.00019999999494757503,
+    0.011799999512732029,
+    0.00019999999494757503
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.003000000026077032,
+   "body_inertia": [
+    1.3924000086262822e-07,
+    1.3924000086262822e-07,
+    1.3924000086262822e-07
+   ]
+  },
+  {
+   "id": 88,
+   "name": "/World/envs/env_0/Robot/middle_servo_link/capsule_121",
+   "body": "_World_envs_env_0_Robot_middle_servo_link",
+   "body_id": 10,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.00019999999494757503,
+    0.015149999409914017,
+    0.00019999999494757503
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.003000000026077032,
+   "body_inertia": [
+    2.2952249878471775e-07,
+    2.2952249878471775e-07,
+    2.2952249878471775e-07
+   ]
+  },
+  {
+   "id": 89,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b0_pad_60",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": -17,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 90,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b1_pad_61",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32,
+   "conaffinity": -33,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 91,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b2_pad_62",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 64,
+   "conaffinity": -65,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 92,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b3_pad_63",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 128,
+   "conaffinity": -129,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 93,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b4_pad_64",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 256,
+   "conaffinity": -257,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 94,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b5_pad_65",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 512,
+   "conaffinity": -513,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 95,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b6_pad_66",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1024,
+   "conaffinity": -1025,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 96,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b7_pad_67",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2048,
+   "conaffinity": -2049,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 97,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b8_pad_68",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4096,
+   "conaffinity": -4097,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 98,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b9_pad_69",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8192,
+   "conaffinity": -8193,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 99,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b10_pad_70",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16384,
+   "conaffinity": -16385,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 100,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b11_pad_71",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32768,
+   "conaffinity": -32769,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 101,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b12_pad_72",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 65536,
+   "conaffinity": -65537,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 102,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_b13_pad_73",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 131072,
+   "conaffinity": -131073,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 103,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_bridge_b0_pad_74",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 262144,
+   "conaffinity": -262145,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 104,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_bridge_b1_pad_75",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 524288,
+   "conaffinity": -524289,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 105,
+   "name": "/World/envs/env_0/Robot/middle_distal/capsule_123",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.004000000189989805,
+    0.016857342794537544,
+    0.004000000189989805
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 106,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_pad_153",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806046,
+    0.009499999694526222,
+    0.014700000174343626
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1048576,
+   "conaffinity": -1048577,
+   "dataid": 20,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 107,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_distal_bridge_pad_154",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806024,
+    0.0054999999701976846,
+    0.009499999694526208
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2097152,
+   "conaffinity": -2097153,
+   "dataid": 21,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 108,
+   "name": "/World/envs/env_0/Robot/middle_distal/middle_tip_cap_pad_155",
+   "body": "_World_envs_env_0_Robot_middle_distal",
+   "body_id": 11,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.003000000026077036,
+    0.009499999694526208,
+    0.009899999946355834
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4194304,
+   "conaffinity": -4194305,
+   "dataid": 22,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 109,
+   "name": "/World/envs/env_0/Robot/ring_mcp/capsule_124",
+   "body": "_World_envs_env_0_Robot_ring_mcp",
+   "body_id": 12,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.006000000052154064,
+    0.0144292451441288,
+    0.006000000052154064
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16777216,
+   "conaffinity": -16777217,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    2.4290363853651797e-06,
+    2.4290363853651797e-06,
+    2.4290363853651797e-06
+   ]
+  },
+  {
+   "id": 110,
+   "name": "/World/envs/env_0/Robot/ring_mcp/ring_mcp_cover_pad_156",
+   "body": "_World_envs_env_0_Robot_ring_mcp",
+   "body_id": 12,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.00150000001303852,
+    0.009499999694526222,
+    0.009999999776482608
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": -2147483648,
+   "conaffinity": 2147483647,
+   "dataid": 23,
+   "mesh_nvert": 8,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    2.4290363853651797e-06,
+    2.4290363853651797e-06,
+    2.4290363853651797e-06
+   ]
+  },
+  {
+   "id": 111,
+   "name": "/World/envs/env_0/Robot/ring_mcp/ring_fe_servo_body_collider_157",
+   "body": "_World_envs_env_0_Robot_ring_mcp",
+   "body_id": 12,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.00949999977765309,
+    0.010999999940395355,
+    0.01847295249790219
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1,
+   "dataid": 24,
+   "mesh_nvert": 38,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    2.4290363853651797e-06,
+    2.4290363853651797e-06,
+    2.4290363853651797e-06
+   ]
+  },
+  {
+   "id": 112,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b0_pad_76",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": -17,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 113,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b1_pad_77",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32,
+   "conaffinity": -33,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 114,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b2_pad_78",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 64,
+   "conaffinity": -65,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 115,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b3_pad_79",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 128,
+   "conaffinity": -129,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 116,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b4_pad_80",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 256,
+   "conaffinity": -257,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 117,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b5_pad_81",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 512,
+   "conaffinity": -513,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 118,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b6_pad_82",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1024,
+   "conaffinity": -1025,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 119,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b7_pad_83",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2048,
+   "conaffinity": -2049,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 120,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b8_pad_84",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4096,
+   "conaffinity": -4097,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 121,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b9_pad_85",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8192,
+   "conaffinity": -8193,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 122,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b10_pad_86",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16384,
+   "conaffinity": -16385,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 123,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b11_pad_87",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32768,
+   "conaffinity": -32769,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 124,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b12_pad_88",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 65536,
+   "conaffinity": -65537,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 125,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b13_pad_89",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 131072,
+   "conaffinity": -131073,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 126,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b14_pad_90",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 262144,
+   "conaffinity": -262145,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 127,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b15_pad_91",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 524288,
+   "conaffinity": -524289,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 128,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b16_pad_92",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1048576,
+   "conaffinity": -1048577,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 129,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b17_pad_93",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2097152,
+   "conaffinity": -2097153,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 130,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b18_pad_94",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4194304,
+   "conaffinity": -4194305,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 131,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_b19_pad_95",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16777216,
+   "conaffinity": -16777217,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 132,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_bridge_b0_pad_96",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 67108864,
+   "conaffinity": -67108865,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 133,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_bridge_b1_pad_97",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 134217728,
+   "conaffinity": -134217729,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 134,
+   "name": "/World/envs/env_0/Robot/ring_proximal/capsule_125",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.004000000189989805,
+    0.017899999395012856,
+    0.004000000189989805
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 135,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_pad_158",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806046,
+    0.009499999694526222,
+    0.019899999722838454
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 268435456,
+   "conaffinity": -268435457,
+   "dataid": 25,
+   "mesh_nvert": 8,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 136,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_proximal_bridge_pad_159",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806024,
+    0.0054999999701976846,
+    0.009499999694526208
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": -2147483648,
+   "conaffinity": 2147483647,
+   "dataid": 26,
+   "mesh_nvert": 8,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 137,
+   "name": "/World/envs/env_0/Robot/ring_proximal/ring_pip_servo_body_collider_160",
+   "body": "_World_envs_env_0_Robot_ring_proximal",
+   "body_id": 13,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.009500000497037041,
+    0.010999999940395402,
+    0.018472953686010724
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1,
+   "dataid": 27,
+   "mesh_nvert": 38,
+   "body_mass": 0.039000000804662704,
+   "body_inertia": [
+    4.165330210526008e-06,
+    4.165330210526008e-06,
+    4.165330210526008e-06
+   ]
+  },
+  {
+   "id": 138,
+   "name": "/World/envs/env_0/Robot/ring_driver_link/capsule_127",
+   "body": "_World_envs_env_0_Robot_ring_driver_link",
+   "body_id": 14,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.00019999999494757503,
+    0.011799999512732029,
+    0.00019999999494757503
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.003000000026077032,
+   "body_inertia": [
+    1.3924000086262822e-07,
+    1.3924000086262822e-07,
+    1.3924000086262822e-07
+   ]
+  },
+  {
+   "id": 139,
+   "name": "/World/envs/env_0/Robot/ring_servo_link/capsule_126",
+   "body": "_World_envs_env_0_Robot_ring_servo_link",
+   "body_id": 15,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.00019999999494757503,
+    0.015149999409914017,
+    0.00019999999494757503
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.003000000026077032,
+   "body_inertia": [
+    2.2952249878471775e-07,
+    2.2952249878471775e-07,
+    2.2952249878471775e-07
+   ]
+  },
+  {
+   "id": 140,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b0_pad_98",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": -17,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 141,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b1_pad_99",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32,
+   "conaffinity": -33,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 142,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b2_pad_100",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 64,
+   "conaffinity": -65,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 143,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b3_pad_101",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 128,
+   "conaffinity": -129,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 144,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b4_pad_102",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 256,
+   "conaffinity": -257,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 145,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b5_pad_103",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 512,
+   "conaffinity": -513,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 146,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b6_pad_104",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1024,
+   "conaffinity": -1025,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 147,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b7_pad_105",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2048,
+   "conaffinity": -2049,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 148,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b8_pad_106",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4096,
+   "conaffinity": -4097,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 149,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b9_pad_107",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8192,
+   "conaffinity": -8193,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 150,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b10_pad_108",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 16384,
+   "conaffinity": -16385,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 151,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b11_pad_109",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 32768,
+   "conaffinity": -32769,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 152,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b12_pad_110",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 65536,
+   "conaffinity": -65537,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 153,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_b13_pad_111",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 131072,
+   "conaffinity": -131073,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 154,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_bridge_b0_pad_112",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 262144,
+   "conaffinity": -262145,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 155,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_bridge_b1_pad_113",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_SPHERE",
+   "size": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.001500000013038516
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 524288,
+   "conaffinity": -524289,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 156,
+   "name": "/World/envs/env_0/Robot/ring_distal/capsule_128",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.004000000189989805,
+    0.016857342794537544,
+    0.004000000189989805
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1048576,
+   "conaffinity": -1048577,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 157,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_pad_161",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806046,
+    0.009499999694526222,
+    0.014700000174343626
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 2097152,
+   "conaffinity": -2097153,
+   "dataid": 28,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 158,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_distal_bridge_pad_162",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.0015999999595806024,
+    0.0054999999701976846,
+    0.009499999694526208
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 4194304,
+   "conaffinity": -4194305,
+   "dataid": 29,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 159,
+   "name": "/World/envs/env_0/Robot/ring_distal/ring_tip_cap_pad_163",
+   "body": "_World_envs_env_0_Robot_ring_distal",
+   "body_id": 16,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.003000000026077036,
+    0.009499999694526208,
+    0.009899999946355834
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": -9,
+   "dataid": 30,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    9.47233331771713e-07,
+    9.47233331771713e-07,
+    9.47233331771713e-07
+   ]
+  },
+  {
+   "id": 160,
+   "name": "/World/envs/env_0/Robot/thumb_cmc/capsule_129",
+   "body": "_World_envs_env_0_Robot_thumb_cmc",
+   "body_id": 17,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.006000000052154064,
+    0.013000000268220901,
+    0.006000000052154064
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 33554432,
+   "conaffinity": -33554433,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.03500000014901161,
+   "body_inertia": [
+    1.971666733879829e-06,
+    1.971666733879829e-06,
+    1.971666733879829e-06
+   ]
+  },
+  {
+   "id": 161,
+   "name": "/World/envs/env_0/Robot/thumb_metacarpal/capsule_130",
+   "body": "_World_envs_env_0_Robot_thumb_metacarpal",
+   "body_id": 18,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.006000000052154064,
+    0.013249999843537807,
+    0.006000000052154064
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 33554432,
+   "conaffinity": -33554433,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.00800000037997961,
+   "body_inertia": [
+    4.6816666099402937e-07,
+    4.6816666099402937e-07,
+    4.6816666099402937e-07
+   ]
+  },
+  {
+   "id": 162,
+   "name": "/World/envs/env_0/Robot/thumb_proximal/capsule_131",
+   "body": "_World_envs_env_0_Robot_thumb_proximal",
+   "body_id": 19,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.006000000052154064,
+    0.017750000581145287,
+    0.006000000052154064
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 33554432,
+   "conaffinity": -33554433,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.06199999898672104,
+   "body_inertia": [
+    6.5112917582155205e-06,
+    6.5112917582155205e-06,
+    6.5112917582155205e-06
+   ]
+  },
+  {
+   "id": 163,
+   "name": "/World/envs/env_0/Robot/thumb_distal/capsule_132",
+   "body": "_World_envs_env_0_Robot_thumb_distal",
+   "body_id": 20,
+   "type": "mjGEOM_CAPSULE",
+   "size": [
+    0.006000000052154064,
+    0.026750000193715096,
+    0.006000000052154064
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 3,
+   "friction": [
+    0.5,
+    0.004999999888241291,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    2.3852082904340932e-06,
+    2.3852082904340932e-06,
+    2.3852082904340932e-06
+   ]
+  },
+  {
+   "id": 164,
+   "name": "/World/envs/env_0/Robot/thumb_distal/thumb_distal_pad_164",
+   "body": "_World_envs_env_0_Robot_thumb_distal",
+   "body_id": 20,
+   "type": "mjGEOM_MESH",
+   "size": [
+    0.00150000001303852,
+    0.008999999612569833,
+    0.012500000186264548
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    1.2999999523162842,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 33554432,
+   "conaffinity": -33554433,
+   "dataid": 31,
+   "mesh_nvert": 8,
+   "body_mass": 0.009999999776482582,
+   "body_inertia": [
+    2.3852082904340932e-06,
+    2.3852082904340932e-06,
+    2.3852082904340932e-06
+   ]
+  },
+  {
+   "id": 165,
+   "name": "/World/envs/env_0/object/geometry/mesh_165",
+   "body": "_World_envs_env_0_object",
+   "body_id": 21,
+   "type": "mjGEOM_CYLINDER",
+   "size": [
+    0.014999999664723873,
+    0.03500000014901161,
+    0.014999999664723873
+   ],
+   "margin": 0.0,
+   "gap": 0.009999999776482582,
+   "condim": 4,
+   "friction": [
+    0.5,
+    0.003000000026077032,
+    9.999999747378752e-05
+   ],
+   "solref": [
+    0.011999999172985554,
+    1.0
+   ],
+   "solimp": [
+    0.949999988079071,
+    0.9900000095367432,
+    0.0010000000474974513,
+    0.5,
+    2.0
+   ],
+   "solmix": 1.0,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1,
+   "dataid": -1,
+   "mesh_nvert": null,
+   "body_mass": 0.029999999329447746,
+   "body_inertia": [
+    1.3937496987637132e-05,
+    1.3937495168647729e-05,
+    3.374999096195097e-06
+   ]
+  }
+ ],
+ "meshes": {
+  "/World/envs/env_0/Robot/index_proximal/index_proximal_pad_142": {
+   "vert": [
+    [
+     -0.0015999999595806003,
+     -0.009499999694526196,
+     -0.019899999722838402
+    ],
+    [
+     -0.0015999999595806003,
+     -0.009499999694526196,
+     0.019899999722838402
+    ],
+    [
+     0.0015999999595806003,
+     -0.009499999694526196,
+     0.019899999722838402
+    ],
+    [
+     0.0015999999595806003,
+     -0.009499999694526196,
+     -0.019899999722838402
+    ],
+    [
+     -0.0015999999595806003,
+     0.009499999694526196,
+     -0.019899999722838402
+    ],
+    [
+     -0.0015999999595806003,
+     0.009499999694526196,
+     0.019899999722838402
+    ],
+    [
+     0.0015999999595806003,
+     0.009499999694526196,
+     0.019899999722838402
+    ],
+    [
+     0.0015999999595806003,
+     0.009499999694526196,
+     -0.019899999722838402
+    ]
+   ],
+   "geom_pos": [
+    0.019899999722838402,
+    0.0,
+    -0.00559999980032444
+   ],
+   "geom_quat": [
+    -0.7071067811865483,
+    0.0,
+    -0.7071067811865483,
+    0.0
+   ]
+  }
+ },
+ "nconmax_njmax_note": "buffer sizes are on the mjw data, not the CPU model",
+ "task": "CoDe-Finger-Walk-V1S6-Eval",
+ "use_mujoco_contacts": true,
+ "sim_dt": 0.008333333333333333,
+ "decimation": 4,
+ "nconmax": 512,
+ "njmax": 1638
+}
