@@ -86,4 +86,20 @@ sweeps; general sliding investigation. Low-cost Study 3 screening (Q13) is finis
 | D2 | Smaller gap for pad spheres: 4,096 envs without dropped contacts | done | 2 mm sphere-pad gap (default now): candidates 196–221, 13.6 GB at 4,096 envs, rollouts unchanged |
 | E | Master comparison: directional MCCD OFF/ON, matched S6 sphere vs mesh, S6 positional robustness, missing reliability, coupon and full-hand cost | in progress | – |
 | F | Nonlinear FEA reference (Drake FEM, Neo-Hookean): verification, convergence, normal and tilt wrench, material sensitivity, FEA calibration | in progress (P1 feasibility) | – |
+| G-R | Hydroelastic re-calibrated per resolution (Drake resolution hint 0.25/0.5/1/2 mm: k refitted to the FEA at each; Newton: one reachable stiff target at each SDF resolution) — separates the resolution effect from the stiffness change it causes | queued (researcher, 2026-12-12) | – |
 | G | Reviewer follow-up: tuned hydroelastic (SDF resolution, narrow band, reduction, buffers, substeps; limited sweep) on C/F vs S6 point, S6 + hydro; fidelity vs FEA, reliability, cost, Pareto under matched workloads | queued, starts only after E and F are complete | – |
+
+## Studies 3-5 (overnight, researcher's additions 2026-12-12 01:30)
+
+| ID | Item | Status |
+|---|---|---|
+| S3 | Arrangement: 6 matched arrangements (SSoT `s3_*`), MuJoCo vs Drake at the E4 positions, FEA for selected | queued after Study 2 |
+| S4A | Observe: ordinary task training (V1EC OFF exists; V1S6 OFF 4096; V1EC/V1EFR ON 2048), audits, contact usage | queued |
+| S4B-1 | Baseline morphology, nominal contact model | queued |
+| S4B-2 | Adversarial failure discovery (simplified environment first) | queued |
+| S4B-2c | Control: adversarial RL vs random and scripted search at a matched sample budget (first-failure samples, distinct mechanisms, severity) | queued (researcher) |
+| S4B-3 | Mechanics-based diagnosis of each discovered failure with Study 0-2 tools (minimal reproduction) | queued |
+| S4B-4 | Morphology redesign (geometry, material, arrangement) | queued |
+| S4B-5 | Independent adversarial validation: a new adversary trained from scratch (new seeds) on the redesigned morphology, never the old policy | queued (researcher) |
+| S4B-6 | Ordinary manipulation validation of the redesign (task policy, learning efficiency) | queued |
+| S5 | Validate: utility, learning curves, equal-step and equal-wall-clock comparisons, counterfactual contact settings | queued |
