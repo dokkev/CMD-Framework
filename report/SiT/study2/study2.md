@@ -1,9 +1,76 @@
 # SiT Study 2: Contact morphology and representation
 
-**Status: Formal study, first milestone (2026-12-11).** Structure, protocol and evidence are consolidated; the 2 × 3
+**Status: Formal study, refocused on representation (2026-12-11; §0).** Structure, protocol and evidence are consolidated; the 2 × 3
 comparison is partly complete. [Formulation](formulation.md) fixes the protocol; the
 [evidence inventory](evidence_inventory.md) maps every existing record and the remaining work. No winning morphology
 is selected.
+
+## 0. What the pad lets the solver represent (representation view, 2026-12-11)
+
+**Question.** When a physical pad is represented by inexpensive point contact, what contact information is
+preserved, lost or distorted, and how does the pad's morphology change that? Three aspects: R1 geometry (which
+contacts the solver receives), R2 mechanics (which forces and moments they can carry), R3 time (whether that holds as
+the object moves). Study 0's formulation is the explanation layer: the pipeline turns the pad into a contact set
+{(g_i, p_i, n_i, r_i)}; each force-bearing contact is a row of J with a translational part n_i and a rotational part
+(p_i - o) x n_i; the solver resolves f from A = J M^-1 J^T, the regulariser R and a_ref. Morphology changes the
+contact set; contact-generation settings (multi-CCD, collider decomposition) change it without changing the pad;
+contact parameters change how it is resolved.
+
+**R1 — Geometry (S2-31, Figure 1; earlier S2-15).** With multi-CCD off, C and F give a ball, a cylinder and a cube
+the same single contact at the same place and the same depth (0.44 mm at 5 N): the solver cannot tell them apart.
+Multi-CCD on gives the cylinder two contacts and the cube four at its edges (F: 0.29, 0.16 mm). On C the cylinder's
+two contacts are 0.3 mm apart, so the extra row adds almost no lever arm. W and bump separate objects with multi-CCD
+off: 4–6 (W) and 2–10 (bump) contacts on distinct features, depths 0.27–0.85 mm; on W the ball reaches the base between
+crests. Mechanism (Study 0 §2): for a held object A is rank one in the normal rows, so the per-row compliance
+R adds up in parallel and depth falls roughly as 1/N_c (cube: 1 contact 0.44 mm, 4 contacts 0.16 mm; d(r) makes it
+less than 1/4). The object dependence that multi-CCD restores is this numerical effect, not contact area; it agrees
+with the hydroelastic trend for C and F (S2-20, S2-26) but the cause differs.
+
+**R2 — Mechanics (S2-30, Figure 2; S2-25).** Rotational support of a pressed block, measured as the centre of
+pressure against tilt and compared with Drake hydroelastic on the same pad:
+- A single contact on a smooth face (F, and C along its flat direction) has no moment arm at zero tilt, so rotational
+  support is bang-bang: the support jumps to the block's edge by 0.25 deg (small-tilt stiffness 3–8x the reference,
+  CoP error 2.4–4.7 mm). On the curved direction of C a single contact is right (0.2–0.3 mm), because curvature
+  moves the contact.
+- Multi-CCD on F, or the box primitive, gives rows with lever arms at the block's edges: stiffness within 15–30% of
+  the reference, CoP error 1.3–2.2 mm.
+- Splitting the box into four colliders (no physical change) doubles the error across one axis: collider
+  decomposition changes the wrench the solver can carry.
+- W (multi-CCD off) follows the reference most closely (CoP error 0.5–1.5 mm) with twice its stiffness; bump lodges
+  at 5 N. Explicit torsional friction contributes nothing to tilt moments: the moment comes from distributed forces.
+- The squeeze failures of S2-25 (cubes and cylinders spinning and sinking through single-contact C and F; removed by
+  multi-CCD; absent on W and bump) are where the missing lever arm shows in manipulation.
+
+**R3 — Time (S2-18, S2-19, S2-23, S2-27, S2-28, S2-31).** Rolling keeps contact on every pad. Sliding faster than about
+5 mm/s at light load loses support on every pad and setting (also in Drake SAP; origin open); the walk policy slides
+that fast in 28–30% of its touching steps (S3-1). A 5 N load applied at once sinks a cylinder through W and bump to
+the backing (staged loading does not); the tilted rim falls through F and the flat box with either setting and
+through W with multi-CCD on; bump holds it.
+
+**References.** Drake and Newton hydroelastic agree on C, F and the flat box; for W, Newton's SDF is too coarse for
+0.8 mm crests (2–3x too stiff) and Drake matches the ideal field (S2-32), so W's comparisons use Drake and its S2-20
+calibration must be redone; bump's reference is still open.
+
+**Evidence map.**
+
+| Experiment | Aspect | Status |
+|---|---|---|
+| Static indentation across objects (S2-15, S2-20, S2-31) | R1, R2 | supported: single contact collapses objects; multi-CCD or features separate them |
+| Multi-CCD off / on | R1 | supported: contact generation, not the pad, decides the contact set on C, F |
+| Calibration and held-out objects (S2-20, S2-26) | R2 | supported for C, F (Drake-confirmed); W to redo against Drake; bump open |
+| Split flat vs flat (S2-30) | R1, R2 | new: numerical decomposition changes rotational support |
+| Tilt wrench (S2-29, S2-30) | R2 | supported for C, F, flat; W and bump against an unsettled (bump) or now-corrected (W) reference |
+| Directional loading (§3.2) | R2 | supported (friction-consistent on every pad) |
+| Opposing contacts (S2-25) | R2, R3 | supported: missing lever arm fails under squeeze; multi-CCD fixes C, F |
+| Tilted cylinder (S2-23) | R1, R3 | supported: bump holds the rim; W only with multi-CCD off |
+| Rolling and sliding (S2-18, S2-19, S2-27, S2-28) | R3 | supported; the multiplicity explanation of S2-17 contradicted |
+| Transient loading (S2-23, S2-31) | R3 | supported: sudden loads lodge or sink through W and bump |
+| Cost (S2-16, S3-1 memory, A1 profile) | cost | partial: full-hand memory measured; hydroelastic cost reduction running |
+| Study 3 contact usage (S3-1) | relevance | supported for one policy: fast light sliding, high squeeze |
+
+**Missing, and what could change a decision.** W recalibrated against Drake (changes W's R2 numbers);
+the bump reference; contact-wrench continuity during rolling and feature crossing (R3 with wrench and CoP, not only
+support loss); a cheaper hydroelastic baseline (does it carry the wrench at lower cost than structured point contact).
 
 ## 1. Question and motivation
 

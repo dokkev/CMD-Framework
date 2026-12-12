@@ -242,7 +242,9 @@ follows the final claims; not every simulated condition is measured.
 Out of scope: VBD or other solvers in the primary matrix; RL training; full-hand manipulation; sim-to-real policy
 transfer.
 
-## 9. Extension (2026-12-11): contact morphology–contact model co-design
+## 9. Working perspective (2026-12-11): contact morphology–contact model co-design
+
+(Refocused the same day: Study 2's question stays representation — R1 geometry, R2 mechanics, R3 time, report §0. The co-design view below is a working perspective for choosing baselines, not a contribution; model-side tuning (multi-CCD, a cheaper hydroelastic) is the fair baseline a morphology change must beat.)
 
 The physical contact interface θ and its computational representation φ are both design variables. Question: how
 should θ and φ be chosen together so that learned manipulation is computationally efficient, physically faithful and
