@@ -213,3 +213,7 @@ spheres are resolution-dependent:
 
 Re-fitting k absorbs the stiffness change (k moves 6 %), and the remaining loss at 2 mm (0.42 -> 0.73 mm) is the
 geometry's resolution. (The G2 table's S6 row used 0.5 mm for the press and 1 mm for the tilt.)
+
+SDF 16 for S6 and W (band 2 mm, `study2_expG_seq.json`): S6 1.62-1.64 mm with all 13 valid at 4 substeps (2.14 mm, 12
+of 13, at 1 substep), 11.8 GB at 64 worlds, 10 k world-steps/s; W 3.28-3.58 mm, 3.0 GB at 13 worlds. The coarsest SDF
+makes S6's hydroelastic valid at 64 worlds, still above S6 point contact's 1.48 mm and ~800x its cost.
