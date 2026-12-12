@@ -156,3 +156,43 @@ saturates near 0.1 M world-steps/s from 256 worlds; moment matching helps C (2.4
 0.5 cuts memory to 2.7 / 5.2 GB but corrupts 2-12 of 13 tilts (CoP outside the block). No configuration met the
 acceptance criterion: the only one under 1.48 mm with all 13 valid is F without reduction at 1,024 worlds, SDF 64
 (1.28 mm, 21 k world-steps/s, 9.3 GB), ~400x slower than S6 point contact (8.2 M at 4,096 worlds, < 1 GB).
+
+## G stage 4 — reliability at the tuned settings (Newton scenes of E5; `run_expG_rel.sh`)
+
+Settings: base = SDF 64, band 6 mm, reduction on, 4 substeps (the E5 rows); cheap = SDF 32, band 2 mm, reduction on,
+1 substep (the cheapest G1/G stage-1 setting); no reduction = SDF 64, band 6 mm, 4 substeps. The scenes take the
+settings from `SIT_HYDRO_RES`, `SIT_HYDRO_BAND`, `SIT_HYDRO_REDUCE`, `SIT_SUBSTEPS` (`newton19/curvature.py`). Data
+`study2_expG_rel_cheap.json`, `study2_expG_rel_noreduce.json`, `study2_expG_rel_opp_*.json`. S6 without reduction not
+run (no valid tilt in G1; 111 k contacts per world).
+
+| Pad | Hydro setting | Tilted rim at edge, 5 N | Step on sphere: peak / final [mm] | Roll sphere Fn std [N] | Squeeze sphere 5 N: status, spin [rad/s] |
+|---|---|---|---|---|---|
+| C | base (SDF 64, band 6, reduce, 4 substeps) | held (sink 3.4 mm, backing 0.00) | 1.05 / 0.45 | 0.28 | held, 0.42 |
+| C | cheap (SDF 32, band 2, reduce, 1 substep) | held (sink 11.9 mm, backing 1.00) | 1.19 / 0.48 | 0.00 | held, 0.07 |
+| C | no reduction (SDF 64, band 6, 4 substeps) | held (sink 9.9 mm, backing 0.00) | 0.79 / 0.79 | 8.36 | held, 0.19 |
+| F | base (SDF 64, band 6, reduce, 4 substeps) | held (sink 10.4 mm, backing 0.00) | 0.77 / 0.41 | 0.39 | held, 0.15 |
+| F | cheap (SDF 32, band 2, reduce, 1 substep) | held (sink 10.1 mm, backing 0.00) | 1.04 / 0.42 | 0.00 | held, 0.11 |
+| F | no reduction (SDF 64, band 6, 4 substeps) | held (sink 9.8 mm, backing 0.00) | 0.77 / 0.77 | 5.81 | held, 0.31 |
+| bump_s6 | base (SDF 64, band 6, reduce, 4 substeps) | held (sink 2.1 mm, backing 0.00) | 1.23 / 0.89 | 1.20 | held, 0.07 |
+| bump_s6 | cheap (SDF 32, band 2, reduce, 1 substep) | held (sink 3.0 mm, backing 0.00) | 4.78 / 0.64 | 7.77 | held, 0.05 |
+| bump_s6 | no reduction (SDF 64, band 6, 4 substeps) | not tested | – / – | – | not tested, – |
+
+Readings: the cheap setting lets the tilted cylinder's rim sink to the rigid backing on C (11.9 mm, backing contact
+throughout) and makes S6's step and rolling noisy (step peak 4.8 mm; Fn std 7.8 N on a 5 N load); without reduction
+the rolling normal force fluctuates by 5.8-8.4 N on C and F. The settings that pass these tests are the expensive
+ones (base: 18-27 k world-steps/s at 1,024 worlds, 10 GB).
+
+## G conclusion (within the tested range)
+
+- Tuning Newton's hydroelastic (SDF 16-128, band, reduction variants, substeps, buffers, kh) did not produce a setting
+  that matches S6 point contact's tilt error against the FEA (1.48 mm, 13 conditions, 5 N) with all conditions
+  valid and the reliability tests passed, except reduction off at 1,024 worlds (1.28 mm on F) — which is ~400x slower,
+  needs 9 GB, and makes rolling unstable (Fn std 5.8 N).
+- Hydroelastic as a model is more faithful when its compliance can be calibrated (Drake, G2: tilt 0.2-0.8 mm,
+  held-out normal 0.05-0.07 mm), but Newton's GPU hydroelastic cannot reach that compliance (G0) and its reduced
+  contact set, not the SDF resolution, sets its error.
+- Combining S6 with hydroelastic is not complementary in this pipeline: per-feature SDFs exhaust memory at 64-1,024
+  worlds and the error changes with batch size (0.80 / 3.05 / 1.57 mm at 13 / 64 / 256 worlds).
+- Limits: Newton 1.9 only, one GPU (16 GB), the FEA's assumed material, the block-tilt and Newton-scene reliability
+  tests; the point and hydroelastic cost workloads differ (flat vs tilted blocks; 1 vs 1-4 substeps), so ratios are
+  orders of magnitude, not exact. Figure: `figures/study2/figG_fidelity_cost.png`.
