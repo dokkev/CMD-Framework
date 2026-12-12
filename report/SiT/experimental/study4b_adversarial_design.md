@@ -217,3 +217,10 @@ Outcome: judged by random testing, multi-CCD "fixes" C (5x fewer failures); the 
 failures on C + multi-CCD at almost the baseline rate, concentrating on the states multi-CCD does not cover. S6 is the
 hardest to fail under both searches and needs the most press. The independent learning-based validation changes the
 conclusion that random testing alone would have drawn.
+
+**U1 follow-up — a rigid guard beside the pad** (`study4b/u1_guard.py`, `data/study4b/u1_guard.json`; rim 2 mm from the
+edge, 5 N): two 3 mm rigid boxes along the long edges, their tops 0.5 or 1.0 mm below the pad top (the link structure
+continuing past the pad). Without a guard flat fails at 12-24 ms and S6 at 17-24 ms; with a 0.5 mm-recessed guard
+both hold at every tau (sink 0.5-0.9 mm) but the object touches the rigid guard in 120 of 120 steps; with 1.0 mm both
+hold to 17 ms (guard contact 119 of 120) and fail at 24 ms. The guard trades the numerical expulsion for rigid contact
+— the load path SiT's pads exist to avoid — so it is a design choice between two failure modes, not a fix.
