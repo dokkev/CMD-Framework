@@ -32,63 +32,68 @@ indentation (F5); cal_hydro = fitted to Drake hydroelastic (S2-20, historical). 
 
 | ID | Normal RMS [mm] | CoP RMS, x tilts [mm] | CoP RMS, y tilts [mm] | Moment RMS [N mm] | Worst position, CoP RMS [mm] | Valid cases |
 |---|---|---|---|---|---|---|
-| C-P0 | 0.394 | not tested | not tested | not tested | not tested | – |
-| C-P1 | 0.394 | not tested | not tested | not tested | not tested | – |
-| C-H | not tested | not tested | not tested | not tested | not tested | – |
-| F-P0 | 0.635 | 3.85 | 4.39 | 17.29 | not tested | 44/44 |
-| F-P1 | 0.635 | 1.55 | 1.94 | 6.96 | not tested | 44/44 |
-| F-H | not tested | 0.97 | 1.34 | 4.08 | not tested | 44/44 |
-| FL-P0 | not tested | not tested | not tested | not tested | not tested | – |
-| FL-P1 | not tested | not tested | not tested | not tested | not tested | – |
-| FL-H | not tested | not tested | not tested | not tested | not tested | – |
-| W-P0 | not tested | not tested | not tested | not tested | not tested | – |
-| W-P1 | not tested | not tested | not tested | not tested | not tested | – |
-| W-H | not tested | not tested | not tested | not tested | not tested | – |
+| C-P0 | 0.554 | 0.21 | 5.37 | 15.13 | not tested | 44/44 |
+| C-P1 | 0.555 | 0.26 | 3.06 | 8.04 | not tested | 44/44 |
+| C-H | 0.672 | 0.02 | 1.39 | 3.31 | not tested | 44/44 |
+| F-P0 | 0.543 | 3.85 | 4.39 | 17.29 | not tested | 44/44 |
+| F-P1 | 0.494 | 1.55 | 1.94 | 6.96 | not tested | 44/44 |
+| F-H | 0.660 | 0.97 | 1.34 | 4.08 | not tested | 44/44 |
+| FL-P0 | 0.493 | 1.91 | 1.86 | 7.48 | not tested | 44/44 |
+| FL-P1 | 0.493 | 1.91 | 1.86 | 7.48 | not tested | 44/44 |
+| FL-H | 0.667 | 1.36 | 1.51 | 5.41 | not tested | 44/44 |
+| W-P0 | 0.786 | 2.69 | 1.78 | 7.77 | not tested | 44/44 |
+| W-P1 | 0.786 | 2.69 | 1.78 | 7.77 | not tested | 44/44 |
+| W-H | 0.552 | 1.55 | 1.34 | 3.15 | not tested | 44/44 |
 | B-P0 | not tested | not tested | not tested | not tested | not tested | – |
-| S6-P0 | 0.934 | 2.04 | 2.26 | 5.78 | not tested | 33/33 |
-| S6-P1 | 0.934 | 2.04 | 2.26 | 5.78 | not tested | 33/33 |
-| S6-H | not tested | 1.32 | 1.45 | 2.18 | not tested | 33/33 |
-| S6-M0 | not tested | 2.00 | 2.23 | 5.66 | not tested | 33/33 |
-| S6-M1 | not tested | 2.00 | 2.23 | 5.66 | not tested | 33/33 |
+| S6-P0 | 0.805 | 2.04 | 1.79 | 5.73 | not tested | 44/44 |
+| S6-P1 | 0.805 | 2.04 | 1.79 | 5.73 | not tested | 44/44 |
+| S6-H | 0.576 | 1.32 | 1.09 | 1.93 | not tested | 44/44 |
+| S6-M0 | not tested | 2.00 | 1.75 | 5.58 | not tested | 44/44 |
+| S6-M1 | not tested | 2.00 | 1.75 | 5.58 | not tested | 44/44 |
 
 ## Panel B2 — fidelity against the FEA, FEA-calibrated parameters
 
 | ID | Normal RMS [mm] | CoP RMS, x tilts [mm] | CoP RMS, y tilts [mm] | Moment RMS [N mm] | Worst position, CoP RMS [mm] | Valid cases |
 |---|---|---|---|---|---|---|
-| C-P0 | not tested | not tested | not tested | not tested | not tested | – |
-| C-P1 | not tested | not tested | not tested | not tested | not tested | – |
-| F-P0 | 1.096 | 3.85 | 4.39 | 17.28 | not tested | 44/44 |
-| F-P1 | 1.096 | 1.04 | 1.42 | 5.20 | not tested | 44/44 |
-| FL-P0 | not tested | not tested | not tested | not tested | not tested | – |
-| FL-P1 | not tested | not tested | not tested | not tested | not tested | – |
-| W-P0 | not tested | not tested | not tested | not tested | not tested | – |
-| W-P1 | not tested | not tested | not tested | not tested | not tested | – |
+| C-P0 | 1.007 | 0.21 | 5.36 | 15.11 | not tested | 44/44 |
+| C-P1 | 0.931 | 0.27 | 2.20 | 6.52 | not tested | 44/44 |
+| C-H | 0.075 | 0.06 | 0.43 | 2.05 | not tested | 44/44 |
+| F-P0 | 0.980 | 3.85 | 4.39 | 17.28 | not tested | 44/44 |
+| F-P1 | 0.879 | 1.04 | 1.42 | 5.20 | not tested | 44/44 |
+| F-H | 0.062 | 0.92 | 0.73 | 4.25 | not tested | 44/44 |
+| FL-P0 | 0.881 | 1.40 | 1.38 | 5.78 | not tested | 44/44 |
+| FL-P1 | 0.881 | 1.40 | 1.38 | 5.78 | not tested | 44/44 |
+| FL-H | 0.054 | 0.41 | 0.72 | 2.93 | not tested | 44/44 |
+| W-P0 | 2.629 | 0.96 | 0.33 | 3.15 | not tested | 44/44 |
+| W-P1 | 3.251 | 0.97 | 0.33 | 3.15 | not tested | 44/44 |
+| W-H | 0.071 | 0.26 | 0.19 | 1.43 | not tested | 44/44 |
 | B-P0 | not tested | not tested | not tested | not tested | not tested | – |
-| S6-P0 | 0.564 | 0.41 | 0.41 | 1.40 | not tested | 33/33 |
-| S6-P1 | 0.564 | not tested | not tested | not tested | not tested | – |
-| S6-M0 | 0.568 | 0.38 | 0.37 | 1.29 | not tested | 33/33 |
-| S6-M1 | 0.568 | not tested | not tested | not tested | not tested | – |
+| S6-P0 | 1.395 | 0.41 | 0.30 | 1.25 | not tested | 44/44 |
+| S6-P1 | 1.395 | 0.41 | 0.30 | 1.25 | not tested | 44/44 |
+| S6-H | 0.048 | 0.55 | 0.46 | 1.57 | not tested | 44/44 |
+| S6-M0 | 1.220 | 0.38 | 0.27 | 1.15 | not tested | 44/44 |
+| S6-M1 | 1.220 | 0.37 | 0.27 | 1.15 | not tested | 44/44 |
 
 ## Panel B3 (supporting) — fidelity against Drake hydroelastic, nominal parameters
 
 | ID | Normal RMS [mm] | CoP RMS, x tilts [mm] | CoP RMS, y tilts [mm] | Moment RMS [N mm] | Worst position, CoP RMS [mm] | Valid cases |
 |---|---|---|---|---|---|---|
-| C-P0 | 0.394 | 0.22 | 4.12 | 12.29 | not tested | 44/44 |
-| C-P1 | 0.394 | 0.26 | 1.86 | 5.10 | not tested | 44/44 |
-| C-H | not tested | not tested | not tested | not tested | not tested | – |
-| F-P0 | 0.635 | 3.01 | 3.24 | 13.54 | not tested | 44/44 |
-| F-P1 | 0.635 | 1.22 | 1.24 | 4.53 | 1.25 | 44/44 |
-| F-H | not tested | not tested | not tested | not tested | not tested | – |
-| FL-P0 | not tested | 1.40 | 1.21 | 5.30 | not tested | 44/44 |
-| FL-P1 | not tested | 1.40 | 1.21 | 5.30 | not tested | 44/44 |
-| FL-H | not tested | not tested | not tested | not tested | not tested | – |
-| W-P0 | not tested | 1.17 | 0.55 | 4.82 | 1.06 | 44/44 |
-| W-P1 | not tested | 1.17 | 0.55 | 4.82 | not tested | 44/44 |
-| W-H | not tested | not tested | not tested | not tested | not tested | – |
+| C-P0 | 0.554 | 0.22 | 4.12 | 12.29 | not tested | 44/44 |
+| C-P1 | 0.555 | 0.26 | 1.86 | 5.10 | not tested | 44/44 |
+| C-H | 0.672 | not tested | not tested | not tested | not tested | – |
+| F-P0 | 0.543 | 3.01 | 3.24 | 13.54 | not tested | 44/44 |
+| F-P1 | 0.494 | 1.22 | 1.24 | 4.53 | 1.25 | 44/44 |
+| F-H | 0.660 | not tested | not tested | not tested | not tested | – |
+| FL-P0 | 0.493 | 1.40 | 1.21 | 5.30 | not tested | 44/44 |
+| FL-P1 | 0.493 | 1.40 | 1.21 | 5.30 | not tested | 44/44 |
+| FL-H | 0.667 | not tested | not tested | not tested | not tested | – |
+| W-P0 | 0.786 | 1.17 | 0.55 | 4.82 | 1.06 | 44/44 |
+| W-P1 | 0.786 | 1.17 | 0.55 | 4.82 | not tested | 44/44 |
+| W-H | 0.552 | not tested | not tested | not tested | not tested | – |
 | B-P0 | not tested | 2.54 | 1.32 | 7.99 | not tested | 44/44 |
-| S6-P0 | 0.934 | 0.80 | 0.75 | 4.44 | 1.57 | 44/44 |
-| S6-P1 | 0.934 | 0.80 | 0.75 | 4.44 | not tested | 44/44 |
-| S6-H | not tested | not tested | not tested | not tested | not tested | – |
+| S6-P0 | 0.805 | 0.80 | 0.75 | 4.44 | 1.57 | 44/44 |
+| S6-P1 | 0.805 | 0.80 | 0.75 | 4.44 | not tested | 44/44 |
+| S6-H | 0.576 | not tested | not tested | not tested | not tested | – |
 | S6-M0 | not tested | 0.77 | 0.72 | 4.30 | not tested | 44/44 |
 | S6-M1 | not tested | 0.77 | 0.72 | 4.30 | not tested | 44/44 |
 
@@ -114,37 +119,37 @@ indentation (F5); cal_hydro = fitted to Drake hydroelastic (S2-20, historical). 
 
 | ID | FEA CoP travel at 4 deg, 5 N [mm] | FEA moment at 4 deg, 5 N [N mm] | Squeeze max penetration [mm] (spin rad/s) | Tilted rim | 5 N step final depth ball / cube [mm] | Failures |
 |---|---|---|---|---|---|---|
-| C-P0 | ref. unresolved | ref. unresolved | 5.55 (76.4) | 5 N held, 20 N held | 0.60 / 0.60 | squeeze spin |
-| C-P1 | ref. unresolved | ref. unresolved | 0.55 (2.4) | 5 N held, 20 N held | 0.60 / 0.30 | none |
+| C-P0 | 3.0 | 15.0 | 5.55 (76.4) | 5 N held, 20 N held | 0.60 / 0.60 | squeeze spin |
+| C-P1 | 3.0 | 15.0 | 0.55 (2.4) | 5 N held, 20 N held | 0.60 / 0.30 | none |
 | F-P0 | 5.2 | 26.0 | 7.02 (105.5) | 5 N fell_through | 0.60 / 0.60 | rim, squeeze spin |
 | F-P1 | 5.2 | 26.0 | 0.63 (2.5) | 5 N fell_through | 0.60 / 0.29 | rim |
-| FL-P0 | ref. unresolved | ref. unresolved | 0.69 (4.0) | 5 N fell_through | 0.60 / 0.29 | rim |
-| FL-P1 | ref. unresolved | ref. unresolved | 0.56 (2.4) | 5 N fell_through | 0.60 / 0.29 | rim |
-| W-P0 | ref. unresolved | ref. unresolved | 0.65 (2.1) | 5 N held, 20 N held | 0.80 / 0.32 | none |
-| W-P1 | ref. unresolved | ref. unresolved | 0.64 (1.6) | 5 N fell_through | 0.80 / 3.97 | rim, step lodging / fall-through |
+| FL-P0 | 5.3 | 26.3 | 0.69 (4.0) | 5 N fell_through | 0.60 / 0.29 | rim |
+| FL-P1 | 5.3 | 26.3 | 0.56 (2.4) | 5 N fell_through | 0.60 / 0.29 | rim |
+| W-P0 | 4.2 | 20.9 | 0.65 (2.1) | 5 N held, 20 N held | 0.80 / 0.32 | none |
+| W-P1 | 4.2 | 20.9 | 0.64 (1.6) | 5 N fell_through | 0.80 / 3.97 | rim, step lodging / fall-through |
 | B-P0 | ref. unresolved | ref. unresolved | not tested | not tested | not tested | – |
-| S6-P0 | 4.7 | 23.4 | 0.69 (1.6) | 5 N held, 20 N held | 0.88 / 0.45 | none |
-| S6-P1 | 4.7 | 23.4 | not tested | not tested | not tested | – |
-| S6-M0 | 4.7 | 23.4 | 0.69 (1.5) | 5 N held, 20 N held | 0.88 / 0.44 | none |
-| S6-M1 | 4.7 | 23.4 | 0.69 (2.2) | 5 N held, 20 N held | 0.88 / 0.44 | none |
+| S6-P0 | 4.5 | 22.2 | 0.69 (1.6) | 5 N held, 20 N held | 0.88 / 0.45 | none |
+| S6-P1 | 4.5 | 22.2 | not tested | not tested | not tested | – |
+| S6-M0 | 4.5 | 22.2 | 0.69 (1.5) | 5 N held, 20 N held | 0.88 / 0.44 | none |
+| S6-M1 | 4.5 | 22.2 | 0.69 (2.2) | 5 N held, 20 N held | 0.88 / 0.44 | none |
 
 ## Panel C2 — utility (FEA) and reliability, FEA-calibrated parameters
 
 | ID | FEA CoP travel at 4 deg, 5 N [mm] | FEA moment at 4 deg, 5 N [N mm] | Squeeze max penetration [mm] (spin rad/s) | Tilted rim | 5 N step final depth ball / cube [mm] | Failures |
 |---|---|---|---|---|---|---|
-| C-P0 | ref. unresolved | ref. unresolved | not tested | not tested | not tested | – |
-| C-P1 | ref. unresolved | ref. unresolved | not tested | not tested | not tested | – |
+| C-P0 | 3.0 | 15.0 | 6.88 (42.0) | 5 N fell_through | 1.09 / 1.09 | rim, squeeze spin |
+| C-P1 | 3.0 | 15.0 | 0.90 (4.9) | 5 N fell_through | 1.09 / 0.62 | rim |
 | F-P0 | 5.2 | 26.0 | 9.54 (86.7) | 5 N fell_through | 1.01 / 1.01 | rim, squeeze spin |
 | F-P1 | 5.2 | 26.0 | 0.95 (4.5) | 5 N fell_through | 1.01 / 0.60 | rim |
-| FL-P0 | ref. unresolved | ref. unresolved | not tested | not tested | not tested | – |
-| FL-P1 | ref. unresolved | ref. unresolved | not tested | not tested | not tested | – |
-| W-P0 | ref. unresolved | ref. unresolved | not tested | not tested | not tested | – |
-| W-P1 | ref. unresolved | ref. unresolved | not tested | not tested | not tested | – |
+| FL-P0 | 5.3 | 26.3 | 0.97 (14.7) | 5 N fell_through | 1.01 / 0.60 | rim |
+| FL-P1 | 5.3 | 26.3 | 0.97 (5.0) | 5 N fell_through | 1.01 / 0.60 | rim |
+| W-P0 | 4.2 | 20.9 | 3.65 (4.9) | 5 N fell_through | 15.34 / 10.19 | rim, step lodging / fall-through |
+| W-P1 | 4.2 | 20.9 | 3.13 (19.3) | 5 N fell_through | 15.34 / 10.85 | rim, step lodging / fall-through |
 | B-P0 | ref. unresolved | ref. unresolved | not tested | not tested | not tested | – |
-| S6-P0 | 4.7 | 23.4 | 1.93 (2.8) | 5 N fell_through | 17.04 / 61800.45 | rim, step lodging / fall-through |
-| S6-P1 | 4.7 | 23.4 | 1.93 (2.7) | 5 N fell_through | 17.04 / 61800.45 | rim, step lodging / fall-through |
-| S6-M0 | 4.7 | 23.4 | 2.03 (3.2) | 5 N fell_through | 16.87 / 61799.87 | rim, step lodging / fall-through |
-| S6-M1 | 4.7 | 23.4 | 1.88 (6.9) | 5 N fell_through | 16.87 / 61799.87 | rim, step lodging / fall-through |
+| S6-P0 | 4.5 | 22.2 | 1.93 (2.8) | 5 N fell_through | 17.04 / 61800.45 | rim, step lodging / fall-through |
+| S6-P1 | 4.5 | 22.2 | 1.93 (2.7) | 5 N fell_through | 17.04 / 61800.45 | rim, step lodging / fall-through |
+| S6-M0 | 4.5 | 22.2 | 2.03 (3.2) | 5 N fell_through | 16.87 / 61799.87 | rim, step lodging / fall-through |
+| S6-M1 | 4.5 | 22.2 | 1.88 (6.9) | 5 N fell_through | 16.87 / 61799.87 | rim, step lodging / fall-through |
 
 ## Panel D — cost
 
@@ -171,3 +176,23 @@ controller, 300 timed control steps; hand per configuration in parentheses. Hydr
 | S6-H | not comparable (Experiment G) | – | – | – | – | – |
 | S6-M0 | 3.55 | 1603 | 8 / 32 | not tested | not tested | not tested |
 | S6-M1 | 2.79 | 1785 | 8 / 32 | not tested | not tested | not tested |
+
+## Manuscript summary (one regime: nominal parameters; reference: FEA at E0; reliability: E5 battery / Newton scenes; cost: E6 coupon at 4096 worlds or G)
+
+| Morphology | Representation | Normal error [mm] | CoP error, x / y tilts [mm] | Moment error [N mm] | Reliability (nominal) | Cost |
+|---|---|---|---|---|---|---|
+| C | Point | 0.55 | 0.21 / 5.37 | 15.13 | fails: squeeze | 8.3 M world-steps/s, 1600 MiB |
+| C | MultiCCD | 0.56 | 0.26 / 3.06 | 8.04 | passes | 7.7 M world-steps/s, 2282 MiB |
+| C | Hydroelastic | 0.67 | 0.02 / 1.39 | 3.31 | Drake: not tested; Newton base setting holds rim/step/squeeze (G4) | Newton best valid: 110 k world-steps/s |
+| F | Point | 0.54 | 3.85 / 4.39 | 17.29 | fails: rim, squeeze | 9.3 M world-steps/s, 1600 MiB |
+| F | MultiCCD | 0.49 | 1.55 / 1.94 | 6.96 | fails: rim | 8.3 M world-steps/s, 1908 MiB |
+| F | Hydroelastic | 0.66 | 0.97 / 1.34 | 4.08 | Drake: not tested; Newton base setting holds rim/step/squeeze (G4) | Newton best valid: 98 k world-steps/s |
+| Flat | Primitive point (box) | 0.49 | 1.91 / 1.86 | 7.48 | fails: rim | 9.3 M world-steps/s, 973 MiB |
+| W | Point | 0.79 | 2.69 / 1.78 | 7.77 | passes | 4.0 M world-steps/s, 1603 MiB |
+| W | MultiCCD | 0.79 | 2.69 / 1.78 | 7.77 | fails: rim, step | 3.6 M world-steps/s, 1683 MiB |
+| W | Hydroelastic | 0.55 | 1.55 / 1.34 | 3.15 | Drake: not tested; Newton base setting holds rim/step/squeeze (G4) | Newton best valid: 17 k world-steps/s |
+| S6 | Sphere point | 0.81 | 2.04 / 1.79 | 5.73 | passes | 8.2 M world-steps/s, 975 MiB |
+| S6 | Sphere + MultiCCD | 0.81 | 2.04 / 1.79 | 5.73 | not tested | 8.4 M world-steps/s, 975 MiB |
+| S6 | Mesh point | not tested | 2.00 / 1.75 | 5.58 | passes | 3.5 M world-steps/s, 1603 MiB |
+| S6 | Mesh + MultiCCD | not tested | 2.00 / 1.75 | 5.58 | passes | 2.8 M world-steps/s, 1785 MiB |
+| S6 | Hydroelastic | 0.58 | 1.32 / 1.09 | 1.93 | Drake: not tested; Newton base setting holds rim/step/squeeze (G4) | Newton: OOM at >= 64 worlds or no valid setting |

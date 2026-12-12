@@ -50,7 +50,7 @@ def fmt(v, p=2, missing="not tested"):
 
 def tilt(cfg, regime, ref):
     m = load("study2_master_tilt.json")
-    key = f"{cfg}|{regime}|{ref}" if not cfg.endswith("-H") else f"{cfg}|hydro_k1e9|{ref}"
+    key = f"{cfg}|{regime}|{ref}" if not cfg.endswith("-H") else (f"{cfg}|cal_fea|{ref}" if regime == "cal_fea" else f"{cfg}|hydro_k1e9|{ref}")
     return m.get(key)
 
 
@@ -89,15 +89,33 @@ def normal_rms(cfg_pad, mc, regime):
     return float(np.sqrt(np.mean(np.square(e)))) if e else None
 
 
+def hydro_normal_rms(pad, regime):
+    """Drake hydroelastic normal error against the FEA: G2's held-out RMS (cal_fea) or k 1e9 depths (nominal)."""
+    if regime == "cal_fea":
+        return load("study2_expG_drake_calibration.json").get(pad, {}).get("heldout_normal_rms_mm")
+    if regime != "nominal":
+        return None
+    st = load("study2_drake_static.json").get(pad)
+    fea = {k: v for k, v in fea_normal().items() if k[0] == pad}
+    if not st or not fea:
+        return None
+    names = {"sphere10": "sphere", "cube10": "cube", "bar10": "bar"}; e = []
+    for (_, o, F), dref in fea.items():
+        d = next((r["depth_mm"] for r in st.get(names[o], []) if r["F"] == F and not r["lost"]), None)
+        if d is not None:
+            e.append(d - dref)
+    return float(np.sqrt(np.mean(np.square(e)))) if e else None
+
+
 def panel_b(regime, ref):
     rows = ["| ID | Normal RMS [mm] | CoP RMS, x tilts [mm] | CoP RMS, y tilts [mm] | Moment RMS [N mm] | Worst position, CoP RMS [mm] | Valid cases |",
             "|---|---|---|---|---|---|---|"]
     pos = load("study2_expE4_summary.json")
     for cid, morph, coll, mcd, model, pk, mc in CONFIGS:
         t = tilt(cid, regime, ref)
-        if cid.endswith("-H") and regime != "nominal":
+        if cid.endswith("-H") and regime not in ("nominal", "cal_fea"):
             continue
-        nr = normal_rms(pk, mc, regime) if mc is not None else None
+        nr = normal_rms(pk, mc, regime) if mc is not None else hydro_normal_rms(pk, regime)
         worst = None
         if regime == "nominal" and ref == "drake_hydro":
             ws = [v["cop_rms_mm"] for k, v in pos.items() if k.startswith(cid + "|block16")]
@@ -192,6 +210,26 @@ def main():
         out += ["", f"## {title}", "", panel_c(regime)]
     out += ["", "## Panel D — cost", "", "Coupon: block on the pad at 5 N, tau 12 ms, dt 1/240 s, 120 CUDA-graph steps (E6). Full hand: finger walk, scripted",
             "controller, 300 timed control steps; hand per configuration in parentheses. Hydroelastic cost: Experiment G.", "", panel_d()]
+    out += ["", "## Manuscript summary (one regime: nominal parameters; reference: FEA at E0; reliability: E5 battery / Newton scenes; cost: E6 coupon at 4096 worlds or G)", "",
+            "| Morphology | Representation | Normal error [mm] | CoP error, x / y tilts [mm] | Moment error [N mm] | Reliability (nominal) | Cost |", "|---|---|---|---|---|---|---|"]
+    cost = load("study2_expE_cost.json"); g = load("study2_expG1_newton_hydro_summary.json")
+    for morph, rep, cid, pk, mc in (("C", "Point", "C-P0", "C", 0), ("C", "MultiCCD", "C-P1", "C", 1), ("C", "Hydroelastic", "C-H", "C", None),
+                                    ("F", "Point", "F-P0", "F", 0), ("F", "MultiCCD", "F-P1", "F", 1), ("F", "Hydroelastic", "F-H", "F", None),
+                                    ("Flat", "Primitive point (box)", "FL-P0", "flat", 0), ("W", "Point", "W-P0", "W", 0), ("W", "MultiCCD", "W-P1", "W", 1),
+                                    ("W", "Hydroelastic", "W-H", "W", None), ("S6", "Sphere point", "S6-P0", "bump_s6", 0), ("S6", "Sphere + MultiCCD", "S6-P1", "bump_s6", 1),
+                                    ("S6", "Mesh point", "S6-M0", "bump_s6_mesh16", 0), ("S6", "Mesh + MultiCCD", "S6-M1", "bump_s6_mesh16", 1), ("S6", "Hydroelastic", "S6-H", "bump_s6", None)):
+        t = tilt(cid, "nominal", "fea")
+        nr = normal_rms(pk, mc, "nominal") if mc is not None else hydro_normal_rms(pk, "nominal")
+        if mc is not None:
+            r = reliability(pk, mc, "nominal")
+            rel = "not tested" if not r else ("passes" if all(x[1] == "held" for x in r["rim"]) and r["squeeze_max_spin"] < 20 and max(r["step_final_mm"].values()) < 2 else
+                                              "fails: " + ", ".join(n for n, bad in (("rim", any(x[1] != "held" for x in r["rim"])), ("squeeze", r["squeeze_max_spin"] >= 20), ("step", max(r["step_final_mm"].values()) >= 2)) if bad))
+            c = cost.get(f"point|{pk}|mccd{mc}|n4096"); ct = f"{c['world_steps_per_s'] / 1e6:.1f} M world-steps/s, {c['mempool_high_MiB']:.0f} MiB" if c else "not tested"
+        else:
+            rel = "Drake: not tested; Newton base setting holds rim/step/squeeze (G4)"
+            gs = [v for v in g.values() if v["pad"] == pk and v["valid"] == v["of"] == 13]
+            ct = (f"Newton best valid: {max(v['world_steps_per_s'] for v in gs) / 1e3:.0f} k world-steps/s" if gs else "Newton: OOM at >= 64 worlds or no valid setting")
+        out.append(f"| {morph} | {rep} | {fmt(nr, 2)} | {(fmt(t['cop_rms_x_tilt_mm']) + ' / ' + fmt(t['cop_rms_y_tilt_mm'])) if t else 'not tested'} | {fmt(t['moment_rms_pooled_Nmm']) if t else 'not tested'} | {rel} | {ct} |")
     path = ROOT / "report/SiT/study2/master_comparison_tables.md"
     path.write_text("\n".join(out) + "\n")
     print(path)
