@@ -56,3 +56,8 @@ a representation property (frictionless rolling of a point contact on a smooth f
 not have; the S6 surface introduces rolling resistance by its geometry. This makes "S6 walks less" ambiguous between a
 worse morphology and a less forgiving (more realistic) contact. A task-level reality check (hydroelastic or a physical
 pad) is needed to decide.
+
+Caveat on "realistic" rolling resistance: an elastic layer without dissipation has no steady rolling resistance; an
+elastomer pad's comes from its hysteresis, and Drake's from its Hunt-Crossley dissipation, so the hydroelastic numbers
+above are model-dependent. The static FEA cannot settle it. What is model-independent: the point contact on a smooth
+pad has none, and the walk's success depends on that.
