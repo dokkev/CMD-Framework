@@ -35,14 +35,15 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
    the collider's side face), which two surface redesigns did not move. The training engine MuJoCo-Warp 3.12 diverges
    from CPU MuJoCo for a held, rotatable object (4.1 matches), and GPU pass-throughs at edges never reproduce on CPU.
 
-6. **The S6 hand walks less — and the C hand's walk leans on a representation property (Studies 4A/5).** At matched
-   training (4096 envs x 200 iterations, one seed) the S6 hand walks 57 % of the C hand's distance with ~4x drops; a
-   scripted walk moves the cylinder 75 mm on C and 1 mm on S6. Adding 0.3 mm of rolling friction (below the
-   resistance a distributed contact shows) stops the scripted walk on C too and costs the trained C policy 33 %: the
-   smooth pad's point contact rolls the cylinder with no resistance (0.002 N vs 0.03-0.2 N for hydroelastic), and the
-   task's success rests partly on that. "S6 walks less" is therefore ambiguous between a worse morphology and a more
-   realistic contact; a task-level reality check is the decisive next experiment. S6's audit violations concentrate
-   at the pads' end zones (84 % vs 29 %), where Study 4B located the edge expulsion.
+6. **The S6 hand walks less; about 40 % of that is rolling resistance (Studies 4A/5).** Two seeds each at matched
+   training (4096 envs x 200 iterations): C hand ~715 mm with ~2 % drops, S6 hand ~417 mm with 9-18 % drops; the curves
+   separate after iteration ~75. A scripted walk moves the cylinder 75 mm on C and 1 mm on S6, and 0.3 mm of rolling
+   friction stops it on C as well: the smooth pad's point contact rolls with no resistance. The C hand *trained* with
+   that rolling friction learns on the S6 hand's curve and walks 589 mm: rolling resistance explains ~40 % of the gap
+   and most of the slowdown; S6's extra drops have another cause (candidates: features catching the cylinder; S6's
+   audit violations concentrate at the pads' end zones, 84 % vs 29 %). Whether real pads have such rolling resistance
+   needs material data (Drake's value is solver dissipation, not material).
+
 7. **Coupon fidelity did not carry over to the task.** Multi-CCD hands (which halve C's and F's static wrench error)
    show more walk-audit violations (C3+C4 34 -> 42 % on C, 49 % on F) and walk ~12 % less; the S6 policy is the most
    sensitive to the simulator's contact stiffness (20 ms: -64 % distance vs C -21 %). One seed each.
@@ -109,9 +110,12 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
 
 ## G. Computational status
 
-GPU: second-seed training V1S6 (s21, 4096 x 200) started 04:12, then V1EC (s21). All Study 2 runs done; G-R done.
-Checkpoints: `sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/` (V1EC m0 s20 4096 and 2048; V1EC m1 / V1EFR m1 s20 2048;
-V1S6 m0 s20 4096). Blocked: Newton hydroelastic calibration (G0); external-wrench adversary on MuJoCo-Warp 3.12 (U2).
+Done overnight (GPU): E6 coupon and full-hand cost; G1 + sequential G (Newton hydroelastic); Newton S6 dynamics; Study
+4B searches (MuJoCo-Warp 4.1); trainings V1S6 m0 (s20, s21), V1EC m0 (s21), V1EC m1 / V1EFR m1 (s20, 2048), V1EC m0 with
+rolling friction (s30); counterfactual evaluations. CPU: all FEA (F0-F6, material 0.5-4 E0, positions, F3), G2/G-R, E/F5
+batteries, Study 3 sweeps, Study 4B reproductions. Running at 06:10: third seed (22) for V1S6 and V1EC (~70 min).
+Checkpoints: `sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/`. Blocked: Newton hydroelastic calibration to soft
+fields (G0); the external-wrench PPO adversary on MuJoCo-Warp 3.12 (U2).
 
 ## H. Decisions for the researcher
 
