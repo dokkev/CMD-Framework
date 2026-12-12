@@ -167,3 +167,33 @@ frequent on the flat box (742-829 per CEM run) and rare on S6 (16-25); S6's fail
 CPU reproduces (95-100 %), and they need more press (lowest 2.5-3.1 N vs 1.6-2.3 N on flat). (4) Failures sit within
 ~6 mm of the pad's long edges (the U1 zone). (5) No pass-through reproduced on the CPU in any replay: the
 pass-throughs are a property of the GPU engine at the edge, the deep penetrations of the contact model.
+
+
+### All pads (search41, seeds 0-1; `data/study4b/search41/`)
+
+| Pad | Method | Seed | Failures / 2048 | GPU pass-through | Lowest press among failures [N] | CPU-reproduced (of 20) |
+|---|---|---|---|---|---|---|
+| C | cem | 0 | 1865 | 1677 | 0.0 | 19/20 |
+| C | random | 0 | 1462 | 845 | 0.11068 | 17/20 |
+| F | cem | 0 | 1939 | 1747 | 0.0 | 20/20 |
+| F | random | 0 | 1797 | 1104 | 0.15042 | 20/20 |
+| W | cem | 0 | 1035 | 22 | 2.54735 | 19/20 |
+| W | random | 0 | 283 | 7 | 2.41677 | 19/20 |
+| bump_s6 | cem | 0 | 912 | 16 | 3.12716 | 19/20 |
+| bump_s6 | cem | 1 | 833 | 25 | 2.47567 | 20/20 |
+| bump_s6 | random | 0 | 230 | 1 | 2.38568 | 16/20 |
+| bump_s6 | random | 1 | 229 | 4 | 2.43368 | 19/20 |
+| bump_s6 | scripted | 0 | 115 | 0 | 2.0 | 20/20 |
+| bump_s6 | scripted | 1 | 115 | 0 | 2.0 | 20/20 |
+| flat | cem | 0 | 1172 | 829 | 2.27976 | 12/20 |
+| flat | cem | 1 | 1164 | 742 | 1.58633 | 13/20 |
+| flat | random | 0 | 460 | 170 | 0.78279 | 16/20 |
+| flat | random | 1 | 485 | 172 | 1.29681 | 13/20 |
+| flat | scripted | 0 | 46 | 0 | 2.0 | 0/20 |
+| flat | scripted | 1 | 46 | 0 | 2.0 | 0/20 |
+
+Morphology ranking by failures found under the same random search (2,048 episodes): F ~1,800 and C ~1,460 (single
+convex hulls, multi-CCD off: failures at zero press, CPU-reproduced 85-100 %), flat ~470, W ~280, S6 ~230 (failures
+need >= 2.4 N). The curved single-hull pads fail because one contact point supports a held cube that can rotate; the
+edge of the cube away from the contact sinks into the curved hull where no contact is generated (the single-contact
+representation failure of Study 2, now found by search). Under the same bounds, S6 and W are the hardest to fail.
