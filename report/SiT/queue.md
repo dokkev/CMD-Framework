@@ -84,22 +84,22 @@ sweeps; general sliding investigation. Low-cost Study 3 screening (Q13) is finis
 | C | Against model-side alternatives (stiffness sensitivity, multi-CCD, hydroelastic), cost | done (C1, C3/C4 coupon level) | `experimental/study2_expC.md` |
 | D | Full-hand bump_s6: builder support for sphere-primitive pads, reliability and throughput in the training pipeline | done (first pass) | `experimental/study2_expD.md`: builds and runs; memory = C hand with default buffers, 2x with buffers sized for the gap's candidates |
 | D2 | Smaller gap for pad spheres: 4,096 envs without dropped contacts | done | 2 mm sphere-pad gap (default now): candidates 196–221, 13.6 GB at 4,096 envs, rollouts unchanged |
-| E | Master comparison: directional MCCD OFF/ON, matched S6 sphere vs mesh, S6 positional robustness, missing reliability, coupon and full-hand cost | in progress | – |
-| F | Nonlinear FEA reference (Drake FEM, Neo-Hookean): verification, convergence, normal and tilt wrench, material sensitivity, FEA calibration | in progress (P1 feasibility) | – |
-| G-R | Hydroelastic re-calibrated per resolution (Drake resolution hint 0.25/0.5/1/2 mm: k refitted to the FEA at each; Newton: one reachable stiff target at each SDF resolution) — separates the resolution effect from the stiffness change it causes | queued (researcher, 2026-12-12) | – |
-| G | Reviewer follow-up: tuned hydroelastic (SDF resolution, narrow band, reduction, buffers, substeps; limited sweep) on C/F vs S6 point, S6 + hydro; fidelity vs FEA, reliability, cost, Pareto under matched workloads | queued, starts only after E and F are complete | – |
+| E | Master comparison: directional MCCD OFF/ON, matched S6 sphere vs mesh, S6 positional robustness, missing reliability, coupon and full-hand cost | done | `experimental/study2_expE.md` |
+| F | Nonlinear FEA reference (own static Neo-Hookean solver): verification, convergence, normal and tilt wrench, F3, material sensitivity 0.5-4 E0, FEA calibration, F6 trade-off | done | `experimental/study2_expF.md` |
+| G-R | Hydroelastic re-calibrated per resolution (Drake resolution hint 0.25/0.5/1/2 mm: k refitted to the FEA at each; Newton: one reachable stiff target at each SDF resolution) — separates the resolution effect from the stiffness change it causes | done | `experimental/study2_expG.md` (G-R) |
+| G | Tuned hydroelastic vs morphology (G0-G4, G2, G-R) | done | `experimental/study2_expG.md`, `figures/study2/figG_fidelity_cost.png` |
 
 ## Studies 3-5 (overnight, researcher's additions 2026-12-12 01:30)
 
 | ID | Item | Status |
 |---|---|---|
-| S3 | Arrangement: 6 matched arrangements (SSoT `s3_*`), MuJoCo vs Drake at the E4 positions, FEA for selected | queued after Study 2 |
-| S4A | Observe: ordinary task training (V1EC OFF exists; V1S6 OFF 4096; V1EC/V1EFR ON 2048), audits, contact usage | queued |
-| S4B-1 | Baseline morphology, nominal contact model | queued |
-| S4B-2 | Adversarial failure discovery (simplified environment first) | queued |
-| S4B-2c | Control: adversarial RL vs random and scripted search at a matched sample budget (first-failure samples, distinct mechanisms, severity) | queued (researcher) |
-| S4B-3 | Mechanics-based diagnosis of each discovered failure with Study 0-2 tools (minimal reproduction) | queued |
-| S4B-4 | Morphology redesign (geometry, material, arrangement) | queued |
-| S4B-5 | Independent adversarial validation: a new adversary trained from scratch (new seeds) on the redesigned morphology, never the old policy | queued (researcher) |
-| S4B-6 | Ordinary manipulation validation of the redesign (task policy, learning efficiency) | queued |
-| S5 | Validate: utility, learning curves, equal-step and equal-wall-clock comparisons, counterfactual contact settings | queued |
+| S3 | Arrangement: 6 matched arrangements, positions (incl. random feasible), reliability, edge-coincidence screen | done (FEA of arrangements not done) |
+| S4A | Observe: V1S6 OFF (2 seeds), V1EC OFF (2 seeds), V1EC/V1EFR ON (1 seed), audits, usage | done (pilot) |
+| S4B-1 | Baseline morphology, nominal contact model | done |
+| S4B-2 | Failure discovery: held-cube search on MuJoCo-Warp 4.1 with CPU replay (external-wrench adversary on 3.12 blocked, U2) | done |
+| S4B-2c | Learning-based (CEM) vs random vs scripted at matched budget | done (PPO version blocked by U2) |
+| S4B-3 | Diagnosis: U1 edge expulsion (confirmed), C single-contact failure, U2 engine discrepancy | done |
+| S4B-4 | Redesigns: edge bump row, curved base (U1, negative); rigid guard (trade-off); C + multi-CCD and S6 (cycle 2) | done |
+| S4B-5 | Independent validation with new-seed searches | done (cycle 2) |
+| S4B-6 | Ordinary manipulation validation of a redesign | not done (no redesign changed the hand) |
+| S5 | Validate: matched curves (2 seeds), scripted walk, rolling-friction probe, counterfactual tau; C hand trained with rolling friction running | in progress |
