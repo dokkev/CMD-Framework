@@ -10,6 +10,8 @@ a modelling choice of the comparison, recorded with the results.
 
 from __future__ import annotations
 
+import os
+
 import numpy as np
 from scipy.optimize import linprog
 from scipy.spatial import ConvexHull
@@ -57,7 +59,8 @@ def add_pad_shapes(plant, body, spec: PadSpec, X_body_pad, contact: str, k_pad: 
         if contact == "hydro":
             AddCompliantHydroelasticProperties(resolution_hint=resolution_hint, hydroelastic_modulus=k_pad * shape_depth(s),
                                                properties=pr)
-            AddContactMaterial(friction=CoulombFriction(mu, mu), properties=pr)
+            hc = os.environ.get("SIT_DRAKE_HC_DISSIPATION")  # Study 5 probe: Hunt-Crossley dissipation [s/m]; unset = Drake's default
+            AddContactMaterial(friction=CoulombFriction(mu, mu), properties=pr, **({"dissipation": float(hc)} if hc else {}))
         else:
             AddContactMaterial(point_stiffness=point_stiffness, friction=CoulombFriction(mu, mu), properties=pr)
         ids.append(plant.RegisterCollisionGeometry(body, X, shape, f"{spec.pad_id}_pad_{i}", pr))

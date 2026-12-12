@@ -87,3 +87,9 @@ Observation (one seed): multi-CCD, which halves C's and F's static wrench error 
 lower the walk's audit violations (C3 + C4 rise from 33.6 to 41.6 % on C and reach 49.1 % on F) and costs ~12 % of the
 walked distance, at 2048 envs because it does not fit 4096 (E6). Static wrench fidelity and task-level contact
 validity did not move together.
+
+Check (04:50): Drake's rolling resistance does not change with its Hunt-Crossley dissipation (0, 1, 5 s/m: flat
+0.0668, C 0.1346, S6 0.1946 N at 2 N, identical; `scenes/drake_pad.py` `SIT_DRAKE_HC_DISSIPATION`), so under SAP it is
+not a material dissipation parameter — most likely the discrete solver's own dissipation. The hydroelastic numbers are
+therefore not evidence of a physical rolling resistance. What stands: the point contact on a smooth pad has none; a
+real elastomer pad has some through hysteresis, of a size that needs material data.
