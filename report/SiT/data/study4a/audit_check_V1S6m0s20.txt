@@ -1,0 +1,308 @@
+audit_V1S6m0s20.npz: 17955 live steps x envs; eps_pad 1.0, eps_rigid 0.2 mm
+  C0:   1.46% of steps
+  C1:  62.51% of steps
+  C2:   0.00% of steps
+  C3:  29.61% of steps
+  C4:   6.42% of steps
+  C5:   0.00% of steps
+  episodes with an unacceptable step (C3+): 64/64
+  by shape (steps with overlap > 0; p50 / p99 / max mm; steps over eps):
+    ring_proximal/ring_proximal_pad                 2890   0.79 /  8.58 /  9.85  over 1278
+    ring_proximal/ring_proximal_b10_pad             2639   0.42 /  4.29 /  7.28  over 620
+    ring_proximal/ring_proximal_b17_pad             2634   0.31 /  4.30 /  6.25  over 515
+    middle_proximal/middle_proximal_b10_pad         2559   0.18 /  5.21 / 10.51  over 197
+    ring_proximal/ring_proximal_b11_pad             2308   0.39 /  4.53 /  8.33  over 569
+    ring_proximal/ring_proximal_bridge_pad          2295   0.80 /  6.72 / 10.54  over 1077
+    ring_proximal/ring_proximal_b4_pad              2277   0.44 /  3.08 /  6.18  over 533
+    ring_proximal/ring_proximal_bridge_b1_pad       2270   0.65 /  4.56 /  9.47  over 949
+    middle_proximal/middle_proximal_b4_pad          2245   0.26 /  4.66 /  8.96  over 355
+    middle_proximal/middle_proximal_b11_pad         2227   0.21 /  4.64 /  8.78  over 274
+    ring_proximal/ring_proximal_b18_pad             2216   0.29 /  4.20 /  6.33  over 346
+    middle_proximal/middle_proximal_b17_pad         2168   0.24 /  4.87 / 10.02  over 241
+    ring_proximal/ring_proximal_bridge_b0_pad       2160   1.14 /  3.86 /  7.08  over 1153
+    middle_mcp/middle_mcp_cover_pad                 2138   0.53 / 11.27 / 14.82  over 480
+    index_proximal/index_proximal_pad               2069   0.86 /  8.30 / 11.51  over 970
+    middle_proximal/middle_proximal_b18_pad         2067   0.19 /  3.50 /  9.02  over 278
+    index_proximal/index_proximal_b11_pad           2047   0.36 /  5.19 /  6.41  over 432
+    index_proximal/index_proximal_b17_pad           2001   0.38 /  3.46 /  8.44  over 410
+    index_proximal/index_proximal_b5_pad            1995   0.27 /  5.14 /  6.56  over 363
+    index_proximal/index_proximal_b10_pad           1976   0.33 /  4.78 /  5.65  over 380
+    index_proximal/index_proximal_b18_pad           1962   0.40 /  3.68 /  8.96  over 431
+    index_mcp/index_mcp_cover_pad                   1922   0.55 /  9.44 / 14.76  over 478
+    ring_proximal/ring_proximal_b5_pad              1914   0.39 /  4.41 /  6.69  over 401
+    middle_proximal/middle_proximal_pad             1890   0.77 / 10.33 / 12.19  over 746
+    index_proximal/index_proximal_b4_pad            1883   0.34 /  6.24 /  7.76  over 350
+    middle_proximal/middle_proximal_bridge_b0_pad   1838   0.35 /  5.99 / 10.28  over 210
+    ring_mcp/ring_mcp_cover_pad                     1810   0.52 / 12.72 / 13.03  over 500
+    middle_proximal/middle_proximal_b5_pad          1805   0.25 /  5.31 /  7.04  over 326
+    middle_proximal/middle_proximal_bridge_pad      1793   0.47 /  8.18 / 10.36  over 458
+    ring_proximal/ring_proximal_b16_pad             1751   0.38 /  4.73 /  9.31  over 378
+    ring_proximal/ring_proximal_b19_pad             1734   0.18 /  5.43 /  7.18  over 359
+    index_proximal/index_proximal_b12_pad           1731   0.33 /  5.01 /  7.93  over 411
+    ring_distal/ring_distal_bridge_pad              1722   0.67 /  5.18 / 12.12  over 642
+    middle_proximal/middle_proximal_b12_pad         1695   0.11 /  4.94 /  6.05  over 222
+    ring_proximal/ring_proximal_b12_pad             1666   0.34 /  5.57 /  7.11  over 447
+    middle_proximal/middle_proximal_b19_pad         1655   0.13 /  4.48 /  6.83  over 165
+    middle_proximal/middle_proximal_b3_pad          1617   0.24 /  6.04 / 11.39  over 212
+    ring_proximal/ring_proximal_b3_pad              1576   0.42 /  2.81 /  6.06  over 308
+    ring_proximal/ring_proximal_b6_pad              1538   0.29 /  4.79 /  8.08  over 350
+    middle_proximal/middle_proximal_bridge_b1_pad   1491   0.22 /  4.16 /  6.63  over 221
+    middle_proximal/middle_proximal_b6_pad          1437   0.23 /  6.78 /  9.25  over 194
+    index_proximal/index_proximal_b6_pad            1435   0.27 /  4.80 /  8.90  over 316
+    index_proximal/index_proximal_b19_pad           1425   0.30 /  4.06 / 10.12  over 275
+    middle_distal/middle_distal_bridge_pad          1322   0.22 /  5.98 /  8.86  over 102
+    index_proximal/index_proximal_bridge_b0_pad     1305   0.67 /  3.86 /  7.84  over 498
+    index_proximal/index_proximal_bridge_pad        1305   1.25 /  7.06 /  9.37  over 707
+    middle_proximal/middle_proximal_b16_pad         1288   0.21 /  7.93 / 11.82  over 153
+    index_proximal/index_proximal_b3_pad            1251   0.28 /  6.87 /  8.61  over 250
+    index_distal/index_distal_pad                   1248   1.06 /  6.55 / 14.01  over 647
+    index_proximal/index_proximal_bridge_b1_pad     1231   0.72 /  2.92 /  6.47  over 516
+    index_proximal/index_proximal_b16_pad           1215   0.36 /  4.39 /  8.08  over 277
+    ring_distal/ring_distal_bridge_b0_pad           1160   0.44 /  2.77 /  7.00  over 222
+    index_distal/index_distal_b3_pad                1155   0.58 /  4.87 /  9.59  over 326
+    index_distal/index_distal_b7_pad                1154   0.94 /  5.34 /  7.16  over 556
+    middle_distal/middle_distal_b7_pad              1104   0.63 /  3.62 / 10.27  over 282
+    middle_distal/middle_distal_b3_pad              1050   0.62 /  4.00 / 10.29  over 356
+    middle_distal/middle_distal_b12_pad             1039   0.60 /  3.44 / 10.29  over 351
+    index_distal/index_distal_b12_pad               1023   0.61 /  4.27 /  5.04  over 309
+    index_distal/index_distal_b2_pad                 978   1.40 /  5.58 / 11.11  over 607
+    ring_distal/ring_distal_pad                      929   0.62 /  6.68 / 11.76  over 341
+    index_distal/index_distal_b11_pad                917   1.41 /  4.89 /  5.75  over 563
+    middle_distal/middle_distal_pad                  890   0.67 /  4.90 /  9.58  over 237
+    index_distal/index_distal_b6_pad                 849   1.35 /  5.39 /  6.60  over 534
+    index_distal/index_distal_bridge_pad             845   1.49 /  4.60 /  8.36  over 484
+    ring_distal/ring_distal_b7_pad                   821   0.69 /  5.92 /  7.33  over 306
+    ring_distal/ring_distal_b12_pad                  788   0.66 /  5.31 /  8.19  over 243
+    middle_distal/middle_distal_b8_pad               716   0.44 /  3.88 /  9.11  over 266
+    index_distal/index_distal_b1_pad                 700   1.16 /  6.53 / 10.64  over 392
+    ring_distal/ring_distal_bridge_b1_pad            696   0.32 /  4.19 /  9.61  over 53
+    middle_distal/middle_distal_b2_pad               694   0.62 /  3.62 / 10.14  over 211
+    index_distal/index_distal_b10_pad                694   1.13 /  4.77 /  5.90  over 373
+    middle_distal/middle_distal_b11_pad              680   0.61 /  3.99 / 10.14  over 194
+    index_distal/index_distal_b5_pad                 666   0.67 /  5.10 /  6.80  over 255
+    index_distal/index_distal_b8_pad                 665   0.47 /  4.68 /  6.73  over 154
+    ring_distal/ring_distal_b11_pad                  658   0.89 /  6.10 /  9.09  over 299
+    ring_distal/ring_distal_b3_pad                   653   0.61 /  3.15 /  4.56  over 165
+    ring_distal/ring_distal_b5_pad                   626   0.32 /  3.67 /  8.07  over 100
+    ring_proximal/ring_proximal_b9_pad               613   0.70 /  5.55 /  8.36  over 251
+    index_distal/index_distal_b0_pad                 612   0.35 /  5.42 /  8.19  over 105
+    index_distal/index_distal_b9_pad                 553   0.42 /  3.43 /  4.25  over 123
+    ring_distal/ring_distal_b9_pad                   543   0.45 /  3.69 / 10.86  over 55
+    ring_distal/ring_distal_b2_pad                   542   0.83 /  3.16 /  4.68  over 226
+    index_distal/index_distal_bridge_b1_pad          532   1.02 /  2.36 /  2.95  over 268
+    ring_distal/ring_distal_b0_pad                   530   0.46 /  3.64 /  7.58  over 68
+    ring_distal/ring_distal_b10_pad                  518   0.39 /  4.24 /  6.85  over 152
+    ring_distal/ring_distal_b6_pad                   504   0.94 /  5.75 /  7.63  over 233
+    index_distal/index_distal_bridge_b0_pad          499   0.63 /  3.32 /  5.34  over 57
+    ring_distal/ring_distal_b1_pad                   476   0.45 /  3.28 /  4.56  over 127
+    ring_distal/ring_distal_b8_pad                   460   0.39 /  6.35 /  7.08  over 117
+    index_proximal/index_proximal_b9_pad             437   0.78 /  6.31 /  6.56  over 189
+    middle_distal/middle_distal_b6_pad               352   0.64 /  5.77 /  8.87  over 102
+    ring_proximal/capsule                            345   0.91 /  5.47 /  6.43  over 323
+    middle_distal/middle_distal_b13_pad              310   0.64 /  4.77 /  7.24  over 68
+    middle_distal/middle_distal_b4_pad               298   0.62 /  4.62 /  7.24  over 59
+    ring_proximal/ring_proximal_b15_pad              249   1.68 /  8.92 /  9.39  over 158
+    middle_distal/middle_distal_bridge_b0_pad        232   0.19 /  6.70 /  8.41  over 67
+    palm/palm_pad2_pad                               209   4.37 / 14.40 / 14.50  over 159
+    index_proximal/capsule                           206   1.81 /  6.12 /  8.32  over 194
+    middle_proximal/middle_proximal_b9_pad           193   0.56 / 10.59 / 11.55  over 85
+    middle_mcp/middle_fe_servo_body_collider         169   3.84 / 11.60 / 11.85  over 162
+    index_proximal/index_proximal_b2_pad             166   2.41 /  8.05 /  8.23  over 107
+    ring_mcp/ring_fe_servo_body_collider             163   4.41 /  9.34 /  9.57  over 158
+    ring_proximal/ring_proximal_b8_pad               159   2.11 /  7.40 /  8.57  over 121
+    middle_distal/middle_distal_b1_pad               154   0.45 /  6.17 /  6.92  over 42
+    index_distal/index_distal_b4_pad                 153   0.75 /  7.64 / 11.64  over 65
+    middle_distal/middle_distal_bridge_b1_pad        151   0.25 /  4.36 /  4.88  over 27
+    index_proximal/index_proximal_b15_pad            146   1.20 /  7.67 /  8.38  over 85
+    ring_proximal/ring_proximal_b2_pad               145   0.60 /  8.25 /  8.65  over 56
+    index_distal/index_distal_b13_pad                142   0.59 /  3.80 /  4.95  over 50
+    middle_proximal/middle_proximal_b2_pad           142   2.24 / 11.28 / 11.70  over 93
+    middle_distal/middle_distal_b10_pad              139   0.57 /  6.28 /  6.92  over 44
+    ring_proximal/ring_proximal_b14_pad              137   3.27 /  8.94 /  9.07  over 99
+    middle_proximal/capsule                          132   2.21 /  9.07 /  9.20  over 125
+    middle_distal/middle_tip_cap_pad                 129   0.95 /  4.89 /  5.35  over 58
+    index_mcp/index_fe_servo_body_collider           123   2.64 / 12.44 / 13.40  over 121
+    ring_distal/ring_distal_b13_pad                  122   1.12 /  6.31 /  6.58  over 66
+    middle_proximal/middle_proximal_b15_pad          111   2.27 / 10.04 / 10.21  over 85
+    index_proximal/index_proximal_b8_pad             107   1.67 /  5.23 /  5.61  over 81
+    ring_proximal/ring_proximal_b13_pad              105   2.68 /  7.55 /  7.94  over 89
+    middle_proximal/middle_proximal_b1_pad           104   2.11 /  7.80 /  7.91  over 81
+    ring_proximal/ring_proximal_b7_pad                96   2.76 /  7.90 /  8.22  over 69
+    palm/palm_pad1_pad                                91   6.05 /  7.75 /  7.76  over 66
+    index_proximal/index_proximal_b1_pad              84   1.68 /  7.22 /  7.58  over 58
+    ring_distal/ring_distal_b4_pad                    79   0.74 /  2.64 /  2.70  over 30
+    middle_proximal/middle_proximal_b8_pad            77   2.64 / 11.12 / 11.56  over 55
+    ring_mcp/capsule                                  75   1.43 /  6.05 /  6.12  over 71
+    index_distal/index_tip_cap_pad                    68   0.86 / 10.46 / 14.71  over 29
+    middle_proximal/middle_proximal_b0_pad            68   2.99 /  9.19 /  9.73  over 59
+    palm/palm_pad0_pad                                66   6.22 /  7.64 /  7.68  over 61
+    ring_distal/ring_tip_cap_pad                      66   1.36 /  6.28 /  6.49  over 42
+    middle_proximal/middle_proximal_b14_pad           60   3.21 /  8.98 /  9.08  over 47
+    middle_distal/middle_distal_b0_pad                50   0.71 /  4.07 /  4.56  over 21
+    index_proximal/index_proximal_b7_pad              49   0.95 /  8.64 / 10.97  over 24
+    ring_proximal/ring_proximal_b1_pad                49   1.52 /  9.26 /  9.30  over 27
+    middle_mcp/capsule                                44   2.47 /  9.06 /  9.22  over 43
+    middle_proximal/middle_proximal_b7_pad            44   2.68 /  8.53 /  8.55  over 34
+    palm/palm_heel                                    43   2.09 /  3.36 /  3.60  over 41
+    middle_distal/middle_distal_b5_pad                41   0.44 /  4.61 /  4.71  over 9
+    index_proximal/index_proximal_b0_pad              38   3.00 /  6.84 /  8.61  over 30
+    middle_distal/middle_distal_b9_pad                35   0.49 /  3.36 /  3.85  over 8
+    index_proximal/index_proximal_b14_pad             32   2.91 /  7.09 /  7.61  over 26
+    middle_proximal/middle_proximal_b13_pad           31   4.31 /  8.15 /  8.72  over 24
+    ring_proximal/ring_proximal_b0_pad                26   2.82 /  8.34 /  8.38  over 20
+    ring_distal/capsule                               23   0.98 /  3.87 /  3.90  over 21
+    middle_proximal/middle_pip_servo_body_collider     20   0.36 /  1.34 /  1.41  over 19
+    index_mcp/capsule                                 18   1.71 /  9.46 /  9.47  over 16
+    index_proximal/index_proximal_b13_pad             16   0.68 / 10.88 / 11.21  over 6
+    ring_proximal/ring_pip_servo_body_collider        16   1.22 /  2.55 /  2.57  over 15
+    index_distal/capsule                              16   2.22 /  8.31 /  8.84  over 14
+    middle_driver_link/capsule                        10   0.71 /  3.01 /  3.06  over 8
+    index_proximal/index_pip_servo_body_collider       8   0.76 /  1.26 /  1.27  over 6
+    index_servo_link/capsule                           6   1.36 /  2.38 /  2.38  over 5
+    index_driver_link/capsule                          6   0.74 /  1.00 /  1.02  over 6
+    middle_distal/capsule                              5   3.56 /  4.46 /  4.49  over 5
+    palm/palm_block                                    4   3.53 /  4.97 /  5.00  over 4
+    thumb_metacarpal/capsule                           3   3.41 /  5.59 /  5.64  over 3
+    thumb_cmc/capsule                                  3   3.40 /  5.16 /  5.19  over 3
+    palm/palm_hood                                     2   0.22 /  0.33 /  0.33  over 1
+    ring_driver_link/capsule                           2   1.21 /  1.63 /  1.64  over 2
+    ring_servo_link/capsule                            1   4.31 /  4.31 /  4.31  over 1
+  pad violations (> eps_pad) within 3.0 mm of a pad end:
+    index_proximal/index_proximal_b0_pad         30 /     30  (pad length 3.0 mm)
+    index_proximal/index_proximal_b1_pad         58 /     58  (pad length 3.0 mm)
+    index_proximal/index_proximal_b2_pad        107 /    107  (pad length 3.0 mm)
+    index_proximal/index_proximal_b3_pad        250 /    250  (pad length 3.0 mm)
+    index_proximal/index_proximal_b4_pad        350 /    350  (pad length 3.0 mm)
+    index_proximal/index_proximal_b5_pad        363 /    363  (pad length 3.0 mm)
+    index_proximal/index_proximal_b6_pad        316 /    316  (pad length 3.0 mm)
+    index_proximal/index_proximal_b7_pad         24 /     24  (pad length 3.0 mm)
+    index_proximal/index_proximal_b8_pad         81 /     81  (pad length 3.0 mm)
+    index_proximal/index_proximal_b9_pad        189 /    189  (pad length 3.0 mm)
+    index_proximal/index_proximal_b10_pad       380 /    380  (pad length 3.0 mm)
+    index_proximal/index_proximal_b11_pad       432 /    432  (pad length 3.0 mm)
+    index_proximal/index_proximal_b12_pad       411 /    411  (pad length 3.0 mm)
+    index_proximal/index_proximal_b13_pad         6 /      6  (pad length 3.0 mm)
+    index_proximal/index_proximal_b14_pad        26 /     26  (pad length 3.0 mm)
+    index_proximal/index_proximal_b15_pad        85 /     85  (pad length 3.0 mm)
+    index_proximal/index_proximal_b16_pad       277 /    277  (pad length 3.0 mm)
+    index_proximal/index_proximal_b17_pad       410 /    410  (pad length 3.0 mm)
+    index_proximal/index_proximal_b18_pad       431 /    431  (pad length 3.0 mm)
+    index_proximal/index_proximal_b19_pad       275 /    275  (pad length 3.0 mm)
+    index_proximal/index_proximal_bridge_b0_pad    498 /    498  (pad length 3.0 mm)
+    index_proximal/index_proximal_bridge_b1_pad    516 /    516  (pad length 3.0 mm)
+    index_distal/index_distal_b0_pad            105 /    105  (pad length 3.0 mm)
+    index_distal/index_distal_b1_pad            392 /    392  (pad length 3.0 mm)
+    index_distal/index_distal_b2_pad            607 /    607  (pad length 3.0 mm)
+    index_distal/index_distal_b3_pad            326 /    326  (pad length 3.0 mm)
+    index_distal/index_distal_b4_pad             65 /     65  (pad length 3.0 mm)
+    index_distal/index_distal_b5_pad            255 /    255  (pad length 3.0 mm)
+    index_distal/index_distal_b6_pad            534 /    534  (pad length 3.0 mm)
+    index_distal/index_distal_b7_pad            556 /    556  (pad length 3.0 mm)
+    index_distal/index_distal_b8_pad            154 /    154  (pad length 3.0 mm)
+    index_distal/index_distal_b9_pad            123 /    123  (pad length 3.0 mm)
+    index_distal/index_distal_b10_pad           373 /    373  (pad length 3.0 mm)
+    index_distal/index_distal_b11_pad           563 /    563  (pad length 3.0 mm)
+    index_distal/index_distal_b12_pad           309 /    309  (pad length 3.0 mm)
+    index_distal/index_distal_b13_pad            50 /     50  (pad length 3.0 mm)
+    index_distal/index_distal_bridge_b0_pad      57 /     57  (pad length 3.0 mm)
+    index_distal/index_distal_bridge_b1_pad     268 /    268  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b0_pad       59 /     59  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b1_pad       81 /     81  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b2_pad       93 /     93  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b3_pad      212 /    212  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b4_pad      355 /    355  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b5_pad      326 /    326  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b6_pad      194 /    194  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b7_pad       34 /     34  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b8_pad       55 /     55  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b9_pad       85 /     85  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b10_pad     197 /    197  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b11_pad     274 /    274  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b12_pad     222 /    222  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b13_pad      24 /     24  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b14_pad      47 /     47  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b15_pad      85 /     85  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b16_pad     153 /    153  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b17_pad     241 /    241  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b18_pad     278 /    278  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_b19_pad     165 /    165  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_bridge_b0_pad    210 /    210  (pad length 3.0 mm)
+    middle_proximal/middle_proximal_bridge_b1_pad    221 /    221  (pad length 3.0 mm)
+    middle_distal/middle_distal_b0_pad           21 /     21  (pad length 3.0 mm)
+    middle_distal/middle_distal_b1_pad           42 /     42  (pad length 3.0 mm)
+    middle_distal/middle_distal_b2_pad          211 /    211  (pad length 3.0 mm)
+    middle_distal/middle_distal_b3_pad          356 /    356  (pad length 3.0 mm)
+    middle_distal/middle_distal_b4_pad           59 /     59  (pad length 3.0 mm)
+    middle_distal/middle_distal_b5_pad            9 /      9  (pad length 3.0 mm)
+    middle_distal/middle_distal_b6_pad          102 /    102  (pad length 3.0 mm)
+    middle_distal/middle_distal_b7_pad          282 /    282  (pad length 3.0 mm)
+    middle_distal/middle_distal_b8_pad          266 /    266  (pad length 3.0 mm)
+    middle_distal/middle_distal_b9_pad            8 /      8  (pad length 3.0 mm)
+    middle_distal/middle_distal_b10_pad          44 /     44  (pad length 3.0 mm)
+    middle_distal/middle_distal_b11_pad         194 /    194  (pad length 3.0 mm)
+    middle_distal/middle_distal_b12_pad         351 /    351  (pad length 3.0 mm)
+    middle_distal/middle_distal_b13_pad          68 /     68  (pad length 3.0 mm)
+    middle_distal/middle_distal_bridge_b0_pad     67 /     67  (pad length 3.0 mm)
+    middle_distal/middle_distal_bridge_b1_pad     27 /     27  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b0_pad           20 /     20  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b1_pad           27 /     27  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b2_pad           56 /     56  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b3_pad          308 /    308  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b4_pad          533 /    533  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b5_pad          401 /    401  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b6_pad          350 /    350  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b7_pad           69 /     69  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b8_pad          121 /    121  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b9_pad          251 /    251  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b10_pad         620 /    620  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b11_pad         569 /    569  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b12_pad         447 /    447  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b13_pad          89 /     89  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b14_pad          99 /     99  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b15_pad         158 /    158  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b16_pad         378 /    378  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b17_pad         515 /    515  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b18_pad         346 /    346  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_b19_pad         359 /    359  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_bridge_b0_pad   1153 /   1153  (pad length 3.0 mm)
+    ring_proximal/ring_proximal_bridge_b1_pad    949 /    949  (pad length 3.0 mm)
+    ring_distal/ring_distal_b0_pad               68 /     68  (pad length 3.0 mm)
+    ring_distal/ring_distal_b1_pad              127 /    127  (pad length 3.0 mm)
+    ring_distal/ring_distal_b2_pad              226 /    226  (pad length 3.0 mm)
+    ring_distal/ring_distal_b3_pad              165 /    165  (pad length 3.0 mm)
+    ring_distal/ring_distal_b4_pad               30 /     30  (pad length 3.0 mm)
+    ring_distal/ring_distal_b5_pad              100 /    100  (pad length 3.0 mm)
+    ring_distal/ring_distal_b6_pad              233 /    233  (pad length 3.0 mm)
+    ring_distal/ring_distal_b7_pad              306 /    306  (pad length 3.0 mm)
+    ring_distal/ring_distal_b8_pad              117 /    117  (pad length 3.0 mm)
+    ring_distal/ring_distal_b9_pad               55 /     55  (pad length 3.0 mm)
+    ring_distal/ring_distal_b10_pad             152 /    152  (pad length 3.0 mm)
+    ring_distal/ring_distal_b11_pad             299 /    299  (pad length 3.0 mm)
+    ring_distal/ring_distal_b12_pad             243 /    243  (pad length 3.0 mm)
+    ring_distal/ring_distal_b13_pad              66 /     66  (pad length 3.0 mm)
+    ring_distal/ring_distal_bridge_b0_pad       222 /    222  (pad length 3.0 mm)
+    ring_distal/ring_distal_bridge_b1_pad        53 /     53  (pad length 3.0 mm)
+    palm/palm_pad0_pad                            0 /     61  (pad length 74.0 mm)
+    palm/palm_pad1_pad                            3 /     66  (pad length 48.0 mm)
+    palm/palm_pad2_pad                           23 /    159  (pad length 74.0 mm)
+    index_mcp/index_mcp_cover_pad               432 /    478  (pad length 20.0 mm)
+    index_proximal/index_proximal_pad           299 /    970  (pad length 39.8 mm)
+    index_proximal/index_proximal_bridge_pad    190 /    707  (pad length 19.0 mm)
+    index_distal/index_distal_pad                52 /    647  (pad length 29.4 mm)
+    index_distal/index_distal_bridge_pad         95 /    484  (pad length 19.0 mm)
+    index_distal/index_tip_cap_pad               28 /     29  (pad length 21.8 mm)
+    middle_mcp/middle_mcp_cover_pad             400 /    480  (pad length 20.0 mm)
+    middle_proximal/middle_proximal_pad         166 /    746  (pad length 39.8 mm)
+    middle_proximal/middle_proximal_bridge_pad    431 /    458  (pad length 19.0 mm)
+    middle_distal/middle_distal_pad              32 /    237  (pad length 29.4 mm)
+    middle_distal/middle_distal_bridge_pad       82 /    102  (pad length 19.0 mm)
+    middle_distal/middle_tip_cap_pad             58 /     58  (pad length 21.8 mm)
+    ring_mcp/ring_mcp_cover_pad                 455 /    500  (pad length 20.0 mm)
+    ring_proximal/ring_proximal_pad             328 /   1278  (pad length 39.8 mm)
+    ring_proximal/ring_proximal_bridge_pad      522 /   1077  (pad length 19.0 mm)
+    ring_distal/ring_distal_pad                  58 /    341  (pad length 29.4 mm)
+    ring_distal/ring_distal_bridge_pad          274 /    642  (pad length 19.0 mm)
+    ring_distal/ring_tip_cap_pad                 42 /     42  (pad length 21.8 mm)
+    thumb_distal/thumb_distal_pad                 0 /      0  (pad length 25.0 mm)
+    all pads: 84.4% of pad violations at an end zone
+  wrote logs/stay_in_touch/s3_pilot/audit_V1S6m0s20_check.npz

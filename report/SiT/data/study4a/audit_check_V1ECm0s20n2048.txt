@@ -1,0 +1,69 @@
+audit_V1ECm0s20n2048.npz: 18480 live steps x envs; eps_pad 1.0, eps_rigid 0.2 mm
+  C0:   3.25% of steps
+  C1:  63.18% of steps
+  C2:   0.00% of steps
+  C3:  29.31% of steps
+  C4:   4.26% of steps
+  C5:   0.00% of steps
+  episodes with an unacceptable step (C3+): 64/64
+  by shape (steps with overlap > 0; p50 / p99 / max mm; steps over eps):
+    middle_proximal/middle_proximal_pad             9217   0.07 /  1.39 /  8.99  over 223
+    ring_proximal/ring_proximal_pad                 8655   0.41 /  4.46 / 12.02  over 2003
+    index_proximal/index_proximal_pad               6348   0.39 /  4.66 /  7.59  over 1475
+    middle_mcp/middle_mcp_cover_pad                 3778   0.39 /  4.03 / 12.39  over 473
+    index_mcp/index_mcp_cover_pad                   3219   0.52 /  5.10 / 12.57  over 909
+    ring_mcp/ring_mcp_cover_pad                     2934   0.51 /  5.70 / 14.98  over 787
+    index_distal/index_distal_pad                   2865   0.83 /  7.18 /  9.59  over 1242
+    ring_distal/ring_distal_pad                     2501   0.74 /  7.45 / 14.05  over 954
+    ring_proximal/ring_proximal_bridge_pad          2192   0.32 /  4.81 /  6.14  over 506
+    middle_distal/middle_distal_pad                 1840   1.33 /  4.04 / 14.77  over 1172
+    middle_proximal/middle_proximal_bridge_pad      1717   0.03 /  1.62 /  5.21  over 28
+    index_proximal/index_proximal_bridge_pad        1472   0.39 /  4.50 /  5.93  over 401
+    ring_distal/ring_distal_bridge_pad               814   0.60 /  4.72 /  7.45  over 231
+    index_distal/index_distal_bridge_pad             786   0.50 /  5.18 /  6.09  over 230
+    middle_distal/middle_tip_cap_pad                 399   0.72 /  3.73 /  4.52  over 154
+    index_distal/index_tip_cap_pad                   192   1.24 /  5.31 /  7.11  over 109
+    ring_proximal/capsule                            127   0.75 /  7.27 /  9.08  over 103
+    ring_distal/ring_tip_cap_pad                     116   1.39 /  6.86 /  7.04  over 65
+    index_proximal/capsule                            99   1.69 /  3.96 /  3.96  over 85
+    palm/palm_pad2_pad                                96   5.03 / 13.55 / 13.99  over 83
+    ring_mcp/ring_fe_servo_body_collider              81   1.67 / 13.21 / 14.51  over 75
+    index_distal/capsule                              58   1.04 /  4.11 /  4.60  over 53
+    ring_distal/capsule                               46   1.72 /  7.46 /  7.67  over 44
+    index_mcp/index_fe_servo_body_collider            45   5.08 /  9.58 /  9.77  over 42
+    middle_mcp/middle_fe_servo_body_collider          43   3.56 /  9.96 /  9.99  over 35
+    middle_proximal/capsule                           18   0.84 /  3.17 /  3.54  over 17
+    index_mcp/capsule                                 17   4.80 /  5.35 /  5.37  over 17
+    ring_mcp/capsule                                  15   2.98 / 10.35 / 10.45  over 14
+    middle_mcp/capsule                                 9   2.23 /  2.82 /  2.83  over 8
+    ring_servo_link/capsule                            6   0.30 /  0.94 /  0.95  over 3
+    middle_distal/middle_distal_bridge_pad             5   0.21 /  1.67 /  1.70  over 2
+    index_servo_link/capsule                           4   0.28 /  0.38 /  0.38  over 3
+    middle_distal/capsule                              3  10.75 / 12.65 / 12.69  over 3
+    middle_servo_link/capsule                          2   2.73 /  3.92 /  3.95  over 2
+    palm/palm_block                                    2   0.65 /  0.90 /  0.91  over 2
+  pad violations (> eps_pad) within 3.0 mm of a pad end:
+    palm/palm_pad0_pad                            0 /      0  (pad length 74.0 mm)
+    palm/palm_pad1_pad                            0 /      0  (pad length 48.0 mm)
+    palm/palm_pad2_pad                           20 /     83  (pad length 74.0 mm)
+    index_mcp/index_mcp_cover_pad               876 /    909  (pad length 20.0 mm)
+    index_proximal/index_proximal_pad           267 /   1475  (pad length 40.2 mm)
+    index_proximal/index_proximal_bridge_pad      9 /    401  (pad length 19.1 mm)
+    index_distal/index_distal_pad               115 /   1242  (pad length 29.9 mm)
+    index_distal/index_distal_bridge_pad          2 /    230  (pad length 19.1 mm)
+    index_distal/index_tip_cap_pad              109 /    109  (pad length 21.8 mm)
+    middle_mcp/middle_mcp_cover_pad             396 /    473  (pad length 20.0 mm)
+    middle_proximal/middle_proximal_pad          28 /    223  (pad length 40.2 mm)
+    middle_proximal/middle_proximal_bridge_pad      0 /     28  (pad length 19.1 mm)
+    middle_distal/middle_distal_pad              10 /   1172  (pad length 29.9 mm)
+    middle_distal/middle_distal_bridge_pad        0 /      2  (pad length 19.1 mm)
+    middle_distal/middle_tip_cap_pad            153 /    154  (pad length 21.8 mm)
+    ring_mcp/ring_mcp_cover_pad                 735 /    787  (pad length 20.0 mm)
+    ring_proximal/ring_proximal_pad             327 /   2003  (pad length 40.2 mm)
+    ring_proximal/ring_proximal_bridge_pad        1 /    506  (pad length 19.1 mm)
+    ring_distal/ring_distal_pad                 103 /    954  (pad length 29.9 mm)
+    ring_distal/ring_distal_bridge_pad            0 /    231  (pad length 19.1 mm)
+    ring_distal/ring_tip_cap_pad                 65 /     65  (pad length 21.8 mm)
+    thumb_distal/thumb_distal_pad                 0 /      0  (pad length 25.0 mm)
+    all pads: 29.1% of pad violations at an end zone
+  wrote logs/stay_in_touch/s3_pilot/audit_V1ECm0s20n2048_check.npz
