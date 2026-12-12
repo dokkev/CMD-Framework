@@ -108,3 +108,18 @@ drops; the learning curves separate after iteration ~75 in both seeds.
 
 Queued: V1EC trained and evaluated with 0.3 mm rolling friction (tag V1ECm0s30, `CODE_CONTACT_ROLLING=0.0003`): if the C
 hand then walks like the S6 hand, rolling resistance explains most of the gap.
+
+## Discriminating test — the C hand trained and evaluated with rolling friction (tag V1ECm0s30, seed 30)
+
+`CODE_CONTACT_ROLLING=0.0003` during training and evaluation, otherwise as the 4096 x 200 runs:
+
+| Hand | Contact | Walked mm (94000 / 95000) | Dropped | Mean reward every 25 it. |
+|---|---|---|---|---|
+| V1EC (seeds 20, 21) | training model | 715 / 720, 711 / 710 | 0.018-0.028 | ... 105.0 / 96.7 at 175 |
+| V1EC (seed 30) | + 0.3 mm rolling friction | 590 / 588 | 0.039 / 0.047 | -2.7, 3.5, 15.9, 29.4, 39.9, 46.3, 65.6, 72.1 |
+| V1S6 (seeds 20, 21) | training model | 416 / 400, 420 / 432 | 0.086-0.185 | ... 69.7 / 60.7 at 175 |
+
+Reading: rolling resistance alone slows the C hand's learning to the S6 hand's curve and costs ~18 % of its distance
+(715 -> 589 mm, ~40 % of the C-S6 gap); the rest of the gap (589 vs ~417 mm) and S6's higher drop rate (9-18 % vs 4 %)
+come from other properties of the S6 hand (candidates: features catching the cylinder, the end-zone contacts of
+Pilot 1). Limits: one seed for the rolling-friction run; the rolling coefficient is a probe value, not a material.
