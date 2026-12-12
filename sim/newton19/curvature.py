@@ -40,6 +40,7 @@ PROFILES = {  # name: PadProfile or None (box)
     "half-ellipse (ellipse 4)": ci.PadProfile("h", ellipse_mm=4.0, across_width=True),
     "sine-wave (V1W)": "wave",  # SiT Study 2 morphology W: base box + one dome hull per crest (wave_pad.py)
     "bump": "bump",  # SiT Study 2 reference: sphere primitives on a box base
+    "bump_s6": "bump_s6",  # SiT Study 2 candidate S6: the SSoT's collision shapes (staggered spheres, pitch 6, on a box base)
     "split4": "split4",  # SiT Study 2 seam control: the flat box in 4 colliders
 }
 CASES = {  # name: (object, load list, lateral offset [m], yaw [deg])
@@ -108,6 +109,13 @@ def add_pad(b, profile, cfg, hydro, pb, narrow_backing=False):
         for x in np.arange(-18, 18.1, 4) * MM:
             for y in np.arange(-8, 8.1, 4) * MM:
                 b.add_shape_sphere(pb, xform=wp.transform((float(x), float(y), -rb), wp.quat_identity()), radius=rb, cfg=cfg("pad"))
+    elif isinstance(profile, str) and profile == "bump_s6":  # SSoT shapes (core.contact_surface), pad frame as here
+        from core.contact_surface import collision_shapes, pad as ssot_pad
+        for sh in collision_shapes(ssot_pad("bump_s6")):
+            if sh.kind == "box":
+                b.add_shape_box(pb, xform=wp.transform(tuple(float(v) for v in sh.pos), wp.quat_identity()), hx=sh.size[0], hy=sh.size[1], hz=sh.size[2], cfg=cfg("pad"))
+            else:
+                b.add_shape_sphere(pb, xform=wp.transform(tuple(float(v) for v in sh.pos), wp.quat_identity()), radius=sh.size[0], cfg=cfg("pad"))
     elif isinstance(profile, str) and profile == "split4":  # the flat box cut into 4 colliders along its length (seam control)
         for i in range(4):
             xa = -HALF[0] + i * HALF[0] / 2

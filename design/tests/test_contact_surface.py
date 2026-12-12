@@ -57,7 +57,11 @@ def test_the_collision_face_reaches_the_physical_top_and_follows_the_intended_fa
     X, Y = np.meshgrid(xs, ys)
     top = _top_height(collision_shapes(spec), X * MM, Y * MM) / MM
     intended = face_height(g, X, Y)
-    assert abs(top.max()) < 1e-6
+    apex = top.max()
+    if g.profile == "bump":  # a bump off the sampling grid: its apex is sampled at its centre
+        from core.contact_surface.surface import bump_centres
+        c = np.array(bump_centres(g)); apex = max(apex, (_top_height(collision_shapes(spec), c[:, 0] * MM, c[:, 1] * MM) / MM).max())
+    assert abs(apex) < 1e-6
     rms = float(np.sqrt(np.mean((top - intended) ** 2)))
     limit = {"wave": 0.06, "dome": 0.12}.get(g.profile, 0.02)
     assert rms < limit, f"{name}: collision face RMS {rms:.3f} mm from the intended face"

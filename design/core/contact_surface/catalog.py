@@ -7,6 +7,9 @@ names the curvature sweep used.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+from core.contact_surface import arrangements as _arr
 from core.contact_surface.spec import CollisionSpec, PadGeometry, PadSpec
 
 HULL = CollisionSpec("hull")
@@ -25,6 +28,8 @@ CATALOG: dict[str, PadSpec] = {
     "bump_s6_mesh32": PadSpec("bump_s6_mesh32", CATALOG_S6_GEOM, CollisionSpec("sphere_hull_array", segments=32)),  # E3: S6, spheres as meshes
     "bump_c6": PadSpec("bump_c6", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=6.0, bump_grid_mm=(-18.0, 18.0, -6.0, 6.0), base_ellipse_mm=3.2), CollisionSpec("primitive_array")),
     "bump_p8": PadSpec("bump_p8", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=8.0, bump_grid_mm=(-16.0, 16.0, -8.0, 8.0)), CollisionSpec("primitive_array")),
+    # SiT Study 3 arrangements at S6's budget (20 bumps, R 1.5, relief 0.8; core.contact_surface.arrangements)
+    **{f"s3_{k}": replace(_arr.spec(k), pad_id=f"s3_{k}") for k in ("grid", "rotated", "jitter", "halton", "edge")},
     "flat": PadSpec("flat", PadGeometry("flat"), CollisionSpec("box")),
     "flat_hull": PadSpec("flat_hull", PadGeometry("flat"), HULL),
     "split4": PadSpec("split4", PadGeometry("flat"), CollisionSpec("split_box", n_split=4)),

@@ -18,7 +18,7 @@ import curvature as cv
 from study2_contacts import contact_state
 
 MM = 1e-3
-PADS = {"C": "half-ellipse (ellipse 4)", "F": "rounded flat (ellipse 6)", "W": "sine-wave (V1W)", "flat": "flat (box)", "bump": "bump", "split4": "split4"}
+PADS = {"C": "half-ellipse (ellipse 4)", "F": "rounded flat (ellipse 6)", "W": "sine-wave (V1W)", "flat": "flat (box)", "bump": "bump", "bump_s6": "bump_s6", "split4": "split4"}
 HELD = 10.0
 G = np.array([0.0, 0.0, -9.81])
 

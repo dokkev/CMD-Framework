@@ -21,7 +21,7 @@ import curvature as cv
 from study2_contacts import contact_state
 
 MM = 1e-3
-PADS = {"C": "half-ellipse (ellipse 4)", "F": "rounded flat (ellipse 6)", "W": "sine-wave (V1W)", "flat": "flat (box)", "bump": "bump"}
+PADS = {"C": "half-ellipse (ellipse 4)", "F": "rounded flat (ellipse 6)", "W": "sine-wave (V1W)", "flat": "flat (box)", "bump": "bump", "bump_s6": "bump_s6"}
 HINGE_X = -cv.HALF[0] - 25 * MM
 
 
