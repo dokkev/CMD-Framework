@@ -101,7 +101,10 @@ real elastomer pad has some through hysteresis, of a size that needs material da
 | V1S6 | 20 | 416 / 400 | 0.086 / 0.087 | -1.3, 6.0, 21.4, 32.7, 34.8, 46.5, 58.5, 69.7 |
 | V1S6 | 21 | 420 / 432 | 0.185 / 0.178 | -1.9, 4.2, 13.0, 30.4, 39.7, 44.1, 50.5, 60.7 |
 | V1EC | 20 | 715 / 720 | 0.023 / 0.018 | -3.4, 7.7, 23.1, 37.1, 56.9, 73.0, 92.6, 105.0 |
-| V1EC | 21 | running | | |
+| V1EC | 21 | 711 / 710 | 0.023 / 0.028 | -3.9, 10.5, 28.4, 38.9, 54.1, 72.6, 88.5, 96.7 |
+
+Across two seeds the gap is consistent: the C hand walks ~715 mm with ~2 % drops, the S6 hand ~417 mm with 9-18 %
+drops; the learning curves separate after iteration ~75 in both seeds.
 
 Queued: V1EC trained and evaluated with 0.3 mm rolling friction (tag V1ECm0s30, `CODE_CONTACT_ROLLING=0.0003`): if the C
 hand then walks like the S6 hand, rolling resistance explains most of the gap.
