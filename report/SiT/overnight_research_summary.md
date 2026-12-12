@@ -79,6 +79,7 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
 
 - `report/SiT/study2/master_comparison_tables.md` (generated; Panels A-D, manuscript summary)
 - `report/SiT/figures/study2/figG_fidelity_cost.png`
+- `report/SiT/figures/study4b/fig_search_failures.png` (failures per pad under random and learning-based search; CPU-reproduced share)
 - Records: `experimental/study2_expE.md`, `study2_expF.md`, `study2_expG.md`, `study3_arrangement.md`,
   `study4a_study5_learning.md`, `study4b_adversarial_design.md`
 
