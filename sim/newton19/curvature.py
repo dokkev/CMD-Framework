@@ -70,6 +70,14 @@ otherwise). ``train``: the training hand's ``pad13_condim4_v1`` (sim/isaaclab/sr
 ke = (1 / 0.012)^2, kd = 2 / 0.012, solimp (0.95, 0.99, 0.001, 0.5, 2) on every shape, condim 4 and torsional friction
 0.003 m on the pad and the object, impratio 1000, and the objects' own inertia."""
 TRAIN_KE, TRAIN_KD = (1 / 0.012) ** 2, 2 / 0.012
+HYDRO_RES = int(os.environ.get("SIT_HYDRO_RES", "64"))  # SiT Study 2 G: hydroelastic SDF resolution, narrow band [m],
+HYDRO_BAND = float(os.environ.get("SIT_HYDRO_BAND", "0.006"))  # contact reduction and moment matching (defaults: the
+HYDRO_REDUCE = os.environ.get("SIT_HYDRO_REDUCE", "1") == "1"  # Study 2 scenes' settings)
+HYDRO_MOMENT = os.environ.get("SIT_HYDRO_MOMENT", "0") == "1"
+
+
+def hydro_config():
+    return HydroelasticSDF.Config(reduce_contacts=HYDRO_REDUCE, **({"moment_matching": True} if HYDRO_MOMENT else {}))
 TRAIN_GAP = 0.01  # m: every training geom's gap (dumped from the training MuJoCo-Warp model)
 SUBSTEPS = int(os.environ.get("SIT_SUBSTEPS", "4"))
 PAD_BODY = os.environ.get("SIT_PAD_BODY", "world")
@@ -92,7 +100,7 @@ def make_cfg(mode, ke):
         c = newton.ModelBuilder.ShapeConfig(mu=1.3 if kind == "pad" else 0.5, ke=ke, kd=kd, gap=TRAIN_GAP if train else 0.001, margin=0.0, density=1.0, mu_torsional=tors, mu_rolling=0.0)
         if hydro:
             c.is_hydroelastic = True; c.kh = 1e9 if kind == "pad" else 1e11
-            if not mesh: c.sdf_max_resolution = 64; c.sdf_narrow_band_range = (-0.006, 0.006)
+            if not mesh: c.sdf_max_resolution = HYDRO_RES; c.sdf_narrow_band_range = (-HYDRO_BAND, HYDRO_BAND)
         return c
     return cfg
 
@@ -124,7 +132,7 @@ def add_pad(b, profile, cfg, hydro, pb, narrow_backing=False):
         b.add_shape_box(pb, xform=wp.transform((0, 0, -HALF[1]), wp.quat_identity()), hx=HALF[0], hy=HALF[2], hz=HALF[1], cfg=cfg("pad"))
     else:
         m = pad_mesh(profile)
-        if hydro: m.build_sdf(max_resolution=64, narrow_band_range=(-0.006, 0.006), margin=0.005)
+        if hydro: m.build_sdf(max_resolution=HYDRO_RES, narrow_band_range=(-HYDRO_BAND, HYDRO_BAND), margin=0.005)
         b.add_shape_convex_hull(pb, mesh=m, cfg=cfg("pad", mesh=True))
     bx, by = (HALF[0], HALF[2]) if narrow_backing else (0.03, 0.02)  # narrow: the backing no wider than the pad, as a finger link
     b.add_shape_box(pb, xform=wp.transform((0, 0, -4 * MM - 5 * MM), wp.quat_identity()), hx=bx, hy=by, hz=5 * MM, cfg=cfg("rigid"))
@@ -211,7 +219,7 @@ def scene(profile, obj, mode, ke, yaw, y_off, inertia=None, tilt_deg=0.0, z0=Non
     opts = solver_opts(mode)
     if build_only: return b, opts, R, backing_shape
     model = b.finalize(); model.sit_obj_shape = 0; model.sit_backing_shape = backing_shape  # hydroelastic exists only in Newton's pipeline
-    pipe = MujocoContacts() if mj else newton.CollisionPipeline(model, **(dict(sdf_hydroelastic_config=HydroelasticSDF.Config()) if hydro else {}))
+    pipe = MujocoContacts() if mj else newton.CollisionPipeline(model, **(dict(sdf_hydroelastic_config=hydro_config()) if hydro else {}))
     solver = newton.solvers.SolverMuJoCo(model, **opts)
     return model, pipe, solver, R
 

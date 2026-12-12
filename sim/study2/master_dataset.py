@@ -63,11 +63,12 @@ def model_runs():
                 continue
             _, pad, mc, ax, F, th = p
             out.setdefault((cfg_id(pad, int(mc)), pad, regime, "MuJoCo 4.1"), {})[(ax, float(F), float(th))] = r
-    for k, r in load("study2_tilt_measurands.json").items():
-        p = k.split("|")
-        if len(p) == 6 and p[0] == "drake":
-            _, pad, _, ax, F, th = p
-            out.setdefault((f"{MORPH[pad]}-H", pad, "hydro_k1e9", "Drake 1.58 hydroelastic"), {})[(ax, float(F), float(th))] = r
+    for fname, regime in (("study2_tilt_measurands.json", "hydro_k1e9"), ("study2_expG_drake_tilt_calfea.json", "cal_fea")):
+        for k, r in load(fname).items():
+            p = k.split("|")
+            if len(p) == 6 and p[0] == "drake":
+                _, pad, _, ax, F, th = p
+                out.setdefault((f"{MORPH[pad]}-H", pad, regime, "Drake 1.58 hydroelastic"), {})[(ax, float(F), float(th))] = r
     return out
 
 

@@ -31,13 +31,13 @@ def run(profile, tilt, edge_mm, F, mode, steps=300, dt=1 / 240, sub=16):
         c = newton.ModelBuilder.ShapeConfig(mu=1.3 if kind == "pad" else 0.5, ke=cv.KE0, kd=2 * np.sqrt(cv.KE0 * 0.03), gap=0.001, margin=0.0, density=1.0, mu_torsional=0.0, mu_rolling=0.0)
         if hydro:
             c.is_hydroelastic = True; c.kh = 1e9 if kind == "pad" else 1e11
-            if not mesh: c.sdf_max_resolution = 64; c.sdf_narrow_band_range = (-0.006, 0.006)
+            if not mesh: c.sdf_max_resolution = cv.HYDRO_RES; c.sdf_narrow_band_range = (-cv.HYDRO_BAND, cv.HYDRO_BAND)
         return c
     T = (profile[1] if isinstance(profile, tuple) else 4.0) * MM  # pad thickness (a tuple: a flat box this thick)
     if profile is None or isinstance(profile, tuple): b.add_shape_box(-1, xform=wp.transform((0, 0, -T / 2), wp.quat_identity()), hx=cv.HALF[0], hy=HW, hz=T / 2, cfg=cfg("pad"))
     else:
         m = cv.pad_mesh(profile)
-        if hydro: m.build_sdf(max_resolution=64, narrow_band_range=(-0.006, 0.006), margin=0.005)
+        if hydro: m.build_sdf(max_resolution=cv.HYDRO_RES, narrow_band_range=(-cv.HYDRO_BAND, cv.HYDRO_BAND), margin=0.005)
         b.add_shape_convex_hull(-1, mesh=m, cfg=cfg("pad", mesh=True))
     b.add_shape_box(-1, xform=wp.transform((0, 0, -T - 5 * MM), wp.quat_identity()), hx=cv.HALF[0], hy=HW, hz=5 * MM, cfg=cfg("rigid"))  # the link behind the pad, as wide as the pad
     P = rim_points(tilt); low = P[np.argmin(P[:, 2])]
@@ -49,7 +49,7 @@ def run(profile, tilt, edge_mm, F, mode, steps=300, dt=1 / 240, sub=16):
     b.body_mass[body] = m_; b.body_inv_mass[body] = 1 / m_
     b.body_inertia[body] = wp.mat33(Ixx, 0, 0, 0, Iyy, 0, 0, 0, Ixx); b.body_inv_inertia[body] = wp.mat33(1 / Ixx, 0, 0, 0, 1 / Iyy, 0, 0, 0, 1 / Ixx)
     model = b.finalize()
-    pipe = newton.CollisionPipeline(model, **(dict(sdf_hydroelastic_config=HydroelasticSDF.Config()) if hydro else {}))
+    pipe = newton.CollisionPipeline(model, **(dict(sdf_hydroelastic_config=cv.hydro_config()) if hydro else {}))
     solver = newton.solvers.SolverMuJoCo(model, use_mujoco_contacts=False, solver="newton", integrator="implicitfast", cone="elliptic", njmax=3000, nconmax=1000, iterations=20, ls_iterations=50, impratio=10.0)
     s0, s1, ctl = model.state(), model.state(), model.control(); con = pipe.contacts()
     k_r = 5.0; c_r = 2 * np.sqrt(k_r * Ixx); Rq0 = Rn.from_quat(q0); Pl = rim_points(0.0)  # firmly held (16 substeps keep the explicit PD stable)

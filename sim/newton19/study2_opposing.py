@@ -62,7 +62,7 @@ def build(pad, obj, mode, kind):
     if train: cv.apply_train_attrs(b)
     model = b.finalize(); model.sit_obj_shape = 0; model.sit_backing_shape = back_bottom; model.sit_backing_shapes = [back_bottom, back_top]
     opts = cv.solver_opts(mode)
-    pipe = cv.MujocoContacts() if opts["use_mujoco_contacts"] else newton.CollisionPipeline(model, **(dict(sdf_hydroelastic_config=HydroelasticSDF.Config()) if hydro else {}))
+    pipe = cv.MujocoContacts() if opts["use_mujoco_contacts"] else newton.CollisionPipeline(model, **(dict(sdf_hydroelastic_config=cv.hydro_config()) if hydro else {}))
     solver = newton.solvers.SolverMuJoCo(model, **opts)
     return model, pipe, solver, R, top
 

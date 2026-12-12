@@ -43,6 +43,7 @@ def low_z(axis, th):
 
 
 ITERS = 20
+HCFG = {}  # extra HydroelasticSDF.Config fields (moment_matching, anchor_contact, buffer_fraction, ...)
 TAU_DAMP = 0.02  # s: hydroelastic damping = stiffness x tau (pad kd/ke; object 0): near-critical for the 0.5 kg load at ~5 kN/m
 
 
@@ -88,7 +89,7 @@ def build(pad_name, worlds, res, band, reduce, kh, F, obj="block", tau=None):
         add_pad_shapes(one, spec, cfg, True, body=-1, sdf=dict(max_resolution=res, narrow_band_range=(-band, band), margin=0.005))
         main.add_world(one) if hasattr(main, "add_world") else main.add_builder(one)
     model = main.finalize()
-    pipe = newton.CollisionPipeline(model, sdf_hydroelastic_config=HydroelasticSDF.Config(reduce_contacts=reduce, generate_damping=True))
+    pipe = newton.CollisionPipeline(model, sdf_hydroelastic_config=HydroelasticSDF.Config(reduce_contacts=reduce, generate_damping=True, **HCFG))
     solver = newton.solvers.SolverMuJoCo(model, use_mujoco_contacts=False, solver="newton", integrator="implicitfast", cone="elliptic",
                                          iterations=ITERS, ls_iterations=50, impratio=10.0, njmax=600, nconmax=300)
     return model, pipe, solver
@@ -161,9 +162,15 @@ def run(pad_name, worlds, res, band, reduce, sub, kh, F=5.0, steps=150):
 
 def main():
     path = Path(sys.argv[1])
+    for name, key in (("moment", "moment_matching"), ("anchor", "anchor_contact")):
+        if arg(name, "0") == "1":
+            HCFG[key] = True
+    if arg("buffer", ""):
+        HCFG["buffer_fraction"] = float(arg("buffer", "1"))
     r = run(arg("pad", "F"), int(arg("worlds", "13")), int(arg("res", "64")), float(arg("band", "6")) * MM, arg("reduce", "1") == "1",
             int(arg("sub", "4")), float(arg("kh", "1e9")))
-    key = f"newton_hydro|{r['pad']}|res{r['sdf_res']}|band{r['band_mm']:g}|red{int(r['reduce'])}|sub{r['substeps']}|kh{r['kh_Pa_per_m']:.3g}|n{r['worlds']}"
+    key = f"newton_hydro|{r['pad']}|res{r['sdf_res']}|band{r['band_mm']:g}|red{int(r['reduce'])}|sub{r['substeps']}|kh{r['kh_Pa_per_m']:.3g}|n{r['worlds']}" + "".join(f"|{k}{v}" for k, v in sorted(HCFG.items()))
+    r["hydro_config"] = dict(HCFG)
     import newton
     out = json.loads(path.read_text()) if path.exists() else {}
     out["_meta"] = {"script": "sim/study2/expG_newton_hydro.py", "newton": newton.__version__}

@@ -61,3 +61,23 @@ Without contact reduction S6 and W give no valid tilt (0 of 13). The same S6 set
 Point contact on the same 13 conditions (5 N) against the FEA: S6 nominal 1.48 mm (holds the tilted rim; coupon
 8.2 M world-steps/s and < 1 GB at 4,096 worlds, E6), S6 FEA-calibrated 0.35 mm (loses the rim), F + multi-CCD nominal
 2.02, C + multi-CCD 2.32, W 2.21; Drake hydroelastic k 1e9 (CPU): S6 0.83, F 1.15, C 1.09, W 1.38 mm.
+
+## G2 — Drake hydroelastic calibrated to the FEA (CPU; the hydroelastic model's fidelity ceiling)
+
+`sim/study2/expG_drake.py`: k bisected so the R10 sphere at 5 N matches the FEA, frozen; held-out: sphere 2 / 20 N, cube
+and bar at 5 N; then the S2-36 tilt with that k (`tilt_measurands.py --drake-only --drake-k`). Data
+`study2_expG_drake_calibration.json`, `study2_expG_drake_tilt_calfea.json`; errors from `study2_master_tilt.json`
+(regime cal_fea, reference fea). Drake's pad geometry is the collision shapes as compliant hydroelastic (S6: the
+spheres; W: the hulls), as in every earlier Drake reference.
+
+| Pad | k calibrated [Pa/m] | FEA R10 5 N depth [mm] | held-out normal RMS [mm] (n) | tilt CoP RMS vs FEA, x / y tilts [mm] | moment RMS [N mm] | indentation RMS [mm] |
+|---|---|---|---|---|---|---|
+| F | 1.33e+08 | 1.01 | 0.062 (4) | 0.92 / 0.73 | 4.25 | 0.023 |
+| C | 1.6e+08 | 1.09 | 0.075 (4) | 0.06 / 0.43 | 2.05 | 0.028 |
+| W | 1.9e+08 | 1.53 | 0.071 (4) | 0.26 / 0.19 | 1.43 | 0.108 |
+| flat | 1.28e+08 | 1.01 | 0.054 (4) | 0.41 / 0.72 | 2.93 | 0.017 |
+| bump_s6 | 1.58e+08 | 1.60 | 0.048 (4) | 0.55 / 0.46 | 1.57 | 0.123 |
+
+For comparison, the point-contact configurations calibrated the same way (F5) miss the held-out normal points by
+(RMS, mm): F|mccd0 1.10, C|mccd1 1.04, flat|mccd0 0.99, F|mccd1 0.98, C|mccd0 1.13, flat|mccd1 0.99, bump_s6|mccd0 1.56, bump_s6|mccd1 1.56, W|mccd0 2.94, W|mccd1 3.64, bump_s6_mesh16|mccd0 1.36, bump_s6_mesh16|mccd1 1.36. One compliance parameter carries the continuum's load scaling for hydroelastic (pressure over a
+growing area) but not for a point contact. Dynamic reliability of the calibrated Drake hydroelastic: not tested.

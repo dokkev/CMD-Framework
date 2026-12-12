@@ -23,7 +23,9 @@ def fea(pad, F=5.0):
 
 
 def main():
-    g1 = json.loads((D / "study2_expG1_newton_hydro.json").read_text()); out = {}
+    import sys
+    src = sys.argv[1] if len(sys.argv) > 1 else "study2_expG1_newton_hydro.json"
+    g1 = json.loads((D / src).read_text()); out = {}
     for k, r in g1.items():
         if k.startswith("_"):
             continue
@@ -38,14 +40,14 @@ def main():
             i = 1 if ax == "x" else 0
             e.append(v["cop_vertical_mm"][i] - ref[(ax, th)]["cop_vertical_mm"][i])
         out[k] = {"pad": r["pad"], "worlds": r["worlds"], "sdf_res": r["sdf_res"], "band_mm": r["band_mm"], "reduce": r["reduce"], "substeps": r["substeps"],
-                  "kh": r["kh_Pa_per_m"], "cop_rms_vs_fea_mm": float(np.sqrt(np.mean(np.square(e)))) if e else None, "valid": len(e), "of": n,
+                  "kh": r["kh_Pa_per_m"], "hydro_config": r.get("hydro_config", {}), "sim_s_per_wall_s": r["sim_s_per_wall_s"], "cop_rms_vs_fea_mm": float(np.sqrt(np.mean(np.square(e)))) if e else None, "valid": len(e), "of": n,
                   "world_steps_per_s": r["world_steps_per_s"], "mempool_MiB": r["mempool_high_MiB"], "contacts_per_world": r["contacts_per_world"]}
-    (D / "study2_expG_summary.json").write_text(json.dumps(out, indent=1))
-    print("| Pad | Worlds | SDF res | band [mm] | reduce | substeps | kh | CoP RMS vs FEA, 5 N [mm] (valid) | world-steps/s | mempool [MiB] | contacts/world |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    (D / src.replace(".json", "_summary.json")).write_text(json.dumps(out, indent=1))
+    print("| Pad | Worlds | SDF res | band [mm] | reduce | extra | substeps | kh | CoP RMS vs FEA, 5 N [mm] (valid) | world-steps/s | mempool [MiB] | contacts/world |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for k, v in sorted(out.items(), key=lambda kv: (kv[1]["pad"], kv[1]["worlds"], -kv[1]["sdf_res"])):
         c = "n/a" if v["cop_rms_vs_fea_mm"] is None else f"{v['cop_rms_vs_fea_mm']:.2f}"
-        print(f"| {v['pad']} | {v['worlds']} | {v['sdf_res']} | {v['band_mm']:g} | {int(v['reduce'])} | {v['substeps']} | {v['kh']:.0e} | {c} ({v['valid']}/{v['of']}) | {v['world_steps_per_s']:.0f} | {v['mempool_MiB']:.0f} | {v['contacts_per_world']:.0f} |")
+        print(f"| {v['pad']} | {v['worlds']} | {v['sdf_res']} | {v['band_mm']:g} | {int(v['reduce'])} | {','.join(v['hydro_config']) or '-'} | {v['substeps']} | {v['kh']:.0e} | {c} ({v['valid']}/{v['of']}) | {v['world_steps_per_s']:.0f} | {v['mempool_MiB']:.0f} | {v['contacts_per_world']:.0f} |")
 
 
 if __name__ == "__main__":
