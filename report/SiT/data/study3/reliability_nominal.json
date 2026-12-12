@@ -1,0 +1,107 @@
+{
+ "s3_grid": {
+  "tau_s": 0.012,
+  "rim": [
+   [
+    5.0,
+    "held",
+    2.04
+   ],
+   [
+    20.0,
+    "held",
+    2.38
+   ]
+  ],
+  "step_final_mm": {
+   "ball": 1.4,
+   "cube": 1.28
+  },
+  "squeeze_max_spin": 6.1679672972059025,
+  "squeeze_max_pen_mm": 0.5505338090191187
+ },
+ "s3_rotated": {
+  "tau_s": 0.012,
+  "rim": [
+   [
+    5.0,
+    "held",
+    2.11
+   ],
+   [
+    20.0,
+    "held",
+    2.45
+   ]
+  ],
+  "step_final_mm": {
+   "ball": 0.96,
+   "cube": 3.51
+  },
+  "squeeze_max_spin": 1.6885661965631453,
+  "squeeze_max_pen_mm": 0.6596637711009907
+ },
+ "s3_jitter": {
+  "tau_s": 0.012,
+  "rim": [
+   [
+    5.0,
+    "held",
+    2.22
+   ],
+   [
+    20.0,
+    "held",
+    2.54
+   ]
+  ],
+  "step_final_mm": {
+   "ball": 0.62,
+   "cube": 1.59
+  },
+  "squeeze_max_spin": 2.368855362523721,
+  "squeeze_max_pen_mm": 0.6331091997286712
+ },
+ "s3_edge": {
+  "tau_s": 0.012,
+  "rim": [
+   [
+    5.0,
+    "held",
+    2.1
+   ],
+   [
+    20.0,
+    "fell_through",
+    8562.18
+   ]
+  ],
+  "step_final_mm": {
+   "ball": 0.87,
+   "cube": 0.45
+  },
+  "squeeze_max_spin": 1.5404980299609348,
+  "squeeze_max_pen_mm": 0.6894215589018848
+ },
+ "s3_halton": {
+  "tau_s": 0.012,
+  "rim": [
+   [
+    5.0,
+    "held",
+    1.73
+   ],
+   [
+    20.0,
+    "held",
+    2.08
+   ]
+  ],
+  "step_final_mm": {
+   "ball": 0.88,
+   "cube": 0.25
+  },
+  "squeeze_max_spin": 1.5440608785291385,
+  "squeeze_max_pen_mm": 0.6607866087196619
+ }
+}

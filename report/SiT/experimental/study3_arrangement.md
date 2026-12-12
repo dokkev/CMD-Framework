@@ -29,3 +29,61 @@ halton (quasi-uniform), edge (boundary-weighted). All pass the SSoT envelope and
 1. MuJoCo (training stiffness) vs Drake hydroelastic of the same arrangement, at the E4 positions, block and cube.
 2. FEA for the most informative candidates only.
 3. Full hand only if an arrangement changes a conclusion.
+
+## Results 1 — arrangement x position (MuJoCo, training stiffness, against Drake of the same arrangement)
+
+`sim/study2/tilt_measurands.py` at (0, 0), (0, 2), (11, 1.5) with the 16 mm block (2 and 5 N, both axes, +-0.25..4
+deg); S6 from Study 2 E4 (5 positions); analysis `sim/study2/expS3_analysis.py` -> `data/study3/summary.json`.
+Descriptors: bumps under the block, edge-coincident bumps (centre within 0.75 mm of a block edge line), largest
+unsupported gap under the block.
+
+| Arrangement | Position | CoP RMS vs Drake [mm] (valid) | Bumps under block | Edge-coincident bumps | Largest unsupported gap [mm] |
+|---|---|---|---|---|---|
+| bump_s6 | (0,0) | 0.78 (44/44) | 8 | 0 | 3.6 |
+| bump_s6 | (0,2) | 1.57 (44/44) | 8 | 3 | 4.6 |
+| bump_s6 | (1.5,1) | 1.09 (44/44) | 9 | 3 | 4.2 |
+| bump_s6 | (11,1.5) | 1.22 (44/44) | 9 | 4 | 4.6 |
+| bump_s6 | (3,0) | 0.68 (44/44) | 7 | 0 | 3.6 |
+| s3_edge | (0,0) | 1.33 (44/44) | 8 | 2 | 4.5 |
+| s3_edge | (0,2) | 0.68 (44/44) | 7 | 0 | 4.8 |
+| s3_edge | (11,1.5) | 1.06 (44/44) | 7 | 2 | 5.2 |
+| s3_grid | (0,0) | 0.79 (44/44) | 8 | 0 | 6.0 |
+| s3_grid | (0,2) | 1.56 (44/44) | 8 | 3 | 6.0 |
+| s3_grid | (11,1.5) | 1.00 (44/44) | 9 | 3 | 4.6 |
+| s3_halton | (0,0) | 1.06 (44/44) | 7 | 2 | 4.7 |
+| s3_halton | (0,2) | 0.97 (44/44) | 6 | 1 | 5.9 |
+| s3_halton | (11,1.5) | 0.88 (44/44) | 7 | 1 | 5.6 |
+| s3_jitter | (0,0) | 0.79 (44/44) | 9 | 0 | 4.4 |
+| s3_jitter | (0,2) | 0.79 (44/44) | 9 | 1 | 4.9 |
+| s3_jitter | (11,1.5) | 0.98 (44/44) | 8 | 1 | 4.6 |
+| s3_rotated | (0,0) | 1.05 (44/44) | 8 | 2 | 4.9 |
+| s3_rotated | (0,2) | 1.16 (44/44) | 7 | 3 | 6.2 |
+| s3_rotated | (11,1.5) | 1.19 (44/44) | 8 | 3 | 5.8 |
+
+Across all 20 arrangement-position cases the CoP error follows the number of edge-coincident bumps (Pearson r = 0.81),
+not the number of bumps under the block (r = 0.12) or the largest gap (r = 0.29). Mean / worst over the three common
+positions: jitter 0.85 / 0.98, Halton 0.97 / 1.06, edge-weighted 1.03 / 1.33, grid 1.12 / 1.56, rotated 1.13 / 1.19,
+S6 1.19 / 1.57 mm.
+
+## Results 2 — reliability per arrangement (training stiffness; `sim/study2/expS3_reliability.py`)
+
+| Arrangement | Tilted rim 5 / 20 N (sink mm) | 5 N step final ball / cube [mm] | Squeeze spin [rad/s] / penetration [mm] |
+|---|---|---|---|
+| bump_s6 (staggered; Study 2 C1) | held 2.04 / held 2.38 | 0.88 / 0.45 | 1.6 / 0.69 |
+| s3_grid | held 2.04 / held 2.38 | 1.40 / 1.28 | 6.2 / 0.55 |
+| s3_rotated | held 2.11 / held 2.45 | 0.96 / 3.51 | 1.7 / 0.66 |
+| s3_jitter | held 2.22 / held 2.54 | 0.62 / 1.59 | 2.4 / 0.63 |
+| s3_edge | held 2.10 / fell_through | 0.87 / 0.45 | 1.5 / 0.69 |
+| s3_halton | held 1.73 / held 2.08 | 0.88 / 0.25 | 1.5 / 0.66 |
+
+The arrangement that was designed against edge coincidence (rotated lattice) lodges a stepped cube (3.5 mm); the
+boundary-weighted one loses the rim at 20 N; Halton is the most reliable of the set (rim sink 1.73 mm, cube 0.25 mm).
+
+## Results 3 — screening by edge coincidence over random positions (design/scripts/stay_in_touch/study3_edge_screen.py)
+
+Over 300 uniformly random object positions (block 16 mm, cube 10 mm), the mean number of edge-coincident bumps is
+nearly the same for every arrangement at the same density (block: 1.8-2.9; cube 1.5-1.8): it is set by feature density
+times the area of the band along the edges, not by the arrangement. Irregular arrangements change which positions are
+bad, not how many: the jitter that was best at the three tested positions has a worse 95th percentile (5) than S6 (4).
+No jittered arrangement (seeds 0-199, amplitude 1.5 and 2 mm) kept the largest gap <= 5.2 mm with spacing >= 4 mm.
+Implication: the three-position ranking may be position luck; a random-position comparison is running.

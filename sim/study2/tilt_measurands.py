@@ -41,6 +41,9 @@ O = np.array([XY[0], XY[1], 0.0])
 DRAKE_RES = next((float(a[12:]) for a in sys.argv if a.startswith("--drake-res=")), None)  # G-R: resolution hint [m]
 DRAKE_K = next((float(a[10:]) for a in sys.argv if a.startswith("--drake-k=")), 1.0e9)  # G2: the pad's hydroelastic k
 TILTS = (-4.0, -2.0, -1.0, -0.5, -0.25, 0.0, 0.25, 0.5, 1.0, 2.0, 4.0)
+if any(a.startswith("--tilts=") for a in sys.argv):  # Study 3 random positions: a reduced tilt set
+    TILTS = tuple(float(v) for v in next(a[8:] for a in sys.argv if a.startswith("--tilts=")).split(","))
+LOADS = tuple(float(v) for v in next((a[8:] for a in sys.argv if a.startswith("--loads=")), "2,5").split(","))
 CAL = Path(__file__).resolve().parents[2] / "report/SiT/data/study2_calibration_native_drake_mj41.json"
 MJ_CASES = [("C", 0), ("F", 0), ("F", 1), ("flat", 0), ("W", 0), ("bump", 0)]
 DR_PADS = ("C", "F", "flat", "W", "bump")
@@ -113,7 +116,7 @@ def drake_case(args):
     t = np.radians(th)
     builder = DiagramBuilder(); plant, sg = AddMultibodyPlantSceneGraph(builder, time_step=1e-3)
     plant.set_discrete_contact_approximation(DiscreteContactApproximation.kSap)
-    add_pad_shapes(plant, plant.world_body(), pad(p), RigidTransform(), "hydro", DRAKE_K, 1.3, resolution_hint=DRAKE_RES or (1e-3 if p.startswith("bump") else 0.5e-3))
+    add_pad_shapes(plant, plant.world_body(), pad(p), RigidTransform(), "hydro", DRAKE_K, 1.3, resolution_hint=DRAKE_RES or (1e-3 if p.startswith(("bump", "s3_")) else 0.5e-3))
     blk = plant.AddRigidBody("blk", SpatialInertia(0.030, np.zeros(3), UnitInertia.SolidBox(*(2 * HALF))))
     jz = plant.AddJoint(PrismaticJoint("z", plant.world_frame(), blk.body_frame(), [0, 0, 1])); plant.AddJointActuator("fz", jz)
     pr = ProximityProperties(); AddRigidHydroelasticProperties(resolution_hint=0.5e-3, properties=pr); AddContactMaterial(friction=CoulombFriction(0.5, 0.5), properties=pr)
@@ -171,8 +174,8 @@ def main():
     if tcfile:
         tc = {k: v for k, v in json.loads(Path(tcfile).read_text()).items() if not k.startswith("_")}
     extra = ((tc if tc is not None else json.loads(CAL.read_text()), mu) if mu is not None else (tc,)) if (tc is not None or mu is not None) else ()
-    jobs_m = [(p, mc, ax, F, th, *_extra(extra, p, mc)) for p, mc in mj_cases for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
-    jobs_d = [(p, ax, F, th) for p in dr_pads for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
+    jobs_m = [(p, mc, ax, F, th, *_extra(extra, p, mc)) for p, mc in mj_cases for ax in ("x", "y") for F in LOADS for th in TILTS]
+    jobs_d = [(p, ax, F, th) for p in dr_pads for ax in ("x", "y") for F in LOADS for th in TILTS]
     path = Path(sys.argv[1]); prev = json.loads(path.read_text()) if path.exists() else {}
     out = {**prev, "_meta": {"reference_point": [0, 0, 0], "reference_plane_z": 0.0, "measurands": "core.contact_mechanics.wrench",
                      "script": "sim/study2/tilt_measurands.py", "args": sys.argv[2:],
