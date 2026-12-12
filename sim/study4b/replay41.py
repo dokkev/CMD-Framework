@@ -31,7 +31,7 @@ def cpu_episode(env, p):
 
 
 def main():
-    r = json.loads(Path(sys.argv[1]).read_text()); env = S.Coupon(r["pad"]); out = []
+    r = json.loads(Path(sys.argv[1]).read_text()); env = S.Coupon(r["pad"], r.get("multiccd", False)); out = []
     for f in r["failures_sample"][:int(sys.argv[2]) if len(sys.argv) > 2 else 10]:
         pen, thr, off = cpu_episode(env, np.array(f["params"]))
         out.append({"gpu_pen_mm": f["pen_mm"], "gpu_through": f["through"], "cpu_pen_mm": pen, "cpu_through": bool(thr), "cpu_off_pad": bool(off),

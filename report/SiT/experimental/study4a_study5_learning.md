@@ -61,3 +61,16 @@ Caveat on "realistic" rolling resistance: an elastic layer without dissipation h
 elastomer pad's comes from its hysteresis, and Drake's from its Hunt-Crossley dissipation, so the hydroelastic numbers
 above are model-dependent. The static FEA cannot settle it. What is model-independent: the point contact on a smooth
 pad has none, and the walk's success depends on that.
+
+## Study 5 — counterfactual contact stiffness (`run_s5_counterfactual.sh`; 1,024 envs, eval seed 94000)
+
+Trained policies evaluated, without retraining, with the training contact model's solref time constant changed:
+
+| Policy | tau 8 ms: walked mm, dropped | 12 ms (training) | 20 ms |
+|---|---|---|---|
+| V1EC (2048 envs, seed 20) | 624, 0.188 | 731, 0.014 | 577, 0.094 |
+| V1S6 (4096 envs, seed 20) | 333, 0.196 | 419, 0.082 | 151, 0.346 |
+
+Both policies are tuned to the training stiffness; the S6 policy is far more sensitive to a softer contact (distance
+-64 %, drops 35 % at 20 ms vs C -21 %, 9 %). One seed per hand; the stiffness here is a numerical parameter, not the
+pad's material, so this measures the policy's dependence on the simulator setting.

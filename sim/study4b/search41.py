@@ -30,11 +30,12 @@ MM = 1e-3
 LO = np.array([-1, -1, 0.0, -2.0, -2.0, -0.003, -0.003, 0.0, 1.0])
 HI = np.array([1, 1, 10.0, 2.0, 2.0, 0.003, 0.003, 1.0, 30.0])
 ALLOW_MM = 2.0
-N_WORLD = 128
+import os
+N_WORLD = int(os.environ.get("SEARCH_WORLDS", "128"))  # 64 when sharing the GPU with training
 
 
 class Coupon:
-    def __init__(self, pad_name):
+    def __init__(self, pad_name, multiccd=False):
         import mujoco
         import mujoco_warp as mjw
         import warp as wp
@@ -45,7 +46,7 @@ class Coupon:
         from scenes.mjcf import to_mjcf
         from scenes.physics import TRAINING
         self.mjw, self.wp = mjw, wp
-        sc = CouponScene(pad=pad(pad_name), obj=ObjectSpec("box", (5 * MM,) * 3), fixture="slides", obj_z=5.2 * MM, physics=TRAINING)
+        sc = CouponScene(pad=pad(pad_name), obj=ObjectSpec("box", (5 * MM,) * 3), fixture="slides", obj_z=5.2 * MM, physics=dataclasses.replace(TRAINING, multiccd=multiccd))
         xml = to_mjcf(sc).replace('<joint name="x" type="slide" axis="1 0 0"/><joint name="y" type="slide" axis="0 1 0"/>',
                                   '<joint name="x" type="slide" axis="1 0 0" stiffness="300" damping="3"/><joint name="y" type="slide" axis="0 1 0" stiffness="300" damping="3"/>')
         xml = xml.replace('<joint name="z" type="slide" axis="0 0 1"/>', '<joint name="z" type="slide" axis="0 0 1"/>' + "".join(
@@ -98,9 +99,9 @@ class Coupon:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pad", default="flat"); ap.add_argument("--method", default="cem"); ap.add_argument("--budget", type=int, default=2048)
-    ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--mccd", type=int, default=0)
     a = ap.parse_args()
-    rng = np.random.default_rng(a.seed); env = Coupon(a.pad); t0 = time.time()
+    rng = np.random.default_rng(a.seed); env = Coupon(a.pad, bool(a.mccd)); t0 = time.time()
     hist = []; first = None; found = []; done = 0
     mu, sd = (LO + HI) / 2, (HI - LO) / 2
     while done < a.budget:
@@ -128,7 +129,7 @@ def main():
             elite = u[np.argsort(-score)[: N_WORLD // 10]]; mu = 0.5 * mu + 0.5 * elite.mean(0); sd = 0.5 * sd + 0.5 * (elite.std(0) + 1e-3 * (HI - LO))
         print(json.dumps(hist[-1]), flush=True)
     fz_fail = [f["params"][2] for f in found]
-    res = {"pad": a.pad, "method": a.method, "seed": a.seed, "budget_episodes": done, "first_failure_episode": first, "failures": len(found),
+    res = {"pad": a.pad, "multiccd": bool(a.mccd), "method": a.method, "seed": a.seed, "budget_episodes": done, "first_failure_episode": first, "failures": len(found),
            "through": int(sum(f["through"] for f in found)), "lowest_press_among_failures_N": min(fz_fail) if fz_fail else None,
            "edge_dist_hist_mm": np.histogram([f["edge_dist_mm"] for f in found], bins=[-5, 0, 1, 2, 3, 4, 6, 10])[0].tolist() if found else [],
            "history": hist, "failures_sample": found[:50], "wall_s": time.time() - t0}
