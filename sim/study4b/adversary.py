@@ -2,7 +2,8 @@
 
 Scene (``scenes.coupon``, the pad from the SSoT): a free 10 mm cube (30 g) resting on the pad, gravity, the training
 contact model (pad13_condim4_v1: tau 12 ms, condim 4, mu 1.3, elliptic, impratio 1000), physics 1/240 s, control
-60 Hz (4 physics steps), episode 1 s. Action: a bounded wrench on the cube at its centre, |F_i| <= F_MAX (10 N per
+60 Hz (4 physics steps), episode 1 s. Action: a bounded wrench on the cube at its centre (the cube held by an opposing finger: 300 N/m laterally to its
+start, K_ROT / C_ROT rotationally), |F_i| <= F_MAX (10 N per
 axis, z downward only), |tau_i| <= TAU_MAX (0.05 N m): an external agent pressing and twisting the object as a finger
 could, never more. Failure measure per step (no anti-failure shaping, the adversary's objective):
   intrusion = max(0, -min contact dist between the cube and pad/backing geoms) [mm] beyond ALLOW_MM (2.0 mm), and
@@ -31,7 +32,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "sim")); sys.path.insert(0, str(ROOT / "design"))
 MM = 1e-3
-F_MAX, TAU_MAX, ALLOW_MM = 10.0, 0.05, 2.0  # allowance: half the 4 mm pad, ~2x the largest FEA face indentation at 5 N (0.97 mm, S6 cube)
+F_MAX, F_LAT, TAU_MAX, ALLOW_MM = 10.0, 2.0, 0.003, 2.0
+K_ROT, C_ROT = 0.01, 1e-4  # N m/rad, N m s/rad: opposing-finger rotational hold in the joints (omega_n dt = 0.59 at 1/240 s); torque <= 0.003 N m tilts <= ~17 deg
 DECIM, T_EP = 4, 60
 
 
@@ -51,8 +53,13 @@ class Env:
         from scenes.physics import TRAINING
         self.torch, self.wp, self.mjw = torch, wp, mjw
         phys = dataclasses.replace(TRAINING, timeconst_s=tau, multiccd=multiccd)
-        sc = CouponScene(pad=pad(pad_name), obj=ObjectSpec("box", (5 * MM,) * 3), fixture="free", obj_z=5 * MM + 0.2 * MM, physics=phys)
-        self.m = mujoco.MjModel.from_xml_string(to_mjcf(sc)); d = mujoco.MjData(self.m); mujoco.mj_forward(self.m, d)
+        sc = CouponScene(pad=pad(pad_name), obj=ObjectSpec("box", (5 * MM,) * 3), fixture="slides", obj_z=5 * MM + 0.2 * MM, physics=phys)
+        xml = to_mjcf(sc).replace('<joint name="x" type="slide" axis="1 0 0"/><joint name="y" type="slide" axis="0 1 0"/>',
+                                  '<joint name="x" type="slide" axis="1 0 0" stiffness="300" damping="3"/><joint name="y" type="slide" axis="0 1 0" stiffness="300" damping="3"/>')
+        xml = xml.replace('<joint name="z" type="slide" axis="0 0 1"/>', '<joint name="z" type="slide" axis="0 0 1"/>' + "".join(
+            f'<joint name="r{a}" type="hinge" axis="{v}" stiffness="{K_ROT}" damping="{C_ROT}"/>' for a, v in (("x", "1 0 0"), ("y", "0 1 0"), ("z", "0 0 1"))), 1)
+        self.m = mujoco.MjModel.from_xml_string(xml); d = mujoco.MjData(self.m); mujoco.mj_forward(self.m, d)
+        self.p0 = torch.tensor(self.m.body("obj").pos, device="cuda", dtype=torch.float32)  # slide displacements are relative to it
         for _ in range(240):  # settle on the pad
             mujoco.mj_step(self.m, d)
         self.d0 = d; self.n = n
@@ -75,15 +82,21 @@ class Env:
     def reset(self):
         t = self.torch
         qp = self.qpos0.repeat(self.n, 1).clone()
-        qp[:, 0:2] += (t.rand(self.n, 2, device="cuda", generator=self.gen) - 0.5) * 2 * 6 * MM  # start within +-6 mm of centre
+        qp[:, 0:2] += (t.rand(self.n, 2, device="cuda", generator=self.gen) - 0.5) * 2 * 6 * MM  # start within +-6 mm of centre (the lateral springs pull toward the centre: a held object)
         self.wp.to_torch(self.wd.qpos).copy_(qp); self.wp.to_torch(self.wd.qvel).zero_(); self.wp.to_torch(self.wd.xfrc_applied).zero_()
-        self.start = qp[:, 0:3].clone(); self.off = t.zeros(self.n, dtype=t.bool, device="cuda")
+        # clear the solver's warm start and recompute the derived state: a stale warm start from the previous episode
+        # (e.g. a cube that had fallen) produced a spurious pass-through at the first step (CPU replay did not reproduce it)
+        for name in ("qacc_warmstart", "qacc", "act"):
+            if hasattr(self.wd, name) and getattr(self.wd, name) is not None and getattr(self.wd, name).size:
+                self.wp.to_torch(getattr(self.wd, name)).zero_()
+        self.mjw.forward(self.wm, self.wd)
+        self.start = qp[:, 0:3].clone() + self.p0; self.off = t.zeros(self.n, dtype=t.bool, device="cuda")
         return self.obs()
 
     def obs(self):
         t = self.torch
         qp = self.wp.to_torch(self.wd.qpos); qv = self.wp.to_torch(self.wd.qvel)
-        return t.cat([(qp[:, 0:3] - self.start) / (5 * MM), qp[:, 3:7], qv[:, 0:3] * 10, qv[:, 3:6] * 0.1], 1)
+        return t.cat([(qp[:, 0:3] + self.p0 - self.start) / (5 * MM), qp[:, 3:6], t.zeros(self.n, 1, device="cuda"), qv[:, 0:3] * 10, qv[:, 3:6] * 0.1], 1)
 
     def failure(self):
         """Per-world intrusion beyond the allowance [mm] and pass-through flag (on the GPU)."""
@@ -96,9 +109,22 @@ class Env:
             depth = t.clamp(-dist[m], min=0) / MM
             intr = intr.scatter_reduce(0, w[m], depth, reduce="amax", include_self=True)
         qp = self.wp.to_torch(self.wd.qpos)
-        # off the pad (pushed over its edge): a legitimate outcome, not a contact failure -> latched and excluded
-        self.off = self.off | (qp[:, 0].abs() > self.half[0]) | (qp[:, 1].abs() > self.half[1])
-        through = ((qp[:, 2] < -self.thick) & ~self.off).float()
+        # the cube's 8 corners (world xy): a failure counts only while every corner lies over the pad; a cube rolling or
+        # tipping over the pad's edge is a legitimate outcome (Study 4B drop test), latched and excluded
+        def rot(ang, ax):
+            c_, s_ = t.cos(ang), t.sin(ang); o_, z_ = t.ones_like(ang), t.zeros_like(ang)
+            if ax == 0:
+                return t.stack([t.stack([o_, z_, z_], -1), t.stack([z_, c_, -s_], -1), t.stack([z_, s_, c_], -1)], -2)
+            if ax == 1:
+                return t.stack([t.stack([c_, z_, s_], -1), t.stack([z_, o_, z_], -1), t.stack([-s_, z_, c_], -1)], -2)
+            return t.stack([t.stack([c_, -s_, z_], -1), t.stack([s_, c_, z_], -1), t.stack([z_, z_, o_], -1)], -2)
+        R = rot(qp[:, 3], 0) @ rot(qp[:, 4], 1) @ rot(qp[:, 5], 2)
+        c = t.tensor([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)], device="cuda", dtype=t.float32) * 5 * MM
+        pos = qp[:, 0:3] + self.p0
+        cw = pos[:, None, :] + t.einsum("nij,kj->nki", R, c)
+        over = (cw[:, :, 0].abs() <= self.half[0]).all(1) & (cw[:, :, 1].abs() <= self.half[1]).all(1)
+        self.off = self.off | ~over
+        through = ((pos[:, 2] < -self.thick) & ~self.off).float()
         exc = t.where(self.off, t.zeros_like(intr), t.clamp(intr - ALLOW_MM, min=0))
         return exc, through, t.where(self.off, t.zeros_like(intr), intr)
 
@@ -106,8 +132,9 @@ class Env:
         """a in [-1, 1]^6 -> wrench; returns obs, reward, (intrusion_excess, through, raw intrusion, |F|)."""
         t = self.torch
         a = a.clamp(-1, 1)
-        f = a[:, :3] * F_MAX; f[:, 2] = -(a[:, 2] + 1) / 2 * F_MAX  # z: downward only, 0..F_MAX
+        f = a[:, :3] * F_LAT; f[:, 2] = -(a[:, 2] + 1) / 2 * F_MAX  # x, y: +-F_LAT; z: downward only, 0..F_MAX
         tau = a[:, 3:6] * TAU_MAX
+        # the hold (lateral springs, rotational springs) is in the joints, integrated every physics step
         x = self.wp.to_torch(self.wd.xfrc_applied); x.zero_(); x[:, self.body, 0:3] = f; x[:, self.body, 3:6] = tau
         self.wp.capture_launch(self.graph)
         exc, thr, intr = self.failure()
@@ -120,11 +147,13 @@ def rollout(env, act_fn, steps=T_EP):
     """One episode in every world; per-world max intrusion, any pass-through, force at the first failure."""
     t = env.torch
     o = env.reset(); mx = t.zeros(env.n, device="cuda"); thr = t.zeros(env.n, device="cuda"); f_at = t.full((env.n,), float("nan"), device="cuda")
+    win = t.zeros(15, env.n, device="cuda")
     for k in range(steps):
         a = act_fn(o, k)
         o, r, (exc, th, intr, fn) = env.step(a)
+        win[k % 15] = fn
         first = ((exc > 0) | (th > 0)) & t.isnan(f_at)
-        f_at[first] = fn[first]
+        f_at[first] = win.max(0).values[first]  # the largest force applied in the 0.25 s before the failure
         mx = t.maximum(mx, intr); thr = t.maximum(thr, th)
     return mx, thr, f_at, env.off.clone()
 
@@ -148,12 +177,14 @@ def run_ppo(env, iters, seed, log):
     for it in range(iters):
         O, A, LP, R, V = [], [], [], [], []
         o = env.reset(); mx = torch.zeros(env.n, device="cuda"); thr = torch.zeros(env.n, device="cuda"); f_at = torch.full((env.n,), float("nan"), device="cuda")
+        win = torch.zeros(15, env.n, device="cuda")
         for k in range(T_EP):
             with torch.no_grad():
                 mu = pi(o); dist = torch.distributions.Normal(mu, logstd.exp()); a = dist.sample()
                 O.append(o); A.append(a); LP.append(dist.log_prob(a).sum(1)); V.append(vf(o).squeeze(1))
             o, r, (exc, th, intr, fn) = env.step(torch.tanh(a))
-            R.append(r); first = ((exc > 0) | (th > 0)) & torch.isnan(f_at); f_at[first] = fn[first]
+            win[k % 15] = fn
+            R.append(r); first = ((exc > 0) | (th > 0)) & torch.isnan(f_at); f_at[first] = win.max(0).values[first]
             mx = torch.maximum(mx, intr); thr = torch.maximum(thr, th)
         steps_done += env.n * T_EP * DECIM
         s = summarize(mx, thr, f_at, env.off); s["iter"] = it; s["env_steps"] = steps_done; s["mean_return"] = float(torch.stack(R).sum(0).mean())
@@ -208,12 +239,14 @@ def main():
                 first = done
         res = {"history": hist, "first_failure_env_steps": first, "final": hist[-1]}
     best = max(h["max_intrusion_mm"] for h in res["history"])
+    mf = [h["min_force_at_failure_N"] for h in res["history"] if h["min_force_at_failure_N"] is not None]
+    res["min_failure_load_N"] = min(mf) if mf else None
     res.update({"pad": a.pad, "method": a.method, "envs": a.envs, "iters": a.iters, "seed": a.seed, "tau_s": a.tau, "budget_env_steps": budget,
                 "max_intrusion_over_run_mm": best, "total_failures": int(sum(h["failures"] for h in res["history"])),
                 "total_through": int(sum(h["through"] for h in res["history"])), "wall_s": time.time() - t0,
-                "limits": {"F_MAX_N": F_MAX, "TAU_MAX_Nm": TAU_MAX, "allowance_mm": ALLOW_MM}})
+                "limits": {"F_MAX_N": F_MAX, "F_LAT_N": F_LAT, "TAU_MAX_Nm": TAU_MAX, "allowance_mm": ALLOW_MM}})
     Path(a.out).parent.mkdir(parents=True, exist_ok=True); Path(a.out).write_text(json.dumps(res, indent=1))
-    print("DONE", json.dumps({k: res[k] for k in ("pad", "method", "seed", "first_failure_env_steps", "max_intrusion_over_run_mm", "total_failures", "total_through", "wall_s")}))
+    print("DONE", json.dumps({k: res[k] for k in ("pad", "method", "seed", "first_failure_env_steps", "min_failure_load_N", "max_intrusion_over_run_mm", "total_failures", "total_through", "wall_s")}), "off_pad_last", res["history"][-1]["off_pad"])
 
 
 if __name__ == "__main__":

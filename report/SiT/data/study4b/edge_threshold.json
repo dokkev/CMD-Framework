@@ -1,0 +1,322 @@
+{
+ "flat|0.012|2|45.0|cube10": {
+  "max_sink_mm": 0.25715336924989235,
+  "passed": false
+ },
+ "flat|0.012|1|0.0|cube10": {
+  "max_sink_mm": 0.3362167628053695,
+  "passed": false
+ },
+ "flat|0.012|2|0.0|cube10": {
+  "max_sink_mm": 0.37923098647683634,
+  "passed": false
+ },
+ "flat|0.012|3|45.0|cube10": {
+  "max_sink_mm": 0.2914011143042242,
+  "passed": false
+ },
+ "flat|0.012|3|0.0|cube10": {
+  "max_sink_mm": 0.4221353022342833,
+  "passed": false
+ },
+ "flat|0.012|5|45.0|cube10": {
+  "max_sink_mm": 0.35942654991489004,
+  "passed": false
+ },
+ "flat|0.012|5|0.0|cube10": {
+  "max_sink_mm": 0.5075619634785392,
+  "passed": false
+ },
+ "flat|0.012|7|45.0|cube10": {
+  "max_sink_mm": 0.42671950827799077,
+  "passed": false
+ },
+ "flat|0.012|10|45.0|cube10": {
+  "max_sink_mm": 0.5266174726532109,
+  "passed": false
+ },
+ "flat|0.012|7|0.0|cube10": {
+  "max_sink_mm": 0.5923938059529051,
+  "passed": false
+ },
+ "flat|0.012|10|0.0|cube10": {
+  "max_sink_mm": 0.7187942044351736,
+  "passed": false
+ },
+ "flat|0.012|15|45.0|cube10": {
+  "max_sink_mm": 0.3930706796350944,
+  "passed": false
+ },
+ "flat|0.012|15|0.0|cube10": {
+  "max_sink_mm": 0.5287616563279381,
+  "passed": false
+ },
+ "flat|0.012|20|45.0|cube10": {
+  "max_sink_mm": 0.44008243126573887,
+  "passed": false
+ },
+ "flat|0.012|1|45.0|cube10": {
+  "max_sink_mm": 0.22306766895582864,
+  "passed": false
+ },
+ "flat|0.012|20|0.0|cube10": {
+  "max_sink_mm": 0.5890972897725161,
+  "passed": false
+ },
+ "F|0.012|1|45.0|cube10": {
+  "max_sink_mm": 0.23654621012650628,
+  "passed": false
+ },
+ "F|0.012|2|45.0|cube10": {
+  "max_sink_mm": 0.28829664301657093,
+  "passed": false
+ },
+ "F|0.012|1|0.0|cube10": {
+  "max_sink_mm": 0.35454331019535174,
+  "passed": false
+ },
+ "F|0.012|3|45.0|cube10": {
+  "max_sink_mm": 0.34842455056399974,
+  "passed": false
+ },
+ "F|0.012|2|0.0|cube10": {
+  "max_sink_mm": 0.4182232447066036,
+  "passed": false
+ },
+ "F|0.012|3|0.0|cube10": {
+  "max_sink_mm": 0.4976929440598868,
+  "passed": false
+ },
+ "F|0.012|5|45.0|cube10": {
+  "max_sink_mm": 0.4275374865163389,
+  "passed": false
+ },
+ "F|0.012|5|0.0|cube10": {
+  "max_sink_mm": 0.5983574564591412,
+  "passed": false
+ },
+ "F|0.012|7|45.0|cube10": {
+  "max_sink_mm": 0.48570165424170925,
+  "passed": false
+ },
+ "F|0.012|10|45.0|cube10": {
+  "max_sink_mm": 0.5548691101635436,
+  "passed": false
+ },
+ "F|0.012|7|0.0|cube10": {
+  "max_sink_mm": 0.6693028020952219,
+  "passed": false
+ },
+ "F|0.012|10|0.0|cube10": {
+  "max_sink_mm": 0.7500449866980453,
+  "passed": false
+ },
+ "F|0.012|15|45.0|cube10": {
+  "max_sink_mm": 0.5185923218528352,
+  "passed": false
+ },
+ "F|0.012|15|0.0|cube10": {
+  "max_sink_mm": 0.8574024658769821,
+  "passed": false
+ },
+ "F|0.012|20|0.0|cube10": {
+  "max_sink_mm": 0.977981233599639,
+  "passed": false
+ },
+ "F|0.012|20|45.0|cube10": {
+  "max_sink_mm": 0.6041011946798218,
+  "passed": false
+ },
+ "C|0.012|1|0.0|cube10": {
+  "max_sink_mm": 0.35454334510000557,
+  "passed": false
+ },
+ "C|0.012|1|45.0|cube10": {
+  "max_sink_mm": 0.23722008674212194,
+  "passed": false
+ },
+ "C|0.012|2|0.0|cube10": {
+  "max_sink_mm": 0.41822336410670713,
+  "passed": false
+ },
+ "C|0.012|2|45.0|cube10": {
+  "max_sink_mm": 0.29045682453691674,
+  "passed": false
+ },
+ "C|0.012|3|45.0|cube10": {
+  "max_sink_mm": 0.3503701597977089,
+  "passed": false
+ },
+ "C|0.012|3|0.0|cube10": {
+  "max_sink_mm": 0.4976930634599903,
+  "passed": false
+ },
+ "C|0.012|5|45.0|cube10": {
+  "max_sink_mm": 0.42975676447896005,
+  "passed": false
+ },
+ "C|0.012|7|0.0|cube10": {
+  "max_sink_mm": 0.6693029214953263,
+  "passed": false
+ },
+ "C|0.012|7|45.0|cube10": {
+  "max_sink_mm": 0.4885738814147415,
+  "passed": false
+ },
+ "C|0.012|5|0.0|cube10": {
+  "max_sink_mm": 0.5983575758592448,
+  "passed": false
+ },
+ "C|0.012|10|45.0|cube10": {
+  "max_sink_mm": 0.5590213224588372,
+  "passed": false
+ },
+ "C|0.012|10|0.0|cube10": {
+  "max_sink_mm": 0.7500451060981455,
+  "passed": false
+ },
+ "C|0.012|20|45.0|cube10": {
+  "max_sink_mm": 0.6042463529219132,
+  "passed": false
+ },
+ "C|0.012|15|45.0|cube10": {
+  "max_sink_mm": 0.5188306820121166,
+  "passed": false
+ },
+ "C|0.012|15|0.0|cube10": {
+  "max_sink_mm": 0.8574025852770805,
+  "passed": false
+ },
+ "C|0.012|20|0.0|cube10": {
+  "max_sink_mm": 0.9779813361677708,
+  "passed": false
+ },
+ "W|0.012|2|45.0|cube10": {
+  "max_sink_mm": 0.27592708591473847,
+  "passed": false
+ },
+ "W|0.012|1|45.0|cube10": {
+  "max_sink_mm": 0.24198298734822138,
+  "passed": false
+ },
+ "W|0.012|2|0.0|cube10": {
+  "max_sink_mm": 0.3803027103977631,
+  "passed": false
+ },
+ "W|0.012|1|0.0|cube10": {
+  "max_sink_mm": 0.33757868629131615,
+  "passed": false
+ },
+ "W|0.012|3|45.0|cube10": {
+  "max_sink_mm": 0.3094264514305516,
+  "passed": false
+ },
+ "W|0.012|5|45.0|cube10": {
+  "max_sink_mm": 0.41041632780120046,
+  "passed": false
+ },
+ "W|0.012|3|0.0|cube10": {
+  "max_sink_mm": 0.42292082045101637,
+  "passed": false
+ },
+ "W|0.012|5|0.0|cube10": {
+  "max_sink_mm": 0.5077908679587831,
+  "passed": false
+ },
+ "W|0.012|7|0.0|cube10": {
+  "max_sink_mm": 0.5920200885096861,
+  "passed": false
+ },
+ "W|0.012|10|45.0|cube10": {
+  "max_sink_mm": 0.5593827964040466,
+  "passed": false
+ },
+ "W|0.012|7|45.0|cube10": {
+  "max_sink_mm": 0.47340196309234633,
+  "passed": false
+ },
+ "W|0.012|15|45.0|cube10": {
+  "max_sink_mm": 0.4701961602871698,
+  "passed": false
+ },
+ "W|0.012|10|0.0|cube10": {
+  "max_sink_mm": 0.7153550342218016,
+  "passed": false
+ },
+ "W|0.012|15|0.0|cube10": {
+  "max_sink_mm": 0.512203134552509,
+  "passed": false
+ },
+ "bump_s6|0.012|1|45.0|cube10": {
+  "max_sink_mm": 0.22641132662857502,
+  "passed": false
+ },
+ "W|0.012|20|45.0|cube10": {
+  "max_sink_mm": 0.516555409435516,
+  "passed": false
+ },
+ "W|0.012|20|0.0|cube10": {
+  "max_sink_mm": 0.5768578217112772,
+  "passed": false
+ },
+ "bump_s6|0.012|2|45.0|cube10": {
+  "max_sink_mm": 0.25964071723398074,
+  "passed": false
+ },
+ "bump_s6|0.012|1|0.0|cube10": {
+  "max_sink_mm": 0.3417677611105719,
+  "passed": false
+ },
+ "bump_s6|0.012|3|0.0|cube10": {
+  "max_sink_mm": 0.42837087650410277,
+  "passed": false
+ },
+ "bump_s6|0.012|3|45.0|cube10": {
+  "max_sink_mm": 0.2927586267637795,
+  "passed": false
+ },
+ "bump_s6|0.012|2|0.0|cube10": {
+  "max_sink_mm": 0.3851649401098696,
+  "passed": false
+ },
+ "bump_s6|0.012|5|0.0|cube10": {
+  "max_sink_mm": 0.5147622335707541,
+  "passed": false
+ },
+ "bump_s6|0.012|7|45.0|cube10": {
+  "max_sink_mm": 0.4300586637744083,
+  "passed": false
+ },
+ "bump_s6|0.012|5|45.0|cube10": {
+  "max_sink_mm": 0.36160363977353044,
+  "passed": false
+ },
+ "bump_s6|0.012|7|0.0|cube10": {
+  "max_sink_mm": 0.600851696501232,
+  "passed": false
+ },
+ "bump_s6|0.012|10|45.0|cube10": {
+  "max_sink_mm": 0.5324775707530967,
+  "passed": false
+ },
+ "bump_s6|0.012|10|0.0|cube10": {
+  "max_sink_mm": 0.7290602427001422,
+  "passed": false
+ },
+ "bump_s6|0.012|20|45.0|cube10": {
+  "max_sink_mm": 0.44006412305103504,
+  "passed": false
+ },
+ "bump_s6|0.012|15|45.0|cube10": {
+  "max_sink_mm": 0.39305349594417804,
+  "passed": false
+ },
+ "bump_s6|0.012|15|0.0|cube10": {
+  "max_sink_mm": 0.6481584229997873,
+  "passed": false
+ },
+ "bump_s6|0.012|20|0.0|cube10": {
+  "max_sink_mm": 0.7153891188062768,
+  "passed": false
+ }
+}

@@ -36,3 +36,43 @@ even at 12 ms. Diagnosis so far (2026-12-12 02:40, `scratchpad rimdiag/rimthick`
   the fidelity-reliability trade-off (Study 2 F6).
 Open: which contact (cylinder side vs rim vs backing) carries the load in the first steps, and why trajectories do
 not depend on pad thickness.
+
+
+## Pilot log (2026-12-12, 02:45-03:50) — Discovery attempts and what they found
+
+Environment `sim/study4b/adversary.py` (Isaac Lab env: MuJoCo-Warp 3.12, torch): a 10 mm cube on a pad coupon, a
+bounded external wrench as the adversary's action, PPO / random / scripted search at a matched budget. Four
+formulations were needed before the discovered "failures" stopped being artifacts of the formulation itself:
+
+| Version | Formulation | What the search found | Diagnosis |
+|---|---|---|---|
+| v1 | free cube, F <= 10 N per axis, tau <= 0.05 N m | pass-through on every pad within the first iteration, all methods | the cube was pushed off the pad and fell: counted as pass-through |
+| v2 | + lateral 300 N/m hold (control-rate), off-pad (centre) excluded | pass-through at ~1.2 N sustained load | 0.02 N m spins the 30 g cube (I = 5e-7 kg m2) to ~670 rad/s in one control step: an unphysical torque, not a pad weakness |
+| v3 | + rotational hold at control rate | same | the control-rate spring (omega_n 447 rad/s) is unstable at 60 Hz |
+| v4 | hold in the joints (slides + three hinges, stiffness and damping) | the held cube oscillates and sinks with no action on the GPU | see U2 |
+
+Data of v1/v2: `data/study4b/v1_lateral10N/`, `v2_lateral10N_offpad_centre/` (kept as records of the artifacts).
+Methodological result: an adversary searching contact failures through an external wrench finds the cheapest
+physics loophole first (spin-up, roll-off); the failure definition and the action's physical bounds must be checked by
+replaying captured episodes before any discovery-rate comparison. No RL-vs-random-vs-scripted comparison is reported.
+
+**Minimal reproductions (CPU MuJoCo 4.1).** Held edge-down cube pressed 1-20 N (`study4b/edge_threshold.py`): no pad
+passes (sink <= 1.0 mm). Drop test (`study4b/drop_test.py`; 30 g cube, face/edge/corner down from 5-100 mm, then 5 N;
+X = passed through while over the pad, o = rolled off the pad, . = held):
+
+| Pad | face (5-100 mm) | edge | corner |
+|---|---|---|---|
+| flat | ..... | ..... | ..... |
+| F | ..... | ooooo | ..oX. |
+| C | ..... | ooooo | ooooo |
+| W | ..... | ..o.. | ....o |
+| bump_s6 | ..... | ...oo | ..... |
+
+Genuine pass-through: F, corner-down from 50 mm (1 of 75). The curved pads (C, F) shed edge- and corner-down cubes
+over their sides (physically plausible on a convex face); the box flat holds everything.
+
+**U2 — GPU-only instability of a held cube (unresolved).** The v4 scene (cube on slides + three hinges with stiffness
+0.01 N m/rad, damping 1e-4) is stable at rest in CPU MuJoCo 3.12 (40 steps: qpos unchanged) but in MuJoCo-Warp 3.12 the
+same model oscillates in rotation and sinks with no action (8 control steps: tilt 13-26 mrad, z -1.8 mm and falling).
+Candidate causes: integrator treatment of joint stiffness/damping, the reset path, condim 4 / impratio 1000 on
+box-box contacts. Open for the next diagnosis step.
