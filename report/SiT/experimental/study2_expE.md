@@ -252,3 +252,8 @@ scenes differ from the CPU battery above (substeps, object set), so their rows a
 | bump | Newton hydro (kh 1e9) | 0.87 / 0.85 | held (1.1 mm) | 0.76, 806.1 | not tested, – | not tested, – |
 | bump_s6 | point (MJWarp, training model) | 2.64 / 0.84 | held (8.1 mm) | 0.01, 5.1 | held, 0.00 | held, 0.00 |
 | bump_s6 | Newton hydro (kh 1e9) | 1.23 / 0.89 | held (2.1 mm) | 1.20, 725.8 | held, 0.07 | held, 0.00 |
+
+**Correction (2026-12-12, Study 3 Results 4).** Position (0, 2) puts the 16 mm block 0.5 mm over the pad's side (the
+block can move only +-1.5 mm across the 19 mm pad). At eight random positions where the block stays on the pad, S6's
+CoP RMS against Drake is 0.78 mm on average and 1.05 mm at worst (`study3/random/`), so the E4 worst case is an
+overhang case, not a property of S6 within the block's feasible range.
