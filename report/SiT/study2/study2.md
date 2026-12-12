@@ -274,6 +274,14 @@ stays lodged on bump (2.9 mm) either way and on W with multi-CCD on (4.0 mm, on 
 cylinder loses support 5–6% of the time whenever it actually slides at 20 mm/s; only a servo too weak to overcome
 friction avoids it, by not sliding at all.
 
+**An independent hydroelastic reference (Drake 1.58) confirms C and F, and questions W and bump.** Built from the
+same collision shapes, Drake's hydroelastic depths match Newton's within 0.02–0.05 mm RMS on the single-hull pads (C,
+F, flat box), so the C/F conclusions do not depend on which implementation is the reference: against Drake, calibrated
+point contact errs by 0.12 mm (C) and 0.10 mm (F) with multi-CCD on, against 0.20 and 0.27 mm with it off. On the
+multi-piece pads the two hydroelastic implementations themselves differ by 0.18 mm (W) and 0.23 mm (bump), as much as
+point contact differs from either; for W and bump the reference is not settled (one candidate: how a pressure
+stiffness maps to Drake's modulus for small shapes).
+
 **Reading for the hand designer.** For smooth curved pads (C, F) the training engine should run with multi-CCD on:
 it restores object-dependent static contact and removes the squeeze failure that a single contact point allows
 (spinning, pad-through penetration), at 10–15% extra step time. It does not save C or F from the tilted rim. A

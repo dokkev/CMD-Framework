@@ -821,3 +821,48 @@ Script `sim/study2/opposing.py`. Data `report/SiT/data/study2_opposing_native_mj
 | flat | cube | OFF | 5 | 0.00 / 0.0 / 0.29, 0.39 / 0.00 | 0.53 / 2.37 / 27.9 / 0.56 / 0.00 | 0.01 | False |
 | flat | cube | ON | 2 | 0.00 / 0.0 / 0.14, 0.19 / 0.00 | 0.52 / 1.54 / 30.1 / 0.35 / 0.00 | 0.01 | False |
 | flat | cube | ON | 5 | 0.00 / 0.0 / 0.29, 0.39 / 0.00 | 0.53 / 2.37 / 27.9 / 0.56 / 0.00 | 0.01 | False |
+
+## S2-26. Independent hydroelastic reference: Drake 1.58 static indentation (S2-E, 2026-12-11)
+
+Scripts `sim/study2/drake_static.py`, `sim/scenes/drake_pad.py` (environment `sim/`, Drake 1.58). Data `report/SiT/data/study2_drake_static.json`.
+
+- Pad: the SSoT's collision shapes, each a compliant hydroelastic geometry (as Newton's one SDF per shape), resolution hint 0.5 mm; modulus E = k x the shape's inscribed depth with k = 1e9 Pa/m (Newton's pad `kh`); box: smallest half extent, sphere: radius, hull: Chebyshev radius. Object: rigid hydroelastic, 30 g, on three prismatic joints (no rotation), x and y on 300 N/m springs with 3 N s/m damping; backing rigid hydroelastic; pad mu 1.3, object 0.5.
+- Load: gravity plus F = 2, 5, 20 N on the z joint, 0.4 s each; SAP, time step 1 ms; depth = mean of the last 0.1 s from the pad's top (crest tops for W and bump). Objects as S2-20.
+
+| Pad | Object | Drake depth at 2 / 5 / 20 N (mm) | Newton hydroelastic (S2-20 reference) |
+|---|---|---|---|
+| C | sphere | 0.288 / 0.442 / 0.839 | 0.237 / 0.429 / 0.826 |
+| C | cylinder_across | 0.261 / 0.400 / 0.769 | 0.274 / 0.406 / 0.781 |
+| C | cylinder_along | 0.130 / 0.200 / 0.457 | 0.120 / 0.184 / 0.415 |
+| C | cube | 0.105 / 0.161 / 0.387 | 0.094 / 0.154 / 0.361 |
+| C | bar | 0.105 / 0.161 / 0.387 | 0.109 / 0.183 / 0.401 |
+| F | sphere | 0.249 / 0.380 / 0.718 | 0.182 / 0.353 / 0.754 |
+| F | cylinder_across | 0.127 / 0.191 / 0.444 | 0.118 / 0.205 / 0.491 |
+| F | cylinder_along | 0.118 / 0.174 / 0.396 | 0.108 / 0.170 / 0.396 |
+| F | cube | 0.055 / 0.083 / 0.299 | 0.024 / 0.055 / 0.195 |
+| F | bar | 0.054 / 0.082 / 0.276 | 0.022 / 0.051 / 0.177 |
+| W | sphere | 0.857 / 1.024 / 1.389 | 0.627 / 0.858 / 1.061 |
+| W | cylinder_across | 0.601 / 0.792 / 1.035 | 0.638 / 0.657 / 0.767 |
+| W | cylinder_along | 0.498 / 0.809 / 1.096 | 0.488 / 0.625 / 0.945 |
+| W | cube | 0.380 / 0.594 / 0.901 | 0.384 / 0.446 / 0.709 |
+| W | bar | 0.305 / 0.457 / 0.826 | 0.328 / 0.402 / 0.545 |
+| bump | sphere | 0.704 / 0.966 / 1.307 | 0.591 / 0.685 / 0.951 |
+| bump | cylinder_across | 0.563 / 0.712 / 0.984 | 0.418 / 0.445 / 0.525 |
+| bump | cylinder_along | 0.375 / 0.613 / 1.016 | 0.379 / 0.491 / 0.868 |
+| bump | cube | 0.292 / 0.471 / 0.864 | 0.517 / 0.496 / 0.569 |
+| bump | bar | 0.228 / 0.355 / 0.749 | 0.357 / 0.368 / 0.505 |
+| flat | sphere | 0.244 / 0.372 / 0.703 | 0.189 / 0.358 / 0.754 |
+| flat | cylinder_across | 0.116 / 0.169 / 0.385 | 0.108 / 0.170 / 0.397 |
+| flat | cylinder_along | 0.116 / 0.169 / 0.384 | 0.108 / 0.170 / 0.397 |
+| flat | cube | 0.049 / 0.068 / 0.226 | 0.024 / 0.055 / 0.195 |
+| flat | bar | 0.043 / 0.054 / 0.174 | 0.017 / 0.038 / 0.128 |
+
+RMS over objects x loads (mm): Drake vs Newton hydroelastic; native CPU MuJoCo point contact (S2-20) vs Drake.
+
+| Pad | Drake vs Newton | P OFF nominal | P OFF calibrated | P ON nominal | P ON calibrated |
+|---|---|---|---|---|---|
+| C | 0.022 | 0.361 | 0.203 | 0.218 | 0.123 |
+| F | 0.047 | 0.450 | 0.274 | 0.235 | 0.095 |
+| W | 0.178 | 0.272 | 0.234 | 0.272 | 0.669 |
+| bump | 0.227 | 0.297 | 0.249 | 0.297 | 0.249 |
+| flat | 0.027 | 0.351 | 0.196 | 0.265 | 0.127 |
