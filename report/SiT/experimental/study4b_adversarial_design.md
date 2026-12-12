@@ -197,3 +197,23 @@ convex hulls, multi-CCD off: failures at zero press, CPU-reproduced 85-100 %), f
 need >= 2.4 N). The curved single-hull pads fail because one contact point supports a held cube that can rotate; the
 edge of the cube away from the contact sinks into the curved hull where no contact is generated (the single-contact
 representation failure of Study 2, now found by search). Under the same bounds, S6 and W are the hardest to fail.
+
+## Cycle 2 — C's single-contact failure: discover -> diagnose -> redesign -> independent validation
+
+**Discovery** (search41, seeds 0-1): C fails under a held cube at zero press (random 1,462 / CEM 1,865 of 2,048;
+CPU-reproduced 85-95 %). **Diagnosis:** one contact point (convex hull, multi-CCD off) supports a cube that can rotate;
+the cube's far edge sinks into the curved hull where no contact is generated (the single-contact representation
+failure of Study 2). **Redesigns:** (a) numerical: the same C with multi-CCD; (b) morphological: S6. **Independent
+validation:** new searches from scratch with a new seed (2), 64 worlds per batch (the GPU was shared with training),
+same budget (`data/study4b/search41/validate_*_s2.json`):
+
+| Configuration | Random search: failures / 2048 (lowest press N) | Learning-based (CEM): failures / 2048 (lowest press N) | CPU-reproduced (random / CEM, of 20) |
+|---|---|---|---|
+| C (baseline) | 1,472 (0.06) | 1,873 (0.0) | 16 / 19 |
+| C + multi-CCD | 275 (0.84) | 1,604 (0.58) | 17 / 20 |
+| S6 | 254 (1.69) | 969 (3.02) | 18 / 17 |
+
+Outcome: judged by random testing, multi-CCD "fixes" C (5x fewer failures); the learning-based search still finds
+failures on C + multi-CCD at almost the baseline rate, concentrating on the states multi-CCD does not cover. S6 is the
+hardest to fail under both searches and needs the most press. The independent learning-based validation changes the
+conclusion that random testing alone would have drawn.
