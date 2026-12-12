@@ -13,9 +13,9 @@ SDF = {"hull": dict(max_resolution=64, narrow_band_range=(-0.006, 0.006), margin
        "hull_array": dict(max_resolution=32, narrow_band_range=(-0.003, 0.003), margin=0.002)}
 
 
-def add_pad_shapes(builder, spec: PadSpec, cfg, hydro: bool, body: int = -1) -> list[int]:
-    """Add the pad's shapes to ``body`` (-1: static). ``cfg(kind, mesh=False)`` makes shape configs. Returns the
-    shape indices."""
+def add_pad_shapes(builder, spec: PadSpec, cfg, hydro: bool, body: int = -1, sdf: dict | None = None) -> list[int]:
+    """Add the pad's shapes to ``body`` (-1: static). ``cfg(kind, mesh=False)`` makes shape configs. ``sdf``: the hull
+    meshes' ``build_sdf`` settings (default ``SDF`` for the representation). Returns the shape indices."""
     import newton
     import warp as wp
     from scipy.spatial import ConvexHull
@@ -30,6 +30,6 @@ def add_pad_shapes(builder, spec: PadSpec, cfg, hydro: bool, body: int = -1) -> 
         else:
             v = np.asarray(s.vertices, dtype=np.float64)
             m = newton.Mesh(v.astype(np.float32), ConvexHull(v).simplices.astype(np.int32).ravel())
-            if hydro: m.build_sdf(**SDF[spec.collision.representation])
+            if hydro: m.build_sdf(**(sdf or SDF[spec.collision.representation]))
             ids.append(builder.add_shape_convex_hull(body, xform=xf, mesh=m, cfg=cfg("pad", mesh=True)))
     return ids
