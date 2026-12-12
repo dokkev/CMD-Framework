@@ -12,13 +12,17 @@ from core.contact_surface.spec import CollisionSpec, PadGeometry, PadSpec
 HULL = CollisionSpec("hull")
 DOME_HULL = CollisionSpec("hull", dome_grid=(11, 5))
 
+CATALOG_S6_GEOM = PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=6.0, bump_grid_mm=(-18.0, 18.0, -6.0, 6.0), arrangement="staggered")  # one physical S6, several collision representations
+
 CATALOG: dict[str, PadSpec] = {
     "C": PadSpec("C", PadGeometry("ellipse", ellipse_mm=4.0, across_width=True), HULL),
     "F": PadSpec("F", PadGeometry("ellipse", ellipse_mm=6.0, across_width=True), HULL),
     "W": PadSpec("W", PadGeometry("wave", wavelength_mm=8.0, amplitude_mm=0.4), CollisionSpec("hull_array", dome_grid=(5, 5))),
     "bump": PadSpec("bump", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=4.0, bump_grid_mm=(-18.0, 18.0, -8.0, 8.0)), CollisionSpec("primitive_array")),
     # SiT Study 2 Experiment A candidates (experimental/study2_expA.md)
-    "bump_s6": PadSpec("bump_s6", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=6.0, bump_grid_mm=(-18.0, 18.0, -6.0, 6.0), arrangement="staggered"), CollisionSpec("primitive_array")),
+    "bump_s6": PadSpec("bump_s6", CATALOG_S6_GEOM, CollisionSpec("primitive_array")),
+    "bump_s6_mesh16": PadSpec("bump_s6_mesh16", CATALOG_S6_GEOM, CollisionSpec("sphere_hull_array", segments=16)),  # E3: S6, spheres as meshes
+    "bump_s6_mesh32": PadSpec("bump_s6_mesh32", CATALOG_S6_GEOM, CollisionSpec("sphere_hull_array", segments=32)),  # E3: S6, spheres as meshes
     "bump_c6": PadSpec("bump_c6", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=6.0, bump_grid_mm=(-18.0, 18.0, -6.0, 6.0), base_ellipse_mm=3.2), CollisionSpec("primitive_array")),
     "bump_p8": PadSpec("bump_p8", PadGeometry("bump", bump_radius_mm=1.5, relief_mm=0.8, pitch_mm=8.0, bump_grid_mm=(-16.0, 16.0, -8.0, 8.0)), CollisionSpec("primitive_array")),
     "flat": PadSpec("flat", PadGeometry("flat"), CollisionSpec("box")),

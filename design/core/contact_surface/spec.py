@@ -7,14 +7,14 @@ from dataclasses import asdict, dataclass, field
 import numpy as np
 
 PROFILES = ("flat", "crown", "dome", "ellipse", "wave", "bump")
-REPRESENTATIONS = ("box", "hull", "split_box", "hull_array", "primitive_array")
+REPRESENTATIONS = ("box", "hull", "split_box", "hull_array", "primitive_array", "sphere_hull_array")
 VALID = {  # which collision representations can stand for which physical profile
     "flat": ("box", "hull", "split_box"),
     "crown": ("hull",),
     "dome": ("hull",),
     "ellipse": ("hull",),
     "wave": ("hull_array",),
-    "bump": ("primitive_array",),
+    "bump": ("primitive_array", "sphere_hull_array"),
 }
 
 
@@ -80,7 +80,9 @@ class PadGeometry:
 class CollisionSpec:
     """How a simulator represents the pad.
 
-    representation: ``box`` | ``hull`` | ``split_box`` | ``hull_array`` | ``primitive_array``.
+    representation: ``box`` | ``hull`` | ``split_box`` | ``hull_array`` | ``primitive_array`` | ``sphere_hull_array`` (the
+    bump array with each sphere a convex mesh of ``segments`` longitudes, vertices on the sphere: same centres, radius,
+    base; SiT Study 2 Experiment E3, sphere primitive vs mesh).
     segments: chords of an arc or ellipse section (hull); dome_grid: face vertices of a dome (hull, and the crests of a
     wave's hull array); n_split: colliders of a split box (along the length).
     """

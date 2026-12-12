@@ -1,0 +1,113 @@
+{
+ "material": {
+  "grad_rel_err": 1.512523258691064e-10,
+  "hess_rel_err": 4.0745066012501765e-11,
+  "mu_Pa": 101379.3103448276,
+  "lambda_Pa": 912413.7931034485,
+  "K_Pa": 980000.0000000002,
+  "uniaxial": [
+   {
+    "axial_strain": 0.0001,
+    "P11_Pa": 29.397248409141824,
+    "lateral_strain": -4.4996940232744365e-05,
+    "secant_E_Pa": 293972.4840914182
+   },
+   {
+    "axial_strain": -0.05,
+    "P11_Pa": -15434.553911664152,
+    "lateral_strain": 0.023295323852544625,
+    "secant_E_Pa": 308691.078233283
+   },
+   {
+    "axial_strain": -0.2,
+    "P11_Pa": -73479.34052400093,
+    "lateral_strain": 0.10446230032647885,
+    "secant_E_Pa": 367396.70262000465
+   },
+   {
+    "axial_strain": 0.2,
+    "P11_Pa": 50050.31982080474,
+    "lateral_strain": -0.07936563015372933,
+    "secant_E_Pa": 250251.59910402368
+   }
+  ],
+  "small_strain_E_Pa": 293972.4840914182,
+  "small_strain_nu": 0.44996940232744365
+ },
+ "material_nu049": {
+  "grad_rel_err": 1.873090235672891e-10,
+  "hess_rel_err": 4.246405618271843e-11,
+  "mu_Pa": 98657.71812080537,
+  "lambda_Pa": 4834228.187919458,
+  "K_Pa": 4899999.999999995,
+  "uniaxial": [
+   {
+    "axial_strain": 0.0001,
+    "P11_Pa": 29.397099258001816,
+    "lateral_strain": -4.899639781441589e-05,
+    "secant_E_Pa": 293970.9925800181
+   },
+   {
+    "axial_strain": -0.05,
+    "P11_Pa": -15476.309581152082,
+    "lateral_strain": 0.025439067109575886,
+    "secant_E_Pa": 309526.19162304164
+   },
+   {
+    "axial_strain": -0.2,
+    "P11_Pa": -74461.43876184859,
+    "lateral_strain": 0.11525609457720565,
+    "secant_E_Pa": 372307.1938092429
+   },
+   {
+    "axial_strain": 0.2,
+    "P11_Pa": 49647.44218729716,
+    "lateral_strain": -0.08560129653112136,
+    "secant_E_Pa": 248237.2109364858
+   }
+  ],
+  "small_strain_E_Pa": 293970.9925800181,
+  "small_strain_nu": 0.48996397814415893
+ },
+ "hertz": [
+  {
+   "h_mm": 0.5,
+   "kappa_E_per_mm": 100,
+   "n_nodes": 9477,
+   "indentation_mm": 0.22801085700938084,
+   "hertz_indentation_mm": 0.25486864707659845,
+   "contact_radius_mm": 1.6688952945311362,
+   "hertz_contact_radius_mm": 1.596460607332979,
+   "residual_N": 9.257045463289745e-10,
+   "load_residual_N": 5.072715025811192e-10,
+   "max_pen_um": 1.3772261794001845,
+   "wall_s": 32.017860889434814
+  },
+  {
+   "h_mm": 0.3,
+   "kappa_E_per_mm": 100,
+   "n_nodes": 16848,
+   "indentation_mm": 0.22861288777079913,
+   "hertz_indentation_mm": 0.25486864707659845,
+   "contact_radius_mm": 1.5696236870863474,
+   "hertz_contact_radius_mm": 1.596460607332979,
+   "residual_N": 2.7431406185451663e-09,
+   "load_residual_N": 8.72250133232555e-09,
+   "max_pen_um": 1.349591622722482,
+   "wall_s": 104.79452419281006
+  },
+  {
+   "h_mm": 0.3,
+   "kappa_E_per_mm": 1000,
+   "n_nodes": 16848,
+   "indentation_mm": 0.22796887434685906,
+   "hertz_indentation_mm": 0.25486864707659845,
+   "contact_radius_mm": 1.542003518087075,
+   "hertz_contact_radius_mm": 1.596460607332979,
+   "residual_N": 1.3508973323653195e-10,
+   "load_residual_N": 3.22811444242177e-10,
+   "max_pen_um": 0.13549154301295552,
+   "wall_s": 193.09041833877563
+  }
+ ]
+}

@@ -31,7 +31,8 @@ TILTS = (-4.0, -2.0, -1.0, -0.5, -0.25, 0.25, 0.5, 1.0, 2.0, 4.0)
 
 
 def evaluate(args):
-    p, mc, label, tc = args
+    p, mc, label, tc = args[:4]
+    ref_pad = args[4] if len(args) > 4 else p  # the physical surface whose Drake references apply (E3/E5: S6 meshes -> bump_s6)
     import calibrate_native as cn
     import opposing as op
     import tilt_measurands as tm
@@ -39,7 +40,7 @@ def evaluate(args):
     from scenes.physics import TRAINING
     phys = dataclasses.replace(TRAINING, multiccd=bool(mc), timeconst_s=tc)
     # normal
-    ref = {o: json.loads((DATA / "study2_drake_static.json").read_text())[p][o] for o in cn.OBJECTS}
+    ref = {o: json.loads((DATA / "study2_drake_static.json").read_text())[ref_pad][o] for o in cn.OBJECTS}
     rec = {o: cn.press(p, o, bool(mc), tc) for o in cn.OBJECTS}
     held = [o for o in cn.OBJECTS if o != "sphere"]
     normal = cn.rms_vs(ref, rec, held)
@@ -49,7 +50,7 @@ def evaluate(args):
         for F in (2.0, 5.0):
             for th in TILTS:
                 _, r = tm.mujoco_case((p, mc, ax, F, th, tc))
-                dr = DRK[f"drake|{p}|None|{ax}|{F}|{th}"]; i = 1 if ax == "x" else 0
+                dr = DRK[f"drake|{ref_pad}|None|{ax}|{F}|{th}"]; i = 1 if ax == "x" else 0
                 ok = abs(r["Fz_over_F"] - 1) < 0.05 and abs(r["cop_vertical_mm"][i]) <= 8 and not (p.startswith(("W", "bump")) and r["indentation_mm"] > 0.85)
                 if ok:
                     valid += 1; errs.append(r["cop_vertical_mm"][i] - dr["cop_vertical_mm"][i])

@@ -75,6 +75,16 @@ def _local_to_pad(points: np.ndarray, hy: float) -> np.ndarray:
 
 
 # ---- representations ------------------------------------------------------------------------------------------------
+def uv_sphere(r: float, segments: int) -> np.ndarray:
+    """Vertices of a latitude-longitude sphere mesh (``segments`` longitudes, segments // 2 latitude bands, poles on z),
+    on the sphere of radius r: its convex hull lies inside the sphere, at most r (1 - cos(pi / segments)) inside."""
+    n_lat = segments // 2
+    th = np.pi * np.arange(1, n_lat) / n_lat; ph = 2 * np.pi * np.arange(segments) / segments
+    T, P = np.meshgrid(th, ph, indexing="ij")
+    ring = np.stack([np.sin(T) * np.cos(P), np.sin(T) * np.sin(P), np.cos(T)], -1).reshape(-1, 3)
+    return r * np.vstack([[0, 0, 1], ring, [0, 0, -1]])
+
+
 def collision_shapes(spec: PadSpec) -> list[Shape]:
     g, c = spec.geometry, spec.collision
     L, W, T = g.length_mm * MM, g.width_mm * MM, g.thickness_mm * MM
@@ -103,7 +113,7 @@ def collision_shapes(spec: PadSpec) -> list[Shape]:
                 if (i + j) % 2 == 0:
                     out.append(Shape("hull", (-L / 2 + (i + 0.5) * cx, -W / 2 + (j + 0.5) * cy, 0.0), vertices=crest.copy()))
         return out
-    if rep == "primitive_array":  # bumps: base below the bump tops + sphere primitives
+    if rep in ("primitive_array", "sphere_hull_array"):  # bumps: base below the bump tops + sphere primitives (or meshes)
         rb, expo = g.bump_radius_mm * MM, g.relief_mm * MM
         if g.base_ellipse_mm > 0:  # curved base: a half-ellipse hull (C's section) of the base thickness, relief below the apexes
             from dataclasses import replace
@@ -115,6 +125,7 @@ def collision_shapes(spec: PadSpec) -> list[Shape]:
         else:
             out = [Shape("box", (0.0, 0.0, -expo - (T - expo) / 2), size=(L / 2, W / 2, (T - expo) / 2))]
         for x, y in bump_centres(g):
-            out.append(Shape("sphere", (x * MM, y * MM, -float(bump_base_drop(g, y)) * MM - rb), size=(rb,)))
+            pos = (x * MM, y * MM, -float(bump_base_drop(g, y)) * MM - rb)
+            out.append(Shape("sphere", pos, size=(rb,)) if rep == "primitive_array" else Shape("hull", pos, vertices=uv_sphere(rb, c.segments)))
         return out
     raise ValueError(rep)

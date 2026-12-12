@@ -84,3 +84,6 @@ sweeps; general sliding investigation. Low-cost Study 3 screening (Q13) is finis
 | C | Against model-side alternatives (stiffness sensitivity, multi-CCD, hydroelastic), cost | done (C1, C3/C4 coupon level) | `experimental/study2_expC.md` |
 | D | Full-hand bump_s6: builder support for sphere-primitive pads, reliability and throughput in the training pipeline | done (first pass) | `experimental/study2_expD.md`: builds and runs; memory = C hand with default buffers, 2x with buffers sized for the gap's candidates |
 | D2 | Smaller gap for pad spheres: 4,096 envs without dropped contacts | done | 2 mm sphere-pad gap (default now): candidates 196–221, 13.6 GB at 4,096 envs, rollouts unchanged |
+| E | Master comparison: directional MCCD OFF/ON, matched S6 sphere vs mesh, S6 positional robustness, missing reliability, coupon and full-hand cost | in progress | – |
+| F | Nonlinear FEA reference (Drake FEM, Neo-Hookean): verification, convergence, normal and tilt wrench, material sensitivity, FEA calibration | in progress (P1 feasibility) | – |
+| G | Reviewer follow-up: tuned hydroelastic (SDF resolution, narrow band, reduction, buffers, substeps; limited sweep) on C/F vs S6 point, S6 + hydro; fidelity vs FEA, reliability, cost, Pareto under matched workloads | queued, starts only after E and F are complete | – |
