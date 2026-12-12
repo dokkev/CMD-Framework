@@ -26,10 +26,15 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
    S6 spheres vs meshes: same mechanics, 2.3x faster. The positional error follows feature rows under the object's
    edges (block, r = 0.81) or a support gap (cube); irregular arrangements did not help; an earlier "S6 is position
    sensitive" came from a position that overhung the pad (corrected).
-5. **Adversarial search found the physics loopholes first (Study 4B).** Four formulations of an external-wrench
-   adversary found only artifacts (roll-off, torque spin-up to 670 rad/s, control-rate spring instability) before
-   replay-based checking; and a real engine discrepancy surfaced: MuJoCo-Warp 3.12 (the training engine) diverges from
-   CPU MuJoCo for a laterally held object that can rotate, while MuJoCo-Warp 4.1 matches CPU (U2).
+5. **Learning-based search is worth it only with replay — and then it changes conclusions (Study 4B).** An external-
+   wrench adversary first found only formulation loopholes (roll-off, torque spin-up, control-rate springs). With a
+   physically held object in MuJoCo-Warp 4.1 and every failure replayed on the CPU: single-hull C and F fail at zero
+   press (~1,500-1,900 of 2,048 episodes), flat ~470, W ~280, S6 ~230 (needs >= 2.4 N). Random testing says multi-CCD
+   fixes C (1,472 -> 275 failures); an independent learning-based search still finds C + multi-CCD failing at almost
+   the baseline rate (1,873 -> 1,604). The tilted-rim pass-through was diagnosed as an edge expulsion (normal flips to
+   the collider's side face), which two surface redesigns did not move. The training engine MuJoCo-Warp 3.12 diverges
+   from CPU MuJoCo for a held, rotatable object (4.1 matches), and GPU pass-throughs at edges never reproduce on CPU.
+
 6. **The S6 hand walks less — and the C hand's walk leans on a representation property (Studies 4A/5).** At matched
    training (4096 envs x 200 iterations, one seed) the S6 hand walks 57 % of the C hand's distance with ~4x drops; a
    scripted walk moves the cylinder 75 mm on C and 1 mm on S6. Adding 0.3 mm of rolling friction (below the
@@ -38,7 +43,9 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
    task's success rests partly on that. "S6 walks less" is therefore ambiguous between a worse morphology and a more
    realistic contact; a task-level reality check is the decisive next experiment. S6's audit violations concentrate
    at the pads' end zones (84 % vs 29 %), where Study 4B located the edge expulsion.
-
+7. **Coupon fidelity did not carry over to the task.** Multi-CCD hands (which halve C's and F's static wrench error)
+   show more walk-audit violations (C3+C4 34 -> 42 % on C, 49 % on F) and walk ~12 % less; the S6 policy is the most
+   sensitive to the simulator's contact stiffness (20 ms: -64 % distance vs C -21 %). One seed each.
 
 ## B. Study status
 
@@ -60,15 +67,55 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
 - Verify the FEA indentation discrepancy and separate total indentation from feature compression and base contact.
 
 ## C. Unexpected findings
-See A.2 (mesh resolution × multi-CCD stacks contacts) and A.4 (bump relief vs material compliance).
+
+- A finer mesh plus multi-CCD is worse than a coarse mesh (3 contacts per bump, neighbours unloaded).
+- Smaller hydroelastic buffers corrupt contact sets silently (CoP outside the object while the load still balances).
+- The earlier "S6 is position-sensitive" came from a position that overhung the pad.
+- The smooth-pad walk relies on frictionless rolling of a point contact; 0.3 mm of rolling friction stops it.
+- Random testing and a learning-based search disagree on whether multi-CCD fixes C.
+- MuJoCo-Warp 3.12 (training engine) vs 4.1 vs CPU disagree on a held, rotatable object.
 
 ## D. Best figures and tables
 
-- `report/SiT/study2/master_comparison_tables.md` (generated; Panels A-D and the manuscript summary)
-- `report/SiT/figures/study2/figG_fidelity_cost.png` (fidelity vs throughput and memory)
-- Records: `experimental/study2_expE.md`, `study2_expF.md`, `study2_expG.md`
+- `report/SiT/study2/master_comparison_tables.md` (generated; Panels A-D, manuscript summary)
+- `report/SiT/figures/study2/figG_fidelity_cost.png`
+- Records: `experimental/study2_expE.md`, `study2_expF.md`, `study2_expG.md`, `study3_arrangement.md`,
+  `study4a_study5_learning.md`, `study4b_adversarial_design.md`
+
+## E. Hypothesis assessment (preliminary)
+
+| Hypothesis | Status |
+|---|---|
+| Primitive-compatible geometry gives computational and numerical advantages independent of morphology | supported (box vs mesh flat; S6 spheres vs meshes 2.3x faster, same mechanics; mesh + multi-CCD artifact) |
+| More contact multiplicity improves fidelity | contradicted where multiplicity is per feature (mesh32 + multi-CCD); multi-CCD helps C/F statically but not in the task |
+| Static fidelity and dynamic reliability need conflicting parameters | supported (F6: no tested tau gives both; mechanism = edge expulsion) |
+| Arrangement determines positional robustness | supported in refined form (edge rows / support gaps relative to the object's feasible positions); irregular arrangements did not help |
+| Material stiffness x feature geometry decides whether bumps stay useful | supported (bumps bottom out on soft pads; ranking flips at 2-4 E0) |
+| S6 is the best overall design | not supported as stated: best adversarial robustness and position robustness, competitive cost; not better than F + multi-CCD against the continuum at the training stiffness; worse walk learning (one seed) |
+| Tuned hydroelastic matches S6 at comparable cost | contradicted for Newton's GPU hydroelastic; calibrated Drake hydroelastic is more faithful but CPU-only |
+
+## F. Recommendations for tomorrow
+
+1. Decide the walk task's dependence on rolling resistance (a hydroelastic or physical rolling check) before reading
+   "S6 walks less" as a morphology result.
+2. Repeat the Study 4A/5 comparisons with more seeds (second seed running).
+3. Use replayed, learning-based search (search41 + replay41) as the reliability test of record; drop the external-
+   wrench adversary on MuJoCo-Warp 3.12 (U2) unless the engine is upgraded.
+4. Keep FEA as the static reference, but report it with its 0.1-0.2 mm uncertainty (W, S6 at small tilts) and its
+   assumed material; do not use it to tune.
+5. Probably drop: arrangement optimization beyond S6 (irregular arrangements did not help), Newton hydroelastic
+   calibration (blocked), deeper U1 surface redesign (collider geometry, not surface).
 
 ## G. Computational status
 
-CPU: last FEA material runs (E4 C, W); then G-R. GPU: idle since 02:20 (Study 2 GPU work done); Study 4A training
-waits for the researcher's go or for Study 2 to close.
+GPU: second-seed training V1S6 (s21, 4096 x 200) started 04:12, then V1EC (s21). All Study 2 runs done; G-R done.
+Checkpoints: `sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/` (V1EC m0 s20 4096 and 2048; V1EC m1 / V1EFR m1 s20 2048;
+V1S6 m0 s20 4096). Blocked: Newton hydroelastic calibration (G0); external-wrench adversary on MuJoCo-Warp 3.12 (U2).
+
+## H. Decisions for the researcher
+
+- Is the walk task the right utility test, given its dependence on frictionless rolling? (Alternatives: grasp cycle,
+  ball rolling, or a task without rolling.)
+- Should the training engine move to MuJoCo-Warp 4.x (U2) before further task-level reliability claims?
+- Which material range should the paper assume (the ranking flips between 1 and 2 E0)?
+- Should the paper present S6 as the design, or the method (search + diagnosis + redesign) with S6 as one outcome?
