@@ -93,3 +93,15 @@ Check (04:50): Drake's rolling resistance does not change with its Hunt-Crossley
 not a material dissipation parameter — most likely the discrete solver's own dissipation. The hydroelastic numbers are
 therefore not evidence of a physical rolling resistance. What stands: the point contact on a smooth pad has none; a
 real elastomer pad has some through hysteresis, of a size that needs material data.
+
+## Second seed (21; 4096 envs x 200 iterations)
+
+| Hand | Seed | Walked mm (94000 / 95000) | Dropped | Mean reward every 25 it. |
+|---|---|---|---|---|
+| V1S6 | 20 | 416 / 400 | 0.086 / 0.087 | -1.3, 6.0, 21.4, 32.7, 34.8, 46.5, 58.5, 69.7 |
+| V1S6 | 21 | 420 / 432 | 0.185 / 0.178 | -1.9, 4.2, 13.0, 30.4, 39.7, 44.1, 50.5, 60.7 |
+| V1EC | 20 | 715 / 720 | 0.023 / 0.018 | -3.4, 7.7, 23.1, 37.1, 56.9, 73.0, 92.6, 105.0 |
+| V1EC | 21 | running | | |
+
+Queued: V1EC trained and evaluated with 0.3 mm rolling friction (tag V1ECm0s30, `CODE_CONTACT_ROLLING=0.0003`): if the C
+hand then walks like the S6 hand, rolling resistance explains most of the gap.
