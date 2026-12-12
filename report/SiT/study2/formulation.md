@@ -241,3 +241,58 @@ follows the final claims; not every simulated condition is measured.
 
 Out of scope: VBD or other solvers in the primary matrix; RL training; full-hand manipulation; sim-to-real policy
 transfer.
+
+## 9. Extension (2026-12-11): contact morphology–contact model co-design
+
+The physical contact interface θ and its computational representation φ are both design variables. Question: how
+should θ and φ be chosen together so that learned manipulation is computationally efficient, physically faithful and
+reliable? This extends Study 2; Study 3 decides what matters for manipulation. No separate study.
+
+**Design spaces (kept apart in the SSoT).** θ — physical, `design/core/contact_surface` `PadGeometry` (curvature,
+thickness, feature pitch, feature radius, relief, arrangement) and material. φ — computational, `CollisionSpec` (hull,
+hull array, primitive array, split) and `sim/scenes/physics.py` plus engine settings (point / hydroelastic, multi-CCD,
+SDF resolution and band, hydroelastic contact reduction, contact stiffness and damping, friction formulation, collision
+frequency, time step, solver). A change in numerical contact stiffness is never a change in material stiffness.
+
+**Hypothesis (to test, not assumed).** A structured surface (W, bump) may discretize contact in hardware: its
+features produce distributed contacts that cheap point contact can represent, in place of numerical discretization of
+a smooth surface (multi-CCD, hydroelastic pressure quadrature). W is not taken as equivalent to coarse hydroelastic
+contact: its feature forces are not pressure quadrature weights and its mechanics differ from a smooth surface's.
+
+**Tracks.**
+- A — hydroelastic baseline: profile the cost by stage (broad phase, SDF/contact-surface generation, reduction,
+  solver, memory, host overhead) before tuning; sweep the supported settings (Newton: SDF resolution, voxel size,
+  narrow band, contact reduction, substeps, solver iterations, buffers; Drake: mesh resolution) with geometry and
+  pressure parameters fixed; accept a configuration only without truncation, overflow, missed contact, excess
+  penetration, divergence or lost wrench information; build an accuracy–cost frontier (reference, balanced, cheapest
+  acceptable), allowing for Newton's run-to-run spread (≈ 0.05 mm).
+- B — hardware-induced discretization: C, F (point, multi-CCD off/on), flat, split4 (decomposition control), W, bump,
+  and fine / coarse hydroelastic for each. Contact wrench, not only depth: net normal and tangential force, restoring
+  moment against tilt, torsion, centre of pressure and its motion, force-bearing contact distribution, effective
+  stiffness, transition continuity; moments from distributed forces kept apart from torsional friction. Three
+  experiments first: force–displacement, restoring moment against tilt (controlled pose sweep), contact transitions at
+  Study 3's speeds and loads. Feature pitch/radius variations only if these support the hypothesis, separating
+  discretization from aggregate stiffness.
+- C — meeting point: smooth + fine hydro, smooth + coarse hydro, smooth + multi-CCD point, structured + point,
+  structured + coarse hydro.
+
+**Two comparisons, never mixed.** Representation fidelity: each φ against the best reference for the same θ.
+Manipulation utility: different θ under the same manipulation requirement. Matching another morphology's response is
+not simulating one's own accurately.
+
+**Evidence levels.** (1) agreement between representations, (2) between independent implementations (Newton, Drake),
+(3) with physical contact. Hydroelastic is a provisional reference for C and F (Newton–Drake agree, S2-26), unsettled
+for W and bump. One calibration protocol, held-out conditions.
+
+**Common record per (θ, φ).** Physical fidelity (force, displacement, wrench errors), dynamic reliability (support
+loss, excess overlap, instability), cost (time per step, throughput), memory (peak, safe batch), manipulation utility
+(scripted task), learning relevance (policy behaviour, failure modes), manufacturability. No weighted score: Pareto
+dominance only.
+
+**Outcomes, all valid.** Coarse hydro suffices; structured point contact suffices; smooth multi-CCD suffices; structured
++ coarse hydro is best; no configuration keeps every property (a trade-off to characterise); physical tests contradict
+the numerical agreement.
+
+**Relevance test.** Every substantial experiment answers at least one of: can this interface be simulated more
+efficiently; does this model keep the mechanics manipulation needs; does the morphology reduce the model complexity
+needed; does the combination make learning-based manipulation more feasible.

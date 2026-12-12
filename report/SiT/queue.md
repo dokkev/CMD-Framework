@@ -15,7 +15,8 @@ evaluation > Study 2 batched sweeps > benchmarks. CPU: native MuJoCo 4.1 (`sim/`
 | Q4 | When do flat faces lodge in W? | 2 | W x cube/bar x OFF/ON x timeconst 8–16 ms x start gap 0/0.3/1 mm | CPU | Q3 | high | done | [S2-21](experimental/study2_controlled.md), `data/study2_w_lodging_mj41.json` | ON + tc >= 12.5 ms + close start; OFF never |
 | Q5 | Are the pilot hands' runtime settings what we think? (S2-F) | 2 | V1EC, V1EFR, V1W x OFF/ON: read-back opt, geoms, buffers under scripted walk | GPU (short) | – | high | done | [S2-22](experimental/study2_controlled.md), `data/study2_s2f_*.json` | flags as declared; no overflow |
 | Q6 | Do C / F / W and multi-CCD change what the walk policy learns and how it uses contact? (pilot) | 3 | V1EC OFF, V1EC ON, V1EFR ON, V1W ON; seed 20; 200 iterations at 4,096 envs | GPU | Q5 | high | partial: V1EC OFF done; ON runs out of GPU memory | [S3-1](experimental/learning.md), `data/study3_pilot_*.json` | F11, F12 |
-| Q6b | Matched pilot at a batch every condition fits | 3 | V1EC OFF, V1EC ON, V1EFR ON, V1W OFF at 2,048 envs; seed 20; 200 iterations; same evaluation | GPU | Q6 | high | running | – | – |
+| Q6b | Matched pilot at a batch every condition fits | 3 | V1EC OFF, V1EC ON, V1EFR ON, V1W OFF at 2,048 envs; seed 20; 200 iterations | GPU | Q6 | – | stopped after V1EC OFF (user, 2026-12-11: RL suspended; cheaper experiments first) | `sim/isaaclab/logs/stay_in_touch/s3_pilot/` | – |
+| Q13 | Same motion on every face: the trained C policy zero-shot and the scripted walk on V1EC / V1EFR / V1W, OFF / ON | 3 | eval 1,024, contact usage 64, audit 64 | GPU (short) | – | high | running | `sim/isaaclab/logs/stay_in_touch/s3_cheap/` | – |
 | Q7 | Does the walk policy slide the cylinder on the pads, and how fast? (links Q1–Q2 to Study 3) | 3 → 2 | contact slip speed at pad contacts in pilot rollouts | GPU (eval) + CPU | Q6 | high | done for V1EC OFF | S3-1 | yes: 28% of touching steps > 5 mm/s; the hop is task-relevant |
 | Q8 | Does W under ON lodge objects during learned manipulation? | 3 → 2 | audit of the V1W ON pilot for objects below crest level | GPU (eval) | Q6 | medium | queued | – | – |
 | Q9 | Independent hydroelastic reference in Drake (S2-E) | 2 | Drake hydroelastic from the pad SSoT (`sim/scenes/drake_pad.py`): static indentation, 5 pads x 5 objects x 3 loads | CPU | – | medium | done | [S2-26](experimental/study2_controlled.md), `data/study2_drake_static.json` | C/F confirmed; W/bump reference unsettled |
@@ -24,3 +25,17 @@ evaluation > Study 2 batched sweeps > benchmarks. CPU: native MuJoCo 4.1 (`sim/`
 | Q11 | Opposing contacts (S2-C) | 2 | two identical pads; close, hold, shear, release; ball / cylinder / cube; 2, 5 N; OFF / ON | CPU | – | medium | done | [S2-25](experimental/study2_controlled.md), `data/study2_opposing_native_mj41.json` | ON removes the squeeze failure of C, F; W, bump stable |
 | Q11b | Is the sliding hop a drive artefact? | 2 | velocity vs position drives | CPU | Q2 | high | done | [S2-24](experimental/study2_controlled.md), `data/study2_slide_drive_mj41.json` | no: any drive that makes it slide shows it |
 | Q12 | Bump in the full hand | 3 | builder support for sphere-primitive pads (Phase 5 infrastructure) | – | – | low | queued | – | only if the pilot shows a reason |
+
+### Co-design extension (2026-12-11; formulation §9)
+
+| ID | Question | Track | Configuration | Resource | Depends on | Priority | Status | Result | Design implication |
+|---|---|---|---|---|---|---|---|---|---|
+| A1 | Where does Newton hydroelastic spend its time? | A | stage breakdown by source module, host overhead, CUDA-graph replay; C, W, bump with a cube | GPU | – | high | running (sparse) | `data/study2_hydro_profile.json` | – |
+| A2 | How coarse can hydroelastic go before fidelity breaks? | A | SDF resolution 64/48/32/24, band, reduction, substeps 4/2/1 | GPU | A1 | high | sparse part in A1 | – | – |
+| A3 | Drake resolution baseline | A | resolution hint 0.5/1/2 mm | CPU | – | high | done (S2-29): acts on spheres only | `data/study2_drake_restoring.json` | F16 |
+| B1 | Force–displacement against fine/coarse hydro | B | existing indentation objects | CPU + GPU | A2 | high | queued | – | – |
+| B2 | Restoring moment against tilt | B | block 16 mm, 0–8 deg, 2 and 5 N; point (all pads) vs Drake hydro | CPU | – | high | done (S2-29) | `data/study2_restoring_moment_mj41.json` | F15 |
+| B3 | Contact transitions at Study 3's speeds and loads | B | roll / slide 10–100 mm/s, 0.3–3.5 N with wrench and CoP | CPU | – | medium | queued | – | – |
+| B4 | Feature pitch / radius | B | only if B1–B3 support the hypothesis | CPU | B1–B3 | low | queued | – | – |
+| B5 | Settle the W / bump hydroelastic reference | B | one crest / one sphere vs analytic; Newton vs Drake | CPU | – | high | queued | – | F10 |
+| C1 | Joint comparison of the five strategies | C | fidelity, reliability, cost, memory, utility | CPU + GPU | A2, B1–B3 | medium | queued | – | – |
