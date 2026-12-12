@@ -4,33 +4,36 @@ Living briefing, updated after each meaningful result. Records: `experimental/st
 `study2_expG.md` (hydroelastic tuning), and Studies 3–5 records as they start. Order (per the instructions): finish
 Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliability) → 4B (adversarial) → 5 (utility).
 
-## A. Executive summary (so far)
+## A. Executive summary (Study 2 nearly closed, 02:40)
 
-1. **Against the continuum (FEA) reference, the ranking depends on the stiffness regime.** With the soft silicone
-   assumed (E 0.29 MPa), S6 calibrated to the FEA's sphere indentation follows the FEA's block-tilt CoP within
-   0.39 mm (2 N, both axes) — better than Drake hydroelastic at its earlier stiffness (1.17–1.53 mm) and F + multi-CCD
-   (1.09 mm). At the training stiffness (12 ms) S6 is worse (2.36 mm): the real bumps compress, the stiff model's
-   support saturates early. Reliability at the soft calibrated stiffness is being tested (the earlier soft regime
-   failed the tilted rim). Preliminary: F2 at 5 N and C, flat, W still running.
-2. **Collider type is a design variable on a fixed surface.** A flat pad as a box gets 4 force-bearing contacts and a
-   stable squeeze for free; as one convex mesh it gets 1 contact and spins out of a squeeze (115 rad/s) unless
-   multi-CCD is on. S6 as sphere primitives runs 2.3x faster than the same S6 as meshes, with identical mechanics.
-3. **A finer mesh is not safer with multi-CCD.** S6's bumps as 32-segment meshes + multi-CCD get 3 contacts each,
-   triple their stiffness and unload their neighbours (CoP error doubles). Sphere primitives are immune.
-4. **S6 is not position-robust in the collision pipeline.** Its advantage holds where the object's edges fall between
-   bump rows; with a row under the edge (cell centre), MuJoCo loads the half-covered row (CoP 5.2 vs 2.0 mm at 1 deg).
-   W is more uniform over positions. Arrangement relative to object edges is a Study 3 design variable.
-5. **Point contact cannot follow the continuum's load scaling.** One stiffness matches one load: F calibrated at 5 N
-   errs by 1.3 mm at 2 and 20 N (linear contact law vs Hertz + Neo-Hookean stiffening). Under the soft silicone, S6's
-   bumps bottom out at 5 N (sphere indentation 1.6 mm > relief 0.8 mm).
+1. **No single contact stiffness gives both continuum fidelity and dynamic reliability.** Softening the point contact
+   brings every pad closer to the FEA (S6 tilt CoP 1.91 -> 0.46 mm from 12 to 35 ms), but the tilted rim passes through
+   the pad from 14 ms and stepped objects fall through from 27 ms. Stiffer materials (2-4 E0) make the FEA calibration
+   generalize across loads (held-out normal 0.03-0.4 mm vs 1-3.6 at E0) but still need soft contacts for S6 (23-35 ms)
+   and still lose the rim. The rim pass-through is unexplained (not collider thickness) -> handed to Study 4B (U1).
+2. **At the operating (training) stiffness, S6 is not better than the smooth pads against the continuum.** Nominal
+   tilt CoP vs FEA (E0): F + multi-CCD 1.55/1.94, S6 2.04/1.79, W 2.69/1.78, C single 0.21/5.37 mm (x/y tilts). The
+   ranking flips with material: S6 smallest for soft pads (0.5-1 E0), F + multi-CCD for 2-4 E0 (0.74-0.94 mm). S6
+   keeps its rotational support (4 deg moment = F's) and its bumps deform independently (~1-3 % coupling).
+3. **Tuned hydroelastic cannot be both cheap and good here; calibrated hydroelastic is the most faithful model.**
+   Drake hydroelastic calibrated to the FEA: tilt 0.2-0.8 mm, held-out normal 0.05-0.07 mm (point contact: 1-3.6).
+   Newton's GPU hydroelastic: soft fields do not settle (calibration blocked); contact reduction, not SDF resolution
+   (16-128), sets its error (C/F 2.1-3.4 mm); without reduction 1.25 mm at ~400x S6 point's cost; smaller buffers
+   silently corrupt contacts; S6/W run out of memory at 64-1,024 worlds and their error changes with batch size.
+4. **Collider type is a design variable on a fixed physical surface.** Box vs one mesh for the same flat pad: 4 vs 1
+   contacts, stable vs spinning squeeze; S6 spheres vs meshes: same mechanics, 2.3x faster, 0.6x memory; 32-segment
+   meshes + multi-CCD stack 3 contacts per bump and unload neighbours (error doubles).
+5. **Arrangement matters relative to object edges (to Study 3).** S6's worst position puts a bump row under the
+   object's edge; part of that sensitivity is physical (FEA CoP 2.2 vs 1.4 mm at 1 deg) and the point contact
+   exaggerates it (5.2 mm).
 
 ## B. Study status
 
 | Study | Status |
 |---|---|
-| 2-E master comparison | E1, E3, E4, E5, E6 (coupon + full hand) done; Newton hydro dynamics for S6 running |
-| 2-F FEA reference | own static Neo-Hookean solver (Drake FEM too slow); verified (material exact; Hertz radius within 5 %, indentation 8–10 % stiff); convergence h 1 / 0.5 done, 0.35 running; F1 sphere done for F, S6; F2 2 N done for F, S6; F5 calibration and reliability for F, S6 running |
-| 2-G tuned hydroelastic | G1 (Newton, GPU) running in parallel by permission: F, C fit 1,024 worlds (~10 GB, 20–100 k world-steps/s); S6 and W run out of memory at 1,024 (one SDF per feature; SDF 128 exceeds 32-bit array size) -> rerun at 13 / 64 / 256; Newton soft fields (kh <= 1e8) creep without settling, so Newton kh cannot be calibrated to the FEA (blocker, documented); G2 (Drake calibrated to FEA) after the FEA |
+| 2-E master comparison | done (E1-E6, coupon and full hand) |
+| 2-F FEA reference | F0 verified (F converged; S6 near target; W not at 1 deg), F1/F2/F3/F5/F6 done; F4 material E = 0.5/2/4 mostly done (E4 C, W running); S6 positions FEA done |
+| 2-G tuned hydroelastic | G0 (Newton calibration blocked), G1, G2 (Drake FEA-calibrated), stages 1-4 done; G-R (Drake re-calibration per resolution) queued after the FEA |
 | 3, 4A, 4B, 5 | not started |
 
 ## Researcher decisions received (2026-12-12 00:00)
@@ -43,5 +46,13 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
 ## C. Unexpected findings
 See A.2 (mesh resolution × multi-CCD stacks contacts) and A.4 (bump relief vs material compliance).
 
+## D. Best figures and tables
+
+- `report/SiT/study2/master_comparison_tables.md` (generated; Panels A-D and the manuscript summary)
+- `report/SiT/figures/study2/figG_fidelity_cost.png` (fidelity vs throughput and memory)
+- Records: `experimental/study2_expE.md`, `study2_expF.md`, `study2_expG.md`
+
 ## G. Computational status
-GPU: E6 coupon cost (MuJoCo-Warp). CPU: E4 (4 workers), FEA convergence (2 threads), FEA F2 (2 threads).
+
+CPU: last FEA material runs (E4 C, W); then G-R. GPU: idle since 02:20 (Study 2 GPU work done); Study 4A training
+waits for the researcher's go or for Study 2 to close.
