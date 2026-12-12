@@ -1,4 +1,4 @@
-# SiT overnight research summary (2026-12-11 night → 12-12)
+# SiT overnight research summary (2026-12-11 night → 12-12, final at 07:30)
 
 Living briefing, updated after each meaningful result. Records: `experimental/study2_expE.md`, `study2_expF.md`,
 `study2_expG.md` (hydroelastic tuning), and Studies 3–5 records as they start. Order (per the instructions): finish
@@ -35,8 +35,8 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
    the collider's side face), which two surface redesigns did not move. The training engine MuJoCo-Warp 3.12 diverges
    from CPU MuJoCo for a held, rotatable object (4.1 matches), and GPU pass-throughs at edges never reproduce on CPU.
 
-6. **The S6 hand walks less; about 40 % of that is rolling resistance (Studies 4A/5).** Two seeds each at matched
-   training (4096 envs x 200 iterations): C hand ~715 mm with ~2 % drops, S6 hand ~417 mm with 9-18 % drops; the curves
+6. **The S6 hand walks less; about 40 % of that is rolling resistance (Studies 4A/5).** Three seeds each at matched
+   training (4096 envs x 200 iterations): C hand 724 mm mean with 1-3 % drops, S6 hand 437 mm with 9-18 % drops; the curves
    separate after iteration ~75. A scripted walk moves the cylinder 75 mm on C and 1 mm on S6, and 0.3 mm of rolling
    friction stops it on C as well: the smooth pad's point contact rolls with no resistance. The C hand *trained* with
    that rolling friction learns on the S6 hand's curve and walks 589 mm: rolling resistance explains ~40 % of the gap
@@ -113,7 +113,7 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
 Done overnight (GPU): E6 coupon and full-hand cost; G1 + sequential G (Newton hydroelastic); Newton S6 dynamics; Study
 4B searches (MuJoCo-Warp 4.1); trainings V1S6 m0 (s20, s21), V1EC m0 (s21), V1EC m1 / V1EFR m1 (s20, 2048), V1EC m0 with
 rolling friction (s30); counterfactual evaluations. CPU: all FEA (F0-F6, material 0.5-4 E0, positions, F3), G2/G-R, E/F5
-batteries, Study 3 sweeps, Study 4B reproductions. Running at 06:10: third seed (22) for V1S6 and V1EC (~70 min).
+batteries, Study 3 sweeps, Study 4B reproductions. Third seed (22) for V1S6 and V1EC done at 07:30; nothing running.
 Checkpoints: `sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/`. Blocked: Newton hydroelastic calibration to soft
 fields (G0); the external-wrench PPO adversary on MuJoCo-Warp 3.12 (U2).
 

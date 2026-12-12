@@ -123,3 +123,13 @@ Reading: rolling resistance alone slows the C hand's learning to the S6 hand's c
 (715 -> 589 mm, ~40 % of the C-S6 gap); the rest of the gap (589 vs ~417 mm) and S6's higher drop rate (9-18 % vs 4 %)
 come from other properties of the S6 hand (candidates: features catching the cylinder, the end-zone contacts of
 Pilot 1). Limits: one seed for the rolling-friction run; the rolling coefficient is a probe value, not a material.
+
+
+## Third seed (22) and the three-seed summary
+
+| Hand | Seed 20 | Seed 21 | Seed 22 | Mean walked [mm] | Drops |
+|---|---|---|---|---|---|
+| V1EC (C) | 718 | 711 | 743 | 724 | 0.8-2.8 % |
+| V1S6 (S6) | 408 | 426 | 477 | 437 | 8.6-18.5 % |
+
+(walked = mean of the two evaluation seeds per training seed.) The gap holds over three training seeds.
