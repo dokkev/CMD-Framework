@@ -947,3 +947,48 @@ Drake 1.58, SAP (the x joint a PD velocity servo, d = 3000 N s/m, SAP-implicit; 
 | flat | point | 1 | 100 | 4.17 ms | 0.40 | 1.637 |
 | flat | point | 1 | 30 | 1.00 ms | 0.48 | 0.067 |
 | flat | point | 1 | 30 | 4.17 ms | 0.15 | 0.566 |
+
+## S2-29. Restoring moment against tilt: point representations and a Drake hydroelastic reference (co-design Experiment 2, 2026-12-11)
+
+Scripts `sim/study2/restoring_moment.py` (MuJoCo 4.1 native CPU; data `report/SiT/data/study2_restoring_moment_mj41.json`) and `sim/study2/drake_restoring.py` (Drake 1.58; data `report/SiT/data/study2_drake_restoring.json`); CoP errors `report/SiT/data/study2_restoring_cop_rms.json`.
+
+- Block 16 x 16 x 8 mm, 30 g, tilted theta about the pad's length axis (x), pose fixed except its height; normal load F = 2, 5 N (gravity included). MuJoCo: training contact model, dt 1/240 s, 180 steps, mean of the last 30. Drake: pad shapes compliant hydroelastic (k 1e9 Pa/m per shape, resolution hint 0.5 / 1 / 2 mm), block rigid hydroelastic, SAP 1 ms, 0.3 s, mean of the last 0.05 s.
+- CoP y: line of action of the vertical load across the pad (block half-width 8 mm; the tilt lowers the -y edge). MuJoCo: sum(f_z,i y_i)/Fz over the block's contacts; Drake: Mx about the pad's top centre line / Fz. Settled: |Fz/F - 1| < 0.05; unsettled points are excluded from the error.
+- Drake's resolution hint changes nothing for boxes and convex hulls (C, F, flat, W results identical at 0.5, 1, 2 mm); it changes sphere meshes (bump).
+
+CoP y (mm) at F = 2 N, tilt 0 / 0.25 / 0.5 / 1 / 2 / 4 / 8 deg (n/s: not settled):
+
+| Representation | CoP y |
+|---|---|
+| C, Drake hydroelastic (res 0.5 mm) | 0.00 / -0.12 / -0.21 / -0.35 / -0.82 / -1.63 / -3.21 |
+| F, Drake hydroelastic (res 0.5 mm) | 0.00 / -2.93 / -4.06 / -5.00 / -5.53 / -6.14 / -6.45 |
+| flat, Drake hydroelastic (res 0.5 mm) | -0.01 / -3.56 / -4.51 / -5.56 / -6.41 / -6.86 / -6.84 |
+| W, Drake hydroelastic (res 0.5 mm) | 0.00 / -0.99 / -2.08 / -3.80 / -5.21 / -5.86 / -6.30 |
+| bump, Drake hydroelastic (res 0.5 mm) | -0.00 / -1.08 / -2.14 / -3.87 / -5.24 / -5.85 / -5.68 |
+| C, MuJoCo point, multi-CCD OFF | 0.00 / 0.00 / 0.00 / 0.00 / -0.87 / -1.73 / -2.57 |
+| C, MuJoCo point, multi-CCD ON | 0.41 / -0.41 / -0.42 / -0.43 / -0.46 / -1.32 / -3.01 |
+| F, MuJoCo point, multi-CCD OFF | 0.00 / -7.02 / -7.02 / -7.02 / -7.01 / -7.01 / -6.99 |
+| F, MuJoCo point, multi-CCD ON | 0.00 / -1.80 / -3.61 / -7.02 / -7.01 / -7.00 / -7.00 |
+| flat, MuJoCo point, multi-CCD OFF | 0.00 / -2.32 / -4.65 / -7.92 / -7.84 / -7.66 / -7.29 |
+| split4, MuJoCo point, multi-CCD OFF | 0.00 / -4.37 / -7.96 / -7.92 / -7.84 / -7.67 / n/s |
+| W, MuJoCo point, multi-CCD OFF | 0.00 / -2.46 / -4.38 / -5.82 / -6.76 / -7.59 / n/s |
+| W, MuJoCo point, multi-CCD ON | 0.00 / -2.46 / -4.38 / -5.82 / -6.76 / -7.59 / n/s |
+| bump, MuJoCo point, multi-CCD OFF | 0.00 / -4.68 / -6.12 / -6.98 / -7.71 / n/s / n/s |
+| bump, MuJoCo point, multi-CCD ON | 0.00 / -4.68 / -6.12 / -6.98 / -7.71 / n/s / n/s |
+
+RMS CoP error against the same morphology's Drake reference (res 0.5 mm), tilts 0.25–4 deg, F 2 and 5 N (10 points; split4 against the flat box's reference):
+
+| Representation | CoP RMS (mm) | Not settled |
+|---|---|---|
+| C, point, multi-CCD OFF | 0.22 | 0/10 |
+| C, point, multi-CCD ON | 0.30 | 0/10 |
+| F, point, multi-CCD OFF | 3.19 | 0/10 |
+| F, point, multi-CCD ON | 1.25 | 0/10 |
+| flat, point, multi-CCD OFF | 1.46 | 0/10 |
+| split4, point, multi-CCD OFF | 2.15 | 0/10 |
+| W, point, multi-CCD OFF | 1.75 | 0/10 |
+| W, point, multi-CCD ON | 4.27 | 3/10 |
+| bump, point, multi-CCD OFF | 3.03 | 2/10 |
+| bump, point, multi-CCD ON | 3.03 | 2/10 |
+
+Drake bump against its own resolution (CoP RMS vs 0.5 mm; wall time per simulated second, single process): 1 mm 0.04 mm, 2.8 vs 8.3 s/s; 2 mm 0.34 mm, 0.9 s/s. Other pads: C 0.4, F 0.2, flat 0.2, W 1.0–1.2 s/s at every hint.

@@ -49,6 +49,7 @@ def to_mjcf(scene: CouponScene) -> str:
     mass = "" if o.inertia is not None else f'mass="{o.mass}"'
     joints = {"free": '<freejoint name="free"/>',
               "slides": '<joint name="x" type="slide" axis="1 0 0"/><joint name="y" type="slide" axis="0 1 0"/><joint name="z" type="slide" axis="0 0 1"/>',
+              "z_only": '<joint name="z" type="slide" axis="0 0 1"/>',
               "prescribed_x": '<joint name="x" type="slide" axis="1 0 0"/><joint name="z" type="slide" axis="0 0 1"/>',
               "prescribed_x_roll": '<joint name="x" type="slide" axis="1 0 0"/><joint name="z" type="slide" axis="0 0 1"/><joint name="ry" type="hinge" axis="0 1 0"/>'}[scene.fixture]
     if scene.fixture.startswith("prescribed_x"):

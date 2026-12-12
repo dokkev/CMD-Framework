@@ -33,7 +33,8 @@ class ObjectSpec:
 
 @dataclass(frozen=True)
 class CouponScene:
-    """fixture: ``free`` (a free body), ``slides`` (x, y, z slide joints; no rotation: a held indenter),
+    """fixture: ``free`` (a free body), ``slides`` (x, y, z slide joints; no rotation: a held indenter), ``z_only``
+    (pose fixed but for the height: a controlled pose sweep),
     ``prescribed_x`` (x driven by a velocity actuator, z free; no y or rotation: sliding), ``prescribed_x_roll`` (the same
     with rotation about y free: rolling of a cylinder lying along y)."""
 
