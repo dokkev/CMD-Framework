@@ -4,28 +4,32 @@ Living briefing, updated after each meaningful result. Records: `experimental/st
 `study2_expG.md` (hydroelastic tuning), and Studies 3–5 records as they start. Order (per the instructions): finish
 Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliability) → 4B (adversarial) → 5 (utility).
 
-## A. Executive summary (Study 2 nearly closed, 02:40)
+## A. Executive summary (03:05)
 
-1. **No single contact stiffness gives both continuum fidelity and dynamic reliability.** Softening the point contact
-   brings every pad closer to the FEA (S6 tilt CoP 1.91 -> 0.46 mm from 12 to 35 ms), but the tilted rim passes through
-   the pad from 14 ms and stepped objects fall through from 27 ms. Stiffer materials (2-4 E0) make the FEA calibration
-   generalize across loads (held-out normal 0.03-0.4 mm vs 1-3.6 at E0) but still need soft contacts for S6 (23-35 ms)
-   and still lose the rim. The rim pass-through is unexplained (not collider thickness) -> handed to Study 4B (U1).
-2. **At the operating (training) stiffness, S6 is not better than the smooth pads against the continuum.** Nominal
-   tilt CoP vs FEA (E0): F + multi-CCD 1.55/1.94, S6 2.04/1.79, W 2.69/1.78, C single 0.21/5.37 mm (x/y tilts). The
-   ranking flips with material: S6 smallest for soft pads (0.5-1 E0), F + multi-CCD for 2-4 E0 (0.74-0.94 mm). S6
-   keeps its rotational support (4 deg moment = F's) and its bumps deform independently (~1-3 % coupling).
-3. **Tuned hydroelastic cannot be both cheap and good here; calibrated hydroelastic is the most faithful model.**
-   Drake hydroelastic calibrated to the FEA: tilt 0.2-0.8 mm, held-out normal 0.05-0.07 mm (point contact: 1-3.6).
-   Newton's GPU hydroelastic: soft fields do not settle (calibration blocked); contact reduction, not SDF resolution
-   (16-128), sets its error (C/F 2.1-3.4 mm); without reduction 1.25 mm at ~400x S6 point's cost; smaller buffers
-   silently corrupt contacts; S6/W run out of memory at 64-1,024 worlds and their error changes with batch size.
-4. **Collider type is a design variable on a fixed physical surface.** Box vs one mesh for the same flat pad: 4 vs 1
-   contacts, stable vs spinning squeeze; S6 spheres vs meshes: same mechanics, 2.3x faster, 0.6x memory; 32-segment
-   meshes + multi-CCD stack 3 contacts per bump and unload neighbours (error doubles).
-5. **Arrangement matters relative to object edges (to Study 3).** S6's worst position puts a bump row under the
-   object's edge; part of that sensitivity is physical (FEA CoP 2.2 vs 1.4 mm at 1 deg) and the point contact
-   exaggerates it (5.2 mm).
+1. **No single contact stiffness gives both continuum fidelity and dynamic reliability (Study 2).** Softening the
+   point contact brings every pad closer to the FEA (S6 tilt CoP 1.91 -> 0.46 mm, 12 -> 35 ms), but the tilted rim is
+   lost from 14 ms. Study 4B diagnosed that failure: it is an *edge expulsion* — once penetration approaches the
+   distance to the pad collider's side face, the contact normal flips sideways and the object is pushed out. Every pad
+   holds >= 6 mm from the edge at every stiffness; the danger zone widens with compliance (2 -> 4 mm). Two surface
+   redesigns did not move it: it is a collider-geometry x compliance property, not a surface-morphology one.
+2. **At the training stiffness, S6 is not better than smooth pads against the continuum, and the ranking depends on the
+   material.** Nominal vs FEA (E0): F + multi-CCD 1.55/1.94, S6 2.04/1.79, W 2.69/1.78 mm (x/y tilts); S6 best for soft
+   pads (0.5-1 E0), F + multi-CCD for 2-4 E0. S6's bumps deform independently (~1-3 % coupling) and keep the rotational
+   support (4 deg moment = F's).
+3. **Calibrated hydroelastic is the most faithful model; tuned GPU hydroelastic is neither cheap nor better.** Drake
+   hydroelastic fitted to the FEA: tilt 0.2-0.8 mm, held-out normal 0.05-0.07 mm (point contact 1-3.6). Newton's GPU
+   hydroelastic: soft fields do not settle; reduction (not SDF resolution) sets its error (2.1-3.4 mm); no reduction
+   1.25 mm at ~400x S6 point's cost; small buffers silently corrupt contacts; S6/W hydro exhaust memory at 64-1,024
+   worlds. Cheap settings lose the rim to the backing or roll noisily.
+4. **Collider type is a design variable on a fixed surface; S6's staggered arrangement is the most position-robust of
+   six arrangements at feasible positions (Study 3).** Box vs mesh flat: 4 vs 1 contacts, stable vs spinning squeeze;
+   S6 spheres vs meshes: same mechanics, 2.3x faster. The positional error follows feature rows under the object's
+   edges (block, r = 0.81) or a support gap (cube); irregular arrangements did not help; an earlier "S6 is position
+   sensitive" came from a position that overhung the pad (corrected).
+5. **Adversarial search found the physics loopholes first (Study 4B).** Four formulations of an external-wrench
+   adversary found only artifacts (roll-off, torque spin-up to 670 rad/s, control-rate spring instability) before
+   replay-based checking; and a real engine discrepancy surfaced: MuJoCo-Warp 3.12 (the training engine) diverges from
+   CPU MuJoCo for a laterally held object that can rotate, while MuJoCo-Warp 4.1 matches CPU (U2).
 
 ## B. Study status
 
@@ -34,7 +38,10 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
 | 2-E master comparison | done (E1-E6, coupon and full hand) |
 | 2-F FEA reference | F0 verified (F converged; S6 near target; W not at 1 deg), F1/F2/F3/F5/F6 done; F4 material E = 0.5/2/4 mostly done (E4 C, W running); S6 positions FEA done |
 | 2-G tuned hydroelastic | G0 (Newton calibration blocked), G1, G2 (Drake FEA-calibrated), stages 1-4 done; G-R (Drake re-calibration per resolution) queued after the FEA |
-| 3, 4A, 4B, 5 | not started |
+| 3 Arrange | arrangement x position (MuJoCo vs Drake), random feasible positions (block, cube), reliability per arrangement, edge-coincidence screen; S6 most robust; record `experimental/study3_arrangement.md` |
+| 4A Observe | V1S6 OFF training (4096 envs, 200 it) running; then V1EC / V1EFR multi-CCD (2048) with evals, audits, usage |
+| 4B Discover & Redesign | adversary env (4 formulations, artifacts), drop/edge minimal reproductions, U1 cycle (diagnosis confirmed, 2 redesigns negative), U2 engine discrepancy; record `experimental/study4b_adversarial_design.md` |
+| 5 Validate | counterfactual evaluation (contact tau 8/12/20 ms) queued after 4A |
 
 ## Researcher decisions received (2026-12-12 00:00)
 
