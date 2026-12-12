@@ -85,3 +85,52 @@ The divergence needs a laterally loaded object that can also rotate on the pad (
 not matter. A free-jointed cube at rest was stable in 3.12 (v1/v2 at zero action). Relevance to the hand (free objects,
 actuated finger joints): not shown; the training engine is MuJoCo-Warp 3.12, so this is a check to make on the walk
 task's audits before attributing a contact failure to the morphology.
+
+
+## Cycle 1 on U1 (tilted-rim pass-through): discover -> diagnose -> redesign -> validate (04:00-04:40)
+
+**Discovery.** Found by the designer's scripted test (Study 2 rim test), not by the adversary (whose formulations
+were still dominated by loopholes, see the pilot log).
+
+**Diagnosis** (`study4b/u1_edge_distance.py`; contact trace in the log): at 12 ms on the flat pad the falling rim's
+first contact penetrates 2.6 mm; one step later the contact normal flips from the pad top (0, 0, -1) to
+(0, -0.91, -0.41): with the rim 2 mm inside the pad edge, the shortest way out of the penetrated box is its side face,
+and the object is expelled sideways and falls. Prediction tested: the failure should depend on the distance from the
+edge and on the compliance, not on the pad thickness (already shown) — sink [mm] or fell, 5 N, 120 steps:
+
+| Pad | tau [ms] | rim 2 mm from edge | 4 mm | 6 mm | 8 mm |
+|---|---|---|---|---|---|
+| flat | 12 | **fell** | held 1.0 | held 1.0 | held 1.0 |
+| flat | 17 | **fell** | held 1.1 | held 1.1 | held 1.1 |
+| flat | 24 | **fell** | **fell** | held 1.4 | held 1.4 |
+| bump_s6 | 12 | held 2.0 | held 1.1 | held 1.6 | held 1.8 |
+| bump_s6 | 17 | **fell** | held 1.2 | held 1.6 | held 1.9 |
+| bump_s6 | 24 | **fell** | **fell** | held 1.7 | held 4.7 |
+| F | 12 | **fell** | held 1.0 | held 1.0 | held 1.0 |
+| F | 17 | **fell** | **fell** | held 1.1 | held 1.1 |
+| F | 24 | **fell** | **fell** | held 1.4 | held 1.4 |
+| C | 12 | held 3.5 | held 2.4 | held 1.6 | held 1.2 |
+| C | 17 | **fell** | held 3.4 | held 2.0 | held 1.4 |
+| C | 24 | **fell** | **fell** | held 2.8 | held 1.8 |
+| s6_edgerow | 12 | **fell** | held 1.1 | held 1.6 | held 1.8 |
+| s6_edgerow | 17 | **fell** | held 1.2 | held 1.6 | held 1.9 |
+| s6_edgerow | 24 | **fell** | held 7.6 | held 1.7 | held 4.4 |
+| bump_c6 | 12 | held 3.5 | held 1.8 | held 2.0 | held 2.1 |
+| bump_c6 | 17 | **fell** | held 4.1 | held 2.0 | held 2.1 |
+| bump_c6 | 24 | **fell** | **fell** | held 2.2 | held 2.5 |
+
+Confirmed: every pad holds 6 mm or more from the edge at every tested stiffness; the failure zone at the edge widens
+from 2 to 4 mm as the contact softens from 12-17 to 24 ms. S6 and C hold at 2 mm only at 12 ms.
+
+**Redesign.** (1) S6 plus a bump row along each long edge (`s6_edgerow`, 32 bumps): worse — fails at 2 mm already at
+12 ms and fails the battery's rim; edge features bring contact points nearer the side face. (2) S6 on a curved base
+(`bump_c6`): the same zone as S6. Neither surface change moved the failure zone.
+
+**Validation.** Done with the scripted edge-distance sweep above (independent adversarial validation not possible yet:
+the adversary environment is unresolved, U2).
+
+**Outcome of the cycle (negative for surface redesign, positive for the diagnosis).** The rim pass-through is set by
+the contact's penetration depth relative to the distance to the collider's side face, not by the pad's surface
+morphology. Design consequence, stated as a hypothesis for the hand: keep contacts at least ~4-6 mm from collision
+side faces at the training stiffness (collision geometry wider than the expected contact area, e.g. the link structure
+continuing past the pad's edge), or keep the contact stiff near edges; a softer contact model widens the danger zone.

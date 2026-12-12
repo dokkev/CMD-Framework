@@ -81,6 +81,10 @@ def arrangement(kind, n=20, pitch=6.0, angle_deg=20.0, jitter=1.5, seed=0, min_g
                 if len(pts) == n:
                     break
             gap -= 0.05
+    elif kind == "s6_edgerow":  # Study 4B redesign: S6 plus a staggered row at each long edge (y = +-YMAX), diagnosis U1
+        base = lattice(pitch, stagger=True, offset=(pitch / 2, 0.0))
+        rows = [(round(x, 4), sy * round(YMAX, 4)) for sy in (-1, 1) for x in np.arange(-15.0, 15.1, pitch)]
+        pts = base + rows; n = len(pts)
     elif kind == "edge":
         ring = [(x, sy * YMAX) for x in np.linspace(-XMAX, XMAX, 5) for sy in (-1, 1)]
         inner = [(x, 0.0) for x in np.linspace(-15, 15, 6)] + [(x, sy * 3.5) for x in (-6.0, 6.0) for sy in (-1, 1)]

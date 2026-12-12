@@ -1,0 +1,18 @@
+{
+ "s6_edgerow": {
+  "tau_s": 0.012,
+  "rim": [
+   [
+    5.0,
+    "fell_through",
+    11935.85
+   ]
+  ],
+  "step_final_mm": {
+   "ball": 0.88,
+   "cube": 0.45
+  },
+  "squeeze_max_spin": 1.806435087151474,
+  "squeeze_max_pen_mm": 0.6641341363079492
+ }
+}
