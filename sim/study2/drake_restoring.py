@@ -35,7 +35,7 @@ RES = (0.5e-3, 1e-3, 2e-3)
 
 
 def press(args):
-    pad_name, res, theta, F = args
+    pad_name, res, theta, F = args[:4]; axis = args[4] if len(args) > 4 else "x"
     from pydrake.geometry import AddContactMaterial, AddRigidHydroelasticProperties, Box, ProximityProperties
     from pydrake.math import RigidTransform, RollPitchYaw
     from pydrake.multibody.plant import AddMultibodyPlantSceneGraph, CoulombFriction, DiscreteContactApproximation
@@ -56,11 +56,11 @@ def press(args):
     plant.AddJointActuator("fz", jz)
     pr = ProximityProperties(); AddRigidHydroelasticProperties(resolution_hint=0.5e-3, properties=pr)
     AddContactMaterial(friction=CoulombFriction(0.5, 0.5), properties=pr)
-    plant.RegisterCollisionGeometry(blk, RigidTransform(RollPitchYaw(t, 0, 0), [0, 0, 0]), Box(*(2 * np.asarray(HALF))), "blk", pr)
+    plant.RegisterCollisionGeometry(blk, RigidTransform(RollPitchYaw(t, 0, 0) if axis == "x" else RollPitchYaw(0, t, 0), [0, 0, 0]), Box(*(2 * np.asarray(HALF))), "blk", pr)
     plant.Finalize()
     diagram = builder.Build()
     sim = Simulator(diagram); ctx = sim.get_mutable_context(); pc = plant.GetMyMutableContextFromRoot(ctx)
-    jz.set_translation(pc, HALF[2] * np.cos(t) + HALF[1] * np.sin(t) + 0.05 * MM)
+    jz.set_translation(pc, HALF[2] * np.cos(t) + HALF[1] * abs(np.sin(t)) + 0.05 * MM)
     plant.get_actuation_input_port().FixValue(pc, np.array([-(F - 0.030 * 9.81)]))
     w0 = time.time(); rows = []
     for k in range(300):
@@ -76,16 +76,27 @@ def press(args):
             Fw += f; M += m + np.cross(Ac - c, f); M0 += m + np.cross(Ac, f)
         if Fw[2] < 0:  # every contact is pad (world) vs block with one convention: orient to the force on the block
             Fw, M, M0 = -Fw, -M, -M0
-        rows.append([*Fw, *M, M0[0], c[2]])
+        rows.append([*Fw, *M, M0[0] if axis == "x" else -M0[1], c[2]])
     wall = time.time() - w0
     a = np.array(rows).mean(0)
     Fz = a[2]
-    return f"{pad_name}|res{res * 1e3:g}|F{F:g}|t{theta:g}", {
-        "Fz_N": float(Fz), "Fy_N": float(a[1]), "Mx_Nmm": float(a[3] / MM), "cop_y_mm": float(a[6] / Fz / MM) if abs(Fz) > 1e-6 else None,
+    key = f"{pad_name}|res{res * 1e3:g}|F{F:g}|t{theta:g}" if axis == "x" and len(args) == 4 else f"{pad_name}|res{res * 1e3:g}|{axis}|F{F:g}|t{theta:g}"
+    return key, {
+        "Fz_N": float(Fz), "Fy_N": float(a[1]), "Mx_Nmm": float(a[3] / MM), "My_Nmm": float(a[4] / MM),
+        "restoring_Nmm": float((a[3] if axis == "x" else a[4]) / MM), "cop_y_mm": float(a[6] / Fz / MM) if abs(Fz) > 1e-6 else None,
         "settled": bool(abs(Fz / F - 1) < 0.05), "z_centre_mm": float(a[7] / MM), "wall_s_per_sim_s": float(wall / 0.3)}
 
 
 def main():
+    if "--symmetric" in sys.argv:  # both tilt axes, +- tilts, one resolution (0.5 mm; bump 1 mm: S2-29 shows the same CoP)
+        tilts = (-4.0, -2.0, -1.0, -0.5, -0.25, 0.0, 0.25, 0.5, 1.0, 2.0, 4.0)
+        jobs = [(p, 1e-3 if p == "bump" else 0.5e-3, th, F, ax) for p in PADS for ax in ("x", "y") for F in LOADS for th in tilts]
+        out = {"_meta": {"drake": "1.58", "k_pad_Pa_per_m": 1e9, "block_half_mm": [h / MM for h in HALF], "time_step_s": 1e-3,
+                         "script": "sim/study2/drake_restoring.py --symmetric", "cop": "along y for x tilts, along x for y tilts (the lever)"}}
+        with Pool(4) as pool:
+            for k, r in pool.imap_unordered(press, jobs):
+                out[k] = r
+        Path(sys.argv[1]).write_text(json.dumps(dict(sorted(out.items())), indent=1)); print(len(jobs), "runs"); return
     jobs = [(p, r, th, F) for p in PADS for r in RES for F in LOADS for th in TILTS]
     out = {"_meta": {"drake": "1.58", "k_pad_Pa_per_m": 1e9, "block_half_mm": [h / MM for h in HALF], "time_step_s": 1e-3,
                      "script": "sim/study2/drake_restoring.py"}}

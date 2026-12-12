@@ -992,3 +992,52 @@ RMS CoP error against the same morphology's Drake reference (res 0.5 mm), tilts 
 | bump, point, multi-CCD ON | 3.03 | 2/10 |
 
 Drake bump against its own resolution (CoP RMS vs 0.5 mm; wall time per simulated second, single process): 1 mm 0.04 mm, 2.8 vs 8.3 s/s; 2 mm 0.34 mm, 0.9 s/s. Other pads: C 0.4, F 0.2, flat 0.2, W 1.0–1.2 s/s at every hint.
+
+## S2-30. R2 — contact wrench of a held block against tilt, both axes, calibrated and nominal (2026-12-11)
+
+Scripts `sim/study2/tilt_wrench.py` (MuJoCo 4.1 native CPU; data `report/SiT/data/study2_tilt_wrench_mj41.json`, force-bearing contacts of the last step for calibrated 5 N runs included) and `sim/study2/drake_restoring.py --symmetric` (Drake 1.58 hydroelastic reference; `report/SiT/data/study2_drake_tilt_wrench.json`). Summary `report/SiT/data/study2_tilt_wrench_summary.json`; figure `report/SiT/figures/study2/fig2_tilt_wrench.png` (`sim/study2/fig_tilt_wrench.py`). Supersedes S2-29's MuJoCo pass (one axis, positive tilts, nominal stiffness).
+
+- Block 16 x 16 x 8 mm, 30 g, solid inertia; pose held, free in height (`z_only`); tilt theta about x (across the width) or y (along the length): 0, +-0.25, +-0.5, +-1, +-2, +-4 deg; F = 2, 5 N incl. gravity. MuJoCo: training contact model with the S2-20 calibrated time constant per pad and multi-CCD setting (C OFF/ON 8.22, F 5.60, flat and split4 5.79, W 13.22, bump 13.85 ms) and nominal 12 ms; 240 steps, statistics over the last 60. Drake: as S2-29 (k 1e9 Pa/m per shape; resolution 0.5 mm, bump 1 mm), both axes.
+- Wrench on the block about its centre: M_dist (contact forces at their points) and M_tors (contact torques, condim 4) kept apart; M_tors about the tilt axes is 0.00 N mm in every run. CoP: vertical-force weighted position across the tilt axis (Drake: moment about the pad's top line / Fz). The moment about the block's centre also carries the lateral forces' lever (feature normals are inclined): for W and bump in Drake it changes sign at small tilt, so the CoP is the compared quantity; k_cop = -Fz dCoP/dtheta at 0 (central difference over +-0.25 deg) is the small-tilt rotational stiffness about the support point.
+- Valid (MuJoCo): |Fz/F - 1| < 0.05 and Fz std < 0.05 F, |CoP| <= 8 mm (inside the block), and for W and bump an indentation within the 0.8 mm relief (else lodged). Invalid points are counted, not used. Every Drake point settled.
+
+| Pad | Multi-CCD | Axis | F (N) | Valid / 11 | k_cop point (N mm/deg) | k_cop Drake | CoP RMS vs Drake (mm) | Moment at 0 deg (N mm) |
+|---|---|---|---|---|---|---|---|---|
+| C | OFF | x | 2 | 11 | -0.0 | 1.0 | 0.19 | 0.00 |
+| C | OFF | x | 5 | 11 | -0.0 | 1.6 | 0.23 | 0.00 |
+| C | OFF | y | 2 | 11 | 63.8 | 14.5 | 4.14 | 11.43 |
+| C | OFF | y | 5 | 11 | 159.6 | 19.4 | 4.68 | 0.00 |
+| C | ON | x | 2 | 11 | 3.1 | 1.0 | 0.26 | 0.91 |
+| C | ON | x | 5 | 11 | 8.4 | 1.6 | 0.33 | 2.45 |
+| C | ON | y | 2 | 11 | 36.2 | 14.5 | 2.93 | 0.00 |
+| C | ON | y | 5 | 11 | 39.8 | 19.4 | 2.69 | 0.00 |
+| F | OFF | x | 2 | 11 | 56.2 | 23.5 | 2.43 | 0.00 |
+| F | OFF | x | 5 | 11 | 140.4 | 27.6 | 3.56 | 0.00 |
+| F | OFF | y | 2 | 11 | 63.8 | 31.9 | 2.35 | 0.00 |
+| F | OFF | y | 5 | 11 | 159.6 | 34.3 | 3.85 | 0.00 |
+| F | ON | x | 2 | 11 | 28.0 | 23.5 | 1.71 | 0.00 |
+| F | ON | x | 5 | 11 | 30.9 | 27.6 | 1.57 | 0.00 |
+| F | ON | y | 2 | 11 | 36.2 | 31.9 | 1.64 | 0.00 |
+| F | ON | y | 5 | 11 | 39.8 | 34.3 | 1.92 | 0.00 |
+| flat | OFF | x | 2 | 11 | 36.2 | 28.5 | 1.96 | 0.00 |
+| flat | OFF | x | 5 | 11 | 39.8 | 35.1 | 2.18 | 0.00 |
+| flat | OFF | y | 2 | 11 | 36.2 | 37.3 | 1.34 | 0.00 |
+| flat | OFF | y | 5 | 11 | 39.8 | 54.4 | 1.64 | 0.00 |
+| split4 | OFF | x | 2 | 11 | 63.8 | 28.5 | 2.69 | 0.00 |
+| split4 | OFF | x | 5 | 11 | 73.2 | 35.1 | 2.95 | 0.00 |
+| split4 | OFF | y | 2 | 11 | 33.2 | 37.3 | 0.91 | -0.00 |
+| split4 | OFF | y | 5 | 11 | 36.6 | 54.4 | 1.06 | -0.00 |
+| W | OFF | x | 2 | 11 | 16.3 | 7.9 | 1.49 | -0.00 |
+| W | OFF | x | 5 | 11 | 18.0 | 7.1 | 1.36 | -0.00 |
+| W | OFF | y | 2 | 11 | 11.2 | 6.4 | 0.74 | -0.80 |
+| W | OFF | y | 5 | 11 | 12.4 | 6.1 | 0.51 | -2.00 |
+| W | ON | x | 2 | 11 | 16.3 | 7.9 | 1.49 | -0.00 |
+| W | ON | x | 5 | 0 | – | 7.1 | – | – |
+| W | ON | y | 2 | 11 | 11.2 | 6.4 | 0.74 | -0.80 |
+| W | ON | y | 5 | 0 | – | 6.1 | – | – |
+| bump | OFF | x | 2 | 9 | 32.2 | 8.7 | 2.71 | -0.00 |
+| bump | OFF | x | 5 | 0 | – | 11.5 | – | – |
+| bump | OFF | y | 2 | 11 | 20.3 | 7.2 | 1.41 | 0.00 |
+| bump | OFF | y | 5 | 4 | – | 8.5 | 1.02 | – |
+
+Nominal-stiffness rows are in the summary file (`|nominal|` keys). Invalid points (calibrated): W ON at 5 N all 22 (both axes), bump at 5 N 18 of 22 and at 2 N 2 of 22 (x, +-4 deg), all by lodging (indentation past the relief, CoP outside the block).
