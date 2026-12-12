@@ -1,0 +1,127 @@
+{
+ "eval": {
+  "94000": {
+   "checkpoint": "/home/dk/workspace/cmd_framework/sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/2026-12-11_18-39-15_finger_walk_V1EC_s20_V1ECm0s20n2048_seg1/model_199.pt",
+   "task": "CoDe-Finger-Walk-V1EC-Eval",
+   "num_envs": 1024,
+   "eval_seed": 94000,
+   "pad_mu": 1.3,
+   "steps": 299,
+   "walked_mm_mean": 732.8355712890625,
+   "walked_mm_p10_p50_p90": [
+    670.2971801757812,
+    744.4095458984375,
+    806.6047973632812
+   ],
+   "goals_per_episode": 34.583984375,
+   "dropped_rate": 0.01171875,
+   "touch_share_index_middle_ring": [
+    0.1698199212551117,
+    0.08235032856464386,
+    0.14187416434288025
+   ],
+   "contact_makes_index_middle_ring": [
+    34.41015625,
+    16.0810546875,
+    27.9794921875
+   ]
+  },
+  "95000": {
+   "checkpoint": "/home/dk/workspace/cmd_framework/sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/2026-12-11_18-39-15_finger_walk_V1EC_s20_V1ECm0s20n2048_seg1/model_199.pt",
+   "task": "CoDe-Finger-Walk-V1EC-Eval",
+   "num_envs": 1024,
+   "eval_seed": 95000,
+   "pad_mu": 1.3,
+   "steps": 299,
+   "walked_mm_mean": 737.135986328125,
+   "walked_mm_p10_p50_p90": [
+    679.1466064453125,
+    745.86865234375,
+    806.5287475585938
+   ],
+   "goals_per_episode": 34.7646484375,
+   "dropped_rate": 0.009765625,
+   "touch_share_index_middle_ring": [
+    0.1691308319568634,
+    0.0810847133398056,
+    0.14264875650405884
+   ],
+   "contact_makes_index_middle_ring": [
+    34.3349609375,
+    16.173828125,
+    28.173828125
+   ]
+  }
+ },
+ "usage": {
+  "task": "CoDe-Finger-Walk-V1EC-Eval",
+  "checkpoint": "/home/dk/workspace/cmd_framework/sim/isaaclab/logs/rsl_rl/stay_in_touch_s3pilot/2026-12-11_18-39-15_finger_walk_V1EC_s20_V1ECm0s20n2048_seg1/model_199.pt",
+  "num_envs": 64,
+  "eval_seed": 94000,
+  "steps": 299,
+  "multiccd": false,
+  "control_dt_s": 0.03333333333333333,
+  "walked_mm_mean": 723.6826782226562,
+  "in_play_share": 0.9735054347826086,
+  "pad_active": {
+   "median": 3.0,
+   "p90": 4.0,
+   "p99": 6.0,
+   "max": 8.0
+  },
+  "rigid_active_step_share": 0.0,
+  "normal_force_N": {
+   "median": 0.29403382539749146,
+   "p90": 5.178939342498779,
+   "p99": 66.8043212890625,
+   "max": 100.65253448486328
+  },
+  "pen_pad_mm": {
+   "median": 0.09863777458667755,
+   "p90": 1.0062272548675537,
+   "p99": 2.7948315143585205,
+   "max": 5.402780532836914
+  },
+  "pen_rigid_mm": {
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0
+  },
+  "spin_rad_s": {
+   "median": 5.223104476928711,
+   "p90": 9.108951568603516,
+   "p99": 14.240128517150879,
+   "max": 28.58778190612793
+  },
+  "slip_mm_s_when_touching": {
+   "median": 0.6083656549453735,
+   "p90": 24.764490127563477,
+   "p99": 194.77870178222656,
+   "share_over_5": 0.2963424300758691,
+   "share_over_20": 0.12393839882233043
+  },
+  "contact_count_changes_per_s": 19.321842176137896,
+  "note": "contacts read after each control step (every decimation x substeps physics steps), not every physics step"
+ },
+ "audit_check": {
+  "pad_thick_mm": 4.0,
+  "class_share": {
+   "C0": 0.0325,
+   "C1": 0.6318,
+   "C2": 0.0,
+   "C3": 0.2931,
+   "C4": 0.0426,
+   "C5": 0.0
+  },
+  "episodes_unacceptable": "64/64"
+ },
+ "training": {
+  "task": "CoDe-Finger-Walk-V1EC",
+  "multiccd": false,
+  "seed": 20,
+  "iterations": 200,
+  "num_envs": 2048,
+  "checkpoint": "logs/rsl_rl/stay_in_touch_s3pilot/2026-12-11_18-39-15_finger_walk_V1EC_s20_V1ECm0s20n2048_seg1/model_199.pt"
+ }
+}

@@ -101,3 +101,9 @@ Contact usage (64 envs, eval seed 94000, contacts read after each control step; 
 Slip > 5 mm/s: 27.9% of touching steps; > 20 mm/s: 11.0%. Rigid-geom contacts carrying force: 0.0% of steps. Contact-count changes: 19.4 /s.
 
 Penetration audit (geometric, independent of the simulator's contacts; eps_pad 1 mm, eps_rigid 0.2 mm, pad thickness 4 mm; 18,927 live env-steps): C0 2.86%, C1 58.11%, C2 0%, C3 33.80%, C4 5.23%, C5 0%; episodes with a C3+ step 64/64. Pad overlaps beyond eps_pad within 3 mm of a pad end: 30.1% (the MCP cover pads nearly all).
+
+### V1EC, multi-CCD OFF, seed 20, 200 iterations, 2,048 envs (the matched batch; data `data/study3_pilot_V1ECm0s20n2048.json`)
+
+Walk evaluation (1,024 envs): 733 / 737 mm (eval seeds 94000 / 95000), dropped 0.012 / 0.010. Contact usage (64 envs): slip > 5 mm/s in 29.6% and > 20 mm/s in 12.4% of touching steps; normal force p99 66.8 N; pad penetration p99 2.79 mm; rigid contacts 0%. Audit (4 mm pads): C0 3.25%, C1 63.18%, C3 29.31%, C4 4.26%; 64/64 episodes with a C3+ step.
+
+The rest of the matched pilot (V1EC ON, V1EFR ON, V1W OFF at 2,048 envs) was stopped by decision (2026-12-11: RL suspended in favour of cheaper screening).

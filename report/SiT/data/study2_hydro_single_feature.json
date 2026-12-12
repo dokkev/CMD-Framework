@@ -1,0 +1,52 @@
+{
+ "sphere|ideal": [
+  0.066,
+  0.106,
+  0.151,
+  0.217,
+  0.355
+ ],
+ "sphere|drake|res0.5": [
+  0.07,
+  0.107,
+  0.149,
+  0.209,
+  0.334
+ ],
+ "sphere|drake|res0.25": [
+  0.063,
+  0.099,
+  0.141,
+  0.201,
+  0.327
+ ],
+ "sphere|newton|res64|band6": [
+  0.067,
+  0.107,
+  0.152,
+  0.218,
+  0.357
+ ],
+ "sphere|newton|res64|band1": [
+  0.067,
+  0.107,
+  0.152,
+  0.219,
+  0.357
+ ],
+ "sphere|newton|res128|band1": [
+  0.067,
+  0.106,
+  0.152,
+  0.218,
+  0.357
+ ],
+ "sphere|newton|res32|band1": [
+  0.069,
+  0.109,
+  0.154,
+  0.221,
+  0.36
+ ],
+ "_note": "sphere rows transcribed from the run's printed output (3 decimals, mm), the run timed out before writing"
+}
