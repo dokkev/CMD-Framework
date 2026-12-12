@@ -51,8 +51,9 @@ against Drake hydroelastic of the same pad. "x tilts" = rotation about the pad's
 | B-P0 | cal_hydro | 44/44 | 0.82 | 0.36 | 0.63 | 3.56 | 0.49 | 0.082 |
 | S6-P0 | cal_hydro | 44/44 | 0.14 | 0.14 | 0.14 | 1.87 | 1.95 | 0.101 |
 | S6-P1 | cal_hydro | 44/44 | 0.14 | 0.14 | 0.14 | 1.87 | 1.95 | 0.101 |
-Verified equivalences (identical to the printed precision in every case): multi-CCD has no effect on flat (box-box
-already returns the face's corners), W (hull array) or S6 (sphere primitives), in both regimes. Friction 0.001 vs 1.3
+Verified equivalences (identical to the printed precision in every case): multi-CCD has no effect on the static tilt
+wrench of flat (box-box already returns the face's corners), W (hull array) or S6 (sphere primitives), in both
+regimes. This equivalence is static only: W with multi-CCD behaves differently in the dynamic tests (E5). Friction 0.001 vs 1.3
 gives the same wrench in this fixture (largest difference in any force component 1e-6 N): with x, y and the
 orientation held, friction carries no load, so the frictionless FEA of Experiment F is a matched comparison here.
 
@@ -80,3 +81,120 @@ mesh32 on / mesh16 on: -2: 5/3/5, -1: 8/5/8, 1: 8/5/8, 2: 5/3/5 (y tilts at 2 N:
 2 deg, 5 N: mesh32 with multi-CCD returns 3 contacts on each of the 3 front bumps (9 contacts, 1.67 N per bump) and
 none on the two rear bumps, which carry 0.38 N each in every other representation (5 contacts, one per bump).
 
+
+## E3 (cost) and E6 — coupon cost at one matched workload
+
+`sim/study2/expE_cost.py` (one process per case; MuJoCo-Warp 4.1, Warp 1.20, RTX 4070 Ti SUPER 16 GB): block 16 mm at
+5 N on the pad, z_only, tau 12 ms for every configuration, dt 1/240 s, warm-up 60 steps, 120 steps replayed from a
+CUDA graph, nconmax 64 / njmax 512 per world. Collision and solver time are not separated (not available from the graph
+replay). Data `study2_expE_cost.json`. Hydroelastic is not in this workload (Experiment C4: Newton F at 256 worlds,
+4 substeps, 9.1 k world-steps/s; 1,024 worlds out of memory) and is redone in Experiment G.
+
+| Config | N | world-steps/s [M] | sim-s per wall-s | contacts/world | constraint rows/world | buffer use | peak mempool [MiB] |
+|---|---|---|---|---|---|---|---|
+| C-P0 | 1024 | 3.51 | 14616 | 1 | 4 | 0.016 | 400 |
+| C-P0 | 4096 | 8.33 | 34693 | 1 | 4 | 0.016 | 1600 |
+| C-P1 | 1024 | 3.29 | 13691 | 4 | 16 | 0.062 | 571 |
+| C-P1 | 4096 | 7.66 | 31897 | 4 | 16 | 0.062 | 2282 |
+| F-P0 | 1024 | 4.30 | 17937 | 1 | 4 | 0.016 | 400 |
+| F-P0 | 4096 | 9.28 | 38647 | 1 | 4 | 0.016 | 1600 |
+| F-P1 | 1024 | 3.53 | 14700 | 4 | 16 | 0.062 | 477 |
+| F-P1 | 4096 | 8.29 | 34548 | 4 | 16 | 0.062 | 1908 |
+| FL-P0 | 1024 | 4.00 | 16648 | 4 | 16 | 0.062 | 243 |
+| FL-P0 | 4096 | 9.28 | 38681 | 4 | 16 | 0.062 | 973 |
+| FL-P1 | 1024 | 4.01 | 16706 | 4 | 16 | 0.062 | 243 |
+| FL-P1 | 4096 | 9.12 | 38013 | 4 | 16 | 0.062 | 973 |
+| W-P0 | 1024 | 2.76 | 11512 | 10 | 40 | 0.156 | 401 |
+| W-P0 | 4096 | 4.05 | 16871 | 10 | 40 | 0.156 | 1603 |
+| W-P1 | 1024 | 2.66 | 11078 | 10 | 40 | 0.156 | 421 |
+| W-P1 | 4096 | 3.58 | 14922 | 10 | 40 | 0.156 | 1683 |
+| B-P0 | 1024 | 3.14 | 13071 | 20 | 80 | 0.312 | 245 |
+| B-P0 | 4096 | 5.43 | 22616 | 20 | 80 | 0.312 | 979 |
+| S6-P0 | 1024 | 4.32 | 17982 | 8 | 32 | 0.125 | 244 |
+| S6-P0 | 4096 | 8.22 | 34261 | 8 | 32 | 0.125 | 975 |
+| S6-P1 | 1024 | 4.24 | 17681 | 8 | 32 | 0.125 | 244 |
+| S6-P1 | 4096 | 8.42 | 35082 | 8 | 32 | 0.125 | 975 |
+| S6-M0 | 1024 | 2.59 | 10811 | 8 | 32 | 0.125 | 401 |
+| S6-M0 | 4096 | 3.55 | 14790 | 8 | 32 | 0.125 | 1603 |
+| S6-M1 | 1024 | 2.19 | 9122 | 8 | 32 | 0.125 | 447 |
+| S6-M1 | 4096 | 2.79 | 11635 | 8 | 32 | 0.125 | 1785 |
+| FL-M0(hull) | 1024 | 4.37 | 18213 | 1 | 4 | 0.016 | 400 |
+| FL-M0(hull) | 4096 | 9.38 | 39063 | 1 | 4 | 0.016 | 1600 |
+| FL-M1(hull) | 1024 | 3.87 | 16114 | 4 | 16 | 0.062 | 400 |
+| FL-M1(hull) | 4096 | 8.80 | 36687 | 4 | 16 | 0.062 | 1600 |
+
+## E4 — positional robustness (nominal, against Drake hydroelastic at the same object position)
+
+`tilt_measurands.py --xy=x,y --obj=block16|cube10` (o and the CoP move with the object). S6 positions relative to its
+bumps (rows y = -6, 0, 6; row y = 0 at x = +-3, +-9, ...; rows y = +-6 at x = 0, +-6, ...): (0, 0) midway between two
+bumps of the middle row (the position of every earlier experiment); (3, 0) over a bump; (0, 2) the centroid of the
+triangle (-3, 0), (3, 0), (0, 6) (cell centre); (1.5, 1) intermediate; (11, 1.5) near the pad's end and side. Data
+`study2_expE4/`, summary `study2_expE4_summary.json` (`sim/study2/expE4_analysis.py`).
+
+| Config | Object | Position (x, y) [mm] | Valid | CoP RMS [mm] | CoP worst [mm] | Moment RMS [N mm] | Force-bearing contacts, median (min) | Reference CoP travel at 4 deg [mm] |
+|---|---|---|---|---|---|---|---|---|
+| S6-P0 | block16 | 0,0 | 44/44 | 0.78 | 1.63 | 4.44 | 8 (3) | 5.57 |
+| F-P1 | block16 | 0,0 | 44/44 | 1.23 | 2.24 | 4.53 | 4 (2) | 6.26 |
+| W-P0 | block16 | 0,0 | 44/44 | 0.91 | 1.82 | 4.82 | 8 (2) | 5.81 |
+| S6-P0 | block16 | 0,2 | 44/44 | 1.57 | 3.69 | 6.47 | 8 (3) | 4.96 |
+| F-P1 | block16 | 0,2 | 44/44 | 1.23 | 2.48 | 4.82 | 4 (2) | 5.81 |
+| W-P0 | block16 | 0,2 | 44/44 | 0.30 | 0.72 | 2.22 | 8 (2) | 5.47 |
+| S6-P0 | block16 | 1.5,1 | 44/44 | 1.09 | 1.90 | 5.87 | 8 (3) | 5.63 |
+| F-P1 | block16 | 1.5,1 | 44/44 | 1.25 | 2.42 | 4.68 | 4 (2) | 6.11 |
+| W-P0 | block16 | 1.5,1 | 44/44 | 1.06 | 1.88 | 5.46 | 8 (2) | 5.49 |
+| S6-P0 | block16 | 11,1.5 | 44/44 | 1.22 | 2.56 | 6.10 | 8 (3) | 5.49 |
+| F-P1 | block16 | 11,1.5 | 44/44 | 1.25 | 2.52 | 5.42 | 4 (2) | 5.95 |
+| W-P0 | block16 | 11,1.5 | 44/44 | 0.42 | 1.19 | 3.10 | 8 (2) | 5.41 |
+| S6-P0 | block16 | 3,0 | 44/44 | 0.68 | 1.22 | 4.02 | 7 (2) | 4.96 |
+| F-P1 | block16 | 3,0 | 44/44 | 1.22 | 2.35 | 4.54 | 4 (2) | 6.26 |
+| W-P0 | block16 | 3,0 | 44/44 | 0.95 | 1.82 | 5.08 | 8 (2) | 5.72 |
+| S6-P0 | cube10 | 0,0 | 44/44 | 0.42 | 1.32 | 2.14 | 2 (1) | 1.57 |
+| F-P1 | cube10 | 0,0 | 44/44 | 0.84 | 1.56 | 3.28 | 4 (2) | 3.36 |
+| W-P0 | cube10 | 0,0 | 44/44 | 0.49 | 1.22 | 3.38 | 4 (2) | 2.05 |
+| S6-P0 | cube10 | 0,2 | 44/44 | 0.40 | 1.44 | 2.73 | 3 (2) | 2.01 |
+| F-P1 | cube10 | 0,2 | 44/44 | 0.82 | 1.51 | 3.21 | 4 (2) | 3.40 |
+| W-P0 | cube10 | 0,2 | 44/44 | 0.66 | 1.55 | 3.58 | 5 (3) | 1.63 |
+| S6-P0 | cube10 | 1.5,1 | 44/44 | 1.25 | 2.77 | 4.77 | 4 (2) | 1.81 |
+| F-P1 | cube10 | 1.5,1 | 44/44 | 0.84 | 1.57 | 3.28 | 4 (2) | 3.36 |
+| W-P0 | cube10 | 1.5,1 | 44/44 | 0.60 | 1.40 | 3.48 | 4 (3) | 1.96 |
+| S6-P0 | cube10 | 11,1.5 | 44/44 | 1.07 | 2.38 | 4.98 | 4 (2) | 2.04 |
+| F-P1 | cube10 | 11,1.5 | 44/44 | 0.82 | 1.57 | 3.29 | 4 (2) | 3.39 |
+| W-P0 | cube10 | 11,1.5 | 44/44 | 0.78 | 1.66 | 3.68 | 4 (3) | 1.78 |
+| S6-P0 | cube10 | 3,0 | 44/44 | 0.96 | 2.20 | 3.80 | 6 (3) | 1.83 |
+| F-P1 | cube10 | 3,0 | 44/44 | 0.84 | 1.57 | 3.27 | 4 (2) | 3.37 |
+| W-P0 | cube10 | 3,0 | 44/44 | 0.52 | 1.33 | 2.98 | 4 (3) | 2.05 |
+
+## E5 — reliability battery (Experiment C1's, `expE5_reliability.py`; C1 rows reused)
+
+Tilted rim: cylinder R 15 x 70 mm at 24 deg, rim 2 mm inside the pad, 5 then 20 N ("fell_through": the object passed
+the pad). Step: 5 N applied at once, final depth. Squeeze: cube and cylinder between two pads at 5 N, hold then shear.
+Data `study2_expE5_reliability.json`, `study2_expC_sensitivity.json` (C1: `train12ms` = nominal, `k1` = cal_hydro).
+
+| Config | Regime | Tilted rim (sink) | 5 N step, final depth ball / cube [mm] | Squeeze max spin [rad/s] | Squeeze max penetration [mm] | Squeeze backing-contact fraction | Source |
+|---|---|---|---|---|---|---|---|
+| C-P0 | cal_hydro | 5 N held (2.5 mm), 20 N held (2.7 mm) | 0.45 / 0.45 | 120.4 | 5.58 | 0.00 | E5 |
+| C-P1 | cal_hydro | 5 N held (2.5 mm), 20 N held (2.7 mm) | 0.45 / 0.17 | 1.8 | 0.40 | 0.00 | E5 |
+| F-P0 | cal_hydro | 5 N fell_through | 0.44 / 0.44 | 108.6 | 5.68 | 0.04 | C1 |
+| F-P1 | cal_hydro | 5 N fell_through | 0.44 / 0.16 | 1.7 | 0.40 | 0.00 | C1 |
+| FL-M0(hull) | cal_hydro | 5 N held (0.9 mm), 20 N held (1.1 mm) | 0.44 / 0.44 | 102.7 | 5.51 | 0.03 | E5 |
+| FL-M1(hull) | cal_hydro | 5 N held (0.9 mm), 20 N held (1.1 mm) | 0.44 / 0.16 | 1.8 | 0.40 | 0.00 | E5 |
+| FL-P0 | cal_hydro | 5 N held (0.9 mm), 20 N held (1.1 mm) | 0.44 / 0.16 | 1.8 | 0.53 | 0.00 | E5 |
+| FL-P1 | cal_hydro | 5 N held (0.9 mm), 20 N held (1.1 mm) | 0.44 / 0.16 | 1.8 | 0.38 | 0.00 | E5 |
+| S6-M0 | cal_hydro | 5 N fell_through | 1.02 / 0.61 | 2.2 | 0.87 | 0.00 | E5 |
+| S6-M1 | cal_hydro | 5 N fell_through | 1.02 / 0.61 | 3.0 | 0.86 | 0.00 | E5 |
+| S6-P0 | cal_hydro | 5 N fell_through | 1.01 / 0.61 | 2.0 | 0.85 | 0.00 | C1 |
+| W-P0 | cal_hydro | 5 N fell_through | 0.95 / 0.49 | 1.9 | 0.78 | 0.00 | C1 |
+| W-P1 | cal_hydro | 5 N fell_through | 0.95 / 5.49 | 2.2 | 0.78 | 0.00 | E5 |
+| C-P0 | nominal | 5 N held (3.5 mm), 20 N held (3.6 mm) | 0.60 / 0.60 | 76.4 | 5.55 | 0.53 | E5 |
+| C-P1 | nominal | 5 N held (3.5 mm), 20 N held (3.6 mm) | 0.60 / 0.30 | 2.4 | 0.55 | 0.00 | E5 |
+| F-P0 | nominal | 5 N fell_through | 0.60 / 0.60 | 105.5 | 7.02 | 0.78 | C1 |
+| F-P1 | nominal | 5 N fell_through | 0.60 / 0.29 | 2.5 | 0.63 | 0.00 | C1 |
+| FL-M0(hull) | nominal | 5 N fell_through | 0.60 / 0.60 | 115.5 | 6.56 | 0.67 | E5 |
+| FL-M1(hull) | nominal | 5 N fell_through | 0.60 / 0.29 | 2.4 | 0.55 | 0.00 | E5 |
+| FL-P0 | nominal | 5 N fell_through | 0.60 / 0.29 | 4.0 | 0.69 | 0.00 | E5 |
+| FL-P1 | nominal | 5 N fell_through | 0.60 / 0.29 | 2.4 | 0.56 | 0.00 | E5 |
+| S6-M0 | nominal | 5 N held (2.0 mm), 20 N held (2.4 mm) | 0.88 / 0.44 | 1.5 | 0.69 | 0.00 | E5 |
+| S6-M1 | nominal | 5 N held (2.0 mm), 20 N held (2.4 mm) | 0.88 / 0.44 | 2.2 | 0.69 | 0.00 | E5 |
+| S6-P0 | nominal | 5 N held (2.0 mm), 20 N held (2.4 mm) | 0.88 / 0.45 | 1.6 | 0.69 | 0.00 | C1 |
+| W-P0 | nominal | 5 N held (1.0 mm), 20 N held (1.3 mm) | 0.80 / 0.32 | 2.1 | 0.65 | 0.00 | C1 |
+| W-P1 | nominal | 5 N fell_through | 0.80 / 3.97 | 1.6 | 0.64 | 0.00 | E5 |
