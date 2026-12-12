@@ -866,3 +866,34 @@ RMS over objects x loads (mm): Drake vs Newton hydroelastic; native CPU MuJoCo p
 | W | 0.178 | 0.272 | 0.234 | 0.272 | 0.669 |
 | bump | 0.227 | 0.297 | 0.249 | 0.297 | 0.249 |
 | flat | 0.027 | 0.351 | 0.196 | 0.265 | 0.127 |
+
+## S2-27. Sliding at the walk policy's operating points (Study 3 -> Study 2, 2026-12-11)
+
+Script `sim/study2/slide_operating.py`. Data `report/SiT/data/study2_slide_operating_mj41.json`. Operating points from S3-1 (V1EC, multi-CCD off): touching steps with slip 5-20 / 20-100 / > 100 mm/s are 16.8 / 8.6 / 2.4% of touching steps, at normal force p10 / p50 / p90 0.12 / 0.30 / 3.32, 0.13 / 0.31 / 3.47 and 0.08 / 0.29 / 5.89 N, with 3 / 3 / 2 pad contacts (median). The S2-18 slide (cylinder R15 70 mm 30 g, velocity drive, x from -12 to +12 mm) at F = 0.3 (weight only), 1, 3.5 N and 10, 30, 100 mm/s. Entries: share of traverse steps with support lost (total normal contact force < 0.1 F); drive force / F.
+
+| Pad | Multi-CCD | F (N) | Lost at 10 / 30 / 100 mm/s | Drive / F at 10 / 30 / 100 mm/s |
+|---|---|---|---|---|
+| C | OFF | 0.3 | 0.10 / 0.29 / 0.77 | 0.84 / 0.88 / 0.61 |
+| C | OFF | 1 | 0.03 / 0.07 / 0.49 | 0.75 / 0.83 / 0.61 |
+| C | OFF | 3.5 | 0.00 / 0.03 / 0.09 | 1.19 / 0.70 / 0.72 |
+| C | ON | 0.3 | 0.09 / 0.34 / 0.77 | 0.83 / 0.83 / 0.60 |
+| C | ON | 1 | 0.03 / 0.08 / 0.49 | 0.74 / 0.80 / 0.62 |
+| C | ON | 3.5 | 0.00 / 0.04 / 0.12 | 1.19 / 0.69 / 0.75 |
+| F | OFF | 0.3 | 0.10 / 0.29 / 0.77 | 0.84 / 0.88 / 0.61 |
+| F | OFF | 1 | 0.03 / 0.07 / 0.49 | 0.75 / 0.83 / 0.61 |
+| F | OFF | 3.5 | 0.00 / 0.03 / 0.09 | 1.19 / 0.70 / 0.72 |
+| F | ON | 0.3 | 0.09 / 0.34 / 0.77 | 0.81 / 0.84 / 0.61 |
+| F | ON | 1 | 0.03 / 0.08 / 0.49 | 0.74 / 0.80 / 0.62 |
+| F | ON | 3.5 | 0.00 / 0.03 / 0.12 | 1.22 / 0.73 / 0.75 |
+| W | OFF | 0.3 | 0.10 / 0.28 / 0.67 | 0.84 / 0.93 / 1.17 |
+| W | OFF | 1 | 0.03 / 0.11 / 0.32 | 0.73 / 0.81 / 0.93 |
+| W | OFF | 3.5 | 0.01 / 0.03 / 0.11 | 0.69 / 0.79 / 0.96 |
+| W | ON | 0.3 | 0.10 / 0.29 / 0.67 | 0.84 / 0.93 / 1.18 |
+| W | ON | 1 | 0.03 / 0.11 / 0.25 | 0.73 / 0.80 / 0.91 |
+| W | ON | 3.5 | 0.01 / 0.03 / 0.18 | 0.69 / 0.79 / 0.80 |
+| bump | OFF | 0.3 | 0.09 / 0.28 / 0.70 | 0.81 / 0.93 / 1.06 |
+| bump | OFF | 1 | 0.03 / 0.10 / 0.65 | 0.70 / 0.78 / 0.26 |
+| bump | OFF | 3.5 | 0.01 / 0.03 / 0.16 | 0.70 / 0.75 / 0.70 |
+| bump | ON | 0.3 | 0.09 / 0.28 / 0.70 | 0.81 / 0.93 / 1.06 |
+| bump | ON | 1 | 0.03 / 0.10 / 0.67 | 0.70 / 0.78 / 0.26 |
+| bump | ON | 3.5 | 0.01 / 0.03 / 0.16 | 0.70 / 0.75 / 0.70 |

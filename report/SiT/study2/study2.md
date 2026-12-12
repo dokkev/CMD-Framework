@@ -282,6 +282,11 @@ multi-piece pads the two hydroelastic implementations themselves differ by 0.18 
 point contact differs from either; for W and bump the reference is not settled (one candidate: how a pressure
 stiffness maps to Drake's modulus for small shapes).
 
+**Study 3 put the sliding problem inside the task.** The first walk policy (C face) slides the cylinder over the
+pads faster than 5 mm/s in 28% of its touching steps, mostly at the cylinder's own weight (0.3 N). Slid at that load
+in the minimal scene, the cylinder is out of contact 28–34% of the time at 30 mm/s and 67–77% at 100 mm/s, on every
+pad, with multi-CCD on or off (S2-27).
+
 **Reading for the hand designer.** For smooth curved pads (C, F) the training engine should run with multi-CCD on:
 it restores object-dependent static contact and removes the squeeze failure that a single contact point allows
 (spinning, pad-through penetration), at 10–15% extra step time. It does not save C or F from the tilted rim. A
