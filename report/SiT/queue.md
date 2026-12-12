@@ -49,4 +49,21 @@ evaluation > Study 2 batched sweeps > benchmarks. CPU: native MuJoCo 4.1 (`sim/`
 | R2b | W's usable load range at the Drake-calibrated stiffness | R2/R3 | block and cube, 1–5 N, staged and sudden | CPU | P1 | queued | – |
 | R2c | Bump's reference (why Drake and Newton differ for the full pad when one sphere agrees) | R2 | sphere array vs one sphere; base box overlap | CPU + GPU | P1 | queued | – |
 | R3a | Wrench continuity while rolling | R3 | point vs Drake hydro, 1–2 N, 20 mm/s | CPU | P0 | done (S2-34) | `data/study2_roll_wrench.json` |
-| M1 | Cheaper hydroelastic baseline carrying the same wrench | model-side | Newton profile, SDF resolution/band, substeps; the tilt and roll tests on the cheaper settings | GPU | P1 | running (sparse profile) | `data/study2_hydro_profile.json` |
+| M1 | Cheaper hydroelastic baseline carrying the same wrench | model-side | Newton profile, SDF resolution/band, substeps | GPU | deferred | suspended 2026-12-11 (analytical-first; first profile kept: host overhead 70%, contact-surface generation 58% of GPU time) | – |
+
+### Analytical-first stages (2026-12-11; formulation §10, record `study2/analysis.md`)
+
+| ID | Question | Stage | Status | Result |
+|---|---|---|---|---|
+| 2A-1 | Continuous Winkler reference with closed-form tests | 2A | done | `design/core/contact_mechanics/foundation.py`; lift-off 0.06–0.14 deg for a 16 mm block |
+| 2A-2 | Winkler vs Drake vs point on the tilt test | 2A | done | C agrees; Drake 1–2 mm inward on flat faces (F19, open) |
+| 2B-1 | Ideal sparse sets under preload (1, 2 Gauss, 2 edges, N uniform) | 2B | done | coverage of the potentially active area, CoP error ~N^-2 (F18) |
+| 2B-2 | 2D: unequal stiffness, coupling between rotation axes | 2B | queued | – |
+| 2C-1 | Capability LP, generated and continuous sets | 2C | done | capability follows the hull; wedging on flanks (F20) |
+| 2C-2 | Compliant (bounded) wedging capacity; preload sweep of capability | 2C | queued | – |
+| 2D-1 | Morphology-constrained discrete sets for W and bump across positions relative to features | 2D | queued | – |
+| 2E-1 | Static collision queries (no time integration) vs 2D predictions; force resolution separated | 2E | queued | – |
+| 2F | Targeted simulator validation | 2F | only after 2D/2E predictions | – |
+
+Suspended (2026-12-11): large RL; broad MuJoCo sweeps; hydroelastic performance optimisation; unstructured morphology
+sweeps; general sliding investigation. Low-cost Study 3 screening (Q13) is finishing (existing-policy evaluation).
