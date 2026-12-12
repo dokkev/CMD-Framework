@@ -30,6 +30,15 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
    adversary found only artifacts (roll-off, torque spin-up to 670 rad/s, control-rate spring instability) before
    replay-based checking; and a real engine discrepancy surfaced: MuJoCo-Warp 3.12 (the training engine) diverges from
    CPU MuJoCo for a laterally held object that can rotate, while MuJoCo-Warp 4.1 matches CPU (U2).
+6. **The S6 hand walks less — and the C hand's walk leans on a representation property (Studies 4A/5).** At matched
+   training (4096 envs x 200 iterations, one seed) the S6 hand walks 57 % of the C hand's distance with ~4x drops; a
+   scripted walk moves the cylinder 75 mm on C and 1 mm on S6. Adding 0.3 mm of rolling friction (below the
+   resistance a distributed contact shows) stops the scripted walk on C too and costs the trained C policy 33 %: the
+   smooth pad's point contact rolls the cylinder with no resistance (0.002 N vs 0.03-0.2 N for hydroelastic), and the
+   task's success rests partly on that. "S6 walks less" is therefore ambiguous between a worse morphology and a more
+   realistic contact; a task-level reality check is the decisive next experiment. S6's audit violations concentrate
+   at the pads' end zones (84 % vs 29 %), where Study 4B located the edge expulsion.
+
 
 ## B. Study status
 
@@ -39,9 +48,9 @@ Study 2 (E, F, G, master tables) → Study 3 (arrangement) → 4A (task reliabil
 | 2-F FEA reference | F0 verified (F converged; S6 near target; W not at 1 deg), F1/F2/F3/F5/F6 done; F4 material E = 0.5/2/4 mostly done (E4 C, W running); S6 positions FEA done |
 | 2-G tuned hydroelastic | G0 (Newton calibration blocked), G1, G2 (Drake FEA-calibrated), stages 1-4 done; G-R (Drake re-calibration per resolution) queued after the FEA |
 | 3 Arrange | arrangement x position (MuJoCo vs Drake), random feasible positions (block, cube), reliability per arrangement, edge-coincidence screen; S6 most robust; record `experimental/study3_arrangement.md` |
-| 4A Observe | V1S6 OFF training (4096 envs, 200 it) running; then V1EC / V1EFR multi-CCD (2048) with evals, audits, usage |
+| 4A Observe | V1S6 OFF trained (4096 x 200), evaluated, audited; V1EC / V1EFR multi-CCD (2048) training; second seeds (V1S6, V1EC) queued; record `experimental/study4a_study5_learning.md` |
 | 4B Discover & Redesign | adversary env (4 formulations, artifacts), drop/edge minimal reproductions, U1 cycle (diagnosis confirmed, 2 redesigns negative), U2 engine discrepancy; record `experimental/study4b_adversarial_design.md` |
-| 5 Validate | counterfactual evaluation (contact tau 8/12/20 ms) queued after 4A |
+| 5 Validate | matched learning-curve comparison; scripted-walk and rolling-friction probe (done); counterfactual tau 8/12/20 ms queued after 4A |
 
 ## Researcher decisions received (2026-12-12 00:00)
 
