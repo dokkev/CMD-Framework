@@ -49,8 +49,10 @@ class PadGeometry:
     pitch_mm: float = 0.0
     bump_grid_mm: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
     arrangement: str = "grid"
-    """Bump layout: ``grid`` (rows and columns at ``pitch_mm``) or ``staggered`` (every other row along y shifted by
-    half a pitch along x)."""
+    """Bump layout: ``grid`` (rows and columns at ``pitch_mm``), ``staggered`` (every other row along y shifted by
+    half a pitch along x) or ``explicit`` (the centres in ``bump_centres_mm``; ``pitch_mm`` is then the nominal
+    spacing, a descriptor only; SiT Study 3 arrangements)."""
+    bump_centres_mm: tuple[tuple[float, float], ...] = ()
     base_ellipse_mm: float = 0.0
     """Bumps on a curved base: the bump apexes follow a half-ellipse across the width of this height (truncated at the
     base's thickness), the base relief_mm below it; 0: a flat base (apexes at z = 0)."""
@@ -68,8 +70,10 @@ class PadGeometry:
             raise ValueError("ellipse_mm must be at least the thickness")
         if self.profile == "wave" and not (self.wavelength_mm > 0 and 0 < 2 * self.amplitude_mm < self.thickness_mm):
             raise ValueError("a wave needs a wavelength and a relief 2 amp below the thickness")
-        if self.arrangement not in ("grid", "staggered"):
-            raise ValueError("arrangement is grid or staggered")
+        if self.arrangement not in ("grid", "staggered", "explicit"):
+            raise ValueError("arrangement is grid, staggered or explicit")
+        if (self.arrangement == "explicit") != bool(self.bump_centres_mm):
+            raise ValueError("explicit bump centres go with arrangement='explicit' and only with it")
         if self.base_ellipse_mm and self.base_ellipse_mm < self.thickness_mm - self.relief_mm - 1e-9:
             raise ValueError("a curved bump base needs base_ellipse_mm >= thickness - relief (C's or F's half-ellipse)")
         if self.profile == "bump" and not (self.bump_radius_mm > 0 and 0 < self.relief_mm <= self.bump_radius_mm < self.thickness_mm and self.pitch_mm > 0):
@@ -112,6 +116,7 @@ class PadSpec:
     def from_dict(cls, d: dict) -> PadSpec:
         g = dict(d["geometry"]); c = dict(d["collision"])
         g["bump_grid_mm"] = tuple(g.get("bump_grid_mm", (0, 0, 0, 0))); c["dome_grid"] = tuple(c.get("dome_grid", (11, 5)))
+        g["bump_centres_mm"] = tuple(tuple(p) for p in g.get("bump_centres_mm", ()))
         return cls(d["pad_id"], PadGeometry(**g), CollisionSpec(**c))
 
 

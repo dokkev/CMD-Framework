@@ -158,6 +158,7 @@ def main():
     # Experiment E: --cases=C:1,flat:1 (pad:multiccd, MuJoCo only), --tc=0.012 (one time constant for all), --mu=0.001
     cases = next((a[8:].split(",") for a in sys.argv if a.startswith("--cases=")), None)
     tc = next((float(a[5:]) for a in sys.argv if a.startswith("--tc=")), None)
+    tcfile = next((a[9:] for a in sys.argv if a.startswith("--tcfile=")), None)  # F5: per-pad tau table (calibration format)
     mu = next((float(a[5:]) for a in sys.argv if a.startswith("--mu=")), None)
     mj_cases = [(c.split(":")[0], int(c.split(":")[1])) for c in cases] if cases else [(p, 0) for p in pads] if pads else MJ_CASES
     dr_pads = [] if cases else pads if pads else DR_PADS
@@ -165,13 +166,15 @@ def main():
         dr_pads = []
     if any(a == "--drake-only" for a in sys.argv):
         mj_cases = []
+    if tcfile:
+        tc = {k: v for k, v in json.loads(Path(tcfile).read_text()).items() if not k.startswith("_")}
     extra = ((tc if tc is not None else json.loads(CAL.read_text()), mu) if mu is not None else (tc,)) if (tc is not None or mu is not None) else ()
     jobs_m = [(p, mc, ax, F, th, *_extra(extra, p, mc)) for p, mc in mj_cases for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
     jobs_d = [(p, ax, F, th) for p in dr_pads for ax in ("x", "y") for F in (2.0, 5.0) for th in TILTS]
     path = Path(sys.argv[1]); prev = json.loads(path.read_text()) if path.exists() else {}
     out = {**prev, "_meta": {"reference_point": [0, 0, 0], "reference_plane_z": 0.0, "measurands": "core.contact_mechanics.wrench",
                      "script": "sim/study2/tilt_measurands.py", "args": sys.argv[2:],
-                     "calibration": "study2_calibration_native_drake_mj41.json" if tc is None else f"none: requested time constant {tc} s",
+                     "calibration": "study2_calibration_native_drake_mj41.json" if tc is None else (tcfile if tcfile else f"none: requested time constant {tc} s"),
                      "friction": "training (pad 1.3)" if mu is None else f"all {mu}",
                      "object_xy_mm": (XY / MM).tolist(), "object_half_mm": (HALF / MM).tolist(), "o": "pad top under the object centre; CoP relative to o"}}
     with Pool(4) as pool:

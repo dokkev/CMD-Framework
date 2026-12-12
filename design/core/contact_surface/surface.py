@@ -24,6 +24,8 @@ def wave_cells(g: PadGeometry) -> tuple[int, int, float, float]:
 
 
 def bump_centres(g: PadGeometry) -> list[tuple[float, float]]:
+    if g.arrangement == "explicit":
+        return [(float(x), float(y)) for x, y in g.bump_centres_mm]
     x0, x1, y0, y1 = g.bump_grid_mm
     out = []
     for j, y in enumerate(np.arange(y0, y1 + 1e-6, g.pitch_mm)):

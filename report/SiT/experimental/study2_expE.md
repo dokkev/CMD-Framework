@@ -198,3 +198,10 @@ Data `study2_expE5_reliability.json`, `study2_expC_sensitivity.json` (C1: `train
 | S6-P0 | nominal | 5 N held (2.0 mm), 20 N held (2.4 mm) | 0.88 / 0.45 | 1.6 | 0.69 | 0.00 | C1 |
 | W-P0 | nominal | 5 N held (1.0 mm), 20 N held (1.3 mm) | 0.80 / 0.32 | 2.1 | 0.65 | 0.00 | C1 |
 | W-P1 | nominal | 5 N fell_through | 0.80 / 3.97 | 1.6 | 0.64 | 0.00 | E5 |
+
+S6 by tilt direction (block, CoP RMS x tilts / y tilts [mm]): (0, 0) 0.80 / 0.75; (3, 0) 0.77 / 0.59; (1.5, 1) 0.90 /
+1.26; (11, 1.5) 1.04 / 1.37; (0, 2) **2.00** / 0.99. At (0, 2) the block's edge y = -6 lies on the bump row y = -6
+(centres on the edge line). At +1 deg about x, 5 N: MuJoCo CoP -5.21 mm (relative to o), Drake -2.02; at +4 deg -7.61
+vs -5.22 — MuJoCo puts the load on the half-covered edge row (sphere-box contacts at the block's edge), Drake gives
+those bumps only the part of their cap under the block. Across all S6 positions MuJoCo's CoP travel is larger than
+Drake's (4 deg at (0, 0): 6.09 vs 5.64 mm).
